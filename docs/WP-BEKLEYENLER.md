@@ -16,3 +16,13 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Hakkımızda başlığında artık video yok (`PGVID`'den çıktı): panelde Hakkımızda için video alanı gizlenmeli.
 - Yeni metin anahtarları: `k12_*` (TR); çeviriler onaydan sonra.
 - İş ortakları: sayfada sabit 5 sütunlu ızgara (`#hkPt`), ana sayfada kayan şerit. Veri aynı (iş ortakları listesi).
+
+## Revize 13 — Tasarım seçimleri
+- Tema CSS değişkenleri: `--pri:#1E5AA8`, `--pri-h:#2468C2`, `--hdr-bg:#12365F` (header/footer). Panelde "Header rengi" seçeneği olabilir (#12365F / #1E5AA8).
+- Header: logo beyaz sekmede (renkli logo), menü yazıları 15 px, Sağlık Profesyonelleri beyaz hap düğme.
+- Ana sayfa Klinik Alanlar: solda başlık + haplar + oklar/sayaç, sağda kayan şerit. Hap kısa adları `k13_s0…` (TR); alan eklenince sayaç kendiliğinden güncellenir.
+- Yeni bölüm: Kalite ve Belgeler bandı (`#kalite-belgeler`). Panelde 4 belge: ad, görsel/logo (`IF_CMS.orn.belge[i].img`), "var" işareti. Belge yoksa "yakında" görünür.
+- PRIVATE LABEL bandı ana mavi (#1E5AA8).
+- Kurul kartları yeni görünüm; fotoğraf alanı aynı veri (`IF_CMS.orn.kurul`).
+- İş birlikleri şeridi: logo kutuları 170×84, 28 sn akış.
+- Yeni metin anahtarları: `k13_*`, `ql_*` (TR).

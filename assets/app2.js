@@ -718,6 +718,31 @@ function urBuild(){const v=$('#vUretim');if(!v||v.querySelector('.ur-ct'))return
 urBuild();
 {const st=$('#stage');if(st)st.addEventListener('scroll',()=>{if(st.scrollLeft)st.scrollLeft=0;if(st.scrollTop)st.scrollTop=0;},{passive:true});}
 
+/* ===== Revize 13 ===== */
+/* ana sayfa Klinik Alanlar: kayan şerit — oklar, haplar, sayaç, ilerleme; otomatik oynatma yok */
+{const sec=$('#uzmanlik.k13-ua'),g=sec&&$('#uaG'),ch=$('#uaChips');
+ if(sec&&g&&ch){const step=()=>{const c=g.querySelector('.ua-c');if(!c)return 288;const s=getComputedStyle(g);return c.getBoundingClientRect().width+(parseFloat(s.columnGap||s.gap)||18);};
+  const cards=()=>[...g.querySelectorAll('.ua-c')],rtl=()=>document.documentElement.dir==='rtl';
+  let sel=-1;const idx=()=>Math.max(0,Math.min(cards().length-1,Math.round(Math.abs(g.scrollLeft)/step())));
+  const go=i=>{const n=cards().length;i=Math.max(0,Math.min(n-1,i));g.scrollTo({left:(rtl()?-1:1)*i*step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+  const chips=()=>{const D=window.IFD;if(!D)return;const L=IF.lang||'tr',CA=D.CA[L]||D.CA.en;ch.innerHTML='';
+   CA.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='k13-chip';const k='k13_s'+i,s=L==='tr'?tr(k):'';b.textContent=s&&s!==k?s:n;b.addEventListener('click',()=>{sel=i;go(i);});ch.appendChild(b);});sync();};
+  const sync=()=>{const n=cards().length,i0=idx(),end=Math.abs(g.scrollLeft)+g.clientWidth>=g.scrollWidth-4,i=end&&sel>i0?sel:i0,vis=Math.max(1,Math.min(n,Math.round(g.clientWidth/step())));
+   $('#uaCur').textContent=String(i+1).padStart(2,'0');$('#uaTot').textContent=String(n).padStart(2,'0');
+   $('#uaBar').style.width=Math.min(100,Math.round((Math.min(n,i+vis))/Math.max(1,n)*100))+'%';
+   [...ch.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+   $('#uaPrev').disabled=i<=0;$('#uaNext').disabled=Math.abs(g.scrollLeft)+g.clientWidth>=g.scrollWidth-4;};
+  $('#uaPrev').addEventListener('click',()=>{sel=-1;go(idx()-1);});$('#uaNext').addEventListener('click',()=>{sel=-1;go(idx()+1);});g.addEventListener('pointerdown',()=>{sel=-1;},{passive:true});
+  let t=0;g.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(sync);},{passive:true});addEventListener('resize',sync);
+  const flat=()=>cards().forEach(c=>{c.removeAttribute('data-rv');c.classList.add('in');});/* şeritte giriş efekti yok (yatayda yanlış tetikleniyordu) */
+  new MutationObserver(()=>{flat();chips();}).observe(g,{childList:true});
+  flat();chips();IF.onLang.push(()=>setTimeout(chips,0));}}
+/* Kalite ve Belgeler bandı: WordPress'te belge yüklenince daire belgenin görseline döner (IF_CMS.orn.belge[i].img); yoksa "yakında" */
+{const G=$('#qlG');if(G){const B=(window.IF_CMS&&IF_CMS.orn&&Array.isArray(IF_CMS.orn.belge))?IF_CMS.orn.belge:[];
+ G.querySelectorAll('.k13-ql-c').forEach(c=>{const b=B[+c.dataset.i]||{};if(b.img){const r=c.querySelector('.k13-ql-r');r.classList.add('has-img');r.innerHTML='<img src="'+esc2(b.img)+'" alt="'+esc2(b.ad||r.querySelector('b').textContent)+'">';}
+  else if(b.var){const s=c.querySelector('small');s.dataset.t='ql_d'+(+c.dataset.i+1);s.textContent=tr(s.dataset.t);}});}}
+/* İş birlikleri başlık satırı: "35+ ortak" */
+{const h=$('#kurul-ozet .pt-head');if(h&&!h.querySelector('.k13-pt-n')){const s=document.createElement('span');s.className='k13-pt-n';s.dataset.t='k13_pt_n';s.textContent=tr('k13_pt_n');h.appendChild(s);}}
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%'};
