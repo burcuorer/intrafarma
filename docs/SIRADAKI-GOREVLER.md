@@ -13,7 +13,9 @@ Görevleri **bu sırayla**, her birini ayrı commit olarak uygula. Her görevin 
 4. **Revize 15: video, renk birliği, eksikler** → `docs/revize-15-video-renk-eksikler.md`
    - Hero'da Regenyal cihaz klibi yerine mikroskobik dünya videosu, tek renk sistemi, Klinik Alanlar menüsü, hücre otomatik anlatım, kurul reveal düzeltmesi, Bilim ve Üretim bölümü, logolar.
 
-Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, sonra 15**.
+5. **Revize 16: düzen düzeltmeleri** → `docs/revize-16-duzen.md`
+
+Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, 15, 16** (bu sırayla; 14 uygulandıysa 15'ten devam).
 
 ## Ortak kurallar
 - **Dil:** yeni metinler yalnız TR. Diğer dillere çeviri **ekleme**; tema onaylanınca tek seferde yapılacak. Liste uzunlukları dillere göre kaymamalı.
