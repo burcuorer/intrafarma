@@ -32,3 +32,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Görseller: `media/brans/veteriner-kart.webp`, `media/brans/veteriner-banner.webp` (odak 72% 45%).
 - Veteriner metinleri yalnız TR (ad, alt başlık, `al_p7`, hap `k13_s7`); Diğer açıklaması `al_p8`'e taşındı. Diğer dillerde 8. sıraya TR adı yer tutucu.
 - Veteriner'e ürün eşleştirmesi firma onayı bekliyor; sayfada not görünüyor.
+
+## Revize 15 — Video, renk birliği, eksikler
+- Renk: tek kaynak `--k-*` tokenleri (tema `:root`); eski değişkenler takma ad. Panelde renk seçimi gerekmez.
+- Rakamlar: `IF_CMS.rakam = {yil, alan, urun, ortak, kongre}` (varsayılan 15 / 20+ / 38 / 34+ / 196+). Panelde tek "Rakamlar" alanı; sitedeki tüm `[data-rk]` öğeleri buradan.
+- Hero slaytları: `hero-mikro` (telefonda `hero-mikro-dikey`), `lab-siringa` (açık perde). Panelde slayt başına video/poster/perde (koyu/açık).
+- Klinik Alanlar menüsü: öne çıkan 3 alan `IF_CMS.orn.oneAlan` (alan anahtarları; varsayılan ortopedi, dermatoloji, oftalmoloji); alt satırlar `k15_alt_<anahtar>` (TR).
+- Bilim ve Üretim bölümü: arka plan videosu (`lab-tezgah`), ürün şişesi, 3 cam kart, 3 fotoğraf (hero-uretim, lab-eldiven, regenyal-siringhe) panelden değiştirilebilir olmalı.
+- Hücre başlığı arkasında `flakon-dna` videosu (%35). Hücre otomatik anlatım metinleri `k15_c*` (TR).
+- Yeni metin anahtarları: `k15_*` (TR).
