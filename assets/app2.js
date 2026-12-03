@@ -240,7 +240,14 @@ if(P==='urunler'){
 /* ---- uzmanlık genel bakış: ana sayfadaki altı kartın aynısı ---- */
 function renderUZ(){const g=$('#uzG');if(!g||P!=='uzmanlik')return;g.innerHTML='';$$('#uaG .ua-c').forEach(c=>{const k=c.cloneNode(true);k.removeAttribute('data-rv');k.classList.add('in');g.appendChild(k);});}
 /* ---- hakkımızda: iş ortakları logoları (kayan banttaki logoların tekil kopyası) ---- */
-function renderHK(){
+/* Revize 12 · Kurumsal: iş ortakları sabit logo ızgarası (kayan şerit ana sayfada kalır), ürün sayısı listeden */
+function renderHK12(){const g=$('#hkPt');if(!g||P!=='hakkimizda'||!g.classList.contains('k12-logos'))return false;
+ const seen=new Set();g.innerHTML='';
+ $$('#ptTrack .pt-l').forEach(l=>{if(l.getAttribute('aria-hidden')==='true')return;const im=l.querySelector('img'),key=im?im.getAttribute('src'):l.textContent;if(seen.has(key))return;seen.add(key);
+  const c=document.createElement('div');c.className='k12-lg';if(im){const i=new Image();i.src=im.getAttribute('src');i.alt=im.alt||'';i.decoding='async';c.appendChild(i);}else c.textContent=l.textContent;g.appendChild(c);});
+ {const n=document.querySelector('#vHakkimizda .k12-n[data-auto=urun]'),PR=(window.IFD&&IFD.PRODS)||[];if(n&&PR.length)n.textContent=PR.length;}
+ return true;}
+function renderHK(){if(renderHK12())return;
  const g=$('#hkPt');if(!g||P!=='hakkimizda')return;
  const seen=new Set(),out=[];
  $$('#ptTrack .pt-l').forEach(l=>{if(l.getAttribute('aria-hidden')==='true')return;const im=l.querySelector('img'),key=im?im.getAttribute('src'):l.textContent;if(seen.has(key))return;seen.add(key);const c=l.cloneNode(true);c.removeAttribute('tabindex');out.push(c);});
@@ -322,7 +329,7 @@ const PGI={urunler:['genis/hero-urun.webp','genis/portfolio-regenflex-studio.web
 /* Revize 5: döngü videoları (media/video/<ad>-loop.mp4 + <ad>-poster.jpg). Otomatik, sessiz, döngülü, satır içi.
    Telefonda (≤760 px), "hareketi azalt" açıkken ve veri tasarrufunda video yüklenmez, yalnızca poster görünür; ekran dışındayken durur.
    WordPress: Bölüm görselleri → her bölüm için "Video (MP4)" ve "Poster" alanları → IF_CMS.orn.video = {uretim:{mp4,poster}, …} */
-const PGVID={uretim:'uretim',hakkimizda:'kurumsal',bilim:'bilim'};
+const PGVID={uretim:'uretim',bilim:'bilim'};
 function loopMedia(k){const B=window.IF_BASE||'',O=((window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.video)||{})[k]||{};
  const mp4=O.mp4||B+'media/video/'+k+'-loop.mp4',po=O.poster||B+'media/video/'+k+'-poster.jpg';
  const still=matchMedia('(max-width:760px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
