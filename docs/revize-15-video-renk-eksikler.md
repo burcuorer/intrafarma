@@ -70,17 +70,17 @@ Sonuç: her bölümde başka bir lacivert.
   - Tüm sayfalardan (ana sayfa, kurumsal, ürünler, ürün detay, uzmanlık, bilim, iletişim, Pro giriş) 1440 genişlikte ekran görüntüsü al.
 
 ## 3. Rakam tutarsızlığı
-Ana sayfadaki rakamlar bandı ile diğer yerler birbirini tutmuyor:
+**Burcu teyit etti: doğru rakamlar ana sayfadaki rakamlar bandında yazanlar:**
+- **15:** yıllık sektörel deneyim
+- **20+:** klinik alan
+- **38:** yenilikçi ürün
+- **34+:** stratejik iş ortağı
+- **196+:** kongre ve etkinlik
 
-| Rakamlar bandı | Diğer yerler |
-|---|---|
-| 38 Yenilikçi Ürün | 39 |
-| 34+ Stratejik İş Ortağı | 35+ |
-| 196+ Kongre ve Etkinlikler | 200+ |
-
-- Bu rakamları **tek bir IF_CMS kaynağından** (ör. `IF_CMS.rakam`) okut, her yer oradan beslensin.
-- Doğru değer belli olana kadar şu anki en yaygın değerleri kullan (39 / 35+ / 200+ / 15 / 20+).
-- PR notunda Burcu'ya "müşteriden teyit" diye işaretle.
+Sitede başka yerlerde geçen 39 / 35+ / 200+ yanlış. Örnekler: Kurumsal hero rozeti ve binen kart, "39 ürün / 9 grup", "35+ ortak" etiketleri, Klinik Alanlar ve Ürünler başlıkları, yeni Bilim ve Üretim cam kartları.
+- Bu rakamları **tek bir IF_CMS kaynağından** (ör. `IF_CMS.rakam`) okut. Tüm sayfalar oradan beslensin, sabit yazılmış rakam kalmasın.
+- Metin içinde geçenleri de ("Dokuz grupta 39 ürün" gibi) aynı kaynağa bağla.
+- Tüm dosyalarda `39`, `35+`, `200+` ara ve rakam olarak kullanılanları düzelt.
 
 ## 4. Klinik Alanlar açılır menüsü: Ürünler menüsüyle aynı yapı
 Referans: kanvastaki "Klinik Alanlar · açılır menü". Ürünler mega menüsünün bileşenini yeniden kullan.
@@ -127,7 +127,7 @@ Referans: kanvastaki "Ana sayfa · laboratuvar ve hücre bölümü önerisi", ü
   - Eyebrow "/ BİLİM VE ÜRETİM"
   - İki tonlu başlık "Laboratuvarın / **Hassasiyeti, Kliniğe**"
   - Paragraf
-  - Rakamlar IF_CMS.rakam'dan gelen 2 buzlu cam kartta: 15 yıl, 39 ürün
+  - Rakamlar IF_CMS.rakam'dan gelen 2 buzlu cam kartta: 15 yıl, 38 ürün
 - **Sağ:**
   - Eksozom ürün şişesi (`media/genis/hero-urun.webp`, mix-blend-mode: multiply)
   - Üstünde 3 buzlu cam kart: "Temiz oda üretimi · Regenyal Laboratories, İtalya", "Parti izlenebilirliği", "Eksozom · Kök hücre · HA"
