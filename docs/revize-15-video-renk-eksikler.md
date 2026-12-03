@@ -13,6 +13,24 @@ Repoda hazır olanlar:
 - `media/video/hero-mikro-dikey.mp4` (720 genişlik, dikey kesit): mobil için.
 - `media/video/hero-mikro-poster.webp`: poster karesi.
 - `media/genis/lab-tezgah.webp`: aydınlık laboratuvar tezgâhı, cam petri kapları ve tüpler.
+- `media/video/lab-tezgah.mp4` (+ `-poster.webp`, 10 sn): aynı tezgâh; kamera yaklaşıyor, pipet damlatıyor.
+- `media/video/lab-siringa.mp4` (+ poster, 10 sn): aqua serumlu cam şırınga, küreler, renkli lazer kırılmaları; açık mavi zemin.
+- `media/video/flakon-dna.mp4` (+ poster, 10 sn): tüpten yükselen sıvı DNA sarmalına dönüşüyor, küreler dağılıyor; koyu teal + pembe haze.
+- `media/genis/lab-eldiven.webp`: eldivenli el, ışığa tutulmuş cam tüp; aydınlık laboratuvar.
+
+### Video ve görsellerin yerleri
+| Dosya | Nereye |
+|---|---|
+| hero-mikro.mp4 | Ana sayfa hero, Regenyal cihaz klibinin yerine (madde 1) |
+| lab-siringa.mp4 | Ana sayfa hero'da ikinci video slaytı. Açık zemin olduğu için yazı koyu (`--k-d`), perde beyaz: `linear-gradient(90deg,rgba(255,255,255,.85),rgba(255,255,255,0) 55%)` |
+| lab-tezgah.mp4 | "Bilim ve Üretim" bölümünün sağ yarısında arka plan videosu (madde 7'deki lab-tezgah.webp maskeli görselin yerine; görsel poster olarak kalır) |
+| flakon-dna.mp4 | Hücre bölümünün başlık alanının arkasında yumuşak arka plan videosu (%35 opaklık, koyu zemine karışsın). Bilimsel Platform (bilim.html) hero'sunda da tam opak kullanılabilir. |
+| lab-eldiven.webp | Bilim ve Üretim alt şeridinde "Kalite kontrol" kartı (lab-tezgah.webp yerine). Kurumsal sayfadaki "Biz kimiz" bölümünde de ikinci görsel olarak kullanılabilir. |
+
+Videoların hepsi: `autoplay muted loop playsinline preload="metadata"`, poster zorunlu.
+- Ekran dışındayken durdur (IntersectionObserver).
+- `prefers-reduced-motion`'da yalnız poster göster.
+- Mobilde arka plan videoları (lab-tezgah, flakon-dna) oynamasın, poster yeter. Hero videosu oynar.
 
 ---
 
