@@ -26,3 +26,9 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Kurul kartları yeni görünüm; fotoğraf alanı aynı veri (`IF_CMS.orn.kurul`).
 - İş birlikleri şeridi: logo kutuları 170×84, 28 sn akış.
 - Yeni metin anahtarları: `k13_*`, `ql_*` (TR).
+
+## Revize 14 — Veteriner Hekimlik (9. alan)
+- Klinik alan listesi 9: 08 Veteriner Hekimlik (`veteriner-hekimlik`), 09 Diğer. Panelde ürün–alan eşleştirmesi, kart/banner görselleri (`IF_CMS.orn.alan`, `alanKart`) ve odak noktaları **sıra numarasıyla değil alan anahtarıyla** tutulmalı; yoksa Diğer'in 8'e kayması eski kayıtları bozar.
+- Görseller: `media/brans/veteriner-kart.webp`, `media/brans/veteriner-banner.webp` (odak 72% 45%).
+- Veteriner metinleri yalnız TR (ad, alt başlık, `al_p7`, hap `k13_s7`); Diğer açıklaması `al_p8`'e taşındı. Diğer dillerde 8. sıraya TR adı yer tutucu.
+- Veteriner'e ürün eşleştirmesi firma onayı bekliyor; sayfada not görünüyor.

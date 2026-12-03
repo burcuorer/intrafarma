@@ -73,8 +73,8 @@ function vhShrink(){vhq=false;const r=vh.getBoundingClientRect(),p=Math.min(1,Ma
 if(!RM){addEventListener('scroll',()=>{if(!vhq){vhq=true;requestAnimationFrame(vhShrink);}},{passive:true});vhShrink();}
 
 /* expertise cards and product axes from the shared catalogue data */
-const UA_IMG=['ortopedi','noroloji','uroloji','kadin-sagligi','estetik','gogus','oftalmoloji','diger'];
-const UA_IC=['<circle cx="12" cy="12" r="9"/><path d="M8 8.5c2 1 2 3 0 4M16 11.5c-2 1-2 3 0 4M9 12.5h6"/>','<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>','<circle cx="12" cy="12" r="9"/><path d="M5 9c4 1 10 1 14 0M5 15c4-1 10-1 14 0"/>','<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>','<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>','<path d="M12 3v8M12 11c-1 1.2-2.4 1.8-3.6 2M12 11c1 1.2 2.4 1.8 3.6 2"/><path d="M8.6 6.5C6 6.5 4 10.5 4 15.5c0 2.2 1.1 3.5 2.6 3.5 2 0 3.4-1.2 3.4-3.5V9.2c0-1.7-.5-2.7-1.4-2.7zM15.4 6.5C18 6.5 20 10.5 20 15.5c0 2.2-1.1 3.5-2.6 3.5-2 0-3.4-1.2-3.4-3.5V9.2c0-1.7.5-2.7 1.4-2.7z"/>','<path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/>','<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'];
+const UA_IMG=['ortopedi','noroloji','uroloji','kadin-sagligi','estetik','gogus','oftalmoloji','veteriner','diger'];
+const UA_IC=['<circle cx="12" cy="12" r="9"/><path d="M8 8.5c2 1 2 3 0 4M16 11.5c-2 1-2 3 0 4M9 12.5h6"/>','<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>','<circle cx="12" cy="12" r="9"/><path d="M5 9c4 1 10 1 14 0M5 15c4-1 10-1 14 0"/>','<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>','<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>','<path d="M12 3v8M12 11c-1 1.2-2.4 1.8-3.6 2M12 11c1 1.2 2.4 1.8 3.6 2"/><path d="M8.6 6.5C6 6.5 4 10.5 4 15.5c0 2.2 1.1 3.5 2.6 3.5 2 0 3.4-1.2 3.4-3.5V9.2c0-1.7-.5-2.7-1.4-2.7zM15.4 6.5C18 6.5 20 10.5 20 15.5c0 2.2-1.1 3.5-2.6 3.5-2 0-3.4-1.2-3.4-3.5V9.2c0-1.7.5-2.7 1.4-2.7z"/>','<path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/>','<circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 11c-3 0-5.5 3.4-5.5 6a2.5 2.5 0 0 0 3.6 2.2c1.2-.5 2.6-.5 3.8 0a2.5 2.5 0 0 0 3.6-2.2c0-2.6-2.5-6-5.5-6z"/>','<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'];
 function homeData(){
  const portfolio=document.querySelector('.hp-f img');if(portfolio&&window.IF_CMS&&IF_CMS.home_product_image)portfolio.src=IF_CMS.home_product_image;
 
@@ -323,7 +323,7 @@ const PGI={urunler:['genis/hero-urun.webp','genis/portfolio-regenflex-studio.web
  uretim:['genis/hero-uretim.webp','genis/regenyal-laboratuvar.webp','genis/hero-laboratuvar.webp'],
  bilim:['genis/hero-bilim.webp','genis/hero-laboratuvar.webp','genis/regenyal-laboratuvar.webp'],
  guncel:['genis/hero-bilim.webp','genis/regenyal-laboratuvar.webp','genis/hero-laboratuvar.webp'],
- uzmanlik:['brans/ortopedi-banner.webp','brans/noroloji-banner.webp','brans/uroloji-banner.webp','brans/kadin-sagligi-banner.webp','brans/estetik-banner.webp','brans/gogus-banner.webp','brans/oftalmoloji-banner.webp','brans/diger-banner.webp'],
+ uzmanlik:['brans/ortopedi-banner.webp','brans/noroloji-banner.webp','brans/uroloji-banner.webp','brans/kadin-sagligi-banner.webp','brans/estetik-banner.webp','brans/gogus-banner.webp','brans/oftalmoloji-banner.webp','brans/veteriner-banner.webp','brans/diger-banner.webp'],
  hakkimizda:['genis/hero-laboratuvar.webp','genis/hero-uretim.webp','genis/regenyal-laboratuvar.webp'],
  iletisim:['genis/regenyal-laboratuvar.webp','genis/hero-laboratuvar.webp']};
 /* Revize 5: döngü videoları (media/video/<ad>-loop.mp4 + <ad>-poster.jpg). Otomatik, sessiz, döngülü, satır içi.
@@ -745,7 +745,7 @@ urBuild();
 {const h=$('#kurul-ozet .pt-head');if(h&&!h.querySelector('.k13-pt-n')){const s=document.createElement('span');s.className='k13-pt-n';s.dataset.t='k13_pt_n';s.textContent=tr('k13_pt_n');h.appendChild(s);}}
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
-{const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%'};
+{const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};
  const all=()=>Object.assign({},IF_ODAK,(window.IF_CMS&&IF_CMS.odak)||{});
  const key=u=>String(u||'').split(/[?#]/)[0].split('/').pop().replace(/\.[a-z0-9]+$/i,'');
  const ok=v=>/^\s*-?\d+(\.\d+)?%\s+-?\d+(\.\d+)?%\s*$/.test(String(v||''));
@@ -765,7 +765,7 @@ urBuild();
    M.querySelectorAll('a').forEach(a=>{if(on)a.setAttribute('tabindex','-1');else a.removeAttribute('tabindex');});};
   new MutationObserver(sync).observe(vh.querySelector('.vh-media'),{subtree:true,attributes:true,attributeFilter:['class']});sync();}}
 /* yeni klinik alanlar (Göğüs Hastalıkları, Oftalmoloji): ürün eşleştirmesi firma onayı bekliyor — sayfada küçük not (WordPress: IF_CMS.orn.alanNot=false kapatır) */
-{const NOTE=[5,6],draw=()=>{const g=$('#alG');if(!g)return;const i=IFU.AL.indexOf(new URLSearchParams(location.search).get('alan')||'');let n=$('#alNote');
+{const NOTE=[5,6,7],draw=()=>{const g=$('#alG');if(!g)return;const i=IFU.AL.indexOf(new URLSearchParams(location.search).get('alan')||'');let n=$('#alNote');
   const on=NOTE.includes(i)&&!(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.alanNot===false);
   if(!on){if(n)n.remove();return;}if(!n){n=document.createElement('p');n.id='alNote';n.className='al-note';g.before(n);}n.textContent=tr('al_ph_note');};
  if(P==='uzmanlik'){draw();IF.onLang.push(draw);}}

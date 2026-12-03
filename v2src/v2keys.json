@@ -363,7 +363,6 @@
     "nv_talep": "Talep ve Bilgi Formu",
     "nv_medya": "Medya Merkezi",
     "al_p6": "Oftalmoloji pratiğine yönelik eksozom bazlı rejeneratif çözümler.",
-    "al_p7": "Kardiyoloji, iç hastalıkları, kulak burun boğaz, yara bakımı ve veteriner hekimlik için ürünler.",
     "al_ph_note": "Bu alandaki ürün eşleştirmesi firma onayıyla kesinleşecek.",
     "sub_eks": "Eksozom Formları",
     "sub_kas": "Kas-İskelet Sistemi",
@@ -479,7 +478,7 @@
     "k13_s4": "Dermatoloji",
     "k13_s5": "Göğüs",
     "k13_s6": "Oftalmoloji",
-    "k13_s7": "Diğer",
+    "k13_s7": "Veteriner",
     "ql_ey": "Kalite ve belgeler",
     "ql_h1": "Kaliteye Bağlılık,",
     "ql_h2": "Hekime Güven",
@@ -491,7 +490,10 @@
     "ql_d3": "İşaret",
     "ql_d4": "Kayıt",
     "k13_kr_h": "Alanında Öncü<br><em>Hekimlerle</em>",
-    "k13_pt_n": "35+ ortak"
+    "k13_pt_n": "35+ ortak",
+    "al_p8": "Kardiyoloji, iç hastalıkları, kulak burun boğaz ve yara bakımı için ürünler.",
+    "al_p7": "Evcil ve spor hayvanlarında eklem, tendon ve yara iyileşmesi için rejeneratif ürünler.",
+    "k13_s8": "Diğer"
   },
   "en": {
     "draft": "Test version · text, figures and images are samples",
@@ -856,7 +858,6 @@
     "nv_talep": "Request and Information Form",
     "nv_medya": "Media Centre",
     "al_p6": "Exosome-based regenerative solutions for ophthalmology.",
-    "al_p7": "Products for cardiology, internal medicine, ENT, wound care and veterinary medicine.",
     "al_ph_note": "Product matching for this area will be finalised with company approval.",
     "sub_eks": "Exosome Forms",
     "sub_kas": "Musculoskeletal System",
@@ -909,7 +910,8 @@
     "x_l3": "Proteins",
     "x_l4": "Growth factors",
     "x_cta": "Exosome products",
-    "x_close": "Close"
+    "x_close": "Close",
+    "al_p8": "Products for cardiology, internal medicine, ENT and wound care."
   },
   "ar": {
     "draft": "نسخة تجريبية · النصوص والأرقام والصور للعرض فقط",
@@ -1260,7 +1262,6 @@
     "nv_talep": "نموذج الطلب والمعلومات",
     "nv_medya": "المركز الإعلامي",
     "al_p6": "حلول تجديدية قائمة على الإكسوسومات لطب العيون.",
-    "al_p7": "منتجات لأمراض القلب والطب الباطني والأنف والأذن والحنجرة والعناية بالجروح والطب البيطري.",
     "al_ph_note": "سيُعتمد ربط المنتجات بهذا المجال بعد موافقة الشركة.",
     "sub_eks": "أشكال الإكسوسومات",
     "sub_kas": "الجهاز العضلي الهيكلي",
@@ -1316,7 +1317,8 @@
     "x_l3": "البروتينات",
     "x_l4": "عوامل النمو",
     "x_cta": "منتجات الإكسوسومات",
-    "x_close": "إغلاق"
+    "x_close": "إغلاق",
+    "al_p8": "منتجات لأمراض القلب والطب الباطني والأنف والأذن والحنجرة والعناية بالجروح."
   },
   "it": {
     "draft": "Versione di prova · testi, cifre e immagini sono esempi",
@@ -1667,7 +1669,6 @@
     "nv_talep": "Modulo di richiesta e informazioni",
     "nv_medya": "Media center",
     "al_p6": "Soluzioni rigenerative a base di esosomi per l’oftalmologia.",
-    "al_p7": "Prodotti per cardiologia, medicina interna, otorinolaringoiatria, cura delle ferite e medicina veterinaria.",
     "al_ph_note": "L’abbinamento dei prodotti a quest’area sarà confermato con l’approvazione dell’azienda.",
     "sub_eks": "Forme di esosomi",
     "sub_kas": "Sistema muscolo-scheletrico",
@@ -1723,7 +1724,8 @@
     "x_l3": "Proteine",
     "x_l4": "Fattori di crescita",
     "x_cta": "Prodotti a base di esosomi",
-    "x_close": "Chiudi"
+    "x_close": "Chiudi",
+    "al_p8": "Prodotti per cardiologia, medicina interna, otorinolaringoiatria e cura delle ferite."
   },
   "ru": {
     "draft": "Тестовая версия · тексты, цифры и изображения — примеры",
@@ -2074,7 +2076,6 @@
     "nv_talep": "Форма запроса и информации",
     "nv_medya": "Медиацентр",
     "al_p6": "Регенеративные решения на основе экзосом для офтальмологии.",
-    "al_p7": "Продукты для кардиологии, терапии, оториноларингологии, лечения ран и ветеринарии.",
     "al_ph_note": "Привязка продуктов к этому направлению будет подтверждена компанией.",
     "sub_eks": "Формы экзосом",
     "sub_kas": "Опорно-двигательный аппарат",
@@ -2130,7 +2131,8 @@
     "x_l3": "Белки",
     "x_l4": "Факторы роста",
     "x_cta": "Продукты на основе экзосом",
-    "x_close": "Закрыть"
+    "x_close": "Закрыть",
+    "al_p8": "Продукты для кардиологии, терапии, оториноларингологии и лечения ран."
   },
   "es": {
     "pc_ey": "/ Pro · Productos",
@@ -2750,7 +2752,6 @@
     "nv_talep": "Formulario de solicitud e información",
     "nv_medya": "Centro de medios",
     "al_p6": "Soluciones regenerativas basadas en exosomas para oftalmología.",
-    "al_p7": "Productos para cardiología, medicina interna, otorrinolaringología, cuidado de heridas y medicina veterinaria.",
     "al_ph_note": "La asignación de productos de esta área se confirmará con la aprobación de la empresa.",
     "sub_eks": "Formas de exosomas",
     "sub_kas": "Sistema musculoesquelético",
@@ -2779,7 +2780,8 @@
     "x_l3": "Proteínas",
     "x_l4": "Factores de crecimiento",
     "x_cta": "Productos de exosomas",
-    "x_close": "Cerrar"
+    "x_close": "Cerrar",
+    "al_p8": "Productos para cardiología, medicina interna, otorrinolaringología y cuidado de heridas."
   },
   "fr": {
     "pc_ey": "/ Pro · Produits",
@@ -3399,7 +3401,6 @@
     "nv_talep": "Formulaire de demande et d'information",
     "nv_medya": "Centre médias",
     "al_p6": "Solutions régénératives à base d’exosomes pour l’ophtalmologie.",
-    "al_p7": "Produits pour la cardiologie, la médecine interne, l’ORL, le soin des plaies et la médecine vétérinaire.",
     "al_ph_note": "L’association des produits à ce domaine sera confirmée avec la validation de l’entreprise.",
     "sub_eks": "Formes d'exosomes",
     "sub_kas": "Système musculosquelettique",
@@ -3428,6 +3429,7 @@
     "x_l3": "Protéines",
     "x_l4": "Facteurs de croissance",
     "x_cta": "Produits à base d’exosomes",
-    "x_close": "Fermer"
+    "x_close": "Fermer",
+    "al_p8": "Produits pour la cardiologie, la médecine interne, l’ORL et le soin des plaies."
   }
 }

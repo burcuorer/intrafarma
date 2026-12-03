@@ -4131,3 +4131,7 @@ html body #kurul-ozet .k13-pt-n{order:2;flex:none;font-size:14px;color:#5B6B7A}
 html body #kurul-ozet .pt-track{animation-duration:28s!important}
 html body #kurul-ozet .pt-l{width:170px!important;height:84px!important;border-radius:16px!important;border:1px solid #E6EEF6!important;background:#fff!important;box-shadow:none!important;padding:12px!important}
 html body #kurul-ozet .pt-l img{max-width:120px!important;max-height:44px!important}
+
+/* ===================== Revize 14: 9 klinik alan ===================== */
+/* uzmanlik.html ızgarası: masaüstünde 3 × 3, kartlar Revize 11 boyutunda kalır */
+@media (min-width:901px){html body .uz-g{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:960px;margin-inline:auto}}
