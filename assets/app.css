@@ -3780,3 +3780,49 @@ html[dir=rtl] .x-info h3{margin:0 0 4px 40px}
 /* Revize 9 */
 .vh .vh-cap{display:none!important}
 .pg-loop{overflow:hidden;clip-path:inset(0)}
+
+/* ===================== Revize 10: branş görselleri ===================== */
+/* kart ızgarası (ana sayfa + uzmanlik.html): hepsi fotoğraflı, yaklaşık 1:1,15; telefonda 4:5 */
+html body .ua .ua-c,html body .uz-g .ua-c{height:auto!important;aspect-ratio:1/1.15}
+@media (max-width:640px){html body .ua .ua-c,html body .uz-g .ua-c{aspect-ratio:4/5;height:auto!important}}
+html body .ua-c>img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--fp,50% 28%)!important}
+html body .ua .ua-c::after,html body .uz-g .ua-c::after,html body .ua-c::after{background:linear-gradient(180deg,rgba(14,34,53,0) 65%,rgba(14,34,53,.38) 80%,rgba(14,34,53,.8) 100%)!important}
+html body .ua-c .ua-tt small{-webkit-line-clamp:2}
+
+/* branş hero'ları (uzmanlik.html ve branş sayfası): açık zemin, görsel tam genişlikte; perde yalnız solda, en fazla %45 */
+html body #vUzmanlik>.pg.has-vid,html body #vAlan>.pg.has-vid{background:#F4F7F9!important}
+html body #vUzmanlik>.pg.has-vid .pg-vid,html body #vAlan>.pg.has-vid .pg-vid{left:0!important;right:0!important;width:100%!important}
+html body #vUzmanlik>.pg.has-vid .pg-vid img,html body #vAlan>.pg.has-vid .pg-vid img{object-fit:cover!important;object-position:var(--fp,72% 16%)!important}
+html body #vUzmanlik>.pg.has-vid .pg-vid::after,html body #vAlan>.pg.has-vid .pg-vid::after{background:linear-gradient(90deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.32) 30%,rgba(255,255,255,0) 50%)!important}
+html body #vUzmanlik>.pg.has-vid::before,html body #vAlan>.pg.has-vid::before{display:none!important}
+html body #vUzmanlik>.pg.has-vid :is(h1,.al-h2),html body #vAlan>.pg.has-vid :is(h1,.al-h2){color:#0E2235!important;text-shadow:none!important}
+html body #vUzmanlik>.pg.has-vid .pg-in>p,html body #vAlan>.pg.has-vid .pg-in>p{color:#2B3D4C!important;text-shadow:none!important}
+html body #vUzmanlik>.pg.has-vid .eyebrow,html body #vAlan>.pg.has-vid .eyebrow{color:#17707A!important}
+html body #vUzmanlik>.pg.has-vid :is(.crumbs,.pg-crumbs,nav[aria-label]) :is(a,span,li),html body #vAlan>.pg.has-vid :is(.crumbs,.pg-crumbs,nav[aria-label]) :is(a,span,li){color:#2B3D4C!important}
+html body #vUzmanlik>.pg.has-vid .pg-back,html body #vAlan>.pg.has-vid .pg-back{color:#0E2235!important}
+
+/* telefonda kişiler yazının altında ayrı bir bantta (yazı görselin üstüne binmesin) */
+@media (max-width:760px){
+ html body #vUzmanlik>.pg.has-vid,html body #vAlan>.pg.has-vid{padding-bottom:calc(46vw + 20px)!important;min-height:0!important}
+ html body #vUzmanlik>.pg.has-vid .pg-vid,html body #vAlan>.pg.has-vid .pg-vid{top:auto!important;bottom:0!important;height:46vw!important}
+ html body #vUzmanlik>.pg.has-vid .pg-vid img,html body #vAlan>.pg.has-vid .pg-vid img{object-position:var(--fp,78% 22%)!important}
+ html body #vUzmanlik>.pg.has-vid .pg-vid::after,html body #vAlan>.pg.has-vid .pg-vid::after{background:linear-gradient(180deg,#F4F7F9 0%,rgba(244,247,249,0) 22%)!important}
+}
+/* mega menü: aynı görsel dili — tek köşe yarıçapı, koyu perde yok, başlık kartın altında */
+html body .site-top .mg-im{border-radius:var(--r1)!important}
+html body .site-top .mg-im::after,html body .site-top .mg-im::before{display:none!important}
+/* Klinik Alanlar: fotoğraflı kart şeridi; son kart Intrafarma (tüm alanlar). Sığmazsa yatay kaydırılır. */
+#mg-uzmanlik .mg-all{display:none!important}
+@media (min-width:1101px){
+ html body #nvUa.mg-g{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start!important;padding-bottom:6px;scrollbar-width:thin;width:min(100%,1240px)}
+ html body #nvUa.mg-g>.mg-c{flex:1 0 116px;max-width:150px;scroll-snap-align:start}
+}
+html body #nvUa .mg-c .mg-im{aspect-ratio:4/3}
+html body #nvUa .mg-c .mg-im img{object-position:50% 25%}
+.mg-c.mg-if .mg-im{display:grid;place-items:center;background:linear-gradient(150deg,#1F8F98,#17707A 55%,#104068)!important}
+.mg-c.mg-if .mg-im .logo{width:72%;height:auto;aspect-ratio:342/83;filter:brightness(0) invert(1);opacity:.96}
+.mg-c.mg-if .mg-tx{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.mg-c.mg-if .mg-tx svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--d1)}
+html body .site-top .nv-m a.mg-c.mg-if:hover .mg-tx svg{transform:translateX(3px)}
+[dir=rtl] .mg-c.mg-if .mg-tx svg{transform:scaleX(-1)}
+@media (max-width:1100px){html body #nvUa.mg-g{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important}}

@@ -73,14 +73,14 @@ function vhShrink(){vhq=false;const r=vh.getBoundingClientRect(),p=Math.min(1,Ma
 if(!RM){addEventListener('scroll',()=>{if(!vhq){vhq=true;requestAnimationFrame(vhShrink);}},{passive:true});vhShrink();}
 
 /* expertise cards and product axes from the shared catalogue data */
-const UA_IMG=['ortopedi', 'noroloji', 'uroloji', 'kadin-sagligi', 'estetik', null, null, null];
+const UA_IMG=['ortopedi','noroloji','uroloji','kadin-sagligi','estetik','gogus','oftalmoloji','diger'];
 const UA_IC=['<circle cx="12" cy="12" r="9"/><path d="M8 8.5c2 1 2 3 0 4M16 11.5c-2 1-2 3 0 4M9 12.5h6"/>','<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>','<circle cx="12" cy="12" r="9"/><path d="M5 9c4 1 10 1 14 0M5 15c4-1 10-1 14 0"/>','<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>','<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>','<path d="M12 3v8M12 11c-1 1.2-2.4 1.8-3.6 2M12 11c1 1.2 2.4 1.8 3.6 2"/><path d="M8.6 6.5C6 6.5 4 10.5 4 15.5c0 2.2 1.1 3.5 2.6 3.5 2 0 3.4-1.2 3.4-3.5V9.2c0-1.7-.5-2.7-1.4-2.7zM15.4 6.5C18 6.5 20 10.5 20 15.5c0 2.2-1.1 3.5-2.6 3.5-2 0-3.4-1.2-3.4-3.5V9.2c0-1.7.5-2.7 1.4-2.7z"/>','<path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="3"/>','<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'];
 function homeData(){
  const portfolio=document.querySelector('.hp-f img');if(portfolio&&window.IF_CMS&&IF_CMS.home_product_image)portfolio.src=IF_CMS.home_product_image;
 
  const D=window.IFD;if(!D)return;const L=(window.IF&&IF.lang)||'tr',CA=D.CA[L]||D.CA.en,AX=D.AX[L]||D.AX.en;
  const g=$('#uaG');if(g){const was=!!g.querySelector('.in');g.innerHTML='';CA.forEach((n,i)=>{const a=document.createElement('a');a.href=IFU.alan(i);a.className='ua-c'+(UA_IMG[i]?'':' noimg');a.setAttribute('data-rv',i%3===0?'left':i%3===2?'right':'up');a.style.setProperty('--i',i%3+Math.floor(i/3));if(was)a.classList.add('in');io.observe(a);
-  a.innerHTML=(UA_IMG[i]?'<img src="'+(window.IF_BASE||'')+'media/alan/'+UA_IMG[i]+'.webp'+'" alt="" loading="lazy" decoding="async" width="800" height="755">':'<svg class="ua-ic" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg>')+'<span class="ua-n">'+String(i+1).padStart(2,'0')+'</span><span class="ua-x"><svg class="ua-i" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg><span class="ua-tt"><b></b><small></small></span><i aria-hidden="true">→</i></span>';
+  a.innerHTML=(UA_IMG[i]?'<img src="'+(window.IF_BASE||'')+'media/brans/'+UA_IMG[i]+'-kart.webp'+'" alt="" loading="lazy" decoding="async" width="1200" height="1490">':'<svg class="ua-ic" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg>')+'<span class="ua-n">'+String(i+1).padStart(2,'0')+'</span><span class="ua-x"><svg class="ua-i" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg><span class="ua-tt"><b></b><small></small></span><i aria-hidden="true">→</i></span>';
   a.querySelector('b').textContent=n;{const s2=((D.CA2||{})[L]||(D.CA2||{}).en||[])[i]||'',sm=a.querySelector('.ua-tt small');if(s2)sm.textContent=s2;else sm.remove();}g.appendChild(a);});}
  const l=$('#hpL');if(l){const was=!!l.querySelector('.in');l.innerHTML='';AX.forEach((n,i)=>{const c=D.PRODS.filter(p=>pIn(p,i)).length;const li=document.createElement('li');li.innerHTML='<a href="'+IFU.ax(i)+'"><i>'+String(i+1).padStart(2,'0')+'</i><b></b><span aria-hidden="true">→</span></a>';li.querySelector('b').textContent=n;li.dataset.rv='up';li.style.setProperty('--i',i+2);if(was)li.classList.add('in');io.observe(li);l.appendChild(li);});}
  const nu=$('#nvUa');if(nu){nu.innerHTML='';CA.forEach((n,i)=>{const a=document.createElement('a');a.href=IFU.alan(i);a.textContent=n;nu.appendChild(a);});const al=document.createElement('a');al.href=IFU.alan(-1);al.className='nv-all';al.textContent=tr('all_areas');nu.appendChild(al);}
@@ -316,7 +316,7 @@ const PGI={urunler:['genis/hero-urun.webp','genis/portfolio-regenflex-studio.web
  uretim:['genis/hero-uretim.webp','genis/regenyal-laboratuvar.webp','genis/hero-laboratuvar.webp'],
  bilim:['genis/hero-bilim.webp','genis/hero-laboratuvar.webp','genis/regenyal-laboratuvar.webp'],
  guncel:['genis/hero-bilim.webp','genis/regenyal-laboratuvar.webp','genis/hero-laboratuvar.webp'],
- uzmanlik:['banner/ortopedi.webp','banner/uroloji.webp','banner/kadin-sagligi.webp','banner/noroloji.webp','banner/estetik.webp','banner/diger.webp'],
+ uzmanlik:['brans/ortopedi-banner.webp','brans/noroloji-banner.webp','brans/uroloji-banner.webp','brans/kadin-sagligi-banner.webp','brans/estetik-banner.webp','brans/gogus-banner.webp','brans/oftalmoloji-banner.webp','brans/diger-banner.webp'],
  hakkimizda:['genis/hero-laboratuvar.webp','genis/hero-uretim.webp','genis/regenyal-laboratuvar.webp'],
  iletisim:['genis/regenyal-laboratuvar.webp','genis/hero-laboratuvar.webp']};
 /* Revize 5: döngü videoları (media/video/<ad>-loop.mp4 + <ad>-poster.jpg). Otomatik, sessiz, döngülü, satır içi.
@@ -521,7 +521,7 @@ if(matchMedia('(max-width:640px)').matches){addEventListener('scroll',()=>{const
 
 /* uzmanlık alanı sayfası: başlık bandının sağındaki videonun yerine alanın fotoğrafı (Bölüm görselleri → Klinik alan görselleri) */
 {const draw=()=>{const pg=$('#vAlan .pg');if(!pg)return;const i=IFU.AL.indexOf(new URLSearchParams(location.search).get('alan')||'');
-  const O=(window.IF_CMS&&IF_CMS.orn)||{},u=i<0?'':((Array.isArray(O.alan)&&O.alan[i])||(UA_IMG[i]?(window.IF_BASE||'')+'media/banner/'+UA_IMG[i]+'.webp':''));
+  const O=(window.IF_CMS&&IF_CMS.orn)||{},u=i<0?'':((Array.isArray(O.alan)&&O.alan[i])||(UA_IMG[i]?(window.IF_BASE||'')+'media/brans/'+UA_IMG[i]+'-banner.webp':''));
   pg.classList.toggle('al-ph',!!u);pg.classList.toggle('al-noimg',i>=0&&!u);let f=pg.querySelector('.pg-vid');
   if(!u){if(f&&i>=0)f.remove();return;}
   if(!f){f=document.createElement('figure');f.className='pg-vid';f.setAttribute('aria-hidden','true');pg.appendChild(f);pg.classList.add('has-vid');}
@@ -595,7 +595,7 @@ soonCards();
  IF.onLang.push(()=>{nb.setAttribute('aria-label',tr('mb_lab'));nb.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));});}
 /* Revize 2 · mega menü: her başlık tam genişlikte, yukarıdan açılan panel; alt öğeler görselli kart.
    Görseli olmayan kart nötr yer tutucuyla görünür (gerçek fotoğraf gelince MG_IMG'ye ya da panelden IF_CMS.orn.menu'ya eklenir). */
-{const MG_IMG={nv_urg:'genis/regenyal-laboratuvar.webp',nv_urs:'genis/hero-uretim.webp',nv_ozc:'genis/regenyal-laboratuvar.webp',nv_ilk:'genis/hero-uretim.webp',kurumsal:'genis/hero-uretim.webp',iletisim:'genis/regenyal-equipe.webp'};
+{const MG_IMG={nav_kurul:'genis/kurul-hekim.webp',nv_yay:'genis/hero-bilim.webp',ft_sss:'genis/hero-laboratuvar.webp',nv_urg:'genis/regenyal-laboratuvar.webp',nv_urs:'genis/hero-uretim.webp',nv_ozc:'genis/regenyal-laboratuvar.webp',nv_ilk:'genis/hero-uretim.webp',kurumsal:'genis/hero-uretim.webp',iletisim:'genis/regenyal-equipe.webp'};
 
  const B=()=>window.IF_BASE||'',mgO=()=>(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.menu)||{};
  const im=(s,u,fit)=>{s.classList.toggle('mg-ph',!u);s.classList.toggle('mg-fit',!!(u&&fit));s.innerHTML=u?'<img src="'+esc2(u)+'" alt="" loading="lazy" decoding="async">':'';
@@ -605,11 +605,12 @@ soonCards();
  function megaBuild(){const D=window.IFD;if(!D)return;const L=IF.lang||'tr',O=mgO();
   $$('.mg-c[data-mg]').forEach(a=>{const k=a.dataset.mg,u=O[k]||(MG_IMG[k]?B()+'media/'+MG_IMG[k]:''),s=a.querySelector('.mg-im');if(s&&s.dataset.u!==u){s.dataset.u=u;im(s,u);}});
   $$('.mg-im[data-mgk]').forEach(s=>{const k=s.dataset.mgk,u=O[k]||(MG_IMG[k]?B()+'media/'+MG_IMG[k]:'');if(s.dataset.u!==u){s.dataset.u=u;im(s,u);}});
-  /* Revize 7 · Klinik Alanlar: 8 alan tek sırada, ikon + iki satırlı başlık (fotoğrafsız) */
-  if(ua){const CA=D.CA[L]||D.CA.en,C2=(D.CA2||{})[L]||(D.CA2||{}).en||[],IC=typeof UA_IC!=='undefined'?UA_IC:[];
-   ua.replaceChildren(...CA.map((n,i)=>{const a=document.createElement('a');a.className='mg-c mg-ic';a.href=IFU.alan(i);
-    a.innerHTML='<span class="mg-icb" aria-hidden="true"><svg viewBox="0 0 24 24">'+(IC[i]||'')+'</svg></span><span class="mg-tx"><b></b><small></small></span>';
-    a.querySelector('b').textContent=n;const sm=a.querySelector('small');if(C2[i]&&i<CA.length-1)sm.textContent=C2[i];else sm.remove();return a;}));}
+  /* Revize 10 · Klinik Alanlar: fotoğraflı kart şeridi (WordPress: IF_CMS.orn.alanKart); son kart Intrafarma → tüm alanlar */
+  if(ua){const CA=D.CA[L]||D.CA.en,AK=Array.isArray(O.alanKart)?O.alanKart:[];
+   const kids=CA.map((n,i)=>card(IFU.alan(i),n,AK[i]||(UA_IMG[i]?B()+'media/brans/'+UA_IMG[i]+'-kart.webp':'')));
+   const f=document.createElement('a');f.className='mg-c mg-if';f.href=IFU.alan(-1);
+   f.innerHTML='<span class="mg-im" aria-hidden="true"><span class="logo"></span></span><span class="mg-tx"><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span>';
+   f.querySelector('.mg-tx span').textContent=tr('all_areas');kids.push(f);ua.replaceChildren(...kids);}
   /* Revize 7 · Ürünler: solda 9 grubun listesi (Hyaluronik Asitler'in üzerine gelince yanda alt kategoriler; telefonda dokununca alt alta),
      yanda premium kitler. WordPress: grup adları ve alt kategoriler Ürünler panelinden, premium işareti üründen. */
   if(hp){const AX=D.AX[L]||D.AX.en,SB=D.AXSUB||{},PR=(D.PRODS||[]).filter(p=>p.pr);
@@ -712,7 +713,7 @@ urBuild();
 
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
-{const IF_ODAK={'premium-poster':'72% 50%'};
+{const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%'};
  const all=()=>Object.assign({},IF_ODAK,(window.IF_CMS&&IF_CMS.odak)||{});
  const key=u=>String(u||'').split(/[?#]/)[0].split('/').pop().replace(/\.[a-z0-9]+$/i,'');
  const ok=v=>/^\s*-?\d+(\.\d+)?%\s+-?\d+(\.\d+)?%\s*$/.test(String(v||''));
