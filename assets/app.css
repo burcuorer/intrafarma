@@ -3826,3 +3826,20 @@ html body #nvUa .mg-c .mg-im img{object-position:50% 25%}
 html body .site-top .nv-m a.mg-c.mg-if:hover .mg-tx svg{transform:translateX(3px)}
 [dir=rtl] .mg-c.mg-if .mg-tx svg{transform:scaleX(-1)}
 @media (max-width:1100px){html body #nvUa.mg-g{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important}}
+
+/* ===================== Revize 11: daha küçük branş kartları, daha hızlı hareket ===================== */
+@media (min-width:901px){
+ html body .ua .ua-g,html body .uz-g{gap:14px!important}
+ html body .ua .ua-c,html body .uz-g .ua-c{aspect-ratio:1/.96!important}
+ html body .ua-c>img{object-position:var(--fp,50% 32%)!important}
+}
+html body .ua-c,html body .ua-c[data-rv],html body .ua-c[data-rv].in{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,opacity .45s ease,filter .45s ease!important;transition-delay:calc(var(--i,0)*45ms)!important}
+html body .ua-c:hover{transition-delay:0s!important}
+html body .ua-c>img{transition:transform .6s cubic-bezier(.2,.7,.2,1)!important}
+html body .ua-c i,html body .ua-c .ua-i{transition:background .25s,color .25s!important}
+@media (prefers-reduced-motion:reduce){html body .ua-c,html body .ua-c>img{transition:none!important}}
+/* iş birlikleri şeridi artık kurul bölümünün sonunda */
+/* kurul bölümü masaüstünde iki sütunlu ızgara: kayan logo şeridi tam genişlikte, sütunu genişletmesin */
+html body #kurul-ozet{grid-template-columns:minmax(0,1fr) auto}
+html body #kurul-ozet>.st-pt{grid-column:1/-1;min-width:0;overflow:hidden}
+html body #kurul-ozet>.st-pt{margin-top:clamp(40px,5vw,64px)!important;padding-top:clamp(28px,3vw,40px)!important;border-top:1px solid rgba(16,22,46,.08)}

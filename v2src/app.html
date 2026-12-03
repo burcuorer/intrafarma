@@ -3829,6 +3829,23 @@ html body #nvUa .mg-c .mg-im img{object-position:50% 25%}
 html body .site-top .nv-m a.mg-c.mg-if:hover .mg-tx svg{transform:translateX(3px)}
 [dir=rtl] .mg-c.mg-if .mg-tx svg{transform:scaleX(-1)}
 @media (max-width:1100px){html body #nvUa.mg-g{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important}}
+
+/* ===================== Revize 11: daha küçük branş kartları, daha hızlı hareket ===================== */
+@media (min-width:901px){
+ html body .ua .ua-g,html body .uz-g{gap:14px!important}
+ html body .ua .ua-c,html body .uz-g .ua-c{aspect-ratio:1/.96!important}
+ html body .ua-c>img{object-position:var(--fp,50% 32%)!important}
+}
+html body .ua-c,html body .ua-c[data-rv],html body .ua-c[data-rv].in{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,opacity .45s ease,filter .45s ease!important;transition-delay:calc(var(--i,0)*45ms)!important}
+html body .ua-c:hover{transition-delay:0s!important}
+html body .ua-c>img{transition:transform .6s cubic-bezier(.2,.7,.2,1)!important}
+html body .ua-c i,html body .ua-c .ua-i{transition:background .25s,color .25s!important}
+@media (prefers-reduced-motion:reduce){html body .ua-c,html body .ua-c>img{transition:none!important}}
+/* iş birlikleri şeridi artık kurul bölümünün sonunda */
+/* kurul bölümü masaüstünde iki sütunlu ızgara: kayan logo şeridi tam genişlikte, sütunu genişletmesin */
+html body #kurul-ozet{grid-template-columns:minmax(0,1fr) auto}
+html body #kurul-ozet>.st-pt{grid-column:1/-1;min-width:0;overflow:hidden}
+html body #kurul-ozet>.st-pt{margin-top:clamp(40px,5vw,64px)!important;padding-top:clamp(28px,3vw,40px)!important;border-top:1px solid rgba(16,22,46,.08)}
 </style>
 </head><body>
 
@@ -4114,11 +4131,12 @@ html body .site-top .nv-m a.mg-c.mg-if:hover .mg-tx svg{transform:translateX(3px
           <div><b data-n="200" data-suf="+">200+</b><span data-t="st5"></span></div>
         </div>
       </div>
+    </section>
+    <section class="hs kr" id="kurul-ozet" aria-labelledby="krH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="bk_ey"></p><h2 id="krH" data-t="kr_h"></h2><p data-t="kr_p"></p></div><div class="kr-g bk-g mk-bk" id="krG"></div><a class="hc-m kr-cta" href="bilim.html#kurul"><span data-t="kr_cta"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a>
       <div class="pt st-pt"><div class="pt-head"><p class="eyebrow" data-t="pt_ey"></p><h2 id="ptH" data-t="pt_h"></h2></div>
       <div class="pt-row" id="ptRow"><div class="pt-track" id="ptTrack"></div></div>
     </div>
     </section>
-    <section class="hs kr" id="kurul-ozet" aria-labelledby="krH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="bk_ey"></p><h2 id="krH" data-t="kr_h"></h2><p data-t="kr_p"></p></div><div class="kr-g bk-g mk-bk" id="krG"></div><a class="hc-m kr-cta" href="bilim.html#kurul"><span data-t="kr_cta"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></section>
     <section class="hs pl" id="ozel-uretim" aria-labelledby="plH"><div class="pl-in" data-rv="rise"><p class="pl-ey" data-t="pl_ey"></p><h2 id="plH"><span data-t="pl_h1"></span> <em data-t="pl_h2"></em></h2><p class="pl-p" data-t="pl_p"></p><a class="pl-cta" href="uretim.html#isbirligi"><span data-t="pl_cta"></span><i aria-hidden="true">→</i></a></div></section>
     <section class="hs gn" hidden aria-labelledby="gnH">
       <div class="hs-h row" data-rv="rise"><div><p class="eyebrow" data-t="gn_ey"></p><h2 id="gnH" data-t="gn_h"></h2></div><a class="b-link" href="guncel.html" data-t="gn_all"></a></div>

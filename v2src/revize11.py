@@ -15,6 +15,9 @@ html body .ua-c>img{transition:transform .6s cubic-bezier(.2,.7,.2,1)!important}
 html body .ua-c i,html body .ua-c .ua-i{transition:background .25s,color .25s!important}
 @media (prefers-reduced-motion:reduce){html body .ua-c,html body .ua-c>img{transition:none!important}}
 /* iş birlikleri şeridi artık kurul bölümünün sonunda */
+/* kurul bölümü masaüstünde iki sütunlu ızgara: kayan logo şeridi tam genişlikte, sütunu genişletmesin */
+html body #kurul-ozet{grid-template-columns:minmax(0,1fr) auto}
+html body #kurul-ozet>.st-pt{grid-column:1/-1;min-width:0;overflow:hidden}
 html body #kurul-ozet>.st-pt{margin-top:clamp(40px,5vw,64px)!important;padding-top:clamp(28px,3vw,40px)!important;border-top:1px solid rgba(16,22,46,.08)}
 '''
 
