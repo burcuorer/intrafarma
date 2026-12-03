@@ -1,7 +1,7 @@
 # Revize 13: Burcu'nun yeni tasarımdan seçtikleri → mevcut site
 
 Görsel referans: tasarım kanvasındaki **"Ana Sayfa"** ekranı (https://claude.ai/artifact/UAsgyPwjed7Mq9fx3fuw6J).
-Burcu buradan beş şeyi seçti; yalnız bunları mevcut siteye uygula, başka bölümleri değiştirme. Kapsam 6 bölümde anlatılıyor; 6 numara dokunulmayacak yerlerin listesi.
+Burcu buradan beş şeyi seçti (Klinik Alanlar için ayrı bir öneri ekranı var); yalnız bunları mevcut siteye uygula, başka bölümleri değiştirme. Kapsam 6 bölümde anlatılıyor; 6 numara dokunulmayacak yerlerin listesi.
 Büyük görsel değişiklik olduğu için **önce kısa planı göster, onay bekle** (CLAUDE.md).
 Kod: `v2src/revize13.py` (transform.py'de revize12 varsa ondan, yoksa revize11'den sonra). Birebir eşleşme; eşleşmezse dur. Aynı değişiklikleri WordPress temasına da (v2src/wp, build_wp.py) yansıt.
 
@@ -34,19 +34,28 @@ Mevcut mega menü, kaydırınca küçülme, Pro geçişi, arama ve mobil menü *
   - Arama: 40 px yuvarlak çerçeveli
 - **Mobil (≤1100 px):** logo sekmesi küçülür (padding 12px 16px), menü hamburgerde kalır, Sağlık Profesyonelleri butonu menünün içine iner (bugünkü gibi).
 
-## 3. Klinik Alanlar kartları: açıklama görselin altındaki beyaz bantta
-Burcu'nun en önemli isteği: **görselin üstünde hiçbir yazı, perde ya da ikon olmayacak**. Organlar, lazer ve ışık tam görünsün.
-- **Nerede:** ana sayfa `.ua` ve `uzmanlik.html` `.uz-g`, aynı bileşen.
-- **Yapı:** kart = üstte görsel + altta beyaz açıklama bandı.
-  - **Görsel:** `aspect-ratio:1/1`, `object-fit:cover`, `object-position:50% 38%` (IF_CMS odak noktası varsa o). Üstündeki `::after` degradesi, sol üstteki numara rozeti ve sol alttaki ikon dairesi **kalkar**.
-  - **Bant:** padding 16px 18px 18px; flex, yatay. İçinde:
-    - Solda üst satırda numara ("01", 12 px, 700, #1C9AA0), altında branş adı (16 px, 700, #12365F, satır yüksekliği 1.25, en fazla 2 satır)
-    - Sağda 36 px ok dairesi (zemin #EAF2FB, ok #1E5AA8)
-    - Alt başlık (örn. "Fizik Tedavi ve Rehabilitasyon") kalkar; uzmanlik.html'de istenirse adın altında 13 px #5B6B7A tek satır kalabilir.
-  - **Kart:** zemin #fff, 1 px #E6EEF6 kenar, radius 22, gölge `0 6px 18px rgba(18,54,95,.06)`, overflow hidden.
-- **Hover (hızlı):** kart 4 px yukarı ve gölge `0 18px 40px rgba(18,54,95,.16)` .35 s; görsel scale 1.04 .5 s; ok dairesi #1E5AA8 zemin + beyaz ok. Giriş animasyonu revize 11'deki gibi hızlı kalır.
-- **Izgara:** masaüstü 4 sütun, gap 18; ≤900 px 2 sütun; ≤640 px 2 sütun, bant padding 12 px, ad 14 px.
-- **Mega menü** Klinik Alanlar kartları zaten başlığı altta gösteriyor; dokunma.
+## 3. Ana sayfa Klinik Alanlar: solda başlık, sağda kayan kartlar
+Referans: kanvastaki **"Klinik Alanlar · öneri"** ekranı. **Kart stili bizim mevcut stilimiz kalır** (görsel üstünde numara rozeti, altta yumuşak degrade, beyaz başlık, ok dairesi). Değişen yalnız boyut ve yerleşim. Burada amaç foto galerisi değil, branşa yönlendirmek.
+- **Yerleşim:** bölüm iki sütun.
+  - **Sol sütun** (340 px sabit, ≤1100 px'te üstte tam genişlik):
+    - Eyebrow "/ KLİNİK ALANLAR", iki tonlu başlık "Her Branşa / **Özel Çözüm**", mevcut açıklama paragrafı.
+    - 8 branşın kısa adlarıyla küçük hap butonlar. Tıklanınca o karta kayar; aktif hap #1E5AA8 dolu.
+    - "Tüm Klinik Alanlar →" linki (uzmanlik.html).
+    - En altta ← → okları (52 px; sağdaki dolu #1E5AA8), "01 / 08" sayacı ve 3 px ilerleme çizgisi.
+  - **Sağ sütun:** yatay kayan kart şeridi. Sayfanın sağ kenarına kadar taşar (sağ padding yok), böylece son kart yarım görünür ve "devamı var" hissi verir.
+- **Kart:** 270×338 (4:5), gap 18; masaüstünde aynı anda yaklaşık 3,3 kart görünür. Görsel `object-position:50% 30%`. Mevcut degrade, rozet ve başlık aynı; yalnız ölçek küçülür: başlık 17 px, ok 34 px, rozet 12 px.
+- **Kaydırma:**
+  - Oklarla bir kart kayar (.5 s, cubic-bezier(.2,.7,.2,1)).
+  - Dokunmatik ve trackpad'de doğal kaydırma: `overflow-x:auto` + `scroll-snap-type:x mandatory`, kaydırma çubuğu gizli.
+  - Klavye: oklar odaklanabilir, kartlar Tab ile gezilebilir.
+  - Otomatik oynatma yok.
+- **Akış devamlılığı** (bölüm ayrı bir site gibi durmasın):
+  - Zemin üstten #EAF2FB ile başlayıp %55'te beyaza akar; bir önceki bölümün (hero/video) alt rengiyle birleşir. Bölümün üstünde sert çizgi ya da ayrı kutu olmaz.
+  - Sol sütun hizası sayfanın diğer başlıklarıyla aynı (4vw / max 1280 kılavuzu).
+  - Bölümler arası boşluk 96 px.
+- **Mobil (≤640 px):** başlık üstte; haplar yatay kayar tek satır; kartlar 78vw genişlikte swipe; oklar gizli, sayaç ve ilerleme çizgisi kalır.
+- **uzmanlik.html** ızgarası bu görevde değişmez (revize 11 boyutları kalır).
+- **Mega menü** Klinik Alanlar kartlarına dokunma.
 
 ## 4. Kalite ve Belgeler bandı (ana sayfaya yeni bölüm)
 - **Konum:** Ürünler bölümünden sonra, Danışma Kurulu'ndan önce.
@@ -90,11 +99,11 @@ Mevcut `#kurul-ozet` bölümü tasarımdaki görünüme geçer; veri kaynağı (
 ## Kontrol
 - 1440 ve 390 genişlikte ekran görüntüsü al:
   - header (normal + kaydırılmış + mega menü açık)
-  - Klinik Alanlar (ana sayfa ve uzmanlik.html)
+  - Klinik Alanlar (ana sayfa: okla kaydırma, hap tıklama, mobil swipe)
   - Kalite bandı
   - Kurul + iş birlikleri şeridi
 - Header'ı `--hdr-bg:#1E5AA8` ile bir kez daha çek (deneme görüntüsü).
 - Kontrast: menü yazısı, butonlar, bant metinleri 4,5:1.
 - Diğer sayfalarda renk değişikliği bir şeyi bozmamış olmalı: ürün kartları, formlar, Pro giriş penceresi.
 
-Commit: "Revize 13: ana renk #1E5AA8, yeni header, açıklaması altta branş kartları, kalite bandı, kurul ve iş birlikleri görünümü"
+Commit: "Revize 13: ana renk #1E5AA8, yeni header, Klinik Alanlar kayan şerit, kalite bandı, kurul ve iş birlikleri görünümü"
