@@ -10,7 +10,10 @@ Görevleri **bu sırayla**, her birini ayrı commit olarak uygula. Her görevin 
    - Görseller media/brans/veteriner-*.webp.
    - Revize 13'ten sonra yap; kayan şerit 9 kartla çalışmalı.
 
-Revize 11 zaten uygulandı (5d442a2).
+4. **Revize 15: video, renk birliği, eksikler** → `docs/revize-15-video-renk-eksikler.md`
+   - Hero'da Regenyal cihaz klibi yerine mikroskobik dünya videosu, tek renk sistemi, Klinik Alanlar menüsü, hücre otomatik anlatım, kurul reveal düzeltmesi, Bilim ve Üretim bölümü, logolar.
+
+Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, sonra 15**.
 
 ## Ortak kurallar
 - **Dil:** yeni metinler yalnız TR. Diğer dillere çeviri **ekleme**; tema onaylanınca tek seferde yapılacak. Liste uzunlukları dillere göre kaymamalı.
