@@ -16,6 +16,7 @@ Görevleri **bu sırayla**, her birini ayrı commit olarak uygula. Her görevin 
 5. **Revize 16: düzen düzeltmeleri** → `docs/revize-16-duzen.md` (uygulandı)
 6. **Revize 17: tek hero dili, sayfa görselleri, yeni form** → `docs/revize-17-hero-dili.md` (uygulandı)
 7. **Revize 18: müşteri dosyası 3** → `docs/revize-18-musteri-3.md`
+8. **Revize 19: yerleşim ve görsel dili** → `docs/revize-19-yerlesim-ve-gorsel-dili.md` (18'den sonra)
 
 Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, 15, 16** (bu sırayla; 14 uygulandıysa 15'ten devam).
 
