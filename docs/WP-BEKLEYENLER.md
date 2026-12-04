@@ -46,7 +46,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Ana sayfa Ürünler bölümü beyaz zemin (`k16-hp`).
 - Özel Üretim: krem kutu (`.k16-pl`), başlık `k16_pl_h`, görsel `portfolio-regenflex-studio` panelden değiştirilebilir.
 - Klinik Alanlar şeridi: kartlar 360×480, sonsuz döngü (JS klonları, `aria-hidden`), 4 sn'de bir otomatik kayma (fare üstünde / hareket azaltmada durur), fareyle sürükleme. WP'de kart listesi tek kaynaktan; klonları JS üretir.
-- "Bilim ve Üretim" bloğu ana sayfadan çıktı, bilim.html'de ilk bölümün ardında. Hücre bölümünde `lab-tezgah` videosu da kullanılıyor.
+- "Bilim ve Üretim" bloğu ana sayfadan çıktı; bilim.html girişi (h1) oldu, eski video hero kaldırıldı. Hücre bölümünde `lab-tezgah` videosu da kullanılıyor.
 - Kurumsal: Vizyon / Misyon / Kalite Politikası sekmeleri (`k16_vmk_*`, `k16_t1–3`); metinler firma onayıyla eklenecek — panelde 3 düzenlenebilir alan.
 - Üretim sayfası: iş birliği bandı ve form, sayfa kenar boşluğuyla (`--px`) hizalı.
 - Alan bannerları: masaüstü 21:9 tam genişlik (460–680 px), yazı sol boş alanda; mobil 16:10 görsel üstte, yazı altta. Odak noktası alan başına (`--fp`).

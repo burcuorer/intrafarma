@@ -4313,7 +4313,8 @@ html body .k13-ua.k16-in .ua-c:hover{transform:translateY(-4px);transition-delay
 @media (max-width:640px){html body .ua .k13-strip .ua-c{flex-basis:78vw!important;width:78vw!important;height:calc(78vw * 1.25)!important}html body .ua .ua-g.k13-strip{-webkit-mask-image:none;mask-image:none}}
 
 /* 4 · Bilim ve Üretim bilim.html'de; şişe beyaz kartta */
-html body #vBilim .k15-bu{margin:0}
+html body #vBilim .k15-bu{margin:0;padding-top:calc(var(--hdr,72px) + clamp(40px,5vw,72px))!important}
+html body #vBilim .k15-bu h1.k13-h2{margin-top:0}
 .k16-bottle{position:absolute;right:0;top:0;width:78%;aspect-ratio:1820/700;max-height:330px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(18,54,95,.10)}
 [dir=rtl] .k16-bottle{right:auto;left:0}
 .k16-bottle .k15-bottle{position:static;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;opacity:1;

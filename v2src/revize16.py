@@ -124,7 +124,8 @@ html body .k13-ua.k16-in .ua-c:hover{transform:translateY(-4px);transition-delay
 @media (max-width:640px){html body .ua .k13-strip .ua-c{flex-basis:78vw!important;width:78vw!important;height:calc(78vw * 1.25)!important}html body .ua .ua-g.k13-strip{-webkit-mask-image:none;mask-image:none}}
 
 /* 4 · Bilim ve Üretim bilim.html'de; şişe beyaz kartta */
-html body #vBilim .k15-bu{margin:0}
+html body #vBilim .k15-bu{margin:0;padding-top:calc(var(--hdr,72px) + clamp(40px,5vw,72px))!important}
+html body #vBilim .k15-bu h1.k13-h2{margin-top:0}
 .k16-bottle{position:absolute;right:0;top:0;width:78%;aspect-ratio:1820/700;max-height:330px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(18,54,95,.10)}
 [dir=rtl] .k16-bottle{right:auto;left:0}
 .k16-bottle .k15-bottle{position:static;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;opacity:1;
@@ -210,9 +211,13 @@ def revize16(h):
     h = a.rstrip() + '\n    ' + b.lstrip()
     blok = _r16('<img class="k15-bottle" src="{{BASE}}media/genis/hero-urun.webp" alt="" loading="lazy" decoding="async">',
                 '<div class="k16-bottle"><img class="k15-bottle" src="{{BASE}}media/genis/hero-urun.webp" alt="" loading="lazy" decoding="async"></div>', blok)
-    i = h.index('<div class="view" id="vBilim" hidden>')
+    # Bilim sayfası: üstteki video hero kaldırıldı, Bilim ve Üretim bloğu sayfa girişi (h1) oldu
+    blok = _r16('<h2 id="buH" class="k13-h2" data-t="k15_h"></h2>', '<h1 id="buH" class="k13-h2" data-t="k15_h"></h1>', blok)
+    blok = _r16('class="k15-bottle" src="{{BASE}}media/genis/hero-urun.webp" alt="" loading="lazy"', 'class="k15-bottle" src="{{BASE}}media/genis/hero-urun.webp" alt="" fetchpriority="high"', blok)
+    i = h.index('<div class="view" id="vBilim" hidden>') + len('<div class="view" id="vBilim" hidden>')
+    i = h.index('<section class="pg', i)
     j = h.index('</section>', i) + len('</section>')
-    h = h[:j] + '\n    ' + blok + h[j:]
+    h = h[:i] + blok + h[j:]
     # ana sayfa hücre: başlığın arkasında laboratuvar videosu
     h = _r16('<div class="k15-hv" aria-hidden="true">', _LAB + '<div class="k15-hv" aria-hidden="true">', h)
     # 5) Kurumsal: Vizyon / Misyon / Kalite sekmeleri
