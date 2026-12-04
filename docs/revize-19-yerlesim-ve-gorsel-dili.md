@@ -8,7 +8,7 @@ Burcu'nun 05.12 ekran görüntülerinden.
 - **Dil:** yeni metinler yalnız TR.
 - **Renk:** `--k-*` tokenleri.
 
-Bu görev "kaba yerleşim" turu. **05.12 itibarıyla aşağıdaki Intrafarma görsellerinin hepsi repoda hazır** (her biri 2400 px ve `-1200.webp` sürümüyle): intrafarma-bina, intrafarma-bina-gece, intrafarma-lobi, intrafarma-depo, intrafarma-ambalaj (üretim hattı + kalite uzmanı), intrafarma-flakon-paket, intrafarma-egitim. Yalnız `media/video/intrafarma-bina.mp4` henüz yok (yedeğe düşsün). Tüm `<img>`'lerde `srcset="… 1200w, … 2400w"` kullan. Yeni görseller ve videolar Gemini'de ayrıca üretilecek ve aşağıdaki **dosya adlarıyla** repoya gelecek. Kod bu adları şimdiden kullansın; dosya yoksa belirtilen yedek görsele düşsün. Yedeği `onerror` ya da derleme anında `os.path.exists` ile seç; derleme anı tercih.
+Bu görev "kaba yerleşim" turu. **05.12 itibarıyla aşağıdaki Intrafarma görsellerinin hepsi repoda hazır** (her biri 2400 px ve `-1200.webp` sürümüyle): intrafarma-bina, intrafarma-bina-gece, intrafarma-lobi, intrafarma-depo, intrafarma-ambalaj (üretim hattı + kalite uzmanı), intrafarma-flakon-paket, intrafarma-egitim. Bina videosu da hazır: `media/video/intrafarma-bina.mp4` (10 sn, 1280×720, sessiz; kamera binanın köşesinde kavis çizip tabelaya yaklaşıyor) + `media/video/intrafarma-bina-poster.webp`. Tüm `<img>`'lerde `srcset="… 1200w, … 2400w"` kullan. Yeni görseller ve videolar Gemini'de ayrıca üretilecek ve aşağıdaki **dosya adlarıyla** repoya gelecek. Kod bu adları şimdiden kullansın; dosya yoksa belirtilen yedek görsele düşsün. Yedeği `onerror` ya da derleme anında `os.path.exists` ile seç; derleme anı tercih.
 
 ---
 
@@ -63,7 +63,7 @@ Tüm sayfaların hero görselleri ve videoları, aşağı kaydırıldıkça bir 
 
 | Yer | Yeni dosya | Yedek (yoksa) |
 |---|---|---|
-| Kurumsal hero (`.pg-hero`) | `media/video/intrafarma-bina.mp4` + `media/genis/intrafarma-bina.webp` (poster) | `media/genis/intrafarma-bina.webp` |
+| Kurumsal hero (`.pg-hero`) | `media/video/intrafarma-bina.mp4` + poster `media/video/intrafarma-bina-poster.webp` (**hazır**) | `media/genis/intrafarma-bina.webp` |
 | Ana sayfa İletişim bloğu | `media/genis/intrafarma-bina.webp` (Revize 18) | — |
 | Kurumsal "Biz kimiz" 1. görsel | `media/genis/intrafarma-lobi.webp` (bina girişi ve lobi) | `media/genis/intrafarma-bina.webp` |
 | Kurumsal "Biz kimiz" 2. görsel | `media/genis/intrafarma-depo.webp` (soğuk zincir depo ve sevkiyat) | `media/genis/lab-eldiven.webp` |
@@ -76,6 +76,23 @@ Tüm sayfaların hero görselleri ve videoları, aşağı kaydırıldıkça bir 
 
 - **Kalkacak yerler:** Mega menüde, iletişimde, üretim sayfasında, bilim sayfasında ve ana sayfada `regenyal-*` ve `hero-uretim` / `uretim-loop` görünmesin.
 - **Rapor:** her dosyanın hangi sayfalarda kaldığını tablo hâlinde ver.
+
+
+### 4a. Bina videosunun yerleri (`media/video/intrafarma-bina.mp4`)
+1. **Kurumsal sayfa hero'su (hakkimizda.html, `.pg-hero`):** sağ yarıda arka plan videosu.
+   - Oynatma: autoplay muted loop playsinline, poster `intrafarma-bina-poster.webp`.
+   - Odak: `object-position: 72% 40%`; tabela görünür kalsın, sol perdeyle kesilmesin.
+   - Döngü: video 10 sn ve sonu başına bağlanmıyor. Döngü geçişini yumuşatmak için son 0,6 sn'de opaklığı %85'e indirip başa dön (JS `timeupdate` ile) ya da `loop` yerine `ended` → `currentTime=0` + kısa fade.
+   - Madde 3'teki kaydırma efekti bu videoya da uygulanır.
+2. **Kurumsal sayfada "Tanıtım Filmi" alanı (yeni, Biz kimiz bölümünün altında):**
+   - Başlık "Intrafarma'yı Yakından Tanıyın" (TR).
+   - Geniş, radius 28 bir video kartı: poster + ortada büyük oynat düğmesi (`--k-a` dolu daire, beyaz üçgen). Tıklanınca aynı kartta sesli/kontrollü oynar (`controls`).
+   - Şimdilik `intrafarma-bina.mp4` oynar. Tanıtım filmi hazır olunca dosya `media/video/intrafarma-tanitim.mp4` olacak; kod önce onu arasın, yoksa bina videosuna düşsün.
+   - WordPress'te bu alana YouTube linki de girilebilsin; link doluysa YouTube embed kullanılsın (proje kuralı: şirket videoları YouTube embed).
+   - Müşterinin "tanıtım videosu" bu alanın yerine geçecek. Ana sayfaya **koyma** (proje kuralı).
+3. **İletişim sayfası hero'su:** video değil, `intrafarma-bina-gece.webp` (madde 4 tablosu).
+4. **Ana sayfa İletişim bloğu:** video değil, `intrafarma-bina.webp` (Revize 18).
+5. **Mobil:** Kurumsal hero'da video oynamaz, yalnız poster (veri tasarrufu). Tanıtım Filmi kartı mobilde de tıklanınca oynar.
 
 ## 5. Hücre bölümünün arka planı: koyu perde %15
 Hücre bölümündeki koyu mavi katman çizgili ve bantlı görünüyor; arkadaki video gözükmüyor.
