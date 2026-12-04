@@ -58,6 +58,10 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Sayfa görselleri: Kurumsal `hero-uretim.webp`, Ürünler `lab-siringa` videosu, Özel Üretim `ozel-uretim-hero.webp`, alan sayfaları kendi bannerı (masaüstünde sağa yaslı). Eski sayfa döngüleri (`PGV`, `PGI`, `PGVID`) devre dışı.
 - Klinik Alanlar listesi: girişi sade sürüm (yelpaze denendi, Burcu beğenmedi, kaldırıldı). Liste küçük kare kartlar, 2 satır (5 + 4, alt satır ortalı); tablet 3, telefon 2 sütun.
 - Bilim sayfası: üstte video yok (Burcu'nun isteği); giriş "Bilim ve Üretim" bloğu + Hücre · Kurul · SSS bağlantıları.
-- Özel Üretim formu: gri Regenyal bandı kalktı; kart başlığı `k17_fm_h`, dönüş süresi notu `k17_fm_n` (yer tutucu, müşteri teyidi bekliyor).
+- Madde 3 · form kartı (`.k17-fc`): Özel Üretim ve İletişim formları aynı iki panelli bileşeni kullanır (sol: koyu panel + adımlar/iletişim bilgileri + görsel; sağ: form). WP'de tek bir blok/şablon parçası olarak kurulmalı; sol panel metinleri ve görseli müşteri tarafından düzenlenebilir, iskelet kilitli.
+- Gri Regenyal bandı kaldırıldı. Kart başlığı `k17_fm_h`. Dönüş süresi notu `IF_CMS.formNot` doldurulana kadar gizli (müşteri teyidi bekliyor).
+- Gönderim akışı: hata → alan altı uyarı; gönderilirken buton spinner; başarıda alanlar gizlenir, teşekkür mesajı + "Gönderildi ✓". Form yine e-postaya düşer (otomatik yanıt yok).
+- İletişim adres/telefon/e-posta metinleri mevcut anahtarlardan gelir; gerçek iletişim bilgileri canlıya geçişte WP tarafında girilir.
+- Pro alanındaki numune/belge formları bu revizede değiştirilmedi (Burcu: "pro alanına dokunma"); ileride aynı bileşene taşınabilir.
 - Hero'da kullanılmayan görseller: `regenyal-laboratuvar`, `uretim-loop`, `hero-laboratuvar` (dosyalar duruyor). Hâlâ hero dışı yerlerde geçiyorlar: ana sayfa açılış slaytı (`hero-laboratuvar`), mega menü küçük görselleri, Kurumsal "Biz kimiz" ve Üretim süreç fotoğrafları (`regenyal-laboratuvar.jpg`).
 - Yeni metin anahtarları: `k17_*` (TR).

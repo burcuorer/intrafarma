@@ -530,7 +530,22 @@
     "k16_pl_h": "Bizim Uzmanlığımız.<br><em>Sizin Markanız.</em>",
     "k17_fan": "klinik alan",
     "k17_fm_h": "Başvuru Formu",
-    "k17_fm_n": "[Dönüş süresi müşteriden teyit edilecek, örn. 1 iş günü içinde dönüş yapıyoruz.]"
+    "k17_ur_ey": "/ Private label",
+    "k17_ur_h": "Markanıza özel<br><em>ürün fikrinizi anlatın</em>",
+    "k17_il_ey": "/ İletişim",
+    "k17_il_h": "Size nasıl<br><em>yardımcı olabiliriz?</em>",
+    "k17_adr": "Adres",
+    "k17_tel": "Telefon",
+    "k17_mail": "E-posta",
+    "k17_zor": "zorunlu alan",
+    "k17_fikir": "Ürün fikriniz",
+    "k17_sent": "Gönderildi",
+    "k17_onay": "<a href=\"kvkk.html#aydinlatma\">Aydınlatma Metni</a>’ni okudum. Bilgilerim yalnızca bu talep için kullanılır.",
+    "k17_ph_firma": "Firma adı",
+    "k17_ph_ad": "Adınız soyadınız",
+    "k17_ph_mail": "ornek@firma.com",
+    "k17_ph_tel": "İsteğe bağlı",
+    "k17_ph_fikir": "Ürün türü, hedef kitle, tahmini adet… (isteğe bağlı)"
   },
   "en": {
     "draft": "Test version · text, figures and images are samples",

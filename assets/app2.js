@@ -843,11 +843,32 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
  /* Klinik Alanlar yelpazesi: alan sayısı listedeki karttan */
  const n=document.getElementById('k17FanN'),g=document.getElementById('uzG');
  if(n&&g){const up=()=>{const c=g.querySelectorAll('.ua-c').length;if(c)n.textContent=c;};up();new MutationObserver(up).observe(g,{childList:true});}
- /* Özel üretim: gri fotoğraflı bant kalkar, form kartına başlık ve not */
+ /* madde 3: iki panelli kompakt form kartı (.k17-fc). Gönderim mantığı aynen; yalnız düzen ve görünüm */
  const ub=document.querySelector('#vUretim .ur-band');if(ub)ub.remove();
- const cc=document.querySelector('#vUretim .ur-ct>.ct-card');
- if(cc&&!cc.querySelector('.k17-fm-h')){cc.insertAdjacentHTML('afterbegin','<h2 class="k17-fm-h" data-t="k17_fm_h">'+esc2(tr('k17_fm_h'))+'</h2><p class="k17-fm-n" data-t="k17_fm_n">'+esc2(tr('k17_fm_n'))+'</p>');}
- const ta=document.querySelector('#vUretim .ur-ct textarea');if(ta)ta.rows=4;}
+ const T=k=>esc2(tr(k)),IC={tel:'<path d="M5 4h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
+ const PH={kurum:'k17_ph_firma',ad:'k17_ph_ad',eposta:'k17_ph_mail',tel:'k17_ph_tel'};
+ const fForm=(f,isUr)=>{if(!f||f.classList.contains('k17-f'))return;f.classList.add('k17-f');
+  f.querySelectorAll('input[name],textarea[name]').forEach(x=>{const k=PH[x.name];if(k){x.placeholder=tr(k);x.dataset.tp=k;}});
+  const ta=f.querySelector('textarea');if(ta){ta.rows=3;if(isUr){ta.placeholder=tr('k17_ph_fikir');ta.dataset.tp='k17_ph_fikir';const l=ta.closest('.fld2');const s=l&&l.querySelector('.lb>span[data-t]');if(s){s.dataset.t='k17_fikir';s.textContent=tr('k17_fikir');}}}
+  const chk=f.querySelector('.chk'),act=f.querySelector('.if-fm-a');if(chk&&act){const s=chk.querySelector('span[data-t]');if(s){s.dataset.t='k17_onay';s.innerHTML=tr('k17_onay');}
+   const bar=document.createElement('div');bar.className='k17-bar';act.before(bar);bar.appendChild(chk);bar.appendChild(act);act.classList.remove('full');}
+  const m=f.querySelector('.if-fm-m'),b=f.querySelector('button[type=submit]');
+  if(m&&b){const bs=b.querySelector('span[data-t]');new MutationObserver(()=>{const ok=m.classList.contains('ok');f.classList.toggle('k17-done',ok);if(bs){bs.dataset.t=ok?'k17_sent':'f_send';bs.textContent=tr(bs.dataset.t);}if(ok)b.disabled=true;}).observe(m,{attributes:true,attributeFilter:['class']});
+   f.addEventListener('input',()=>{if(f.classList.contains('k17-done')){m.classList.remove('ok');m.textContent='';b.disabled=false;}});}};
+ const card=(ct,o)=>{if(!ct||ct.classList.contains('k17-fc'))return;ct.classList.add('k17-fc');const st=ct.querySelector('.ct-st'),cc=ct.querySelector('.ct-card');if(!st||!cc)return;
+  st.classList.add('k17-fl');st.removeAttribute('data-rv');cc.classList.add('k17-fr');cc.removeAttribute('data-rv');
+  st.innerHTML='<img class="k17-im" src="'+(window.IF_BASE||'')+'media/'+o.img+'" alt="" loading="lazy" decoding="async"><div class="k17-veil"></div>'
+   +'<div class="k17-tx"><p class="k17-ey" data-t="'+o.ey+'">'+T(o.ey)+'</p><h2 data-t="'+o.h+'">'+tr(o.h)+'</h2><p data-t="'+o.p+'">'+T(o.p)+'</p></div>'
+   +'<ol class="k17-ls">'+o.ls.map((r,i)=>'<li><span class="k17-no" aria-hidden="true">'+(r.ic?'<svg viewBox="0 0 24 24">'+IC[r.ic]+'</svg>':(i+1))+'</span><span><b data-t="'+r.b+'">'+T(r.b)+'</b><span data-t="'+r.t+'">'+tr(r.t)+'</span></span></li>').join('')+'</ol>';
+  if(o.hd){const C=(window.IF_CMS&&IF_CMS.formNot)||'';cc.insertAdjacentHTML('afterbegin','<div class="k17-hd"><h2 data-t="k17_fm_h">'+T('k17_fm_h')+'</h2><span class="k17-rq"><b>*</b> <span data-t="k17_zor">'+T('k17_zor')+'</span></span></div>'+(C?'<p class="k17-nt">'+esc2(C)+'</p>':''));}
+  cc.querySelectorAll('.if-fm-f').forEach(f=>fForm(f,o.ur));
+  const band=ct.closest('section');if(band)band.classList.add('k17-band');};
+ const ur=document.querySelector('#vUretim .ur-ct');
+ if(ur){const cta=ur.closest('.ur-cta'),hero=document.querySelector('#vUretim>.pg.k17-hero');if(cta&&hero){hero.after(cta);}
+  card(ur,{ur:1,hd:1,img:'genis/ozel-uretim-hero.webp',ey:'k17_ur_ey',h:'k17_ur_h',p:'ur_sp',ls:[1,2,3].map(i=>({b:'ur_s'+i,t:'ur_s'+i+'p'}))});}
+ const ic=document.querySelector('#vIletisim .ct:not(.ur-ct)');
+ if(ic)card(ic,{img:'genis/lab-eldiven.webp',ey:'k17_il_ey',h:'k17_il_h',p:'ct_sp',ls:[{ic:'pin',b:'k17_adr',t:'il_av'},{ic:'tel',b:'k17_tel',t:'il_tv'},{ic:'mail',b:'k17_mail',t:'il_mv'}]});
+ IF.onLang.push(()=>{document.querySelectorAll('.k17-fc [data-t]').forEach(e=>{const k=e.dataset.t;if(/^(k17_ur_h|k17_il_h|k17_onay|il_av|il_tv|il_mv)$/.test(k))e.innerHTML=tr(k);else e.textContent=tr(k);});document.querySelectorAll('.k17-f [data-tp]').forEach(x=>x.placeholder=tr(x.dataset.tp));});}
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};
