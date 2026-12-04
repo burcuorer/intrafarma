@@ -41,3 +41,13 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Bilim ve Üretim bölümü: arka plan videosu (`lab-tezgah`), ürün şişesi, 3 cam kart, 3 fotoğraf (hero-uretim, lab-eldiven, regenyal-siringhe) panelden değiştirilebilir olmalı.
 - Hücre başlığı arkasında `flakon-dna` videosu (%35). Hücre otomatik anlatım metinleri `k15_c*` (TR).
 - Yeni metin anahtarları: `k15_*` (TR).
+
+## Revize 16 — Düzen düzeltmeleri
+- Ana sayfa Ürünler bölümü beyaz zemin (`k16-hp`).
+- Özel Üretim: krem kutu (`.k16-pl`), başlık `k16_pl_h`, görsel `portfolio-regenflex-studio` panelden değiştirilebilir.
+- Klinik Alanlar şeridi: kartlar 360×480, sonsuz döngü (JS klonları, `aria-hidden`), 4 sn'de bir otomatik kayma (fare üstünde / hareket azaltmada durur), fareyle sürükleme. WP'de kart listesi tek kaynaktan; klonları JS üretir.
+- "Bilim ve Üretim" bloğu ana sayfadan çıktı, bilim.html'de ilk bölümün ardında. Hücre bölümünde `lab-tezgah` videosu da kullanılıyor.
+- Kurumsal: Vizyon / Misyon / Kalite Politikası sekmeleri (`k16_vmk_*`, `k16_t1–3`); metinler firma onayıyla eklenecek — panelde 3 düzenlenebilir alan.
+- Üretim sayfası: iş birliği bandı ve form, sayfa kenar boşluğuyla (`--px`) hizalı.
+- Alan bannerları: masaüstü 21:9 tam genişlik (460–680 px), yazı sol boş alanda; mobil 16:10 görsel üstte, yazı altta. Odak noktası alan başına (`--fp`).
+- Yeni metin anahtarları: `k16_*` (TR).

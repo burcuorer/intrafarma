@@ -520,7 +520,14 @@
     "k15_c1": "Kök hücre, içinde büyüme faktörleri taşıyan küçük kesecikler salar.",
     "k15_c2": "Eksozom hücreden kopar ve hedef dokuya ilerler.",
     "k15_c3": "Hedef hücreye ulaşıp onarım sinyallerini iletir.",
-    "k15_dokun": "Dokun"
+    "k15_dokun": "Dokun",
+    "k16_vmk_ey": "/ Bizi yönlendiren ilkeler",
+    "k16_vmk_h": "Vizyon, Misyon<br><em>ve Kalite</em>",
+    "k16_t1": "Vizyon",
+    "k16_t2": "Misyon",
+    "k16_t3": "Kalite Politikası",
+    "k16_cert": "Sertifikalar ve belgeler",
+    "k16_pl_h": "Bizim Uzmanlığımız.<br><em>Sizin Markanız.</em>"
   },
   "en": {
     "draft": "Test version · text, figures and images are samples",
