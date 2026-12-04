@@ -57,23 +57,35 @@ Ana sayfa dışındaki **bütün** sayfaların girişi bu bileşene geçer: kuru
 - **Alt etiket:** kartların altında küçük "9 klinik alan" etiketi (IF_CMS.rakam'dan değil, alan listesinin uzunluğundan).
 - **Mobil:** yelpaze küçülür (kartlar 150×190), yazının üstünde durur.
 
-## 3. Markanıza Özel Üretim formu (mesaj kutusu)
-Revize 16'daki iki sütun düzeni kalır; formun görünümü yenilenir.
-- **Form kartı:** beyaz, radius 24, 1 px `#E6EEF6` kenar, gölge `0 18px 40px rgba(18,54,95,.06)`, padding 40.
-  - **Başlık:** "Başvuru Formu" (24 px, `--k-d`)
-  - **Not satırı:** başlığın altında 14 px `--k-tx2`: "[Dönüş süresi müşteriden teyit edilecek, örn. 1 iş günü içinde dönüş yapıyoruz.]" (köşeli parantezli yer tutucu kalsın).
-- **Alanlar:**
-  - Kalın çerçeve kalkar. Zemin `--k-z` (#F4F8FC), 1 px `transparent` kenar, radius 14, yükseklik 52, padding 0 16, yazı 16 px.
-  - **Odak:** zemin beyaz, kenar `--k-a`, `box-shadow:0 0 0 4px rgba(30,90,168,.12)`.
-  - **Etiketler:** 14 px 600 `--k-d`; "(isteğe bağlı)" 13 px `--k-tx2`; zorunlu yıldız `--k-a`, kırmızı değil.
-- **Mesaj alanı:** `rows=4` (yaklaşık 120 px), `resize: vertical`.
-- **Onay kutusu:** siyah kare kalkar; 20 px, radius 6, işaretlenince `--k-a` dolgu ve beyaz tik (`accent-color` ya da özel stil). Metin 14 px.
-- **Gönder butonu:**
-  - Dolu `--k-a` hap; masaüstünde sağa hizalı, normal boy (padding 16px 32px).
-  - Altta yarım görünmesin; kartın içinde tam görünür.
-  - **Gönderim durumları:** gönderiliyor (spinner), başarılı (yeşil değil `--k-t2` onay kutucuğu), hata.
-- **Sol sütundaki süreç adımları:** daireler `--k-t2` çerçeveli. Aktif ilk adım dolu. Adımlar arası çizgi 2 px `#D3E4F5`.
-- **Hero:** madde 1'deki bileşen ve yeni `ozel-uretim-hero.webp`. Gri Regenyal fotoğrafı ve sayfanın kendi büyük başlığı kalkar.
+## 3. Markanıza Özel Üretim formu: tek kompakt kart (Burcu onayladı)
+Referans: kanvastaki **"Özel üretim · bilgi alma formu önerisi"** ekranı (https://claude.ai/artifact/UAsgyPwjed7Mq9fx3fuw6J). Birebir bu tasarım uygulanacak. Revize 16'daki iki ayrı sütun (sol süreç listesi + sağ form) ve madde 3'ün önceki hâli (gri zeminli alanlar) **iptal**; o hâliyle kontrastsız ve boşluklu kaldı.
+- **Kapsayıcı:** sayfa zemini `#EEF3F8`, bölüm padding 64px 4vw. Tek kart: max 1120, ortalı, `grid-template-columns: .85fr 1.15fr`, radius 28, overflow hidden, beyaz, gölge `0 30px 70px rgba(18,54,95,.14)`.
+- **Sol panel:** zemin `--k-d` (#12365F), beyaz yazı, padding 44px 40px, dikey flex, gap 28.
+  - Eyebrow "/ PRIVATE LABEL": 12 px mono, `.12em`, #8FDCE0.
+  - Başlık 32 px, 1.1: "Markanıza özel" / **"ürün fikrinizi anlatın"** (2. satır `--k-aq` #4CBDB4).
+  - Alt metin 15 px #cfe0f2: "Başvurunuz doğrudan iş geliştirme ekibimize iletilir."
+  - **3 adım:** 30 px numaralı daire + kalın başlık (15 px) + açıklama (13 px #a9c3dd).
+    - 1. adımın dairesi `--k-aq` dolu, yazısı #0E2A4A.
+    - 2. ve 3. adımın dairesi `rgba(255,255,255,.14)`, yazısı beyaz.
+    - Adımlar: "Başvurunuz bize ulaşır", "Fikriniz değerlendirilir", "Size geri döneriz" (mevcut açıklamalarla).
+  - **Görsel:** panelin alt %46'sında `media/genis/ozel-uretim-hero.webp` (object-position 80% 50%), üstüne `linear-gradient(180deg,#12365F 0%,rgba(18,54,95,.35) 45%,rgba(18,54,95,0) 100%)`. Görsel laciverte erir.
+- **Sağ panel (form):** padding 44px 44px 40px, dikey flex, gap 16.
+  - **Başlık satırı:** solda "Başvuru Formu" (24 px), sağda "* zorunlu alan" (13 px `--k-tx2`, yıldız `--k-a`). Dönüş süresi notu müşteri teyidi gelene kadar **gösterilmez**; IF_CMS'te boş bırakılabilir bir alan olsun, doluysa başlığın altında 14 px görünsün.
+  - **Izgara:** 2 sütun, gap 14px 16px: Firma*, Ad soyad*, E-posta*, Telefon. Altında tam genişlik "Ürün fikriniz" textarea.
+  - **Etiketler:** alanın üstünde, 13 px 700 `--k-d`, alanla arası 6 px. Zorunlu yıldız `--k-a`, kırmızı değil.
+  - **Alanlar:**
+    - Yükseklik 48, `border:1.5px solid #C5D3E2`, radius 12, beyaz zemin, padding 0 14, 15 px 500 `--k-d`, placeholder #8A9BAE.
+    - **Odak:** kenar `--k-a` + `box-shadow:0 0 0 4px rgba(30,90,168,.14)`.
+    - **Hata:** kenar #B4232F + alanın altında 12 px hata metni.
+  - **Placeholder'lar:** "Firma adı", "Adınız soyadınız", "ornek@firma.com", "İsteğe bağlı", "Ürün türü, hedef kitle, tahmini adet… (isteğe bağlı)".
+  - **Textarea:** yükseklik 96 (3 satır), padding 12px 14px, resize vertical.
+  - **Alt satır:** üstte `1px solid #E6EEF6` çizgi, padding-top 18, flex space-between, wrap.
+    - **Solda:** onay kutusu (18 px, `accent-color:#1E5AA8`) + "Aydınlatma Metni'ni okudum. Bilgilerim yalnızca bu talep için kullanılır." (13 px, max 340 px, link `--k-a`). Ayrı KVKK paragrafı kalkar.
+    - **Sağda:** "Gönder →" butonu: dolu `--k-a`, 15 px 700, padding 15px 30px, hap, gölge `0 10px 24px rgba(30,90,168,.3)`.
+  - **Gönderim durumları:** gönderiliyor (buton içinde spinner, devre dışı), başarılı (buton "Gönderildi ✓" + formun yerine kısa teşekkür mesajı), hata (butonun üstünde 13 px uyarı). Mevcut e-posta gönderim mantığı aynen kalır.
+- **Konum:** kart, sayfa hero'sunun (madde 1 bileşeni) hemen altında. Hero ile kart arasında 0 boşluk; kart hero'nun alt geçişine 40 px bindirilebilir.
+- **Mobil (≤860):** tek sütun. Sol panel üstte; görsel kısmı 160 px yükseklikte. Form alanları tek sütun, buton tam genişlik.
+- **Ortak bileşen:** aynı kart bileşenini (renkler ve görsel parametreyle) iletisim.html formu ve numune/belge talep formlarında da kullan. Sol panelin başlığı, adımları ve görseli sayfaya göre değişir. İletişim sayfasında adımlar yerine adres, telefon ve e-posta yer tutucuları ([ADRES] vb.).
 
 ## 4. Kullanılmayacak görseller
 - **Hiçbir sayfada hero olarak kullanılmaz:** `regenyal-laboratuvar.webp`, `uretim-loop.mp4` (gri temiz oda / cihaz klibi), `hero-laboratuvar.webp`.
@@ -95,4 +107,4 @@ Revize 16'daki iki sütun düzeni kalır; formun görünümü yenilenir.
   - iletisim
 - **Hero yüksekliği:** tüm hero'ların aynı yükseklikte olduğunu tek bir tabloyla raporla (sayfa → px).
 
-Commit: "Revize 17: tek iç sayfa hero bileşeni, her sayfaya kendi görseli, Klinik Alanlar kart yelpazesi, özel üretim formu yenilendi"
+Commit: "Revize 17: tek iç sayfa hero bileşeni, her sayfaya kendi görseli, Klinik Alanlar kart yelpazesi, iki panelli kompakt form kartı"
