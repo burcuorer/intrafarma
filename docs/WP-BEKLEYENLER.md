@@ -51,3 +51,4 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Üretim sayfası: iş birliği bandı ve form, sayfa kenar boşluğuyla (`--px`) hizalı.
 - Alan bannerları: masaüstü 21:9 tam genişlik (460–680 px), yazı sol boş alanda; mobil 16:10 görsel üstte, yazı altta. Odak noktası alan başına (`--fp`).
 - Yeni metin anahtarları: `k16_*` (TR).
+- Klinik Alanlar sayfası (uzmanlik.html): sade 3 sütun kart — görsel üstte (4:3, mobil 16:10), altında beyaz zeminde numara, alan adı, alt başlık ve ok. Kart görseli + odak noktası panelden.

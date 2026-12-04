@@ -192,6 +192,27 @@ html body #vAlan .al-h2{color:var(--k-a)!important;opacity:1}
  html body #vAlan>.pg.has-vid .pg-vid::after{background:linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 48px)!important}
  html body #vAlan>.pg.has-vid .pg-in{padding:20px 16px 0!important}
 }
+/* Klinik Alanlar sayfası: sade, ferah 3 sütun kart (görsel üstte, yazı altta beyaz zeminde) */
+html body #vUzmanlik section.uz{padding-block:clamp(48px,6vw,88px) clamp(64px,8vw,112px)!important}
+html body #vUzmanlik #uzG.uz-g{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(20px,2.6vw,36px) clamp(20px,2.4vw,32px)!important;max-width:1200px;margin-inline:auto!important;padding:0!important;overflow:visible!important}
+html body #vUzmanlik #uzG .ua-c{position:relative;display:flex!important;flex-direction:column;height:auto!important;min-height:0!important;aspect-ratio:auto!important;background:#fff!important;border:1px solid rgba(18,54,95,.09);border-radius:12px!important;overflow:hidden;box-shadow:none!important;transform:none!important;transition:box-shadow .35s ease,border-color .35s ease!important;color:var(--k-tx)!important;text-decoration:none}
+html body #vUzmanlik #uzG .ua-c::before,html body #vUzmanlik #uzG .ua-c::after{display:none!important}
+html body #vUzmanlik #uzG .ua-c>img{position:static!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover!important;object-position:50% 28%!important;transform:none!important;transition:transform .6s cubic-bezier(.22,.61,.36,1)!important;filter:none!important}
+html body #vUzmanlik #uzG .ua-c .ua-n{position:static!important;order:2;display:block;margin:20px 22px 0;padding:0!important;background:none!important;border:0!important;backdrop-filter:none!important;font:500 11px/1 var(--mono,ui-monospace,monospace)!important;letter-spacing:.14em;color:var(--k-t2)!important;width:auto!important;height:auto!important}
+html body #vUzmanlik #uzG .ua-c .ua-x{position:static!important;order:3;inset:auto!important;display:flex!important;align-items:flex-start;gap:12px;margin:0!important;padding:8px 22px 22px!important;background:none!important;backdrop-filter:none!important;border:0!important;flex:1 1 auto;color:inherit!important}
+html body #vUzmanlik #uzG .ua-c .ua-i{display:none!important}
+html body #vUzmanlik #uzG .ua-c .ua-tt{flex:1 1 auto;min-width:0;min-height:48px}
+html body #vUzmanlik #uzG .ua-c .ua-tt b{display:block;font-size:19px!important;line-height:1.25!important;font-weight:700;color:var(--k-d)!important;text-shadow:none!important}
+html body #vUzmanlik #uzG .ua-c .ua-tt small{display:block;margin-top:6px;font-size:13.5px!important;line-height:1.45;color:var(--k-tx2)!important;opacity:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:none!important}
+html body #vUzmanlik #uzG .ua-c .ua-x>i{position:static!important;flex:none;display:grid;place-items:center;width:34px!important;height:34px!important;border-radius:50%;border:1px solid rgba(18,54,95,.16)!important;background:none!important;color:var(--k-a)!important;font-style:normal;font-size:15px;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease!important}
+@media (hover:hover){
+ html body #vUzmanlik #uzG .ua-c:hover{border-color:rgba(30,90,168,.22);box-shadow:0 18px 40px -22px rgba(18,54,95,.35)!important}
+ html body #vUzmanlik #uzG .ua-c:hover>img{transform:scale(1.035)!important}
+ html body #vUzmanlik #uzG .ua-c:hover .ua-x>i{background:var(--k-a)!important;border-color:var(--k-a)!important;color:#fff!important;transform:translateX(2px)}
+}
+html body #vUzmanlik #uzG .ua-c:focus-visible{outline:2px solid var(--k-a);outline-offset:3px}
+@media (max-width:1000px){html body #vUzmanlik #uzG.uz-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:600px){html body #vUzmanlik #uzG.uz-g{grid-template-columns:1fr!important;gap:20px!important}html body #vUzmanlik #uzG .ua-c .ua-tt small{white-space:normal}html body #vUzmanlik #uzG .ua-c>img{aspect-ratio:16/10}}
 '''
 
 
