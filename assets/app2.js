@@ -807,14 +807,20 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
   /* otomatik kayma: fare üstündeyken, sekme gizliyken, hareket azaltmada durur */
   let hov=false,drag=null,vis=false;g.addEventListener('mouseenter',()=>hov=true);g.addEventListener('mouseleave',()=>hov=false);
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!sec.classList.contains('k16-in')){sec.classList.add('k16-in');}},{threshold:.25}).observe(g);
-  if(!RM)setInterval(()=>{if(hov||drag||!vis||document.hidden)return;g.scrollBy({left:(rtl()?-1:1)*step(),behavior:'smooth'});},4000);
+  /* yumuşak kayış: yavaş başlar, yavaş durur (ease-in-out), 1,6 sn */
+  let anim=0;const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const glide=(dx,dur)=>{cancelAnimationFrame(anim);const s0=g.scrollLeft,t0=performance.now();g.classList.add('k16-jump','k16-gl');
+   const f=now=>{const t=Math.min(1,(now-t0)/dur);g.scrollLeft=s0+dx*ease(t);if(t<1)anim=requestAnimationFrame(f);else{anim=0;g.classList.remove('k16-jump','k16-gl');wrap();}};anim=requestAnimationFrame(f);};
+  if(!RM)setInterval(()=>{if(hov||drag||anim||!vis||document.hidden)return;glide((rtl()?-1:1)*step(),1600);},5500);
   /* sürükleme (fare) */
-  g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,l:g.scrollLeft,m:0};g.classList.add('k16-drag');});
+  g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;cancelAnimationFrame(anim);anim=0;g.classList.remove('k16-gl');drag={x:e.clientX,l:g.scrollLeft,m:0};g.classList.add('k16-drag');});
   addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(d));g.scrollLeft=drag.l-d;});
   addEventListener('pointerup',()=>{if(!drag)return;const m=drag.m;drag=null;g.classList.remove('k16-drag');
-   const i=Math.round(Math.abs(g.scrollLeft)/step());g.scrollTo({left:(rtl()?-1:1)*i*step(),behavior:'smooth'});
+   const i=Math.round(Math.abs(g.scrollLeft)/step());glide((rtl()?-1:1)*i*step()-g.scrollLeft,650);
    if(m>6){const stop=ev=>{ev.preventDefault();ev.stopPropagation();};g.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>g.removeEventListener('click',stop,true),60);}});
-  g.addEventListener('dragstart',e=>e.preventDefault());}}
+  g.addEventListener('dragstart',e=>e.preventDefault());
+  /* oklar da aynı yumuşak hareketle */
+  [['#uaPrev',-1],['#uaNext',1]].forEach(([q,d])=>{const bt=$(q);if(bt)bt.addEventListener('click',e=>{e.stopImmediatePropagation();const k=Math.round(Math.abs(g.scrollLeft)/step())+d;glide((rtl()?-1:1)*Math.max(0,k)*step()-g.scrollLeft,1000);},true);});}}
 /* Kurumsal: Vizyon / Misyon / Kalite sekmeleri (ok tuşlarıyla gezinme) */
 {const tl=document.querySelector('.k16-tabs');if(tl){const tabs=[...tl.querySelectorAll('[role=tab]')];
  const sel=t=>{tabs.forEach(x=>{const on=x===t,p=document.getElementById(x.getAttribute('aria-controls'));x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;
