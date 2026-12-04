@@ -14,7 +14,8 @@ Görevleri **bu sırayla**, her birini ayrı commit olarak uygula. Her görevin 
    - Hero'da Regenyal cihaz klibi yerine mikroskobik dünya videosu, tek renk sistemi, Klinik Alanlar menüsü, hücre otomatik anlatım, kurul reveal düzeltmesi, Bilim ve Üretim bölümü, logolar.
 
 5. **Revize 16: düzen düzeltmeleri** → `docs/revize-16-duzen.md` (uygulandı)
-6. **Revize 17: tek hero dili, sayfa görselleri, yeni form** → `docs/revize-17-hero-dili.md`
+6. **Revize 17: tek hero dili, sayfa görselleri, yeni form** → `docs/revize-17-hero-dili.md` (uygulandı)
+7. **Revize 18: müşteri dosyası 3** → `docs/revize-18-musteri-3.md`
 
 Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, 15, 16** (bu sırayla; 14 uygulandıysa 15'ten devam).
 
