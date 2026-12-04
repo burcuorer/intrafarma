@@ -8,7 +8,7 @@ Burcu'nun 05.12 ekran görüntülerinden.
 - **Dil:** yeni metinler yalnız TR.
 - **Renk:** `--k-*` tokenleri.
 
-Bu görev "kaba yerleşim" turu. Yeni görseller ve videolar Gemini'de ayrıca üretilecek ve aşağıdaki **dosya adlarıyla** repoya gelecek. Kod bu adları şimdiden kullansın; dosya yoksa belirtilen yedek görsele düşsün. Yedeği `onerror` ya da derleme anında `os.path.exists` ile seç; derleme anı tercih.
+Bu görev "kaba yerleşim" turu. **05.12 itibarıyla aşağıdaki Intrafarma görsellerinin hepsi repoda hazır** (her biri 2400 px ve `-1200.webp` sürümüyle): intrafarma-bina, intrafarma-bina-gece, intrafarma-lobi, intrafarma-depo, intrafarma-ambalaj (üretim hattı + kalite uzmanı), intrafarma-flakon-paket, intrafarma-egitim. Yalnız `media/video/intrafarma-bina.mp4` henüz yok (yedeğe düşsün). Tüm `<img>`'lerde `srcset="… 1200w, … 2400w"` kullan. Yeni görseller ve videolar Gemini'de ayrıca üretilecek ve aşağıdaki **dosya adlarıyla** repoya gelecek. Kod bu adları şimdiden kullansın; dosya yoksa belirtilen yedek görsele düşsün. Yedeği `onerror` ya da derleme anında `os.path.exists` ile seç; derleme anı tercih.
 
 ---
 
@@ -71,6 +71,8 @@ Tüm sayfaların hero görselleri ve videoları, aşağı kaydırıldıkça bir 
 | Mega menü "Markanıza Özel Üretim" kart 2 | `media/genis/intrafarma-ambalaj.webp` (ambalaj ve etiket tasarımı masası) | `media/genis/lab-tezgah.webp` |
 | İletişim sayfası hero | `media/genis/intrafarma-bina-gece.webp` (binanın akşam ışıklı hâli) | `media/genis/intrafarma-bina.webp` |
 | Medya / Basında Biz hero | `media/genis/intrafarma-egitim.webp` (hekim eğitimi ve seminer salonu) | `media/video/hero-mikro-poster.webp` |
+| Kurumsal "Nasıl çalışıyoruz" bölümü (4 adımın yanında/üstünde görsel) | `media/genis/intrafarma-flakon-paket.webp` (temiz odada flakon paketleme) | `media/genis/lab-eldiven.webp` |
+| Ürün detay sayfası alt bandı "Kaliteli üretim, güvenli tedarik" (varsa; yoksa ekleme) | `media/genis/intrafarma-flakon-paket.webp` | — |
 
 - **Kalkacak yerler:** Mega menüde, iletişimde, üretim sayfasında, bilim sayfasında ve ana sayfada `regenyal-*` ve `hero-uretim` / `uretim-loop` görünmesin.
 - **Rapor:** her dosyanın hangi sayfalarda kaldığını tablo hâlinde ver.
