@@ -52,3 +52,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Alan bannerları: masaüstü 21:9 tam genişlik (460–680 px), yazı sol boş alanda; mobil 16:10 görsel üstte, yazı altta. Odak noktası alan başına (`--fp`).
 - Yeni metin anahtarları: `k16_*` (TR).
 - Klinik Alanlar sayfası (uzmanlik.html): sade 3 sütun kart — görsel üstte (4:3, mobil 16:10), altında beyaz zeminde numara, alan adı, alt başlık ve ok. Kart görseli + odak noktası panelden.
+
+## Revize 17 — Tek iç sayfa hero dili
+- Ana sayfa dışındaki bütün sayfa girişleri tek bileşen: `.pg.k17-hero` (masaüstü 560 px, tablet 480, mobil görsel üstte 16:10). Görselsiz sade sürüm `.k17-sade` (360 px; İletişim, Medya, KVKK). WP'de tek "Sayfa başlığı" şablon parçası: eyebrow, başlık, açıklama, isteğe bağlı buton, görsel/video + odak noktası.
+- Sayfa görselleri: Kurumsal `hero-uretim.webp`, Ürünler `lab-siringa` videosu, Özel Üretim `ozel-uretim-hero.webp`, alan sayfaları kendi bannerı (masaüstünde sağa yaslı). Eski sayfa döngüleri (`PGV`, `PGI`, `PGVID`) devre dışı.
+- Klinik Alanlar listesi: hero'da 3 kartlık yelpaze (Ortopedi, Nöroloji, Veteriner; panelden seçilebilir olmalı) + "N klinik alan" etiketi (alan sayısından). Liste 2 sütun.
+- Bilim sayfası: üstte video yok (Burcu'nun isteği); giriş "Bilim ve Üretim" bloğu + Hücre · Kurul · SSS bağlantıları.
+- Özel Üretim formu: gri Regenyal bandı kalktı; kart başlığı `k17_fm_h`, dönüş süresi notu `k17_fm_n` (yer tutucu, müşteri teyidi bekliyor).
+- Hero'da kullanılmayan görseller: `regenyal-laboratuvar`, `uretim-loop`, `hero-laboratuvar` (dosyalar duruyor). Hâlâ hero dışı yerlerde geçiyorlar: ana sayfa açılış slaytı (`hero-laboratuvar`), mega menü küçük görselleri, Kurumsal "Biz kimiz" ve Üretim süreç fotoğrafları (`regenyal-laboratuvar.jpg`).
+- Yeni metin anahtarları: `k17_*` (TR).

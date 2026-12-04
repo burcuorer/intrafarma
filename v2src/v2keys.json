@@ -527,7 +527,10 @@
     "k16_t2": "Misyon",
     "k16_t3": "Kalite Politikası",
     "k16_cert": "Sertifikalar ve belgeler",
-    "k16_pl_h": "Bizim Uzmanlığımız.<br><em>Sizin Markanız.</em>"
+    "k16_pl_h": "Bizim Uzmanlığımız.<br><em>Sizin Markanız.</em>",
+    "k17_fan": "klinik alan",
+    "k17_fm_h": "Başvuru Formu",
+    "k17_fm_n": "[Dönüş süresi müşteriden teyit edilecek, örn. 1 iş günü içinde dönüş yapıyoruz.]"
   },
   "en": {
     "draft": "Test version · text, figures and images are samples",

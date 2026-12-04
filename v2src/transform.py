@@ -487,5 +487,6 @@ exec(io.open(os.path.join(HERE, 'revize13.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize14.py'), encoding='utf-8').read()); _h = revize14(_h)  # Revize 14 (04.12.2026): Veteriner Hekimlik 9. alan
 exec(io.open(os.path.join(HERE, 'revize15.py'), encoding='utf-8').read()); _h = revize15(_h)  # Revize 15 (04.12.2026): hero videosu, renk birliği, eksikler
 exec(io.open(os.path.join(HERE, 'revize16.py'), encoding='utf-8').read()); _h = revize16(_h)  # Revize 16 (04.12.2026): düzen düzeltmeleri
+exec(io.open(os.path.join(HERE, 'revize17.py'), encoding='utf-8').read()); _h = revize17(_h)  # Revize 17 (04.12.2026): tek iç sayfa hero dili
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))
