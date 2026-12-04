@@ -93,15 +93,20 @@ html body .k17-fan-l b{color:var(--k-d);font-size:15px}
  html body .k17-fc{width:150px;height:190px;margin:0 -22px;border-width:4px;border-radius:18px}
 }
 
-/* Klinik Alanlar listesi: 2 sütun, ferah */
-html body #vUzmanlik #uzG.uz-g{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:44px 40px!important;max-width:1120px}
-html body #vUzmanlik #uzG .ua-c>img{aspect-ratio:3/2}
-html body #vUzmanlik #uzG .ua-c .ua-x{padding:10px 28px 28px!important}
-html body #vUzmanlik #uzG .ua-c .ua-n{margin:24px 28px 0}
-html body #vUzmanlik #uzG .ua-c .ua-tt b{font-size:22px!important}
-html body #vUzmanlik #uzG .ua-c .ua-tt small{font-size:15px!important;white-space:normal}
-html body #vUzmanlik #uzG .ua-c:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 20px)}
-@media (max-width:760px){html body #vUzmanlik #uzG.uz-g{grid-template-columns:1fr!important;gap:24px!important}html body #vUzmanlik #uzG .ua-c:last-child:nth-child(odd){width:100%}html body #vUzmanlik #uzG .ua-c>img{aspect-ratio:16/10}html body #vUzmanlik #uzG .ua-c .ua-tt b{font-size:19px!important}}
+/* Klinik Alanlar listesi: küçük kare kartlar, 2 satır (5 + 4, alt satır ortalı) */
+html body #vUzmanlik section.uz{padding-block:clamp(40px,5vw,64px) clamp(56px,7vw,96px)!important}
+html body #vUzmanlik #uzG.uz-g{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:28px 24px!important;max-width:1180px}
+html body #vUzmanlik #uzG .ua-c{grid-column:span 2}
+html body #vUzmanlik #uzG .ua-c:nth-child(6){grid-column:2/span 2}
+html body #vUzmanlik #uzG .ua-c>img{aspect-ratio:1/1}
+html body #vUzmanlik #uzG .ua-c .ua-n{margin:16px 16px 0}
+html body #vUzmanlik #uzG .ua-c .ua-x{padding:6px 16px 16px!important;gap:8px}
+html body #vUzmanlik #uzG .ua-c .ua-tt{min-height:40px}
+html body #vUzmanlik #uzG .ua-c .ua-tt b{font-size:16px!important;line-height:1.3!important}
+html body #vUzmanlik #uzG .ua-c .ua-tt small{font-size:12.5px!important;margin-top:4px}
+html body #vUzmanlik #uzG .ua-c .ua-x>i{width:28px!important;height:28px!important;font-size:13px}
+@media (max-width:1000px){html body #vUzmanlik #uzG.uz-g{grid-template-columns:repeat(6,minmax(0,1fr))!important}html body #vUzmanlik #uzG .ua-c:nth-child(6){grid-column:span 2}html body #vUzmanlik #uzG .ua-c:last-child{grid-column:3/span 2}}
+@media (max-width:600px){html body #vUzmanlik #uzG.uz-g{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 12px!important}html body #vUzmanlik #uzG .ua-c:last-child{grid-column:2/span 2}html body #vUzmanlik #uzG .ua-c .ua-n{margin:12px 12px 0}html body #vUzmanlik #uzG .ua-c .ua-x{padding:4px 12px 12px!important}html body #vUzmanlik #uzG .ua-c .ua-tt small{display:none}html body #vUzmanlik #uzG .ua-c .ua-x>i{display:none}html body #vUzmanlik #uzG .ua-c .ua-tt b{font-size:15px!important}}
 
 /* Bilim: girişin altında Hücre · Kurul · SSS bağlantıları */
 html body #vBilim .k17-sub{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -182,17 +187,16 @@ def revize17(h):
     # 0) eski sayfa hero medyası (PGVID / PGI döngüleri) kapanır; alan detay banner'ı ayrı kodla gelir
     h = _r17("function pgVideo(){if(!curView)return;", "function pgVideo(){return;if(!curView)return;", h)
     # 1) tek hero bileşeni
-    for vid in ('vUzmanlik', 'vUrunler', 'vAlan', 'vUretim'):
+    for vid in ('vUrunler', 'vAlan', 'vUretim'):
         h = _view_pg(h, vid, 'k17-hero')
-    for vid in ('vYasal', 'vIletisim', 'vGuncel'):
+    for vid in ('vUzmanlik', 'vYasal', 'vIletisim', 'vGuncel'):
         h = _view_pg(h, vid, 'k17-hero k17-sade')
     # Kurumsal: kendi hero'su yerine aynı bileşen
     i = h.index('<section class="k12-hero" aria-labelledby="hkH">')
     j = h.index('</section>', i) + len('</section>')
     h = h[:i] + _HK + h[j:]
     # 2) Klinik Alanlar listesi: yelpaze
-    h = _r17('<h1 id="uzH" data-t="nav2"></h1><p data-t="ua_p"></p></div></section>',
-             '<h1 id="uzH" data-t="nav2"></h1><p data-t="ua_p"></p></div>' + _FAN + '</section>', h)
+    # (yelpaze Burcu'nun isteğiyle kaldırıldı; liste girişi sade sürüm)
     # Bilim: girişin altına Hücre · Kurul · SSS bağlantıları
     i = h.index('<div class="view" id="vBilim"')
     k = h.index('</div><div class="k15-bu-v">', i)

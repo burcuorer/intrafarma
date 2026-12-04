@@ -56,7 +56,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 17 — Tek iç sayfa hero dili
 - Ana sayfa dışındaki bütün sayfa girişleri tek bileşen: `.pg.k17-hero` (masaüstü 560 px, tablet 480, mobil görsel üstte 16:10). Görselsiz sade sürüm `.k17-sade` (360 px; İletişim, Medya, KVKK). WP'de tek "Sayfa başlığı" şablon parçası: eyebrow, başlık, açıklama, isteğe bağlı buton, görsel/video + odak noktası.
 - Sayfa görselleri: Kurumsal `hero-uretim.webp`, Ürünler `lab-siringa` videosu, Özel Üretim `ozel-uretim-hero.webp`, alan sayfaları kendi bannerı (masaüstünde sağa yaslı). Eski sayfa döngüleri (`PGV`, `PGI`, `PGVID`) devre dışı.
-- Klinik Alanlar listesi: hero'da 3 kartlık yelpaze (Ortopedi, Nöroloji, Veteriner; panelden seçilebilir olmalı) + "N klinik alan" etiketi (alan sayısından). Liste 2 sütun.
+- Klinik Alanlar listesi: girişi sade sürüm (yelpaze denendi, Burcu beğenmedi, kaldırıldı). Liste küçük kare kartlar, 2 satır (5 + 4, alt satır ortalı); tablet 3, telefon 2 sütun.
 - Bilim sayfası: üstte video yok (Burcu'nun isteği); giriş "Bilim ve Üretim" bloğu + Hücre · Kurul · SSS bağlantıları.
 - Özel Üretim formu: gri Regenyal bandı kalktı; kart başlığı `k17_fm_h`, dönüş süresi notu `k17_fm_n` (yer tutucu, müşteri teyidi bekliyor).
 - Hero'da kullanılmayan görseller: `regenyal-laboratuvar`, `uretim-loop`, `hero-laboratuvar` (dosyalar duruyor). Hâlâ hero dışı yerlerde geçiyorlar: ana sayfa açılış slaytı (`hero-laboratuvar`), mega menü küçük görselleri, Kurumsal "Biz kimiz" ve Üretim süreç fotoğrafları (`regenyal-laboratuvar.jpg`).
