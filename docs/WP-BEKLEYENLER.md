@@ -65,3 +65,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Pro alanındaki numune/belge formları bu revizede değiştirilmedi (Burcu: "pro alanına dokunma"); ileride aynı bileşene taşınabilir.
 - Hero'da kullanılmayan görseller: `regenyal-laboratuvar`, `uretim-loop`, `hero-laboratuvar` (dosyalar duruyor). Hâlâ hero dışı yerlerde geçiyorlar: ana sayfa açılış slaytı (`hero-laboratuvar`), mega menü küçük görselleri, Kurumsal "Biz kimiz" ve Üretim süreç fotoğrafları (`regenyal-laboratuvar.jpg`).
 - Yeni metin anahtarları: `k17_*` (TR).
+
+## Revize 18 (müşteri dosyası 3)
+- **Hero:** 3 slayt; her slaytın video, slogan, metin ve buton metni `tx` anahtarlarından (`k18_s1_*`, `k18_s2_*`, `k18_s3_*`, `vk_ey`, `kb_slogan`, `vk_cta`). Videolar `IF_CMS.orn.video` (mikro · siringa · premium) ile değiştirilebilir.
+- **Ürünler bölümü:** `hp_h`, `k18_hp_alt`, `hp_p`. Listede numara yok (nokta); mega menü numaraları duruyor (müşteriye sorulacak).
+- **3D kutu:** ürün verisine `kutu` (true/false) ve `kutu3d` (isteğe bağlı gerçek 3D render görseli) alanları. `kutu` boşsa: adında "Kit" geçenler + düz önden kutu fotoğrafı olanlar. `kutu3d` doluysa CSS kutu yerine o görsel gösterilir. WP'de ürün alanı olarak eklenmeli.
+- **İletişim menü kartı:** `media/genis/intrafarma-bina-1200.webp`; `IF_CMS.orn.menu.iletisim` ile değiştirilebilir.
+- **Hücre:** yönlendirme `k18_tip`; adımlar `k18_c1..3_*`; eksozom metni `x_text`, etiketler `x_l1..x_l5`. Otomatik anlatım yalnız kurumsal tarafta; Pro'daki hücre etkilenmez. Alıcı hücre şimdilik DOM katmanında çizilen sade bir hücre (WebGL'de ayrı model yok).
+- **Pro giriş penceresi:** `g_title`, `g_body`, `k18_g_body2`, `g_prof`, `g_go`, `g_back`, `g_decl`; meslekler `k18_p1..k18_p7` (değerler p1..p7 aynı). "Diğer" seçilince zorunlu `unvan` alanı; Pro'daki kimlik satırında yazılan unvan görünür.
+- Diğer diller: yeni anahtarlar yalnız TR; TR'si değişen anahtarların diğer dilleri eski çeviride. Tema kurulurken toplu çeviri.

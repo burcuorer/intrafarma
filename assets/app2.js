@@ -602,7 +602,7 @@ soonCards();
  IF.onLang.push(()=>{nb.setAttribute('aria-label',tr('mb_lab'));nb.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));});}
 /* Revize 2 · mega menü: her başlık tam genişlikte, yukarıdan açılan panel; alt öğeler görselli kart.
    Görseli olmayan kart nötr yer tutucuyla görünür (gerçek fotoğraf gelince MG_IMG'ye ya da panelden IF_CMS.orn.menu'ya eklenir). */
-{const MG_IMG={nav_kurul:'genis/kurul-hekim.webp',nv_yay:'genis/hero-bilim.webp',ft_sss:'genis/hero-laboratuvar.webp',nv_urg:'genis/regenyal-laboratuvar.webp',nv_urs:'genis/hero-uretim.webp',nv_ozc:'genis/lab-tezgah.webp',nv_ilk:'genis/hero-uretim.webp',kurumsal:'genis/hero-uretim.webp',iletisim:'genis/regenyal-equipe.webp'};
+{const MG_IMG={nav_kurul:'genis/kurul-hekim.webp',nv_yay:'genis/hero-bilim.webp',ft_sss:'genis/hero-laboratuvar.webp',nv_urg:'genis/regenyal-laboratuvar.webp',nv_urs:'genis/hero-uretim.webp',nv_ozc:'genis/lab-tezgah.webp',nv_ilk:'genis/hero-uretim.webp',kurumsal:'genis/hero-uretim.webp',iletisim:'genis/intrafarma-bina-1200.webp'};
 
  const B=()=>window.IF_BASE||'',mgO=()=>(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.menu)||{};
  const im=(s,u,fit)=>{s.classList.toggle('mg-ph',!u);s.classList.toggle('mg-fit',!!(u&&fit));s.innerHTML=u?'<img src="'+esc2(u)+'" alt="" loading="lazy" decoding="async">':'';
@@ -792,7 +792,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
    tm.push(setTimeout(()=>step(1),2800),setTimeout(()=>{step(2);if(window.IF.c3)IF.c3.emit();},5600),setTimeout(()=>{auto=false;},8400));};
   st.addEventListener('pointerdown',e=>{if(e.target.closest('.k15-pn'))return;idle=0;st.classList.add('k15-acted');if(auto)close();},true);
   new IntersectionObserver(es=>{vis=es[0].intersectionRatio>=.5;},{threshold:[0,.5,1]}).observe(st);
-  setInterval(()=>{if(done||!vis||document.hidden||IF.overlay)return;const a=window.IF.c3&&IF.c3.info().acted;if(a){done=true;return;}idle+=500;if(idle>=8000)start();},500);}}
+  setInterval(()=>{if(done||!vis||document.hidden||IF.overlay)return;const a=window.IF.c3&&IF.c3.info().acted;if(a){done=true;return;}idle+=500;},500);}}
 /* ===== Revize 16 ===== */
 /* ana sayfa Klinik Alanlar şeridi: sonsuz döngü (klonlar), 4 sn'de bir kayma, sürükleme, giriş hareketi */
 {const sec=$('#uzmanlik.k13-ua'),g=sec&&$('#uaG');
@@ -869,6 +869,110 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
  const ic=document.querySelector('#vIletisim .ct:not(.ur-ct)');
  if(ic)card(ic,{img:'genis/lab-eldiven.webp',ey:'k17_il_ey',h:'k17_il_h',p:'ct_sp',ls:[{ic:'pin',b:'k17_adr',t:'il_av'},{ic:'tel',b:'k17_tel',t:'il_tv'},{ic:'mail',b:'k17_mail',t:'il_mv'}]});
  IF.onLang.push(()=>{document.querySelectorAll('.k17-fc [data-t]').forEach(e=>{const k=e.dataset.t;if(/^(k17_ur_h|k17_il_h|k17_onay|il_av|il_tv|il_mv)$/.test(k))e.innerHTML=tr(k);else e.textContent=tr(k);});document.querySelectorAll('.k17-f [data-tp]').forEach(x=>x.placeholder=tr(x.dataset.tp));});}
+/* ===== Revize 18 ===== */
+/* 1 · hero: 3 slayt, her slaytın kendi metin bloğu (etkin videoya göre) */
+{const vh=$('#vh');if(vh){const vs=[...vh.querySelectorAll('.vh-v')],C=[...vh.querySelectorAll('.vh-copy.k18-c')];
+ const sync=()=>{const i=Math.max(0,vs.findIndex(v=>v.classList.contains('on')));vh.dataset.s=i;
+  C.forEach(c=>{const on=+c.dataset.s===i;c.setAttribute('aria-hidden',String(!on));c.querySelectorAll('a').forEach(a=>{if(on)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1');});});};
+ new MutationObserver(sync).observe(vh.querySelector('.vh-media'),{subtree:true,attributes:true,attributeFilter:['class']});sync();
+ const b=vh.querySelector('[data-k18=hucre]');if(b)b.addEventListener('click',e=>{const s=$('#hucre');if(!s)return;e.preventDefault();
+  s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  setTimeout(()=>dispatchEvent(new CustomEvent('k18-hucre')),900);});}}
+/* 2 · ana sayfa Ürünler: başlığın altında alt başlık */
+{const h=$('#hpH');if(h&&!$('#urunler .k18-hp-alt')){const p=document.createElement('p');p.className='k18-hp-alt';p.dataset.t='k18_hp_alt';p.textContent=tr('k18_hp_alt');h.after(p);IF.onLang.push(()=>{p.textContent=tr('k18_hp_alt');});}}
+/* 3 · ürün görsellerinde CSS 3D kutu. Veri: ürün.kutu (true/false), ürün.kutu3d (gerçek 3D render; doluysa kutu yerine o görsel).
+   Varsayılan: adında "Kit" geçenler ve düz önden kutu fotoğrafı olanlar. */
+{const KUTU=['regenflex-kit','arthroplus-kit','plusflex-kit','arthrys','arthrys-regain','regenflex-bio-plus','regenflex-starter','inartro','milliexo','moveura','hyalint'];
+ const base=u=>String(u||'').split(/[?#]/)[0].split('/').pop().replace(/\.[a-z0-9]+$/i,'');
+ let PM=null;const pmap=()=>{if(PM)return PM;PM={};((window.IFD&&IFD.PRODS)||[]).forEach(p=>{if(p&&p.img)PM[base(p.img)]=p;});return PM;};
+ const isBox=p=>p.kutu!=null&&p.kutu!==''?!!p.kutu&&p.kutu!=='0'&&p.kutu!=='false':(/\bkit\b/i.test(p.n||'')||KUTU.includes(base(p.img)));
+ const INFO={};
+ const info=src=>INFO[src]||(INFO[src]=new Promise(res=>{const im=new Image();im.decoding='async';
+  im.onload=()=>{try{const W=im.naturalWidth,H=im.naturalHeight,k=Math.min(1,360/Math.max(W,H)),w=Math.max(2,Math.round(W*k)),h=Math.max(2,Math.round(H*k));
+   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
+   let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>60){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y;}
+   if(x1<x0||y1<y0)return res(null);
+   const avg=(ax,ay,bx,by)=>{let r=0,g=0,b=0,n=0;for(let y=ay;y<=by;y++)for(let i=ax;i<=bx;i++){const q=(y*w+i)*4;if(d[q+3]>200){r+=d[q];g+=d[q+1];b+=d[q+2];n++;}}return n?[r/n,g/n,b/n]:[205,212,220];};
+   const sw=Math.max(1,Math.round((x1-x0)*.04)),sh=Math.max(1,Math.round((y1-y0)*.05));
+   res({A:W/H,bx:x0/w,by:y0/h,bw:(x1-x0+1)/w,bh:(y1-y0+1)/h,sd:avg(x1-sw,y0,x1,y1),tp:avg(x0,y0,x1,y0+sh)});}catch(e){res(null);}};
+  im.onerror=()=>res(null);im.src=src;}));
+ const rgb=(c,m,add)=>'rgb('+c.map(v=>Math.round(Math.min(255,v*m+add))).join(',')+')';
+ const RO=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>{const f=e.target.__b3;if(f)f();})):null;
+ const make=(img,I)=>{const par=img.parentElement;if(!par)return;if(getComputedStyle(par).position==='static')par.style.position='relative';
+  let bx=par.querySelector(':scope>.box3d');if(!bx){bx=document.createElement('span');bx.className='box3d';bx.setAttribute('aria-hidden','true');bx.innerHTML='<span class="b3-r"><span class="b3-t"></span><span class="b3-s"></span><span class="b3-f"></span></span>';par.appendChild(bx);}
+  const f=bx.querySelector('.b3-f'),src=img.currentSrc||img.src;
+  f.style.backgroundImage='url("'+src.replace(/"/g,'%22')+'")';
+  f.style.backgroundSize=(100/I.bw)+'% '+(100/I.bh)+'%';
+  f.style.backgroundPosition=(I.bw<1?I.bx/(1-I.bw)*100:0)+'% '+(I.bh<1?I.by/(1-I.bh)*100:0)+'%';
+  bx.style.setProperty('--sc',rgb(I.sd,.82,0));bx.style.setProperty('--tc',rgb(I.tp,.75,64));
+  img.classList.add('b3-src');par.classList.add('b3-on');
+  const place=()=>{if(!img.isConnected)return;const cs=getComputedStyle(img),num=v=>parseFloat(v)||0;
+   const pl=num(cs.paddingLeft),pr=num(cs.paddingRight),pt=num(cs.paddingTop),pb=num(cs.paddingBottom);
+   const cw=img.offsetWidth-pl-pr,ch=img.offsetHeight-pt-pb;if(cw<4||ch<4){bx.style.display='none';return;}bx.style.display='';
+   let dw=cw,dh=ch;if(cs.objectFit!=='fill'){if(cw/ch>I.A){dh=ch;dw=ch*I.A;}else{dw=cw;dh=cw/I.A;}}
+   const op=cs.objectPosition.split(' ').map(v=>/%$/.test(v)?parseFloat(v)/100:.5);
+   const ox=(cw-dw)*(op[0]==null?.5:op[0]),oy=(ch-dh)*(op[1]==null?.5:op[1]);
+   const W=dw*I.bw*.86,H=dh*I.bh*.86;
+   const L=img.offsetLeft+pl+ox+dw*I.bx+dw*I.bw*.06,T=img.offsetTop+pt+oy+dh*I.by+dh*I.bh*.08;
+   Object.assign(bx.style,{left:L+'px',top:T+'px',width:W+'px',height:H+'px'});bx.style.setProperty('--d',Math.round(Math.min(W,H*1.6)*.22)+'px');};
+  img.__b3=place;place();if(RO&&!img.__b3o){img.__b3o=1;RO.observe(img);}};
+ const scan=()=>{const M=pmap();
+  $$('.uc-art>img.uc-ci,.uc-vis>img,.kb-c>img,.mg-im>img').forEach(img=>{if(img.dataset.b3==='1'&&img.parentElement.querySelector(':scope>.box3d'))return;
+   const p=M[base(img.getAttribute('src'))];if(!p)return;img.dataset.b3='1';
+   if(p.kutu3d){if(img.getAttribute('src')!==p.kutu3d)img.src=p.kutu3d;return;}
+   if(!isBox(p))return;
+   const go=()=>info(img.getAttribute('src')).then(I=>{if(I)make(img,I);});
+   if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});});};
+ let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;scan();});}}).observe(document.body,{childList:true,subtree:true});
+ scan();addEventListener('resize',()=>$$('img.b3-src').forEach(i=>i.__b3&&i.__b3()));}
+/* 5 · hücre: yönlendirme, 3 adım, otomatik anlatım (hücreden kopan eksozom → büyüteç ve bilgi kartı → alıcı hücre) */
+{const sec=$('#hucre'),st=$('#stage'),cw=sec&&sec.querySelector('.cw');
+ if(sec&&st&&cw){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IC=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5v-2M4.6 6.1 3.2 4.7M3 10.5H1M13.4 6.1l1.4-1.4"/><path d="m9 9 11 4.2-4.6 1.6 3.8 3.8-1.8 1.8-3.8-3.8L12 21.2z"/></svg>',
+   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>',
+   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="3.5"/><circle cx="18.5" cy="12" r="3.5"/><path d="M9 12h6"/><circle cx="12" cy="12" r="1.2"/></svg>'];
+  const S=document.createElement('ol');S.className='k18-steps';S.setAttribute('aria-label',tr('c_ey')||'');
+  S.innerHTML=[1,2,3].map(i=>'<li><span class="k18-si">'+IC[i-1]+'</span><span class="k18-sx"><small data-t="k18_c'+i+'_e"></small><b data-t="k18_c'+i+'_h"></b><span data-t="k18_c'+i+'_p"></span></span></li>').join('');
+  cw.after(S);
+  const txt=()=>S.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr(e.dataset.t);});txt();IF.onLang.push(txt);
+  const step=i=>S.querySelectorAll('li').forEach((l,k)=>l.classList.toggle('on',k===i));
+  if(RM)S.classList.add('k18-all');
+  /* alıcı hücre ve yolculuk eden eksozom (DOM katmanı) */
+  const R=document.createElement('div');R.className='k18-rx';R.setAttribute('aria-hidden','true');R.innerHTML='<i class="k18-rc"><i class="k18-rw"></i></i><i class="k18-bb"></i>';st.appendChild(R);
+  const bb=R.querySelector('.k18-bb'),rc=R.querySelector('.k18-rc');
+  const C3=()=>window.IF&&IF.c3,pub=()=>IF.mode==='public'&&!IF.overlay&&!document.documentElement.classList.contains('stage-full');
+  const receive=()=>{if(RM)return;const W=st.clientWidth,H=st.clientHeight,desk=W>=760,c=IF.cell&&IF.cell.x?IF.cell:{x:W*.5,y:H*.5};
+   const r0=Math.min(W,H)*(desk?.13:.16),sx=c.x+Math.min(W,H)*.2,sy=c.y-Math.min(W,H)*.06,tx=desk?W*.86:W*.78,ty=desk?H*.66:H*.8;
+   rc.style.cssText='left:'+tx+'px;top:'+ty+'px;width:'+(r0*2)+'px;height:'+(r0*2)+'px';
+   bb.style.cssText='left:'+sx+'px;top:'+sy+'px;--tx:'+(tx-sx-r0*.55)+'px;--ty:'+(ty-sy)+'px';
+   R.classList.remove('go','hit');void R.offsetWidth;R.classList.add('on','go');
+   T.push(setTimeout(()=>R.classList.add('hit'),2500),setTimeout(()=>R.classList.remove('go'),3200),setTimeout(()=>R.classList.remove('on','hit'),4200));};
+  let T=[],auto=false,vis=false,idle=0,armed=true,lastN=0,lastF=0,shown=false;
+  const clear=()=>{T.forEach(clearTimeout);T=[];};
+  const stopAuto=()=>{if(!auto)return;auto=false;clear();R.classList.remove('on','go','hit');st.classList.remove('k18-auto');};
+  const run=()=>{if(!auto)return;const c=C3();if(!c)return stopAuto();
+   step(0);c.close();c.emit();
+   T.push(setTimeout(()=>{if(!auto)return;step(1);c.open();},3000),
+    setTimeout(()=>{if(!auto)return;c.close();step(2);receive();},9000),
+    setTimeout(()=>{if(auto)run();},14000));};
+  const startAuto=()=>{if(auto||!pub()||!C3())return;if(RM){if(!shown){shown=true;const c=C3();c.emit();setTimeout(()=>c.open(),1200);}return;}
+   auto=true;armed=false;idle=0;st.classList.add('k18-auto');run();};
+  st.addEventListener('pointerdown',()=>{idle=0;armed=true;if(auto)stopAuto();},true);
+  addEventListener('keydown',e=>{if(e.key==='Escape')idle=0;});
+  addEventListener('k18-hucre',()=>{idle=0;stopAuto();if(C3())return startAuto();
+   const pb=sec.querySelector('.cell-poster button');if(pb)pb.click();let k=0;const w=setInterval(()=>{if(C3()||++k>40){clearInterval(w);if(C3())setTimeout(startAuto,600);}},200);});
+  new IntersectionObserver(es=>{vis=es[0].intersectionRatio>=.5;if(!vis)stopAuto();},{threshold:[0,.5,1]}).observe(st);
+  /* el ile kullanımda adımlar: eksozom salındı → 1, büyüteç açıldı → 2, büyüteç kapandı → 3 + alıcı hücre */
+  setInterval(()=>{const c=C3();if(!c)return;const f=c.info();
+   if(!auto){if(f.n>lastN&&!f.focus)step(0);if(f.focus&&!lastF)step(1);if(!f.focus&&lastF){step(2);if(vis&&pub())receive();}}
+   lastN=f.n;lastF=f.focus;
+   if(auto||!vis||document.hidden||!pub())return;idle+=300;
+   if(idle>=(armed&&!f.acted?6000:20000))startAuto();},300);}}
+/* 6 · Pro giriş penceresi: "Diğer Sağlık Profesyoneli" seçilince unvan alanı açılır (zorunlu) */
+{const W=$('#k18UnvW'),I=$('#k18Unvan');if(W&&I){const lab=W.querySelector('label');
+ const upd=()=>{const c=$('#gForm input[name=prof]:checked'),on=!!(c&&c.value==='p7');W.classList.toggle('on',on);I.required=on;I.tabIndex=on?0:-1;W.setAttribute('aria-hidden',String(!on));if(on)setTimeout(()=>I.focus({preventScroll:true}),260);};
+ $$('#gForm input[name=prof]').forEach(r=>r.addEventListener('change',upd));I.addEventListener('input',()=>{$('#gErr').textContent='';});
+ const ph=()=>{I.placeholder=tr('k18_unv');lab.textContent=tr('k18_unv');};ph();IF.onLang.push(ph);upd();}}
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};
@@ -885,7 +989,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
 /* ===== Revize 7 ===== */
 /* açılış slaytları: premium kit karesinde metin bloğu sloganla değişir (kare WordPress'te Bölüm görselleri → video "premium") */
 {const vh=$('#vh'),K=vh&&vh.querySelector('.vh-kit'),M=vh&&vh.querySelector('.vh-copy:not(.vh-kit)');
- if(vh&&K&&M){const sync=()=>{const v=vh.querySelector('.vh-v.on'),on=!!(v&&v.dataset.copy==='kit');vh.classList.toggle('kit-on',on);
+ if(0&&vh&&K&&M){const sync=()=>{const v=vh.querySelector('.vh-v.on'),on=!!(v&&v.dataset.copy==='kit');vh.classList.toggle('kit-on',on);
    K.setAttribute('aria-hidden',String(!on));M.setAttribute('aria-hidden',String(on));
    K.querySelectorAll('a').forEach(a=>{if(on)a.removeAttribute('tabindex');else a.setAttribute('tabindex','-1');});
    M.querySelectorAll('a').forEach(a=>{if(on)a.setAttribute('tabindex','-1');else a.removeAttribute('tabindex');});};
@@ -901,7 +1005,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
    Yönergeye tıklanınca bir eksozom salgılatılır; "Eksozom salgılat" düğmesi ilk eksozom açılana kadar hafifçe nabız atar. */
 {const sec=$('#hucre'),cw=sec&&sec.querySelector('.cw');
  if(cw){const touch=matchMedia('(hover: none)').matches,b=document.createElement('button');b.type='button';b.className='cell-tip';
-  const lab=()=>{b.innerHTML='<i aria-hidden="true"></i><span></span>';b.lastChild.textContent=tr(touch?'ct_tip_t':'ct_tip');};lab();IF.onLang.push(lab);
+  const lab=()=>{b.innerHTML=(touch?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4.3 15a1.5 1.5 0 0 1 2.4-1.8L9 15.5"/><path class="k18-wv" d="M5.6 4.6a5 5 0 0 1 6.8-1.3"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 9 11 4.2-4.6 1.6 3.8 3.8-1.8 1.8-3.8-3.8L12 21.2z"/><path class="k18-wv" d="M9 4.5v-2M4.6 6.1 3.2 4.7M3 10.5H1M13.4 6.1l1.4-1.4"/></svg>')+'<span></span>';b.lastChild.textContent=tr('k18_tip');};lab();IF.onLang.push(lab);
   cw.parentNode.insertBefore(b,cw);document.documentElement.classList.add('tip-on');
   const st=$('#stage'),off=()=>document.documentElement.classList.remove('tip-on');
   if(st)new MutationObserver(()=>{if(st.classList.contains('x-open'))off();}).observe(st,{attributes:true,attributeFilter:['class']});
