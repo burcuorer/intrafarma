@@ -35,3 +35,4 @@ Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, 15, 16** (bu sırayla; 14 uy
 - **Görseller:** branş görsellerinin üstüne perde koyma; organ hologramları görünür kalmalı.
 - **CLAUDE.md "Asla yapma" maddeleri geçerli:** prototip adresi, Pro işleyişi, gizli bilgi.
 - **WordPress teması:** her görevde v2src/wp ve build_wp.py da güncellenir.
+11. **Revize 22: hücre bölümü, Kurumsal film ve iş birlikleri, Klinik Alanlar, soru-cevap** → `docs/revize-22-hucre-kurumsal-sss.md`
