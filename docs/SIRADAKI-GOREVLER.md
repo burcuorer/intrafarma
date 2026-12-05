@@ -37,3 +37,4 @@ Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, 15, 16** (bu sırayla; 14 uy
 - **WordPress teması:** her görevde v2src/wp ve build_wp.py da güncellenir.
 11. **Revize 22: hücre bölümü, Kurumsal film ve iş birlikleri, Klinik Alanlar, soru-cevap** → `docs/revize-22-hucre-kurumsal-sss.md`
 12. **WordPress test teması** → `docs/wp-test-temasi.md` (Revize 22 yayınlandıktan sonra; test.intrafarma.com.tr)
+13. **Revize 23: Safari video ve play düğmeleri** → `docs/revize-23-safari-video.md` (kısa iş; WordPress temasından önce yap)
