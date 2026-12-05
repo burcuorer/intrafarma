@@ -12,7 +12,7 @@ Burcu (05.12), ekran görüntüleriyle.
 ---
 
 ## 1. Ana sayfa hücre bölümü
-### 1a. Başlık bloğu ("/ BİLİM · Hücreden hücreye mesaj.")
+### 1a. Başlık bloğu ("/ BİLİM · Hücreden hücreye mesaj."), Burcu onayladı
 - **Kaldır:** Şu an büyük buzlu cam kart var; sol üstü boş, başlık sol altta, metin sağda. Bu kart kalkar.
 - **Yeni düzen:** başlık bloğu kartsız, doğrudan bölüm arka planının üstünde.
   - Kapsayıcı: max 1180 px, iki sütun.
@@ -44,6 +44,25 @@ Burcu (05.12), ekran görüntüleriyle.
   - Kutunun CSS zemini: `rgba(18,54,95,.15)`.
 - **Kalsın:** kenar çizgisi ve köşe yarıçapı.
 - **Ölçüt:** ekran görüntüsünde videodaki laboratuvar tüpleri sahnenin içinden seçilebilmeli.
+
+### 1f. Hücre sahnesi küçülsün, "çizgi film" görüntüsü azalsın
+Burcu: hücre çok yer kaplıyor, çizgi film gibi duruyor. Sitenin bir parçası gibi hissettirmeli.
+**Bu madde yalnız kurumsal taraf için.** Hücre modeli ve materyali Pro ile ortaksa ayarları kurumsal sahneye özel parametreyle ver, Pro'daki görünüm değişmesin.
+
+**Boyut ve yerleşim**
+- **Yükseklik:** sahne masaüstünde **max 560 px** (ya da `62vh`, hangisi küçükse). Şu an neredeyse tam ekran. Mobilde 420 px.
+- **Hücrenin boyu:** sahne yüksekliğinin yaklaşık %70'i, ortalı.
+- **Çerçeve kalkar:** sahnenin beyaz kenar çizgisi ve kutu görünümü kalkar. Madde 1d'deki şeffaf zeminle hücre doğrudan bölümün içinde durur; kenarlarda yalnız yumuşak bir maske (radial, kenara doğru saydamlaşan).
+- **Hizalama:** başlık bloğu (1a), sahne ve 3 adım kartı (1e) aynı 1180 px kapsayıcıda hizalı. Bölüm tek parça okunur.
+- **Uzunluk:** bölümün toplam yüksekliği başlık, sahne ve kartlarla birlikte 1440×900 ekranda yaklaşık bir buçuk ekranı geçmesin.
+
+**Görsel dil (daha klinik, daha az oyuncak)**
+- **Renkler:** organel renklerinin doygunluğunu yaklaşık %35 düşür. Pembe ve sarıyı sitenin paletine yaklaştır: pembe → `#D9A3B0` civarı, sarı → `#E6D3A0`, mavi tonlar `--k-aq` / `--k-a` ailesi.
+- **Parlama:** speküler parlama ve bloom yaklaşık %40 azalsın; yüzey daha mat, cam gibi değil buzlu.
+- **Yüzen baloncuklar:** sayı yarıya insin, boyları küçülsün (max 48 px), opaklık %60.
+- **Hareket:** "nefes" ve dönme hızı %30 yavaşlasın.
+- **Etiketler ve açılır pencere:** sitenin kart diliyle aynı (font, radius 18, `--k-*` renkleri). Mono font yalnız eyebrow'larda kalsın.
+- **Ölçüt:** yan yana bakıldığında hücre bölümü ile üstteki/alttaki bölümler aynı sitenin parçası gibi durmalı (renk, ölçek, boşluk).
 
 ### 1e. Alttaki 3 adım kartı hep belirgin
 - **Şu an:** aktif olmayan kartlar soluk (opacity düşük).
@@ -133,7 +152,7 @@ Pro ana ekranında sağdaki eksozom hücresinin altında bir metin var.
 - **Pro Genel bakış:** 1440 ve 390 ekran görüntüsü (metin hücreye binmiyor, sola hizalı ve okunur).
 
 - **1440 ve 390 ekran görüntüleri:**
-  - ana sayfa hücre bölümü: başlık, sahne (video içinden görünüyor mu), 3 kart;
+  - ana sayfa hücre bölümü: başlık, sahne (video içinden görünüyor mu, boyu, renkler), 3 kart; öncesi ve sonrası yan yana;
   - "Eksozom salgılat" tıklanınca açılır pencere;
   - Kurumsal: tanıtım filmi ve iş birlikleri (hareketin 2 anı);
   - Klinik Alanlar listesi;
