@@ -1,0 +1,32 @@
+# Müşteriden beklenenler (05.12.2026)
+
+Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; Burcu müşteriye iletir.
+
+## A. Gönderilmesi gereken malzemeler
+1. **Ürün fotoğrafları (stüdyo çekimi):**
+   - **İstenen:** tüm ürünler aynı düz önden açı, aynı ışık, düz beyaz/açık gri zemin, en az 3000 px, JPG/PNG (HEIC değil).
+   - **Mevcut durum:** Drive'da 24 ürünün telefon fotoğrafı var (HEIC, ışık/açı tutarsız).
+   - **Hiç fotoğrafı olmayanlar (prototip listesine göre):** Mezenkimal Kök Hücre, Vivexo, PEXT, SW-ABMC, Hyanish, Chronohyal Volume, Chronohyal Time, Biyoaktif Kolajen Peptitleri, Kolajen Membran, Kolajen Shot, Seawon ACP, Intrakin, Easy PRP Kit, IF PRP Kit, Intranova PRP, Collpeak, Nuvohla, Wellisair, Hipsafe, Taşınabilir Ultrason Cihazı.
+   - **3D kutu görünümü için:** kutulu ürünlerde aynı çekimde yan ve üst yüz (ya da 45° açılı çekim). Bu gelmeden 3D kutu yapılmaz.
+2. **Kesin ürün listesi (38 ürün):** prototip verisinde 35 kayıt var. Ürün adları, kategori ve klinik alan eşleştirmesiyle güncel liste.
+3. **Veteriner Hekimlik alanının ürün eşleştirmesi.**
+4. **Sertifika/belgeler:** GMP, ISO, CE, ÜTS (sitede şu an yer tutucu).
+5. **Vizyon, Misyon, Kalite Politikası metinleri** (Kurumsal sekmeler boş bekliyor).
+6. **Videolar (YouTube bağlantısı):**
+   - şirket tanıtım filmi ve basın videoları (Hakkımızda, Basında Biz);
+   - ürün uygulama videoları (ürün başına en fazla 6; şu an "yakında" yer tutucusu).
+7. **Bina görseli:** sitedeki bina, eski sitedeki düşük çözünürlüklü fotoğraftan yapay zekâyla yeniden üretildi. Onayları alınmalı ya da gerçek yüksek çözünürlüklü fotoğraf istenmeli.
+8. **Ürün katalog PDF'i** (yalnız Pro alanında indirilecek).
+
+## B. Onay/soru
+1. Eksozom metni: "lipit zar" mı, "lipit membran" mı?
+2. Pro giriş meslek listesine "Veteriner Hekim" eklensin mi?
+3. Ürünler mega menüsündeki numaralar da kalksın mı?
+4. "Ünvan" değil "Unvan" (TDK) yazdık; uygun mu?
+5. Formlara dönüş süresi notu ne yazsın (ör. "2 iş günü içinde")?
+
+## C. Bizde açık (müşteriden bağımsız)
+- Blender 3D kutu render'ları (A1'deki yan/üst yüz fotoğrafları gelince).
+- Tanıtım filmi montajı (lobi, paketleme, depo, eğitim klipleri; Gemini video kotası).
+- 7 dile çeviri (tema onayından sonra).
+- WordPress teması (GitHub onayından sonra).
