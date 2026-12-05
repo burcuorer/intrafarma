@@ -101,3 +101,22 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Klinik Alanlar:** 5 + 4 düzen (≈200 px kart) — CSS.
 - **Soru-cevap:** Bilim, klinik alan sayfaları ve Kurumsal SSS tek bileşen (`k22-qa`): solda yapışkan başlık, sağda akordeon. Temada tek şablon parçası; Pro SSS ayrı.
 - **Pro Genel bakış:** "Eksozom nedir?" buzlu kart, sola hizalı; sığmazsa Pro hücresi masaüstünde biraz küçülür / yukarı kayar (`IF.k22P`).
+
+## Revize 23 — Safari video, açılış hızı
+- **Yükleme kuralları temada aynı kalmalı.**
+  - Arka plan videoları `muted playsinline preload="none"` olur ve poster `data-po` içinde durur.
+  - Açılışta yalnız ilk hero slaytı yüklenir; posteri CSS'ten gelir.
+  - Diğer slaytlar ve gizli görünümler açılışta 0 bayt indirir.
+  - Poster ve video ekrana 300 px kala iner (IntersectionObserver).
+  - Hücre modülü bölüme 300 px kala yüklenir.
+  - `window.K23` betiği temada ilk betik olarak, diğer betiklerden önce yüklenmeli. Görevi: red olunca poster gösterir, ilk dokunuşta yeniden dener, gizli görünümde videoyu oynatmaz.
+- **Safari ▶ gizleme:** `video:not([controls])` için `::-webkit-media-controls*` kuralları CSS'te. Her seçici ayrı kural olarak kalmalı.
+- **Kasıtlı oynat düğmeleri:** aynı tıklamada `play()` çağrılır. Önce sesli denenir, reddedilirse sessiz oynar. YouTube ve Vimeo embed'leri `autoplay=1&playsinline=1` alır. Panelden eklenen ürün videoları da bu akıştan geçer.
+- **Font ön yükleme:** GitHub derlemesinde iki font önceden yükleniyor: `schibsted-grotesk-latin-800`, `ibm-plex-sans-latin-400`. Temada `wp_head` içinde, tema klasörü yoluyla eklenecek.
+- **Yükleme uyarısı (panel):**
+  - 4 MB üstü video yüklenirken uyarı verilsin: "sıkıştırın: H.264, 720p, sessiz, ≤ 2 MB".
+  - 25 MB üstü video reddedilsin.
+  - Posterler WebP, ≤ 1600 px, ≤ 120 KB olmalı.
+  - Uzun ve büyük videolar YouTube'a gitsin.
+- **Önbellek eklentisi önerisi:** sayfa önbelleği + gzip/brotli + uzun süreli statik dosya önbelleği. Örnek: WP Super Cache ya da LiteSpeed Cache (sunucuya göre). Bu eklenti JS'i birleştirmemeli ve ertelememeli: `K23` betiği diğer betiklerden önce çalışmalı.
+- **Kalan:** gizli görünümlerdeki hemen yüklenen görseller (≈ 330 KB) temada şablon başına çıktı verildiği için zaten inmeyecek. Her sayfa yalnız kendi bölümünü basar.

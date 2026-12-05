@@ -493,5 +493,6 @@ exec(io.open(os.path.join(HERE, 'revize19.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize20.py'), encoding='utf-8').read()); _h = revize20(_h)  # Revize 20 (05.12.2026): ürün uygulama videoları
 exec(io.open(os.path.join(HERE, 'revize21.py'), encoding='utf-8').read()); _h = revize21(_h)  # Revize 21 (05.12.2026): CSS 3D kutu kaldırıldı
 exec(io.open(os.path.join(HERE, 'revize22.py'), encoding='utf-8').read()); _h = revize22(_h)  # Revize 22 (05.12.2026): hücre, Kurumsal film ve iş birlikleri, Klinik Alanlar, soru-cevap
+exec(io.open(os.path.join(HERE, 'revize23.py'), encoding='utf-8').read()); _h = revize23(_h)  # Revize 23 (06.12.2026): video envanteri, Safari video, açılış hızı
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

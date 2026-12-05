@@ -4895,6 +4895,22 @@ html body #pro .ex-cap.ex-cap b{font:700 22px/1.3 var(--f-b)!important;color:var
 html body #pro .ex-cap.ex-cap p{margin:6px 0 0!important;font:400 17px/1.6 var(--f-b)!important;color:var(--k-tx)!important;font-style:normal!important;letter-spacing:0!important}
 @media (max-width:900px){html body #pro .ex-cap.ex-cap:not(.ex-abs){max-width:none!important;margin:0 0 16px!important}html body #pro .ex-cap.ex-cap:not(.ex-abs) b{font-size:20px!important}html body #pro .ex-cap.ex-cap:not(.ex-abs) p{font-size:16px!important}}
 html[data-page=home] body #hucre .k18-steps{position:relative;z-index:2}
+
+/* ===== Revize 23 · Safari video ===== */
+/* 1 · arka plan videoları: WebKit'in ▶ ve kontrol katmanı hiç görünmez, tıklamayı yakalamaz (her seçici ayrı kural:
+   tanımayan tarayıcı yalnız o kuralı atlar) */
+video:not([controls]){pointer-events:none}
+video:not([controls])::-webkit-media-controls{display:none!important;-webkit-appearance:none;opacity:0}
+video:not([controls])::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0}
+video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
+video:not([controls])::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
+video:not([controls])::-webkit-media-controls-enclosure{display:none!important;-webkit-appearance:none;opacity:0}
+/* 4 · ilk ekran posterleri CSS'ten: yalnız o sayfada ve görünürken iner (gizli görünümde bayt yok) */
+html[data-page="home"] #vh .vh-v[data-lv="mikro"]:not([poster]){background:url("../media/video/hero-mikro-poster.webp") 50% 25%/cover no-repeat}
+html[data-page="bilim"] #vBilim .k15-bu-bg video:not([poster]){background:url("../media/video/lab-tezgah-poster.webp") 50% 50%/cover no-repeat}
+/* 3 · kasıtlı oynat düğmeleri en üstte */
+#vHakkimizda .k19-fc>button{z-index:3}
+.vplay{z-index:3}
 </style>
 </head><body>
 
@@ -4931,9 +4947,9 @@ html[data-page=home] body #hucre .k18-steps{position:relative;z-index:2}
     <div id="vHome">
     <section class="vh" id="vh" data-s="0" aria-roledescription="slayt gösterisi" aria-label="Intrafarma">
       <div class="vh-media" aria-hidden="true">
-        <video class="vh-v on" muted playsinline preload="none" poster="{{BASE}}media/video/hero-mikro-poster.webp" data-cap="v_cap3" data-lv="mikro" data-veil="koyu" data-src-m="{{BASE}}media/video/hero-mikro-dikey.mp4"><source src="{{BASE}}media/video/hero-mikro.mp4" type="video/mp4"></video>
-        <video class="vh-v" muted playsinline preload="none" poster="{{BASE}}media/video/lab-siringa-poster.webp" data-cap="v_cap2" data-lv="siringa" data-veil="acik"><source src="{{BASE}}media/video/lab-siringa.mp4" type="video/mp4"></video>
-        <video class="vh-v" muted playsinline preload="none" poster="{{BASE}}media/video/premium-poster.jpg" data-cap="v_cap5" data-lv="premium" data-copy="kit"><source src="{{BASE}}media/video/premium-loop.mp4" type="video/mp4"></video>
+        <video class="vh-v on" muted playsinline preload="none" data-po="{{BASE}}media/video/hero-mikro-poster.webp" data-cap="v_cap3" data-lv="mikro" data-veil="koyu" data-src-m="{{BASE}}media/video/hero-mikro-dikey.mp4"><source src="{{BASE}}media/video/hero-mikro.mp4" type="video/mp4" media="(min-width:641px)"><source src="{{BASE}}media/video/hero-mikro-dikey.mp4" type="video/mp4"></video>
+        <video class="vh-v" muted playsinline preload="none" data-po="{{BASE}}media/video/lab-siringa-poster.webp" data-cap="v_cap2" data-lv="siringa" data-veil="acik"><source src="{{BASE}}media/video/lab-siringa.mp4" type="video/mp4"></video>
+        <video class="vh-v" muted playsinline preload="none" data-po="{{BASE}}media/video/premium-poster.webp" data-cap="v_cap5" data-lv="premium" data-copy="kit"><source src="{{BASE}}media/video/premium-loop.mp4" type="video/mp4"></video>
       </div>
       <div class="vh-veil" aria-hidden="true"></div>
       <div class="vh-copy k18-c" data-s="0"><h1 class="big" data-t="k18_s1_h"></h1><p class="lede" data-t="k18_s1_p"></p><div class="btns"><a class="b-pri" href="#hucre" data-k18="hucre"><span data-t="k18_s1_cta"></span><span class="o"></span></a></div></div>
@@ -4951,7 +4967,7 @@ html[data-page=home] body #hucre .k18-steps{position:relative;z-index:2}
       <div class="k13-ua-l"><div class="k13-ua-top"><p class="eyebrow" data-t="ua_ey"></p><h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p><div class="k13-chips" id="uaChips" role="group"></div><a class="k13-all" href="uzmanlik.html"><span data-t="k13_all"></span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></div><div class="k13-nav"><button type="button" class="k13-ar k13-prev" id="uaPrev" data-tl="v_prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="k13-ar k13-next" id="uaNext" data-tl="v_next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><span class="k13-cnt" aria-live="polite"><b id="uaCur">01</b> / <span id="uaTot">08</span></span></div><div class="k13-prog" aria-hidden="true"><i id="uaBar"></i></div></div>
       <div class="ua-g k13-strip" id="uaG"></div>
     </section>
-    <div class="cell-sec band dark" id="hucre"><div class="k16-hv-lab" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" poster="{{BASE}}media/video/lab-tezgah-poster.webp" data-src="{{BASE}}media/video/lab-tezgah.mp4"></video></div><div class="k15-hv" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" poster="{{BASE}}media/video/flakon-dna-poster.webp" data-src="{{BASE}}media/video/flakon-dna.mp4"></video></div>
+    <div class="cell-sec band dark" id="hucre"><div class="k16-hv-lab" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" data-po="{{BASE}}media/video/lab-tezgah-poster.webp" data-src="{{BASE}}media/video/lab-tezgah.mp4"></video></div><div class="k15-hv" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" data-po="{{BASE}}media/video/flakon-dna-poster.webp" data-src="{{BASE}}media/video/flakon-dna.mp4"></video></div>
       <div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="c_ey"></p><h2 data-t="c_h"></h2><p data-t="c_lede"></p></div>
   <div class="cw">
   <div class="stage" id="stage">
@@ -5305,7 +5321,7 @@ html[data-page=home] body #hucre .k18-steps{position:relative;z-index:2}
     </div>
 
     <div class="view" id="vBilim" hidden>
-    <section class="k15-bu" id="bilim-uretim" aria-labelledby="buH"><div class="k15-bu-bg" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" poster="{{BASE}}media/video/lab-tezgah-poster.webp" data-src="{{BASE}}media/video/lab-tezgah.mp4"></video></div><div class="k15-w k15-bu-in"><div class="k15-bu-t"><p class="eyebrow" data-t="k15_ey"></p><h1 id="buH" class="k13-h2" data-t="k15_h"></h1><p class="k15-p" data-t="k15_p"></p><div class="k15-nums"><div class="k15-gl"><b data-rk="yil">15</b><span data-t="k15_n1"></span></div><div class="k15-gl"><b data-rk="urun">38</b><span data-t="k15_n2"></span></div></div><nav class="sub k17-sub" aria-label="Bilim"><a href="index.html#hucre" data-t="nav_cell"></a><a href="#kurul" data-t="nav_kurul"></a><a href="#sss" data-t="ft_sss"></a></nav></div><div class="k15-bu-v"><div class="k16-bottle"><img class="k15-bottle" src="{{BASE}}media/genis/hero-urun.webp" alt="" fetchpriority="high" decoding="async"></div><div class="k15-gl k15-c1"><span class="k15-gmp">GMP</span><span><b data-t="k15_g1"></b><small data-t="k15_g1p"></small></span></div><div class="k15-gl k15-c2"><b data-t="k15_g2"></b><small data-t="k15_g2p"></small></div><div class="k15-gl k15-c3"><b data-t="k15_g3"></b><small data-t="k15_g3p"></small></div></div></div><div class="k15-w k15-ph"><figure class="k15-f"><img src="{{BASE}}media/genis/intrafarma-flakon-paket.webp" srcset="{{BASE}}media/genis/intrafarma-flakon-paket-1200.webp 1200w, {{BASE}}media/genis/intrafarma-flakon-paket.webp 2400w" sizes="(max-width:760px) 100vw, 33vw" alt="" loading="lazy" decoding="async"><figcaption><b data-t="k15_f1"></b><span data-t="k15_f1p"></span></figcaption></figure><figure class="k15-f"><img src="{{BASE}}media/genis/lab-eldiven.webp" alt="" loading="lazy" decoding="async"><figcaption><b data-t="k15_f2"></b><span data-t="k15_f2p"></span></figcaption></figure><figure class="k15-f"><img src="{{BASE}}media/genis/intrafarma-depo.webp" srcset="{{BASE}}media/genis/intrafarma-depo-1200.webp 1200w, {{BASE}}media/genis/intrafarma-depo.webp 2400w" sizes="(max-width:760px) 100vw, 33vw" alt="" loading="lazy" decoding="async"><figcaption><b data-t="k15_f3"></b><span data-t="k15_f3p"></span></figcaption></figure></div></section>
+    <section class="k15-bu" id="bilim-uretim" aria-labelledby="buH"><div class="k15-bu-bg" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" data-po="{{BASE}}media/video/lab-tezgah-poster.webp" data-src="{{BASE}}media/video/lab-tezgah.mp4"></video></div><div class="k15-w k15-bu-in"><div class="k15-bu-t"><p class="eyebrow" data-t="k15_ey"></p><h1 id="buH" class="k13-h2" data-t="k15_h"></h1><p class="k15-p" data-t="k15_p"></p><div class="k15-nums"><div class="k15-gl"><b data-rk="yil">15</b><span data-t="k15_n1"></span></div><div class="k15-gl"><b data-rk="urun">38</b><span data-t="k15_n2"></span></div></div><nav class="sub k17-sub" aria-label="Bilim"><a href="index.html#hucre" data-t="nav_cell"></a><a href="#kurul" data-t="nav_kurul"></a><a href="#sss" data-t="ft_sss"></a></nav></div><div class="k15-bu-v"><div class="k16-bottle"><img class="k15-bottle" src="{{BASE}}media/genis/hero-urun.webp" alt="" fetchpriority="high" decoding="async"></div><div class="k15-gl k15-c1"><span class="k15-gmp">GMP</span><span><b data-t="k15_g1"></b><small data-t="k15_g1p"></small></span></div><div class="k15-gl k15-c2"><b data-t="k15_g2"></b><small data-t="k15_g2p"></small></div><div class="k15-gl k15-c3"><b data-t="k15_g3"></b><small data-t="k15_g3p"></small></div></div></div><div class="k15-w k15-ph"><figure class="k15-f"><img src="{{BASE}}media/genis/intrafarma-flakon-paket.webp" srcset="{{BASE}}media/genis/intrafarma-flakon-paket-1200.webp 1200w, {{BASE}}media/genis/intrafarma-flakon-paket.webp 2400w" sizes="(max-width:760px) 100vw, 33vw" alt="" loading="lazy" decoding="async"><figcaption><b data-t="k15_f1"></b><span data-t="k15_f1p"></span></figcaption></figure><figure class="k15-f"><img src="{{BASE}}media/genis/lab-eldiven.webp" alt="" loading="lazy" decoding="async"><figcaption><b data-t="k15_f2"></b><span data-t="k15_f2p"></span></figcaption></figure><figure class="k15-f"><img src="{{BASE}}media/genis/intrafarma-depo.webp" srcset="{{BASE}}media/genis/intrafarma-depo-1200.webp 1200w, {{BASE}}media/genis/intrafarma-depo.webp 2400w" sizes="(max-width:760px) 100vw, 33vw" alt="" loading="lazy" decoding="async"><figcaption><b data-t="k15_f3"></b><span data-t="k15_f3p"></span></figcaption></figure></div></section>
     <section class="hs bk" id="kurul" aria-labelledby="bkH">
       <div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="bk_ey"></p><h2 id="bkH" data-t="bk_h"></h2></div>
       <p class="pend-card"><i aria-hidden="true"></i><span data-t="bk_soon"></span></p>
@@ -5361,7 +5377,35 @@ html[data-page=home] body #hucre .k18-steps{position:relative;z-index:2}
 </div>
 
 <p class="draft-chip" id="draftChip" role="status" hidden></p>
-<script>/* v2: sayfa adresleri. GitHub'da .html dosyaları, WordPress'te sayfa bağlantıları (window.IF_URLS) kullanılır. */
+<script>
+/* ===== Revize 23 · Safari video: red durumunda poster + ilk etkileşimde yeniden deneme, gizli görünüm videoları ===== */
+window.K23=(()=>{
+ /* gizli: hidden bir görünümün içinde ya da başka sayfa görünümü açıkken ana sayfa kabuğunda */
+ const hid=v=>!!(v.closest('[hidden]')||(v.closest('#vHome')&&document.querySelector('.site.on-view')));
+ const po=v=>{if(v&&v.dataset&&v.dataset.po&&!v.getAttribute('poster'))v.poster=v.dataset.po;};
+ const vis=v=>{if(hid(v))return false;const r=v.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;};
+ const P=HTMLMediaElement.prototype.play,EV=['pointerdown','touchstart','touchend','keydown','click'];let armed=false;
+ const retry=()=>{document.querySelectorAll('video.k23-blocked').forEach(v=>{
+   if(v.classList.contains('vh-v')&&!v.classList.contains('on'))return;if(!vis(v))return;
+   v.classList.remove('k23-blocked');const p=P.call(v);if(p&&p.catch)p.catch(()=>v.classList.add('k23-blocked'));});
+  if(!document.querySelector('video.k23-blocked'))disarm();};
+ const arm=()=>{if(armed)return;armed=true;EV.forEach(t=>addEventListener(t,retry,{capture:true,passive:true}));};
+ const disarm=()=>{if(!armed)return;armed=false;EV.forEach(t=>removeEventListener(t,retry,{capture:true,passive:true}));};
+ HTMLMediaElement.prototype.play=function(){
+  const v=this;
+  if(v.tagName==='VIDEO'&&!v.controls&&hid(v)){try{v.pause();}catch(e){}return Promise.resolve();}
+  const p=P.apply(v,arguments);
+  if(v.tagName==='VIDEO'&&p&&p.then)p.then(()=>v.classList.remove('k23-blocked'),err=>{
+   if(err&&err.name==='NotAllowedError'&&!v.controls){po(v);v.classList.add('k23-blocked');arm();}});
+  return p;};
+ /* görünüm değişince gizlenen görünümdeki videolar durur */
+ const sweep=()=>document.querySelectorAll('video').forEach(v=>{if(!v.paused&&hid(v))v.pause();});
+ const watch=()=>{const mo=new MutationObserver(sweep),s=document.querySelector('.site');
+  if(s)mo.observe(s,{attributes:true,attributeFilter:['class']});
+  document.querySelectorAll('.view').forEach(x=>mo.observe(x,{attributes:true,attributeFilter:['hidden']}));};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
+ return {hid,po,vis,retry};})();
+/* v2: sayfa adresleri. GitHub'da .html dosyaları, WordPress'te sayfa bağlantıları (window.IF_URLS) kullanılır. */
 window.IFU=(function(){
  var page=document.documentElement.getAttribute('data-page')||'home';
  var AL=['ortopedi-fiziksel-tip', 'noroloji', 'uroloji-androloji', 'kadin-hastaliklari-dogum', 'dermatoloji-medikal-estetik', 'gogus-hastaliklari', 'oftalmoloji', 'veteriner-hekimlik', 'diger'];
@@ -5746,7 +5790,7 @@ const go=()=>{const src=document.getElementById('cellMod');if(!src){addEventList
  const m=document.createElement('script');m.type='module';if(src.dataset.src)m.src=src.dataset.src;else m.textContent=src.textContent;document.body.appendChild(m);
  setTimeout(()=>{const st=document.getElementById('stage');if(st&&!st.classList.contains('gl-on'))off('modul-yuklenemedi');},9000);};
 return ()=>{if(done)return;done=true;go();};})();
-if(IFU.page==='home'){const _h=document.getElementById('hucre'),_st=document.getElementById('stage'),_c=navigator.connection;if(_st&&(matchMedia('(max-width:760px)').matches||(_c&&_c.saveData))){const f=document.createElement('div');f.className='cell-poster';f.innerHTML='<img src="'+(window.IF_BASE||'')+'media/cell-poster.webp" alt="" decoding="async" loading="lazy"><button type="button" class="cell-go"><span class="cg-ring" aria-hidden="true"></span><span data-t="c_go">'+((T[IF.lang]||T.tr).c_go||'')+'</span></button>';_st.appendChild(f);f.querySelector('button').addEventListener('click',()=>{f.classList.add('busy');IF.loadCell();});new MutationObserver((m,o)=>{if(_st.classList.contains('gl-on')||_st.classList.contains('gl-off')){o.disconnect();f.classList.add('gone');setTimeout(()=>f.remove(),700);}}).observe(_st,{attributes:true,attributeFilter:['class']});}else new IntersectionObserver((es,ob)=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();IF.loadCell();}},{rootMargin:'700px 0px'}).observe(_h);}
+if(IFU.page==='home'){const _h=document.getElementById('hucre'),_st=document.getElementById('stage'),_c=navigator.connection;if(_st&&(matchMedia('(max-width:760px)').matches||(_c&&_c.saveData))){const f=document.createElement('div');f.className='cell-poster';f.innerHTML='<img src="'+(window.IF_BASE||'')+'media/cell-poster.webp" alt="" decoding="async" loading="lazy"><button type="button" class="cell-go"><span class="cg-ring" aria-hidden="true"></span><span data-t="c_go">'+((T[IF.lang]||T.tr).c_go||'')+'</span></button>';_st.appendChild(f);f.querySelector('button').addEventListener('click',()=>{f.classList.add('busy');IF.loadCell();});new MutationObserver((m,o)=>{if(_st.classList.contains('gl-on')||_st.classList.contains('gl-off')){o.disconnect();f.classList.add('gone');setTimeout(()=>f.remove(),700);}}).observe(_st,{attributes:true,attributeFilter:['class']});}else new IntersectionObserver((es,ob)=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();IF.loadCell();}},{rootMargin:'300px 0px'}).observe(_h);}
 function hideGate(){IF.after='';gate.hidden=true;if(IF.mode==='public'&&cat.hidden)setFull(false);}
 addEventListener('popstate',()=>{if((IF.mode==='pro'||IF.mode==='transition')&&location.hash!=='#pro')goPublic(true);});
 
@@ -5947,8 +5991,9 @@ function labels(){
 }
 function go(k,user){
  const prev=vs[cur];cur=(k+vs.length)%vs.length;const v=vs[cur];
+ K23.po(v);if(v.dataset.srcM&&matchMedia('(max-width:640px)').matches){const s=v.querySelector('source');if(s&&s.getAttribute('src')!==v.dataset.srcM)s.setAttribute('src',v.dataset.srcM);}
  if(v.preload==='none'){v.preload='auto';v.load();}
- const nx=vs[(cur+1)%vs.length];if(nx.preload==='none'){nx.preload='metadata';}
+ const nx=vs[(cur+1)%vs.length];clearTimeout(go.k23);go.k23=setTimeout(()=>K23.po(nx),3000);
  vs.forEach(x=>x.classList.toggle('on',x===v));
  try{v.currentTime=0;}catch(e){}
  if(playing&&inView){const p=v.play();if(p&&p.catch)p.catch(()=>{});}
@@ -6269,7 +6314,7 @@ const LRATE={kurumsal:1};
 /* açılış slaytları: yavaşlayan uzun videolar slaytı bekletmesin; en fazla ~9 sn sonra sıradakine geçilir (durdur düğmesine basılınca beklemez) */
 $$('.vh-media video').forEach(v=>{slowVid(v);let t=0;v.addEventListener('play',()=>{clearTimeout(t);t=setTimeout(()=>{if(!v.paused&&v.classList.contains('on'))v.dispatchEvent(new Event('ended'));},9000);});v.addEventListener('pause',()=>clearTimeout(t));});
 /* açılış slaytlarında panelden gelen video/poster (data-lv: aynı bölüm anahtarı) */
-{const V=(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.video)||{};$$('.vh-media video[data-lv]').forEach(v=>{const o=V[v.dataset.lv];if(!o)return;if(o.poster)v.poster=o.poster;const s=v.querySelector('source');if(o.mp4&&s){s.src=o.mp4;v.load();}});}
+{const V=(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.video)||{};$$('.vh-media video[data-lv]').forEach(v=>{const o=V[v.dataset.lv];if(!o)return;if(o.poster){v.dataset.po=o.poster;if(v.getAttribute('poster'))v.poster=o.poster;}const s=v.querySelector('source');if(o.mp4&&s){s.src=o.mp4;if(v.classList.contains('on')&&v.preload!=='none')v.load();}});}
 function pgVideo(){return;if(!curView)return;const vk=PGVID[P],L=PGI[P];if(!L&&!vk)return;const pg=$('#'+curView+' .pg');if(!pg||pg.querySelector('.pg-vid'))return;
  if(vk){const f=document.createElement('figure');f.className='pg-vid pg-movie';f.setAttribute('aria-hidden','true');f.appendChild(loopMedia(vk));pg.appendChild(f);pg.classList.add('has-vid');return;}
  const f=document.createElement('figure');f.className='pg-vid pg-loop'+(P==='uzmanlik'?' pg-alan':'')+(P==='iletisim'?' pg-ct':'');f.setAttribute('aria-hidden','true');
@@ -6355,12 +6400,14 @@ function pTx(p,k,L){const o=p&&p[k]||{};return String(o[L]||o.en||o.tr||'').trim
 function pParas(t){return t?t.split(/\n\s*\n/).map(x=>'<p>'+esc2(x.trim()).replace(/\n/g,'<br>')+'</p>').join(''):'';}
 function pLines(t){return t?t.split('\n').map(x=>x.replace(/^\s*[-•*]\s*/,'').trim()).filter(Boolean):[];}
 function pRows(t){return pLines(t).map(x=>{const i=x.indexOf(':');return i>0?[x.slice(0,i).trim(),x.slice(i+1).trim()]:['',x];});}
-function pVid(u){u=String(u||'').trim();if(!u)return null;let m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{6,})/i);if(m)return {k:'yt',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&modestbranding=1'};
- m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);if(m)return {k:'vm',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1&dnt=1'};return /^(https?:)?\/\/|^\//i.test(u)?{k:'mp4',src:u}:null;}
+function pVid(u){u=String(u||'').trim();if(!u)return null;let m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{6,})/i);if(m)return {k:'yt',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&playsinline=1&rel=0&modestbranding=1'};
+ m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);if(m)return {k:'vm',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1&playsinline=1&dnt=1'};return /^(https?:)?\/\/|^\//i.test(u)?{k:'mp4',src:u}:null;}
 function vidBox(p,cls){const v=pVid(p.v);if(!v)return '';const im=p.img?' style="--im:url(&quot;'+esc2(encodeURI(p.img))+'&quot;)"':'';
  return '<div class="'+cls+(p.img?' has-img':'')+'"'+im+' data-vk="'+v.k+'" data-vs="'+esc2(v.src)+'"><button type="button" class="vplay"><i aria-hidden="true"></i><span data-t="ux_play">'+esc2(tr('ux_play'))+'</span></button>'+(v.k==='mp4'?'':'<small data-t="ux_vnote">'+esc2(tr('ux_vnote'))+'</small>')+'</div>';}
 document.addEventListener('click',e=>{const b=e.target.closest('.vplay');if(!b)return;const box=b.parentElement,k=box.dataset.vk,src=box.dataset.vs;
- box.innerHTML=k==='mp4'?'<video controls autoplay playsinline src="'+esc2(src)+'"></video>':'<iframe src="'+esc2(src)+'" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';box.classList.add('on');});
+ if(k==='mp4'){box.textContent='';const v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.muted=false;v.src=src;box.appendChild(v);box.classList.add('on');
+  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{});});return;}
+ box.innerHTML='<iframe src="'+esc2(src)+'" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';box.classList.add('on');});
 function ucExtra(p,L){const u=pTx(p,'u',L),f=pLines(pTx(p,'f',L)),vb=vidBox(p,'ux-vid');if(!u&&!f.length&&!vb)return;
  const s=document.createElement('section');s.className='ux'+(vb?'':' nov');
  s.innerHTML='<div class="ux-txt">'+(u?'<h2 data-t="ux_about">'+esc2(tr('ux_about'))+'</h2>'+pParas(u):'')+(f.length?'<h3 data-t="ux_feat">'+esc2(tr('ux_feat'))+'</h3><ul class="ux-feat">'+f.map(x=>'<li>'+esc2(x)+'</li>').join('')+'</ul>':'')+'</div>'+(vb?'<div class="ux-v"><h3 data-t="ux_vid">'+esc2(tr('ux_vid'))+'</h3>'+vb+'</div>':'');
@@ -6678,8 +6725,10 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
  new MutationObserver(sync).observe(vh.querySelector('.vh-media'),{subtree:true,attributes:true,attributeFilter:['class']});sync();}}
 /* arka plan videoları: ekrandayken oynar; telefonda, hareket azaltmada ve veri tasarrufunda yalnız poster */
 {const off=()=>matchMedia('(max-width:760px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
- const o=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(off())return;if(!v.src){v.src=v.dataset.src;}const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}),{threshold:.1});
- $$('video.k15-bgv').forEach(v=>o.observe(v));}
+ const ld=v=>{K23.po(v);if(!off()&&!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;};
+ const n=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!K23.hid(e.target)){ld(e.target);n.unobserve(e.target);}}),{rootMargin:'300px 0px'});
+ const o=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!K23.hid(v)){ld(v);if(off())return;const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}),{threshold:.1});
+ $$('video.k15-bgv').forEach(v=>{n.observe(v);o.observe(v);});}
 /* ızgaralar birlikte görünür: gözlemci kartlara değil ızgaraya bağlı; 80 ms aralık; 1,5 sn güvenlik ağı */
 {const SEL='#krG,.hk-g4,.bk-g,.uc-g,.bl-g,#hkPt,.k12-val-g,.st-g';
  const run=g=>{const k=[...g.children].filter(c=>c.matches('[data-rv]'));if(!k.length)return;
@@ -6938,8 +6987,8 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
  const fc=document.querySelector('#vHakkimizda .k19-fc');
  if(fc){const yt=String(((window.IF_CMS&&IF_CMS.orn)||{}).tanitim||'').trim(),id=(yt.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1]||(/^[\w-]{11}$/.test(yt)?yt:'');
   fc.querySelector('button').addEventListener('click',()=>{if(fc.classList.contains('on'))return;fc.classList.add('on');
-   if(id){fc.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+esc2(tr('k19_film_h'))+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>');return;}
-   const v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.poster=fc.dataset.po;v.src=fc.dataset.src;fc.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{});});}}
+   if(id){fc.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="'+esc2(tr('k19_film_h'))+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>');return;}
+   const v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.muted=false;v.poster=fc.dataset.po;v.src=fc.dataset.src;fc.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{});});});}}
 /* 3 · hero kaydırma efekti: görsel katman hafif yukarı çekilir ve küçülür, yazı katmanı hafif yükselir */
 {if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const SD=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.registerProperty);
@@ -7003,8 +7052,8 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
 /* 2a · Tanıtım filmi: sessiz döngü önizleme; ▶ ya da "Filmi İzleyin" ile sesli ve kontrollü baştan */
 {const fc=$('#vHakkimizda .k19-fc');if(fc){const pb=fc.querySelector('button'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let pv=null;
  if(pb&&!RM&&fc.dataset.src){pv=document.createElement('video');pv.className='k22-pv';pv.muted=true;pv.loop=true;pv.playsInline=true;pv.preload='none';
-  ['muted','playsinline','disablepictureinpicture'].forEach(a=>pv.setAttribute(a,''));pv.setAttribute('aria-hidden','true');pv.tabIndex=-1;if(fc.dataset.po)pv.poster=fc.dataset.po;fc.insertBefore(pv,pb);
-  new IntersectionObserver(es=>es.forEach(en=>{if(!pv)return;if(en.isIntersecting){if(!pv.getAttribute('src'))pv.src=fc.dataset.src;const p=pv.play();if(p&&p.catch)p.catch(()=>{});}else pv.pause();}),{threshold:.2}).observe(fc);}
+  ['muted','playsinline','disablepictureinpicture'].forEach(a=>pv.setAttribute(a,''));pv.setAttribute('aria-hidden','true');pv.tabIndex=-1;if(fc.dataset.po)pv.dataset.po=fc.dataset.po;fc.insertBefore(pv,pb);
+  new IntersectionObserver(es=>es.forEach(en=>{if(!pv)return;if(en.isIntersecting){K23.po(pv);if(!pv.getAttribute('src'))pv.src=fc.dataset.src;const p=pv.play();if(p&&p.catch)p.catch(()=>{});}else pv.pause();}),{threshold:.2}).observe(fc);}
  if(pb)pb.addEventListener('click',()=>{if(pv){pv.pause();pv.remove();pv=null;}});
  const fb=$('#vHakkimizda .k22-fb');if(fb&&pb)fb.addEventListener('click',()=>{if(!fc.classList.contains('on'))pb.click();if(innerWidth<900)fc.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});});}}
 /* 2b · Global İş Birliklerimiz: 3 satır, dönüşümlü yön (sağa / sola / sağa), farklı hız; klonlar aria-hidden */

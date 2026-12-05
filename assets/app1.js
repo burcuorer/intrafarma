@@ -1,3 +1,31 @@
+
+/* ===== Revize 23 · Safari video: red durumunda poster + ilk etkileşimde yeniden deneme, gizli görünüm videoları ===== */
+window.K23=(()=>{
+ /* gizli: hidden bir görünümün içinde ya da başka sayfa görünümü açıkken ana sayfa kabuğunda */
+ const hid=v=>!!(v.closest('[hidden]')||(v.closest('#vHome')&&document.querySelector('.site.on-view')));
+ const po=v=>{if(v&&v.dataset&&v.dataset.po&&!v.getAttribute('poster'))v.poster=v.dataset.po;};
+ const vis=v=>{if(hid(v))return false;const r=v.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;};
+ const P=HTMLMediaElement.prototype.play,EV=['pointerdown','touchstart','touchend','keydown','click'];let armed=false;
+ const retry=()=>{document.querySelectorAll('video.k23-blocked').forEach(v=>{
+   if(v.classList.contains('vh-v')&&!v.classList.contains('on'))return;if(!vis(v))return;
+   v.classList.remove('k23-blocked');const p=P.call(v);if(p&&p.catch)p.catch(()=>v.classList.add('k23-blocked'));});
+  if(!document.querySelector('video.k23-blocked'))disarm();};
+ const arm=()=>{if(armed)return;armed=true;EV.forEach(t=>addEventListener(t,retry,{capture:true,passive:true}));};
+ const disarm=()=>{if(!armed)return;armed=false;EV.forEach(t=>removeEventListener(t,retry,{capture:true,passive:true}));};
+ HTMLMediaElement.prototype.play=function(){
+  const v=this;
+  if(v.tagName==='VIDEO'&&!v.controls&&hid(v)){try{v.pause();}catch(e){}return Promise.resolve();}
+  const p=P.apply(v,arguments);
+  if(v.tagName==='VIDEO'&&p&&p.then)p.then(()=>v.classList.remove('k23-blocked'),err=>{
+   if(err&&err.name==='NotAllowedError'&&!v.controls){po(v);v.classList.add('k23-blocked');arm();}});
+  return p;};
+ /* görünüm değişince gizlenen görünümdeki videolar durur */
+ const sweep=()=>document.querySelectorAll('video').forEach(v=>{if(!v.paused&&hid(v))v.pause();});
+ const watch=()=>{const mo=new MutationObserver(sweep),s=document.querySelector('.site');
+  if(s)mo.observe(s,{attributes:true,attributeFilter:['class']});
+  document.querySelectorAll('.view').forEach(x=>mo.observe(x,{attributes:true,attributeFilter:['hidden']}));};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
+ return {hid,po,vis,retry};})();
 /* v2: sayfa adresleri. GitHub'da .html dosyaları, WordPress'te sayfa bağlantıları (window.IF_URLS) kullanılır. */
 window.IFU=(function(){
  var page=document.documentElement.getAttribute('data-page')||'home';
@@ -383,7 +411,7 @@ const go=()=>{const src=document.getElementById('cellMod');if(!src){addEventList
  const m=document.createElement('script');m.type='module';if(src.dataset.src)m.src=src.dataset.src;else m.textContent=src.textContent;document.body.appendChild(m);
  setTimeout(()=>{const st=document.getElementById('stage');if(st&&!st.classList.contains('gl-on'))off('modul-yuklenemedi');},9000);};
 return ()=>{if(done)return;done=true;go();};})();
-if(IFU.page==='home'){const _h=document.getElementById('hucre'),_st=document.getElementById('stage'),_c=navigator.connection;if(_st&&(matchMedia('(max-width:760px)').matches||(_c&&_c.saveData))){const f=document.createElement('div');f.className='cell-poster';f.innerHTML='<img src="'+(window.IF_BASE||'')+'media/cell-poster.webp" alt="" decoding="async" loading="lazy"><button type="button" class="cell-go"><span class="cg-ring" aria-hidden="true"></span><span data-t="c_go">'+((T[IF.lang]||T.tr).c_go||'')+'</span></button>';_st.appendChild(f);f.querySelector('button').addEventListener('click',()=>{f.classList.add('busy');IF.loadCell();});new MutationObserver((m,o)=>{if(_st.classList.contains('gl-on')||_st.classList.contains('gl-off')){o.disconnect();f.classList.add('gone');setTimeout(()=>f.remove(),700);}}).observe(_st,{attributes:true,attributeFilter:['class']});}else new IntersectionObserver((es,ob)=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();IF.loadCell();}},{rootMargin:'700px 0px'}).observe(_h);}
+if(IFU.page==='home'){const _h=document.getElementById('hucre'),_st=document.getElementById('stage'),_c=navigator.connection;if(_st&&(matchMedia('(max-width:760px)').matches||(_c&&_c.saveData))){const f=document.createElement('div');f.className='cell-poster';f.innerHTML='<img src="'+(window.IF_BASE||'')+'media/cell-poster.webp" alt="" decoding="async" loading="lazy"><button type="button" class="cell-go"><span class="cg-ring" aria-hidden="true"></span><span data-t="c_go">'+((T[IF.lang]||T.tr).c_go||'')+'</span></button>';_st.appendChild(f);f.querySelector('button').addEventListener('click',()=>{f.classList.add('busy');IF.loadCell();});new MutationObserver((m,o)=>{if(_st.classList.contains('gl-on')||_st.classList.contains('gl-off')){o.disconnect();f.classList.add('gone');setTimeout(()=>f.remove(),700);}}).observe(_st,{attributes:true,attributeFilter:['class']});}else new IntersectionObserver((es,ob)=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();IF.loadCell();}},{rootMargin:'300px 0px'}).observe(_h);}
 function hideGate(){IF.after='';gate.hidden=true;if(IF.mode==='public'&&cat.hidden)setFull(false);}
 addEventListener('popstate',()=>{if((IF.mode==='pro'||IF.mode==='transition')&&location.hash!=='#pro')goPublic(true);});
 

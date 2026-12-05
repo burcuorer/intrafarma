@@ -26,8 +26,9 @@ function labels(){
 }
 function go(k,user){
  const prev=vs[cur];cur=(k+vs.length)%vs.length;const v=vs[cur];
+ K23.po(v);if(v.dataset.srcM&&matchMedia('(max-width:640px)').matches){const s=v.querySelector('source');if(s&&s.getAttribute('src')!==v.dataset.srcM)s.setAttribute('src',v.dataset.srcM);}
  if(v.preload==='none'){v.preload='auto';v.load();}
- const nx=vs[(cur+1)%vs.length];if(nx.preload==='none'){nx.preload='metadata';}
+ const nx=vs[(cur+1)%vs.length];clearTimeout(go.k23);go.k23=setTimeout(()=>K23.po(nx),3000);
  vs.forEach(x=>x.classList.toggle('on',x===v));
  try{v.currentTime=0;}catch(e){}
  if(playing&&inView){const p=v.play();if(p&&p.catch)p.catch(()=>{});}
@@ -348,7 +349,7 @@ const LRATE={kurumsal:1};
 /* açılış slaytları: yavaşlayan uzun videolar slaytı bekletmesin; en fazla ~9 sn sonra sıradakine geçilir (durdur düğmesine basılınca beklemez) */
 $$('.vh-media video').forEach(v=>{slowVid(v);let t=0;v.addEventListener('play',()=>{clearTimeout(t);t=setTimeout(()=>{if(!v.paused&&v.classList.contains('on'))v.dispatchEvent(new Event('ended'));},9000);});v.addEventListener('pause',()=>clearTimeout(t));});
 /* açılış slaytlarında panelden gelen video/poster (data-lv: aynı bölüm anahtarı) */
-{const V=(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.video)||{};$$('.vh-media video[data-lv]').forEach(v=>{const o=V[v.dataset.lv];if(!o)return;if(o.poster)v.poster=o.poster;const s=v.querySelector('source');if(o.mp4&&s){s.src=o.mp4;v.load();}});}
+{const V=(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.video)||{};$$('.vh-media video[data-lv]').forEach(v=>{const o=V[v.dataset.lv];if(!o)return;if(o.poster){v.dataset.po=o.poster;if(v.getAttribute('poster'))v.poster=o.poster;}const s=v.querySelector('source');if(o.mp4&&s){s.src=o.mp4;if(v.classList.contains('on')&&v.preload!=='none')v.load();}});}
 function pgVideo(){return;if(!curView)return;const vk=PGVID[P],L=PGI[P];if(!L&&!vk)return;const pg=$('#'+curView+' .pg');if(!pg||pg.querySelector('.pg-vid'))return;
  if(vk){const f=document.createElement('figure');f.className='pg-vid pg-movie';f.setAttribute('aria-hidden','true');f.appendChild(loopMedia(vk));pg.appendChild(f);pg.classList.add('has-vid');return;}
  const f=document.createElement('figure');f.className='pg-vid pg-loop'+(P==='uzmanlik'?' pg-alan':'')+(P==='iletisim'?' pg-ct':'');f.setAttribute('aria-hidden','true');
@@ -434,12 +435,14 @@ function pTx(p,k,L){const o=p&&p[k]||{};return String(o[L]||o.en||o.tr||'').trim
 function pParas(t){return t?t.split(/\n\s*\n/).map(x=>'<p>'+esc2(x.trim()).replace(/\n/g,'<br>')+'</p>').join(''):'';}
 function pLines(t){return t?t.split('\n').map(x=>x.replace(/^\s*[-•*]\s*/,'').trim()).filter(Boolean):[];}
 function pRows(t){return pLines(t).map(x=>{const i=x.indexOf(':');return i>0?[x.slice(0,i).trim(),x.slice(i+1).trim()]:['',x];});}
-function pVid(u){u=String(u||'').trim();if(!u)return null;let m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{6,})/i);if(m)return {k:'yt',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&modestbranding=1'};
- m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);if(m)return {k:'vm',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1&dnt=1'};return /^(https?:)?\/\/|^\//i.test(u)?{k:'mp4',src:u}:null;}
+function pVid(u){u=String(u||'').trim();if(!u)return null;let m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{6,})/i);if(m)return {k:'yt',src:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&playsinline=1&rel=0&modestbranding=1'};
+ m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);if(m)return {k:'vm',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1&playsinline=1&dnt=1'};return /^(https?:)?\/\/|^\//i.test(u)?{k:'mp4',src:u}:null;}
 function vidBox(p,cls){const v=pVid(p.v);if(!v)return '';const im=p.img?' style="--im:url(&quot;'+esc2(encodeURI(p.img))+'&quot;)"':'';
  return '<div class="'+cls+(p.img?' has-img':'')+'"'+im+' data-vk="'+v.k+'" data-vs="'+esc2(v.src)+'"><button type="button" class="vplay"><i aria-hidden="true"></i><span data-t="ux_play">'+esc2(tr('ux_play'))+'</span></button>'+(v.k==='mp4'?'':'<small data-t="ux_vnote">'+esc2(tr('ux_vnote'))+'</small>')+'</div>';}
 document.addEventListener('click',e=>{const b=e.target.closest('.vplay');if(!b)return;const box=b.parentElement,k=box.dataset.vk,src=box.dataset.vs;
- box.innerHTML=k==='mp4'?'<video controls autoplay playsinline src="'+esc2(src)+'"></video>':'<iframe src="'+esc2(src)+'" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';box.classList.add('on');});
+ if(k==='mp4'){box.textContent='';const v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.muted=false;v.src=src;box.appendChild(v);box.classList.add('on');
+  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{});});return;}
+ box.innerHTML='<iframe src="'+esc2(src)+'" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';box.classList.add('on');});
 function ucExtra(p,L){const u=pTx(p,'u',L),f=pLines(pTx(p,'f',L)),vb=vidBox(p,'ux-vid');if(!u&&!f.length&&!vb)return;
  const s=document.createElement('section');s.className='ux'+(vb?'':' nov');
  s.innerHTML='<div class="ux-txt">'+(u?'<h2 data-t="ux_about">'+esc2(tr('ux_about'))+'</h2>'+pParas(u):'')+(f.length?'<h3 data-t="ux_feat">'+esc2(tr('ux_feat'))+'</h3><ul class="ux-feat">'+f.map(x=>'<li>'+esc2(x)+'</li>').join('')+'</ul>':'')+'</div>'+(vb?'<div class="ux-v"><h3 data-t="ux_vid">'+esc2(tr('ux_vid'))+'</h3>'+vb+'</div>':'');
@@ -757,8 +760,10 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
  new MutationObserver(sync).observe(vh.querySelector('.vh-media'),{subtree:true,attributes:true,attributeFilter:['class']});sync();}}
 /* arka plan videoları: ekrandayken oynar; telefonda, hareket azaltmada ve veri tasarrufunda yalnız poster */
 {const off=()=>matchMedia('(max-width:760px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
- const o=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(off())return;if(!v.src){v.src=v.dataset.src;}const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}),{threshold:.1});
- $$('video.k15-bgv').forEach(v=>o.observe(v));}
+ const ld=v=>{K23.po(v);if(!off()&&!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;};
+ const n=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!K23.hid(e.target)){ld(e.target);n.unobserve(e.target);}}),{rootMargin:'300px 0px'});
+ const o=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!K23.hid(v)){ld(v);if(off())return;const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}),{threshold:.1});
+ $$('video.k15-bgv').forEach(v=>{n.observe(v);o.observe(v);});}
 /* ızgaralar birlikte görünür: gözlemci kartlara değil ızgaraya bağlı; 80 ms aralık; 1,5 sn güvenlik ağı */
 {const SEL='#krG,.hk-g4,.bk-g,.uc-g,.bl-g,#hkPt,.k12-val-g,.st-g';
  const run=g=>{const k=[...g.children].filter(c=>c.matches('[data-rv]'));if(!k.length)return;
@@ -1017,8 +1022,8 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
  const fc=document.querySelector('#vHakkimizda .k19-fc');
  if(fc){const yt=String(((window.IF_CMS&&IF_CMS.orn)||{}).tanitim||'').trim(),id=(yt.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1]||(/^[\w-]{11}$/.test(yt)?yt:'');
   fc.querySelector('button').addEventListener('click',()=>{if(fc.classList.contains('on'))return;fc.classList.add('on');
-   if(id){fc.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+esc2(tr('k19_film_h'))+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>');return;}
-   const v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.poster=fc.dataset.po;v.src=fc.dataset.src;fc.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{});});}}
+   if(id){fc.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="'+esc2(tr('k19_film_h'))+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>');return;}
+   const v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.muted=false;v.poster=fc.dataset.po;v.src=fc.dataset.src;fc.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{});});});}}
 /* 3 · hero kaydırma efekti: görsel katman hafif yukarı çekilir ve küçülür, yazı katmanı hafif yükselir */
 {if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const SD=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.registerProperty);
@@ -1082,8 +1087,8 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
 /* 2a · Tanıtım filmi: sessiz döngü önizleme; ▶ ya da "Filmi İzleyin" ile sesli ve kontrollü baştan */
 {const fc=$('#vHakkimizda .k19-fc');if(fc){const pb=fc.querySelector('button'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let pv=null;
  if(pb&&!RM&&fc.dataset.src){pv=document.createElement('video');pv.className='k22-pv';pv.muted=true;pv.loop=true;pv.playsInline=true;pv.preload='none';
-  ['muted','playsinline','disablepictureinpicture'].forEach(a=>pv.setAttribute(a,''));pv.setAttribute('aria-hidden','true');pv.tabIndex=-1;if(fc.dataset.po)pv.poster=fc.dataset.po;fc.insertBefore(pv,pb);
-  new IntersectionObserver(es=>es.forEach(en=>{if(!pv)return;if(en.isIntersecting){if(!pv.getAttribute('src'))pv.src=fc.dataset.src;const p=pv.play();if(p&&p.catch)p.catch(()=>{});}else pv.pause();}),{threshold:.2}).observe(fc);}
+  ['muted','playsinline','disablepictureinpicture'].forEach(a=>pv.setAttribute(a,''));pv.setAttribute('aria-hidden','true');pv.tabIndex=-1;if(fc.dataset.po)pv.dataset.po=fc.dataset.po;fc.insertBefore(pv,pb);
+  new IntersectionObserver(es=>es.forEach(en=>{if(!pv)return;if(en.isIntersecting){K23.po(pv);if(!pv.getAttribute('src'))pv.src=fc.dataset.src;const p=pv.play();if(p&&p.catch)p.catch(()=>{});}else pv.pause();}),{threshold:.2}).observe(fc);}
  if(pb)pb.addEventListener('click',()=>{if(pv){pv.pause();pv.remove();pv=null;}});
  const fb=$('#vHakkimizda .k22-fb');if(fb&&pb)fb.addEventListener('click',()=>{if(!fc.classList.contains('on'))pb.click();if(innerWidth<900)fc.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});});}}
 /* 2b · Global İş Birliklerimiz: 3 satır, dönüşümlü yön (sağa / sola / sağa), farklı hız; klonlar aria-hidden */

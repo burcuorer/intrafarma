@@ -4892,3 +4892,19 @@ html body #pro .ex-cap.ex-cap b{font:700 22px/1.3 var(--f-b)!important;color:var
 html body #pro .ex-cap.ex-cap p{margin:6px 0 0!important;font:400 17px/1.6 var(--f-b)!important;color:var(--k-tx)!important;font-style:normal!important;letter-spacing:0!important}
 @media (max-width:900px){html body #pro .ex-cap.ex-cap:not(.ex-abs){max-width:none!important;margin:0 0 16px!important}html body #pro .ex-cap.ex-cap:not(.ex-abs) b{font-size:20px!important}html body #pro .ex-cap.ex-cap:not(.ex-abs) p{font-size:16px!important}}
 html[data-page=home] body #hucre .k18-steps{position:relative;z-index:2}
+
+/* ===== Revize 23 · Safari video ===== */
+/* 1 · arka plan videoları: WebKit'in ▶ ve kontrol katmanı hiç görünmez, tıklamayı yakalamaz (her seçici ayrı kural:
+   tanımayan tarayıcı yalnız o kuralı atlar) */
+video:not([controls]){pointer-events:none}
+video:not([controls])::-webkit-media-controls{display:none!important;-webkit-appearance:none;opacity:0}
+video:not([controls])::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0}
+video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0}
+video:not([controls])::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
+video:not([controls])::-webkit-media-controls-enclosure{display:none!important;-webkit-appearance:none;opacity:0}
+/* 4 · ilk ekran posterleri CSS'ten: yalnız o sayfada ve görünürken iner (gizli görünümde bayt yok) */
+html[data-page="home"] #vh .vh-v[data-lv="mikro"]:not([poster]){background:url("../media/video/hero-mikro-poster.webp") 50% 25%/cover no-repeat}
+html[data-page="bilim"] #vBilim .k15-bu-bg video:not([poster]){background:url("../media/video/lab-tezgah-poster.webp") 50% 50%/cover no-repeat}
+/* 3 · kasıtlı oynat düğmeleri en üstte */
+#vHakkimizda .k19-fc>button{z-index:3}
+.vplay{z-index:3}
