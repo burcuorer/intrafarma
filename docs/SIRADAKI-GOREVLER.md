@@ -18,6 +18,7 @@ Görevleri **bu sırayla**, her birini ayrı commit olarak uygula. Her görevin 
 7. **Revize 18: müşteri dosyası 3** → `docs/revize-18-musteri-3.md`
 8. **Revize 19: yerleşim ve görsel dili** → `docs/revize-19-yerlesim-ve-gorsel-dili.md` (18'den sonra)
 9. **Revize 20: ürün uygulama videoları (YouTube)** → `docs/revize-20-urun-uygulama-videolari.md` (19'dan sonra)
+10. **Revize 21: CSS 3D kutuyu kapat** → `docs/revize-21-css-kutuyu-kapat.md` (kısa iş; sırası beklenmeden yapılabilir)
 
 Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, 15, 16** (bu sırayla; 14 uygulandıysa 15'ten devam).
 
