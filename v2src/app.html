@@ -4790,17 +4790,17 @@ html body :is(#nvUa,.mg-in,.mg-g) .mg-c.mg-c .mg-tx small{font-size:13px;color:v
 html[data-page=home] body #hucre.cell-sec{padding-top:0!important}
 html[data-page=home] body section#uzmanlik.hs.hs.hs.hs{padding-bottom:32px!important}
 html[data-page=home] body #hucre{scroll-margin-top:-20px}
-html[data-page=home] body #hucre>.hs-h.k22-hh{position:relative;z-index:2;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-areas:"ey p" "h p";column-gap:clamp(32px,5vw,80px);row-gap:14px;align-items:start;max-width:1180px!important;margin:0 auto 22px!important;padding:64px 0 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-page=home] body #hucre>.hs-h.k22-hh{position:relative;z-index:2;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,640px);grid-template-areas:"ey p" "h p";column-gap:clamp(32px,5vw,80px);row-gap:14px;align-items:start;max-width:1180px!important;margin:0 auto 22px!important;padding:40px 0 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-page=home] body #hucre>.hs-h.k22-hh::before{content:"";position:absolute;z-index:-1;top:0;bottom:-40px;left:calc(50% - 50vw);right:calc(50% - 50vw);background:linear-gradient(180deg,rgba(14,42,74,.55),rgba(14,42,74,0));pointer-events:none}
 html[data-page=home] body #hucre>.hs-h.k22-hh>.eyebrow{grid-area:ey;margin:0!important}
 html[data-page=home] body #hucre>.hs-h.k22-hh>h2{grid-area:h;margin:0!important}
-html[data-page=home] body #hucre>.hs-h.k22-hh>p:not(.eyebrow){grid-area:p;margin:0!important;max-width:520px!important;align-self:start}
+html[data-page=home] body #hucre>.hs-h.k22-hh>p:not(.eyebrow){grid-area:p;margin:0!important;max-width:640px!important;align-self:start;font-size:16px!important;line-height:1.55!important}
 html[data-page=home] body #hucre .cell-tip{margin:0 auto 8px!important}
 /* 1b · eski yönlendirmeler */
 html body #hucre .k15-dokun,html body #stage .anno.hint{display:none!important}
 /* 1d · 1f · sahne: küçük, çerçevesiz, %15 zemin kenara doğru saydamlaşır (yalnız genel site; Pro/geçişte dokunulmaz) */
-html[data-page=home]:not(.stage-full) body #hucre .cw{max-width:1180px;margin-inline:auto}
-html[data-page=home]:not(.stage-full) body #hucre .cw .stage.stage{height:min(500px,56vh)!important;min-height:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:radial-gradient(ellipse 58% 60% at 50% 50%,rgba(18,54,95,.15) 55%,rgba(18,54,95,0) 100%)!important}
+html[data-page=home]:not(.stage-full) body #hucre .cw{max-width:1320px;margin-inline:auto;position:relative;z-index:3}
+html[data-page=home]:not(.stage-full) body #hucre .cw .stage.stage{height:clamp(480px,64vh,560px)!important;min-height:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:radial-gradient(ellipse 58% 60% at 50% 50%,rgba(18,54,95,.15) 55%,rgba(18,54,95,0) 100%)!important}
 html[data-page=home]:not(.stage-full) body #hucre .cw .stage.stage>canvas#gl{-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 80%)}
 html[data-page=home]:not(.stage-full) body #hucre .cw::before,html[data-page=home]:not(.stage-full) body #hucre .cw::after{display:none!important}
 /* etiketler ve açılır pencere: sitenin kart dili */
@@ -4894,6 +4894,7 @@ html body #pro .ex-cap.ex-abs.k22-cap{transform:none!important;text-align:start!
 html body #pro .ex-cap.ex-cap b{font:700 22px/1.3 var(--f-b)!important;color:var(--k-d)!important;font-style:normal!important}
 html body #pro .ex-cap.ex-cap p{margin:6px 0 0!important;font:400 17px/1.6 var(--f-b)!important;color:var(--k-tx)!important;font-style:normal!important;letter-spacing:0!important}
 @media (max-width:900px){html body #pro .ex-cap.ex-cap:not(.ex-abs){max-width:none!important;margin:0 0 16px!important}html body #pro .ex-cap.ex-cap:not(.ex-abs) b{font-size:20px!important}html body #pro .ex-cap.ex-cap:not(.ex-abs) p{font-size:16px!important}}
+html[data-page=home] body #hucre .k18-steps{position:relative;z-index:2}
 </style>
 </head><body>
 
@@ -7572,18 +7573,18 @@ const K22=(()=>{const U={value:1},mats=new Set(),O=new Map();let k=1,lk=-1;
   const pb=m.onBeforeCompile,ck=m.customProgramCacheKey();
   m.onBeforeCompile=function(sh,r){if(pb)pb.call(this,sh,r);sh.uniforms.uK22=U;
    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uK22;')
-    .replace('#include <opaque_fragment>','{float l22=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(outgoingLight,vec3(l22),.35*uK22);}\n#include <opaque_fragment>');};
+    .replace('#include <opaque_fragment>','{float l22=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(outgoingLight,vec3(l22),.15*uK22);}\n#include <opaque_fragment>');};
   m.customProgramCacheKey=()=>'k22|'+ck;m.needsUpdate=true;});
  const L0={rim:rim.intensity,inner:innerL.intensity,key:key.intensity};
  let last=null,acc=0;
  return {
   time:raw=>{if(last===null)last=raw;let d=raw-last;last=raw;if(d<0)d=0;acc+=d*(IF.mode==='public'?.7:1);return acc;},
-  upd:ct=>{k=1-ct;U.value=k;MU.uGlow.value*=1-.4*k;dustMat.uniforms.uA.value=(1-ct)*(1-.4*k);
-   if(Math.abs(k-lk)<.001)return;lk=k;const q=1-.4*k;
-   O.forEach((o,m)=>{if(o.cc)m.clearcoat=o.cc*q;if(o.sh)m.sheen=o.sh*q;if(o.ir)m.iridescence=o.ir*q;m.envMapIntensity=o.env*q;if(o.sp!=null)m.specularIntensity=o.sp*q;m.roughness=Math.min(1,o.r+.15*k);
+  upd:ct=>{k=1-ct;U.value=k;MU.uGlow.value*=1-.2*k;dustMat.uniforms.uA.value=(1-ct)*(1-.4*k);
+   if(Math.abs(k-lk)<.001)return;lk=k;const q=1-.15*k;
+   O.forEach((o,m)=>{if(o.cc)m.clearcoat=o.cc*q;if(o.sh)m.sheen=o.sh*q;if(o.ir)m.iridescence=o.ir*q;m.envMapIntensity=o.env*q;if(o.sp!=null)m.specularIntensity=o.sp*q;m.roughness=Math.min(1,o.r+.05*k);
     if(o.pc)m.color.copy(o.c).lerp(o.pc,k);});
    FM.forEach(m=>{m.opacity=1-.4*k;m.depthWrite=k<.5;});
-   rim.intensity=L0.rim*q;innerL.intensity=L0.inner*q;key.intensity=L0.key*(1-.12*k);},
+   rim.intensity=L0.rim*q;innerL.intensity=L0.inner*q;key.intensity=L0.key*(1+.15*k);renderer.toneMappingExposure=1+.15*k;},
   exo:()=>{exo.forEach(e=>{e.m.visible=!(e.k22h&&k>.5);if(k<=0)return;const mx=24*vh/Math.max(1,H)*(cam.position.z-e.z)/cam.position.z,s=e.m.scale.x;if(s>mx)e.m.scale.setScalar(s+(mx-s)*k);});}};})();
 var xReady=false;
 let W=1,H=1,vh=1,vw=1;const L={pub:{},pro:{}};
@@ -7593,7 +7594,7 @@ function resize(){
  cam.aspect=W/H;cam.updateProjectionMatrix();
  vh=2*cam.position.z*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));vw=vh*cam.aspect;
  const n=W<760;RTS=n?.75:1;bgMat.uniforms.uK.value=RTS;
- place(L.pub,.5,n?.42:.45,n?.32:Math.min(.42,200/Math.max(1,H)));
+{const Hh=Math.max(1,H),R2=Math.min(200,Math.max(110,(Hh-124)/2));place(L.pub,.5,n?.42:(Hh-104-R2)/Hh,n?.32:R2/Hh);}
  if(n)place(L.pro,.5,Math.min(.33,260/H),Math.min(.15,96/H));else{const K=IF.k22P;place(L.pro,.63,K?K.fy:.44,K?K.rf:.23);}
  const v=new THREE.Vector2();renderer.getDrawingBufferSize(v);const rw=Math.max(2,Math.round(v.x*RTS)),rh=Math.max(2,Math.round(v.y*RTS));rt.setSize(rw,rh);bgMat.uniforms.uRes.value.set(rw,rh);cpMat.uniforms.uRes.value.copy(v);MU.uFull.value.copy(v);
  dustMat.uniforms.uVW.value=vw*1.15;dustMat.uniforms.uVH.value=vh*1.15;dustMat.uniforms.uPR.value=renderer.getPixelRatio();

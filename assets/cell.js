@@ -345,18 +345,18 @@ const K22=(()=>{const U={value:1},mats=new Set(),O=new Map();let k=1,lk=-1;
   const pb=m.onBeforeCompile,ck=m.customProgramCacheKey();
   m.onBeforeCompile=function(sh,r){if(pb)pb.call(this,sh,r);sh.uniforms.uK22=U;
    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uK22;')
-    .replace('#include <opaque_fragment>','{float l22=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(outgoingLight,vec3(l22),.35*uK22);}\n#include <opaque_fragment>');};
+    .replace('#include <opaque_fragment>','{float l22=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(outgoingLight,vec3(l22),.15*uK22);}\n#include <opaque_fragment>');};
   m.customProgramCacheKey=()=>'k22|'+ck;m.needsUpdate=true;});
  const L0={rim:rim.intensity,inner:innerL.intensity,key:key.intensity};
  let last=null,acc=0;
  return {
   time:raw=>{if(last===null)last=raw;let d=raw-last;last=raw;if(d<0)d=0;acc+=d*(IF.mode==='public'?.7:1);return acc;},
-  upd:ct=>{k=1-ct;U.value=k;MU.uGlow.value*=1-.4*k;dustMat.uniforms.uA.value=(1-ct)*(1-.4*k);
-   if(Math.abs(k-lk)<.001)return;lk=k;const q=1-.4*k;
-   O.forEach((o,m)=>{if(o.cc)m.clearcoat=o.cc*q;if(o.sh)m.sheen=o.sh*q;if(o.ir)m.iridescence=o.ir*q;m.envMapIntensity=o.env*q;if(o.sp!=null)m.specularIntensity=o.sp*q;m.roughness=Math.min(1,o.r+.15*k);
+  upd:ct=>{k=1-ct;U.value=k;MU.uGlow.value*=1-.2*k;dustMat.uniforms.uA.value=(1-ct)*(1-.4*k);
+   if(Math.abs(k-lk)<.001)return;lk=k;const q=1-.15*k;
+   O.forEach((o,m)=>{if(o.cc)m.clearcoat=o.cc*q;if(o.sh)m.sheen=o.sh*q;if(o.ir)m.iridescence=o.ir*q;m.envMapIntensity=o.env*q;if(o.sp!=null)m.specularIntensity=o.sp*q;m.roughness=Math.min(1,o.r+.05*k);
     if(o.pc)m.color.copy(o.c).lerp(o.pc,k);});
    FM.forEach(m=>{m.opacity=1-.4*k;m.depthWrite=k<.5;});
-   rim.intensity=L0.rim*q;innerL.intensity=L0.inner*q;key.intensity=L0.key*(1-.12*k);},
+   rim.intensity=L0.rim*q;innerL.intensity=L0.inner*q;key.intensity=L0.key*(1+.15*k);renderer.toneMappingExposure=1+.15*k;},
   exo:()=>{exo.forEach(e=>{e.m.visible=!(e.k22h&&k>.5);if(k<=0)return;const mx=24*vh/Math.max(1,H)*(cam.position.z-e.z)/cam.position.z,s=e.m.scale.x;if(s>mx)e.m.scale.setScalar(s+(mx-s)*k);});}};})();
 var xReady=false;
 let W=1,H=1,vh=1,vw=1;const L={pub:{},pro:{}};
@@ -366,7 +366,7 @@ function resize(){
  cam.aspect=W/H;cam.updateProjectionMatrix();
  vh=2*cam.position.z*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));vw=vh*cam.aspect;
  const n=W<760;RTS=n?.75:1;bgMat.uniforms.uK.value=RTS;
- place(L.pub,.5,n?.42:.45,n?.32:Math.min(.42,200/Math.max(1,H)));
+{const Hh=Math.max(1,H),R2=Math.min(200,Math.max(110,(Hh-124)/2));place(L.pub,.5,n?.42:(Hh-104-R2)/Hh,n?.32:R2/Hh);}
  if(n)place(L.pro,.5,Math.min(.33,260/H),Math.min(.15,96/H));else{const K=IF.k22P;place(L.pro,.63,K?K.fy:.44,K?K.rf:.23);}
  const v=new THREE.Vector2();renderer.getDrawingBufferSize(v);const rw=Math.max(2,Math.round(v.x*RTS)),rh=Math.max(2,Math.round(v.y*RTS));rt.setSize(rw,rh);bgMat.uniforms.uRes.value.set(rw,rh);cpMat.uniforms.uRes.value.copy(v);MU.uFull.value.copy(v);
  dustMat.uniforms.uVW.value=vw*1.15;dustMat.uniforms.uVH.value=vh*1.15;dustMat.uniforms.uPR.value=renderer.getPixelRatio();
