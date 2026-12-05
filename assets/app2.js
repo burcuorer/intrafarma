@@ -246,6 +246,7 @@ function renderHK12(){const g=$('#hkPt');if(!g||P!=='hakkimizda'||!g.classList.c
  $$('#ptTrack .pt-l').forEach(l=>{if(l.getAttribute('aria-hidden')==='true')return;const im=l.querySelector('img'),key=im?im.getAttribute('src'):l.textContent;if(seen.has(key))return;seen.add(key);
   const c=document.createElement('div');c.className='k12-lg';if(im){const i=new Image();i.src=im.getAttribute('src');i.alt=im.alt||'';i.decoding='async';c.appendChild(i);}else c.textContent=l.textContent;g.appendChild(c);});
  {const n=null&&document.querySelector('#vHakkimizda .k12-n[data-auto=urun]'),PR=(window.IFD&&IFD.PRODS)||[];if(n&&PR.length)n.textContent=PR.length;}
+ if(window.k22Mq)k22Mq(g);
  return true;}
 function renderHK(){if(renderHK12())return;
  const g=$('#hkPt');if(!g||P!=='hakkimizda')return;
@@ -966,7 +967,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
   setInterval(()=>{const c=C3();if(!c)return;const f=c.info();
    if(!auto){if(f.n>lastN&&!f.focus)step(0);if(f.focus&&!lastF)step(1);if(!f.focus&&lastF){step(2);if(vis&&pub())receive();}}
    lastN=f.n;lastF=f.focus;
-   if(auto||!vis||document.hidden||!pub())return;idle+=300;
+   if(auto||!vis||document.hidden||!pub())return;if(f.focus){idle=0;return;}idle+=300;
    if(idle>=(armed&&!f.acted?6000:20000))startAuto();},300);}}
 /* 6 · Pro giriş penceresi: "Diğer Sağlık Profesyoneli" seçilince unvan alanı açılır (zorunlu) */
 {const W=$('#k18UnvW'),I=$('#k18Unvan');if(W&&I){const lab=W.querySelector('label');
@@ -1030,7 +1031,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
    const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));h.style.setProperty('--k19p',p.toFixed(4));});};
   addEventListener('scroll',()=>{if(!on){on=1;requestAnimationFrame(tick);}},{passive:true});tick();}}}
 /* 5 · hücre: başlık ve adımların arkasına yerel koyu zemin (bölüm karartılmaz) */
-{const h=document.querySelector('#hucre>.hs-h');if(h)h.classList.add('k19-loc');}
+/* Revize 22: başlık kartı kaldırıldı (k19-loc eklenmez) */
 /* ===== Revize 20 · ürün uygulama videoları (YouTube) =====
    Veri: ürün.videolar = [{baslik, youtube (tam link ya da kimlik), sure, alan (klinik alan anahtarı), dil}] — en fazla 6.
    Alan hiç yoksa prototipte 2 boş kayıt (yer tutucu). Kapak görseli (i.ytimg.com) yalnız medya çerezine izin verildiyse yüklenir. */
@@ -1068,6 +1069,35 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
   s.querySelectorAll('.k20-go').forEach((b,i)=>b.addEventListener('click',()=>{IF.after=L[i].p.n;IF.openGate();}));};
  window.k20Alan=alanStrip;setTimeout(alanStrip,600);
  IF.onLang.push(()=>{if(CUR)proDraw(CUR);alanStrip();});}
+/* ===== Revize 22 ===== */
+/* 1c · "Eksozom salgılat": hikâye bir kez — eksozom kopar, büyür ve açılır pencere açılır; pencere ✕ ya da hücreye tıklanınca kapanır,
+   kapanınca alıcı hücreyle birleşme (Revize 18'in el ile kullanım adımları). Etkileşimsiz otomatik oynatma aynı. */
+{const st=$('#stage');if(st){let tm=[];
+ st.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#emitBtn');if(!b)return;e.stopPropagation();e.preventDefault();
+  const c=window.IF&&IF.c3;if(!c)return;tm.forEach(clearTimeout);tm=[];if(c.act)c.act();c.close();const n0=c.info().n;c.emit();
+  const t0=Date.now(),wait=()=>{if(IF.mode!=='public')return;const f=c.info();if(f.n>n0&&Date.now()-t0>2400){c.open();return;}if(Date.now()-t0<6000)tm.push(setTimeout(wait,150));};
+  tm.push(setTimeout(wait,400));},true);}}
+/* 1a · başlık bloğu (2 sütun) için alanlar */
+{const h=$('#hucre>.hs-h');if(h)h.classList.add('k22-hh');}
+/* 2a · Tanıtım filmi: sessiz döngü önizleme; ▶ ya da "Filmi İzleyin" ile sesli ve kontrollü baştan */
+{const fc=$('#vHakkimizda .k19-fc');if(fc){const pb=fc.querySelector('button'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let pv=null;
+ if(pb&&!RM&&fc.dataset.src){pv=document.createElement('video');pv.className='k22-pv';pv.muted=true;pv.loop=true;pv.playsInline=true;pv.preload='none';
+  ['muted','playsinline','disablepictureinpicture'].forEach(a=>pv.setAttribute(a,''));pv.setAttribute('aria-hidden','true');pv.tabIndex=-1;if(fc.dataset.po)pv.poster=fc.dataset.po;fc.insertBefore(pv,pb);
+  new IntersectionObserver(es=>es.forEach(en=>{if(!pv)return;if(en.isIntersecting){if(!pv.getAttribute('src'))pv.src=fc.dataset.src;const p=pv.play();if(p&&p.catch)p.catch(()=>{});}else pv.pause();}),{threshold:.2}).observe(fc);}
+ if(pb)pb.addEventListener('click',()=>{if(pv){pv.pause();pv.remove();pv=null;}});
+ const fb=$('#vHakkimizda .k22-fb');if(fb&&pb)fb.addEventListener('click',()=>{if(!fc.classList.contains('on'))pb.click();if(innerWidth<900)fc.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});});}}
+/* 2b · Global İş Birliklerimiz: 3 satır, dönüşümlü yön (sağa / sola / sağa), farklı hız; klonlar aria-hidden */
+window.k22Mq=g=>{const it=[...g.querySelectorAll(':scope>.k12-lg')];if(!it.length)return;g.classList.add('k22-mq');g.innerHTML='';
+ const R=[[],[],[]];it.forEach((x,i)=>R[i%3].push(x));const D=[38,34,40];
+ R.forEach((r,ri)=>{if(!r.length)return;const row=document.createElement('div');row.className='k22-mr '+(ri%2?'k22-l':'k22-r');row.style.setProperty('--d',D[ri]+'s');
+  const t=document.createElement('div');t.className='k22-mt';const rep=Math.max(2,Math.ceil(1700/(r.length*152)));
+  for(let half=0;half<2;half++)for(let k=0;k<rep;k++)r.forEach(x=>{const c=(half||k)?x.cloneNode(true):x;if(half||k){c.setAttribute('aria-hidden','true');c.classList.add('k22-cl');}t.appendChild(c);});
+  row.appendChild(t);g.appendChild(row);});
+ const sync=()=>g.querySelectorAll('.k22-mr').forEach(row=>{const a=[...row.querySelectorAll('.k12-lg:not(.k22-cl)')];row.querySelectorAll('.k22-cl').forEach((c,i)=>{const o=a[i%a.length];if(o)c.classList.toggle('lg-light',o.classList.contains('lg-light'));});});
+ setTimeout(sync,1600);setTimeout(sync,3200);};
+{const g=$('#hkPt');if(g&&!g.classList.contains('k22-mq')&&g.querySelector(':scope>.k12-lg'))k22Mq(g);}
+/* 4 · soru-cevap: tek düzen (Bilim örneği). Pro'daki SSS hariç */
+$$('section.fq, #vHakkimizda section.k12-sss').forEach(s=>{if(!s.closest('#pro'))s.classList.add('k22-qa');});
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};
@@ -1114,9 +1144,17 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
   const txt=()=>{n.firstChild.textContent=tr('ex_h');n.lastChild.textContent=tr('ex_p');};txt();IF.onLang.push(txt);
   const put=()=>{const W=innerWidth,H=innerHeight;
    if(W>900){if(n.parentNode!==pro)pro.appendChild(n);const R=Math.min(.23,.34*W/H)*H,rtl=document.documentElement.dir==='rtl';
-    n.classList.add('ex-abs');n.style.top=Math.round(.44*H+R+10)+'px';n.style.left=Math.round((rtl?.37:.63)*W)+'px';
-    /* alttaki kartlara binmesin */const cd=pro.querySelector('.pro-ui>.cards');if(cd){const ov=n.getBoundingClientRect().bottom-cd.getBoundingClientRect().top+8;if(ov>0)n.style.top=(parseFloat(n.style.top)-ov)+'px';}}
-   else{n.classList.remove('ex-abs');n.style.top=n.style.left='';const ey=hero.querySelector('.eyebrow');if(n.nextSibling!==ey||n.parentNode!==(ey||hero).parentNode)(ey?ey.parentNode:hero).insertBefore(n,ey||hero.firstChild);}};
+    n.classList.add('ex-abs','k22-cap');n.style.transform='none';
+    /* Revize 22: hücreyle arası ≥24 px, alttaki kartlara ≥40 px; sığmazsa hücre biraz küçülür / yukarı kayar */
+    {const cd=pro.querySelector('.pro-ui>.cards'),nv=document.getElementById('proNav'),pt=pro.getBoundingClientRect().top,ch=n.offsetHeight;
+     let r=R,cy=.44*H;if(cd&&cd.offsetParent&&ch){const lim=cd.getBoundingClientRect().top-pt-40-ch-24,top=Math.max((nv?nv.getBoundingClientRect().bottom-pt:80)+64,cy-R-60);
+      if(cy+R>lim){r=Math.max(R*.62,Math.min(R,(lim-top)/2));cy=Math.min(cy,lim-r);}
+      const K={fy:cy/H,rf:r/H},P0=IF.k22P;if(r<R-.5||P0){if(!P0||Math.abs(P0.fy-K.fy)>.001||Math.abs(P0.rf-K.rf)>.001){IF.k22P=(r<R-.5)?K:null;if(IF.relayout)IF.relayout();}}}
+     n.style.top=Math.round(cy+r+24)+'px';const w=n.offsetWidth,cx=(rtl?.37:.63)*W;
+     const al=()=>{const a=document.getElementById('an6'),ar=a&&+getComputedStyle(a).opacity>.5?a.getBoundingClientRect():null;
+      let x=ar?(rtl?ar.right-w:ar.left):(rtl?cx+r*1.6-w:cx-r*1.6);x=Math.max(24,Math.min(W-w-24,x));n.style.left=Math.round(x)+'px';};
+     al();requestAnimationFrame(()=>requestAnimationFrame(al));setTimeout(al,700);}}
+   else{n.classList.remove('ex-abs','k22-cap');n.style.top=n.style.left=n.style.transform='';if(IF.k22P){IF.k22P=null;if(IF.relayout)IF.relayout();}const ey=hero.querySelector('.eyebrow');if(n.nextSibling!==ey||n.parentNode!==(ey||hero).parentNode)(ey?ey.parentNode:hero).insertBefore(n,ey||hero.firstChild);}};
   put();addEventListener('resize',put);IF.onLang.push(put);new MutationObserver(()=>requestAnimationFrame(put)).observe(pro,{attributes:true,attributeFilter:['hidden','class']});}}
 
 labels();

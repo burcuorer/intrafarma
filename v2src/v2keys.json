@@ -586,7 +586,11 @@
     "k20_soon": "Uygulama videosu yakında",
     "k20_def": "Uygulama videosu",
     "k20_lock": "Uygulama videoları Pro alanında",
-    "k20_alan_h": "Bu alandaki uygulama videoları"
+    "k20_alan_h": "Bu alandaki uygulama videoları",
+    "k22_film_ey": "/ Tanıtım Filmi",
+    "k22_film_h": "Intrafarma'yı <em>Yakından Tanıyın</em>",
+    "k22_film_p": "Üretimden kaliteye, bilimden iş birliklerine Intrafarma'nın yolculuğu.",
+    "k22_film_b": "Filmi İzleyin"
   },
   "en": {
     "draft": "Test version · text, figures and images are samples",

@@ -92,3 +92,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Gösterim:** Pro ürün penceresinde oynatılabilir kartlar (mevcut `.yt` çerez akışı, youtube-nocookie); kurumsal ürün detayında ve klinik alan sayfasında yalnız kilitli kart (Pro girişine yönlendirir). Kapak (i.ytimg.com) yalnız medya çerezi onayından sonra yüklenir.
 - **Büyük videolar siteye yüklenmez,** yalnız YouTube embed.
 - **Diller:** yeni metinler (k20_h, k20_soon, k20_def, k20_lock, k20_alan_h) yalnız TR.
+
+## Revize 22 — hücre, Kurumsal film ve iş birlikleri, Klinik Alanlar, soru-cevap
+- **Hücre (kurumsal):** WebGL kanvası saydam (alfa); genel sitede zemin alfası 0, hücre diski içi her zaman opak, Pro'da ve geçişte zemin eskisi gibi opak. Klinik görünüm (doygunluk −%35, palet tonları, parlama −%40, yüzen baloncuklar yarıya / max 48 px / %60, hareket %30 yavaş) malzeme parametreleriyle ve yalnız genel sitede; Pro'ya geçişte özgün değerlere döner. Temaya `cell3` modülü olduğu gibi taşınacak.
+- **Hücre bölümü:** başlık kartsız iki sütun; sahne max 500 px / 56vh (mobil 420, açılır pencere açıkken mobilde 680); hücre çapı ≈400 px (Burcu: hücre boyu iyi, videolu alan küçülsün). "Dokun" ve "Hücreye tıklayın" kaldırıldı. "Eksozom salgılat" hikâyeyi bir kez oynatır; pencere ✕ ya da hücreye tıklanınca kapanır.
+- **Tanıtım filmi:** iki sütun; kartta sessiz döngü önizleme (aynı mp4), ▶ / "Filmi İzleyin" ile sesli baştan. Panel: YouTube linki (`IF_CMS.orn.tanitim`) aynı. Metinler `k22_film_ey/h/p/b` (yalnız TR).
+- **Global İş Birliklerimiz:** logolar aynı listeden 3 satıra sırayla dağıtılır, dönüşümlü kayan şerit (JS klonlar aria-hidden). Panelde logo listesi tek alan olarak kalır.
+- **Klinik Alanlar:** 5 + 4 düzen (≈200 px kart) — CSS.
+- **Soru-cevap:** Bilim, klinik alan sayfaları ve Kurumsal SSS tek bileşen (`k22-qa`): solda yapışkan başlık, sağda akordeon. Temada tek şablon parçası; Pro SSS ayrı.
+- **Pro Genel bakış:** "Eksozom nedir?" buzlu kart, sola hizalı; sığmazsa Pro hücresi masaüstünde biraz küçülür / yukarı kayar (`IF.k22P`).
