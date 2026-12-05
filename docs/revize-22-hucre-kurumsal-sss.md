@@ -7,7 +7,7 @@ Burcu (05.12), ekran görüntüleriyle.
 - **Kurallar:**
   - Renkler `--k-*`.
   - Yeni metin yalnız TR.
-  - **Pro alanına dokunma:** Pro'daki hücre ve Pro geçişi aynı kalır.
+  - **Pro alanına dokunma:** Pro'daki hücre ve Pro geçişi aynı kalır. Tek istisna madde 5'teki metin bloğu; hücrenin davranışı ve Pro geçişi yine değişmez.
 
 ---
 
@@ -107,7 +107,31 @@ Burcu (05.12), ekran görüntüleriyle.
   - Pro'daki SSS'ye dokunma.
 - **Sıkışık örnekler:** Bir bölümün iki yanında başka kutu varsa, sağ tarafı daraltan kart ya da zemin varsa bunları kaldır.
 
+## 5. Pro "Genel bakış": hücrenin önündeki "Eksozom nedir?" metni
+Pro ana ekranında sağdaki eksozom hücresinin altında bir metin var.
+- **Sorun:**
+  - Metin hücrenin alt kenarına biniyor, ortalı ve sağ sütuna sıkışmış ("yığılmış").
+  - Font küçük ve ince, açık zeminde zor okunuyor.
+- **Yerleşim:**
+  - Metin hücrenin **üstüne binmesin**. Hücreyle arasında en az 24 px boşluk olsun; gerekiyorsa hücre sahnesi biraz küçülsün ya da yukarı kaysın.
+  - Alttaki 3 karta (Ürün kütüphanesi · Teknik belgeler · Bilimsel kanıt) en az 40 px kalsın.
+  - Metin bloğu **sola hizalı**, ortalı değil.
+  - Sağ sütunun sol kenarından başlar ("Lipit çift katman" etiketinin hizası).
+  - Max 560 px.
+- **Zemin:** okunurluk için hafif buzlu cam kart.
+  - `rgba(255,255,255,.6)`, `backdrop-filter: blur(12px)`
+  - radius 18, iç boşluk 20×24, ince `rgba(18,54,95,.08)` kenar.
+- **Tipografi:** sitenin ana yazı fontu; mono değil.
+  - **Başlık** "Eksozom nedir?": 22 px, 700, `--k-d`.
+  - **Metin:** 17 px, 400, satır yüksekliği 1.6, `--k-tx`.
+  - Ortalı ve italik değil.
+- **Mobil:** metin hücrenin altında tam genişlikte, 16 px.
+- **Metin:** aynı kalır.
+- **Etiketler:** hücre etrafındaki etiketlere (Lipit çift katman, Parakrin sinyal, EV · 30–150 nm, Canlı zar) dokunma.
+
 ## Kontrol
+- **Pro Genel bakış:** 1440 ve 390 ekran görüntüsü (metin hücreye binmiyor, sola hizalı ve okunur).
+
 - **1440 ve 390 ekran görüntüleri:**
   - ana sayfa hücre bölümü: başlık, sahne (video içinden görünüyor mu), 3 kart;
   - "Eksozom salgılat" tıklanınca açılır pencere;
