@@ -74,3 +74,14 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Hücre:** yönlendirme `k18_tip`; adımlar `k18_c1..3_*`; eksozom metni `x_text`, etiketler `x_l1..x_l5`. Otomatik anlatım yalnız kurumsal tarafta; Pro'daki hücre etkilenmez. Alıcı hücre şimdilik DOM katmanında çizilen sade bir hücre (WebGL'de ayrı model yok).
 - **Pro giriş penceresi:** `g_title`, `g_body`, `k18_g_body2`, `g_prof`, `g_go`, `g_back`, `g_decl`; meslekler `k18_p1..k18_p7` (değerler p1..p7 aynı). "Diğer" seçilince zorunlu `unvan` alanı; Pro'daki kimlik satırında yazılan unvan görünür.
 - Diğer diller: yeni anahtarlar yalnız TR; TR'si değişen anahtarların diğer dilleri eski çeviride. Tema kurulurken toplu çeviri.
+
+## Revize 19 — yerleşim ve görsel dili
+- **Form kartı:** CSS (lacivert kart, binen beyaz form, özel onay kutusu). Temaya CSS olarak taşınacak.
+- **İngilizce terimler:** büyük harfli yazılarda `lang="en"` sarmalayıcı JS'le eklenir (ürün adları + Private Label, Premium vb.). Temada aynı JS.
+- **Videolar:** tüm arka plan videoları muted/playsinline/disablepictureinpicture; görünürken oynar. Temada aynı JS + CSS.
+- **Hero kaydırma efekti:** CSS scroll-driven + rAF yedeği; temada aynı.
+- **Görseller (panelden değiştirilebilir olmalı):** Kurumsal hero videosu (`intrafarma-bina.mp4` + poster), Biz kimiz 2 görsel (lobi, depo), Regenyal ortak kartı 2 küçük görsel, Nasıl çalışıyoruz görseli (flakon paketleme), Özel Üretim süreç 3 görsel, Bilim·Üretim 2 görsel, İletişim hero (bina akşam), Güncel/Medya hero (hekim eğitimi), mega menü kart görselleri.
+- **Tanıtım Filmi alanı (yeni):** panelde YouTube linki alanı (`IF_CMS.orn.tanitim`); doluysa youtube-nocookie embed, boşsa `media/video/intrafarma-tanitim.mp4` (yoksa bina videosu).
+- **Alan bannerları:** `brans/<key>-banner.webp` + `-1200.webp` (srcset). Panelde eski `media/alan/` yolları yok sayılır.
+- **Kart dili:** Klinik Alanlar 3×3, ürün kartları, mega menü kartları — CSS.
+- **Diller:** yeni metinler (k19_film_ey, k19_film_h) yalnız TR.

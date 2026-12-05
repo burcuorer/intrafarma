@@ -579,7 +579,9 @@
     "k18_p6": "Biyolog",
     "k18_p7": "Diğer Sağlık Profesyoneli",
     "k18_unv": "Unvanınızı yazınız",
-    "k18_e_unv": "Devam etmek için unvanınızı yazınız."
+    "k18_e_unv": "Devam etmek için unvanınızı yazınız.",
+    "k19_film_ey": "Tanıtım Filmi",
+    "k19_film_h": "Intrafarma'yı <em>Yakından Tanıyın</em>"
   },
   "en": {
     "draft": "Test version · text, figures and images are samples",
