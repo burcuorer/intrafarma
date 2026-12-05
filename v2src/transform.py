@@ -491,5 +491,6 @@ exec(io.open(os.path.join(HERE, 'revize17.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize18.py'), encoding='utf-8').read()); _h = revize18(_h)  # Revize 18 (05.12.2026): müşteri dosyası 3
 exec(io.open(os.path.join(HERE, 'revize19.py'), encoding='utf-8').read()); _h = revize19(_h)  # Revize 19 (05.12.2026): yerleşim ve görsel dili
 exec(io.open(os.path.join(HERE, 'revize20.py'), encoding='utf-8').read()); _h = revize20(_h)  # Revize 20 (05.12.2026): ürün uygulama videoları
+exec(io.open(os.path.join(HERE, 'revize21.py'), encoding='utf-8').read()); _h = revize21(_h)  # Revize 21 (05.12.2026): CSS 3D kutu kaldırıldı
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

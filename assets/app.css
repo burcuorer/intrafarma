@@ -4587,18 +4587,7 @@ html body .vh .vh-kit .k18-pr+.lede{margin-top:10px!important}
 /* 2 · ana sayfa Ürünler */
 html body #urunler .k18-hp-alt{margin:10px 0 0;font:600 20px/1.3 var(--f-d);color:var(--k-a)}
 html body #urunler .hp-l li a i{font-size:0!important;width:8px;height:8px;border-radius:50%;background:var(--k-aq)!important;color:transparent!important;align-self:center;justify-self:start;padding:0!important;min-width:0}
-/* 3 · CSS 3D kutu */
-html body img.b3-src.b3-src{visibility:hidden!important}
-html body .box3d.box3d,html body .box3d.box3d :is(.b3-r,.b3-f,.b3-s,.b3-t){position:absolute!important;display:block!important;opacity:1!important;visibility:visible!important;margin:0!important;padding:0!important;font-size:0!important}
-.box3d{position:absolute;z-index:2;pointer-events:none;perspective:1200px;-webkit-box-reflect:below 3px linear-gradient(transparent 72%,rgba(255,255,255,.25))}
-.box3d .b3-r{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-22deg) rotateX(-6deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-:is(.uc-c,.kb-c,.mg-c,.uc-vis):is(:hover,:focus-visible) .box3d .b3-r{transform:rotateY(-10deg) rotateX(-6deg)}
-.box3d .b3-f{position:absolute;inset:0;background-repeat:no-repeat;transform:translateZ(.5px)}
-.box3d .b3-s{position:absolute;top:0;left:100%;width:var(--d,20px);height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,rgba(0,0,0,.04),rgba(0,0,0,.2)),var(--sc,#8193a8)}
-.box3d .b3-t{position:absolute;left:0;bottom:100%;width:100%;height:var(--d,20px);transform-origin:50% 100%;transform:rotateX(90deg);background:linear-gradient(0deg,rgba(255,255,255,.05),rgba(255,255,255,.35)),var(--tc,#e8eef4)}
-[dir=rtl] .box3d .b3-r{transform:rotateY(22deg) rotateX(-6deg)}
-[dir=rtl] .box3d .b3-s{left:auto;right:100%;transform-origin:100% 50%;transform:rotateY(-90deg)}
-@media (prefers-reduced-motion:reduce){.box3d .b3-r{transition:none}}
+/* 3 · CSS 3D kutu: Revize 21 ile kaldırıldı */
 /* 4 · İletişim menü kartı: Intrafarma binası */
 html body .mg-im img[src*="intrafarma-bina"]{object-position:40% 40%!important;object-fit:cover!important}
 /* 5 · hücre: yönlendirme (kutusuz), 3 adım, alıcı hücre */

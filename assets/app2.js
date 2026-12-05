@@ -919,8 +919,8 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
  const scan=()=>{const M=pmap();
   $$('.uc-art>img.uc-ci,.uc-vis>img,.kb-c>img,.mg-im>img').forEach(img=>{if(img.dataset.b3==='1'&&img.parentElement.querySelector(':scope>.box3d'))return;
    const p=M[base(img.getAttribute('src'))];if(!p)return;img.dataset.b3='1';
-   if(p.kutu3d){if(img.getAttribute('src')!==p.kutu3d)img.src=p.kutu3d;return;}
-   if(!isBox(p))return;
+   {const K3D=[],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp':'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;return;}}
+   return; /* Revize 21: CSS 3D kutu kaldırıldı (gerçek render gelene kadar düz fotoğraf) */
    const go=()=>info(img.getAttribute('src')).then(I=>{if(I)make(img,I);});
    if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});});};
  let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;scan();});}}).observe(document.body,{childList:true,subtree:true});
