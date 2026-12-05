@@ -85,3 +85,10 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Alan bannerları:** `brans/<key>-banner.webp` + `-1200.webp` (srcset). Panelde eski `media/alan/` yolları yok sayılır.
 - **Kart dili:** Klinik Alanlar 3×3, ürün kartları, mega menü kartları — CSS.
 - **Diller:** yeni metinler (k19_film_ey, k19_film_h) yalnız TR.
+
+## Revize 20 — ürün uygulama videoları (YouTube)
+- **Ürün alanı (tekrarlanabilir, en fazla 6):** `videolar` = [{baslik, youtube, sure, alan, dil}]. `youtube` tam link ya da kimlik; youtu.be, watch?v=, /shorts/, /embed/ biçimleri kabul edilir. Kaydederken kimliğe çevrilsin, geçersiz linkte uyarı verilsin. `alan` = Revize 14 klinik alan anahtarları.
+- **Boş liste:** prototipte alan hiç yoksa 2 boş yer tutucu gösterilir; WordPress'te de varsayılan 2 boş satır önerilir.
+- **Gösterim:** Pro ürün penceresinde oynatılabilir kartlar (mevcut `.yt` çerez akışı, youtube-nocookie); kurumsal ürün detayında ve klinik alan sayfasında yalnız kilitli kart (Pro girişine yönlendirir). Kapak (i.ytimg.com) yalnız medya çerezi onayından sonra yüklenir.
+- **Büyük videolar siteye yüklenmez,** yalnız YouTube embed.
+- **Diller:** yeni metinler (k20_h, k20_soon, k20_def, k20_lock, k20_alan_h) yalnız TR.

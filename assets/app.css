@@ -4752,3 +4752,43 @@ html body :is(#nvUa,.mg-in,.mg-g) .mg-c.mg-c .mg-tx{padding:16px 6px 20px}
 html body :is(#nvUa,.mg-in,.mg-g) .mg-c.mg-c .mg-tx b{font-size:16px;font-weight:700;color:var(--k-d)}
 html body :is(#nvUa,.mg-in,.mg-g) .mg-c.mg-c .mg-tx small{font-size:13px;color:var(--k-tx2)}
 @media (max-width:1000px){html body :is(#nvUa,.mg-in,.mg-g) .mg-c.mg-c{padding:8px 8px 0!important;border-radius:18px!important}html body :is(#nvUa,.mg-in,.mg-g) .mg-c.mg-c .mg-tx{padding:10px 4px 12px}}
+
+/* ===================== Revize 20 · uygulama videoları ===================== */
+#zoom .k20-pv{margin:18px 0 20px}
+#zoom .k20-pv h4{margin:0 0 12px;font:700 17px/1.3 var(--f-d);color:var(--k-d)}
+.k20-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.k20-sc .k20-g{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc(50% - 8px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.k20-sc .k20-g>.k20-v{scroll-snap-align:start}
+.k20-v{margin:0;min-width:0}
+.k20-v .yt,.k20-v .k20-ph-b,.k20-v .k20-lk{border-radius:18px;box-shadow:0 10px 26px rgba(18,54,95,.10);aspect-ratio:16/9}
+.k20-v .yt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k20-v .yt .yt-play b{display:none}
+.k20-v figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 4px 0}
+.k20-v figcaption b{font:700 15px/1.35 var(--f-b);color:var(--k-d);min-width:0}
+.k20-v figcaption small{flex:none;font-size:12px;color:var(--k-tx2)}
+.k20-ph-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--k-z);color:var(--k-tx2);cursor:default}
+.k20-ph-b svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.4;opacity:.4}
+.k20-ph-b svg path{fill:currentColor;stroke:none}
+.k20-ph-b span{font-size:12px;font-weight:600;letter-spacing:.02em;padding:4px 10px;border-radius:999px;background:#fff;color:var(--k-tx2)}
+.k20-ph figcaption b{color:var(--k-tx2)}
+@media (max-width:760px){.k20-g{grid-template-columns:1fr}.k20-sc .k20-g{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}}
+/* kilitli kart */
+.k20-lk{position:relative;overflow:hidden;border-radius:22px;background:var(--k-d);min-height:220px;display:grid;place-items:center;margin:28px 0;box-shadow:0 14px 34px rgba(18,54,95,.14)}
+.k20-lk-bg{position:absolute;inset:-24px;background:var(--k-d) center/cover no-repeat;filter:blur(18px) saturate(1.1);opacity:.55;transform:scale(1.05)}
+.k20-lk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,42,74,.35),rgba(14,42,74,.7))}
+.k20-lk-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 24px;text-align:center;color:#fff}
+.k20-lk-in svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.k20-lk-in b{font:700 18px/1.35 var(--f-d)}
+.k20-go{border:0;border-radius:999px;padding:12px 22px;background:#fff;color:var(--k-d);font:700 14px/1 var(--f-b);cursor:pointer;transition:background .25s,color .25s}
+.k20-go:hover,.k20-go:focus-visible{background:var(--k-aq);color:var(--k-dd)}
+.k20-lk.k20-sm{margin:0;min-height:0;aspect-ratio:16/9}
+.k20-lk.k20-sm .k20-lk-in{gap:8px;padding:14px}
+.k20-lk.k20-sm .k20-lk-in b{font-size:15px}
+.k20-lk.k20-sm .k20-go{padding:9px 16px;font-size:13px}
+/* klinik alan şeridi */
+#vAlan .k20-as{padding:clamp(32px,4vw,56px) 0}
+#vAlan .k20-as-in{max-width:1240px;margin:0 auto}
+#vAlan .k20-as h2{margin:0 0 18px;font:700 clamp(22px,2.2vw,28px)/1.2 var(--f-d);color:var(--k-d)}
+#vAlan .k20-as-g{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,32%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+#vAlan .k20-as-g>.k20-v{scroll-snap-align:start}
+@media (max-width:760px){#vAlan .k20-as-g{grid-auto-columns:82%}}

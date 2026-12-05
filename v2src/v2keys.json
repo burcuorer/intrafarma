@@ -581,7 +581,12 @@
     "k18_unv": "Unvanınızı yazınız",
     "k18_e_unv": "Devam etmek için unvanınızı yazınız.",
     "k19_film_ey": "Tanıtım Filmi",
-    "k19_film_h": "Intrafarma'yı <em>Yakından Tanıyın</em>"
+    "k19_film_h": "Intrafarma'yı <em>Yakından Tanıyın</em>",
+    "k20_h": "Uygulama Videoları",
+    "k20_soon": "Uygulama videosu yakında",
+    "k20_def": "Uygulama videosu",
+    "k20_lock": "Uygulama videoları Pro alanında",
+    "k20_alan_h": "Bu alandaki uygulama videoları"
   },
   "en": {
     "draft": "Test version · text, figures and images are samples",

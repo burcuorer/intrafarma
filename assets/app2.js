@@ -222,7 +222,7 @@ function renderUC(){
         :'<div class="uc-box lock"><h2>'+tr('lk_t')+'</h2><p>'+tr('lk_b')+'</p><button type="button" class="b-pri" id="ucGate"><span>'+esc2(tr('pd_cta'))+'</span><span class="o"></span></button></div>')+
    '</div></div>'+
    (more.length?'<div class="uc-more"><h2>'+esc2(tr('uc_sim'))+'</h2><div class="uc-g">'+more.map(o=>ucCard(o.x,o.i,L,AX)).join('')+'</div></div>':'');
-  const g=$('#ucGate');if(g)g.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});ucExtra(p,L);
+  const g=$('#ucGate');if(g)g.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});ucExtra(p,L);if(window.k20Lock)k20Lock(p);
  }
 }
 function ucGo(href,push){history[push?'pushState':'replaceState']({ifuc:1},'',href);ucRead();renderUC();crumbs();titleSync();pgMode();}
@@ -1031,6 +1031,43 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
   addEventListener('scroll',()=>{if(!on){on=1;requestAnimationFrame(tick);}},{passive:true});tick();}}}
 /* 5 · hücre: başlık ve adımların arkasına yerel koyu zemin (bölüm karartılmaz) */
 {const h=document.querySelector('#hucre>.hs-h');if(h)h.classList.add('k19-loc');}
+/* ===== Revize 20 · ürün uygulama videoları (YouTube) =====
+   Veri: ürün.videolar = [{baslik, youtube (tam link ya da kimlik), sure, alan (klinik alan anahtarı), dil}] — en fazla 6.
+   Alan hiç yoksa prototipte 2 boş kayıt (yer tutucu). Kapak görseli (i.ytimg.com) yalnız medya çerezine izin verildiyse yüklenir. */
+{const ytId=u=>{u=String(u||'').trim();if(!u)return '';const m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'');};
+ const VL=p=>{const v=Array.isArray(p&&p.videolar)?p.videolar:[{},{}];return v.slice(0,6).map((o,i)=>({t:String(o&&o.baslik||'').trim()||tr('k20_def')+' '+(i+1),id:ytId(o&&o.youtube),s:String(o&&o.sure||'').trim(),a:String(o&&o.alan||'').trim()}));};
+ const md=()=>{try{const c=IF.consent&&IF.consent();return !!(c&&(c.md||(window.IF_CK&&IF_CK.simple)));}catch(e){return false;}};
+ const cov=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+ const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M10 8.2v7.6l6-3.8z"/></svg>';
+ const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
+ const card=v=>v.id?'<figure class="k20-v"><div class="yt" data-yt="'+esc2(v.id)+'" data-title="'+esc2(v.t)+'"'+(md()?' data-poster="'+cov(v.id)+'"':'')+'></div><figcaption><b>'+esc2(v.t)+'</b>'+(v.s?'<small>'+esc2(v.s)+'</small>':'')+'</figcaption></figure>'
+  :'<figure class="k20-v k20-ph" aria-disabled="true"><div class="k20-ph-b">'+PLAY+'<span data-t="k20_soon">'+esc2(tr('k20_soon'))+'</span></div><figcaption><b>'+esc2(v.t)+'</b></figcaption></figure>';
+ /* Pro ürün penceresi */
+ const Q=s=>document.querySelector(s);let CUR=null;
+ const proDraw=p=>{const old=Q('#zoom .k20-pv');if(old)old.remove();if(!p)return;const L=VL(p);if(!L.length)return;const tb=Q('#zTabs');if(!tb)return;
+  const s=document.createElement('section');s.className='k20-pv'+(L.length>2?' k20-sc':'');s.setAttribute('aria-labelledby','k20PvH');
+  s.innerHTML='<h4 id="k20PvH" data-t="k20_h">'+esc2(tr('k20_h'))+'</h4><div class="k20-g">'+L.map(card).join('')+'</div>';tb.before(s);if(IF.ytInit)IF.ytInit();};
+ const pe=window.proExtra;if(pe)window.proExtra=p=>{pe(p);CUR=p;proDraw(p);};
+ const pr=window.proRestore;if(pr)window.proRestore=()=>{pr();CUR=null;proDraw(null);};
+ const z=Q('#zoom');if(z){let was=false;new MutationObserver(()=>{const on=!z.hidden&&z.classList.contains('open');if(was&&!on&&Q('#zoom .k20-pv iframe'))proDraw(CUR);was=on;}).observe(z,{attributes:true,attributeFilter:['hidden','class']});}
+ /* Kurumsal ürün detayı: kilitli kart (dolu video yoksa hiç yok) */
+ const lock=(cover,img,extra)=>{const bg=cover?cov(cover):img;return '<div class="k20-lk'+(extra||'')+'"><span class="k20-lk-bg"'+(bg?' style="background-image:url(&quot;'+esc2(encodeURI(bg))+'&quot;)"':'')+'></span>'
+  +'<div class="k20-lk-in">'+LOCK+'<b data-t="k20_lock">'+esc2(tr('k20_lock'))+'</b><button type="button" class="k20-go"><span data-t="g_go">'+esc2(tr('g_go'))+'</span></button></div></div>';};
+ window.k20Lock=p=>{const o=document.querySelector('#ucD .k20-lk');if(o)o.remove();const F=VL(p).filter(v=>v.id);if(!F.length)return;
+  const at=document.querySelector('#ucD .ux')||document.querySelector('#ucD .uc-dg');if(!at)return;
+  at.insertAdjacentHTML('afterend',lock(md()?F[0].id:'',p.img||'',''));const b=document.querySelector('#ucD .k20-lk .k20-go');
+  if(b)b.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});};
+ {const u=new URLSearchParams(location.search).get('urun');const P=(window.IFD&&IFD.PRODS)||[];if(u&&window.IFU&&IFU.slug){const p=P.find(x=>IFU.slug(x.n)===u);if(p&&document.querySelector('#ucD .uc-dg')&&!document.querySelector('#ucD .k20-lk'))k20Lock(p);}}
+ /* Klinik alan sayfası: bu alandaki dolu videolar (kilitli kartlar), yoksa şerit yok */
+ const alanStrip=()=>{const v=document.getElementById('vAlan');if(!v)return;const o=v.querySelector('.k20-as');if(o)o.remove();
+  const k=new URLSearchParams(location.search).get('alan')||'';if(!k)return;const P=((window.IFD&&IFD.PRODS)||[]);const L=[];
+  P.forEach(p=>VL(p).forEach(x=>{if(x.id&&x.a===k)L.push({p,x});}));if(!L.length)return;
+  const s=document.createElement('section');s.className='k20-as';
+  s.innerHTML='<div class="k20-as-in"><h2 data-t="k20_alan_h">'+esc2(tr('k20_alan_h'))+'</h2><div class="k20-as-g">'+L.map(({p,x})=>'<figure class="k20-v">'+lock(md()?x.id:'',p.img||'',' k20-sm')+'<figcaption><b>'+esc2(x.t)+'</b><small>'+esc2(p.n)+(x.s?' · '+esc2(x.s):'')+'</small></figcaption></figure>').join('')+'</div></div>';
+  const last=[...v.querySelectorAll('.al-g')].pop();if(last)last.after(s);else v.appendChild(s);
+  s.querySelectorAll('.k20-go').forEach((b,i)=>b.addEventListener('click',()=>{IF.after=L[i].p.n;IF.openGate();}));};
+ window.k20Alan=alanStrip;setTimeout(alanStrip,600);
+ IF.onLang.push(()=>{if(CUR)proDraw(CUR);alanStrip();});}
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};
