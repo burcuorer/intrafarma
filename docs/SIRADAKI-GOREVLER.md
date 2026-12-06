@@ -1,43 +1,60 @@
-# Claude Code: sıradaki görevler (03.12.2026)
+# Claude Code: sıradaki görevler (güncel: 06.12.2026)
 
-Görevleri **bu sırayla**, her birini ayrı commit olarak uygula. Her görevin başında kısa planı göster, onay al; sonra uygula, kontrol et, ekran görüntülerini göster, yayınla.
+Görevleri **bu sırayla** uygula; her biri ayrı commit.
+- **Akış:** her görevde dosyadaki "plan göster" notuna uy. Uygula, kontrol et, ekran görüntülerini göster, GitHub Pages'te yayınla.
+- **Commit mesajı:** hangi revize olduğunu yaz.
 
-1. **Revize 12: Kurumsal sayfa** → `docs/revize-12-kurumsal.md`
-   - MediCare Pharma dili: açık hero, binen 4 ikonlu kart, Biz kimiz, Vizyon/Misyon/Kalite kartları, değerler, koyu sertifika bandı, logo ızgarası, SSS.
-2. **Revize 13: tasarım seçimleri** → `docs/revize-13-tasarim-secimleri.md`
-   - Ana renk #1E5AA8, yeni header, ana sayfa Klinik Alanlar (solda başlık + sağda kayan şerit, mevcut kart stili), Kalite ve Belgeler bandı, Danışma Kurulu + İş Birlikleri şeridi.
-3. **Revize 14: Veteriner Hekimlik 9. alan** → `docs/revize-14-veteriner.md`
-   - Görseller media/brans/veteriner-*.webp.
-   - Revize 13'ten sonra yap; kayan şerit 9 kartla çalışmalı.
+## Sıradakiler
+1. **Revize 24: İletişim sayfasına Medya Merkezi bloğu** → `docs/revize-24-iletisim-medya.md` (kısa iş)
+2. **Revize 26: mobil düzen**
+   - **Dosya:** `docs/revize-26-mobil.md`
+   - **Kapsam:**
+     - mobil yoğunluk (bölüm ≤ 1 ekran);
+     - soldan açılan menü paneli;
+     - video ikonu kuralı;
+     - Regenyal bağlantısı;
+     - hücre ilk boyama;
+     - Pro mobil sıralama (Burcu onayladı).
+3. **WordPress test teması** → `docs/wp-test-temasi.md`
+   - Revize 26 yayınlandıktan sonra.
+   - Test sitesi: test.intrafarma.com.tr.
+   - **Çıktı:** `intrafarma-2026-tema-0.6.0.zip`. Repoya ekleme; Burcu'ya dosya olarak ver.
+   - **Eski sürümler:** Burcu'nun bilgisayarında 0.3.1–0.5.1 var (Kasım). Bunlar Revize 12 öncesi; yeni paket bunların yerine geçer. `docs/WP-BEKLEYENLER.md`'deki bütün maddeler (Revize 12–26) işlenmiş olmalı.
 
-4. **Revize 15: video, renk birliği, eksikler** → `docs/revize-15-video-renk-eksikler.md`
-   - Hero'da Regenyal cihaz klibi yerine mikroskobik dünya videosu, tek renk sistemi, Klinik Alanlar menüsü, hücre otomatik anlatım, kurul reveal düzeltmesi, Bilim ve Üretim bölümü, logolar.
+## Tamamlananlar
+| Revize | Konu | Durum |
+|---|---|---|
+| 10–20 | Branş görselleri, kartlar, Kurumsal, tasarım seçimleri, Veteriner, video/renk, düzen, hero dili, müşteri dosyası 3, yerleşim, ürün videoları | uygulandı |
+| 21 | CSS 3D kutu kaldırıldı | uygulandı (bceded6) |
+| 22 | Hücre bölümü, Kurumsal film ve iş birlikleri, Klinik Alanlar, soru-cevap, Pro "Eksozom nedir?" | uygulandı (160feb5, 81d3fbd) |
+| 23 | Video envanteri, Safari video, açılış hızı | uygulandı (676d209); envanter: `docs/video-envanteri.md` |
+| 25 | Hücre bölümü iki sütun, tek ekran | uygulandı (f724684) |
 
-5. **Revize 16: düzen düzeltmeleri** → `docs/revize-16-duzen.md` (uygulandı)
-6. **Revize 17: tek hero dili, sayfa görselleri, yeni form** → `docs/revize-17-hero-dili.md` (uygulandı)
-7. **Revize 18: müşteri dosyası 3** → `docs/revize-18-musteri-3.md`
-8. **Revize 19: yerleşim ve görsel dili** → `docs/revize-19-yerlesim-ve-gorsel-dili.md` (18'den sonra)
-9. **Revize 20: ürün uygulama videoları (YouTube)** → `docs/revize-20-urun-uygulama-videolari.md` (19'dan sonra)
-10. **Revize 21: CSS 3D kutuyu kapat** → `docs/revize-21-css-kutuyu-kapat.md` (kısa iş; sırası beklenmeden yapılabilir)
+## Bekleyen dış girdiler (kod işi değil)
+`docs/MUSTERIDEN-BEKLENENLER.md`:
+- stüdyo ürün fotoğrafları (yan/üst yüz dahil);
+- kesin 38 ürün listesi;
+- sertifikalar;
+- Vizyon/Misyon/Kalite metinleri;
+- YouTube bağlantıları;
+- katalog PDF;
+- onay soruları.
 
-Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, 15, 16** (bu sırayla; 14 uygulandıysa 15'ten devam).
+Bunlar gelince ayrı görev yazılır.
 
 ## Ortak kurallar
-- **Dil:** yeni metinler yalnız TR. Diğer dillere çeviri **ekleme**; tema onaylanınca tek seferde yapılacak. Liste uzunlukları dillere göre kaymamalı.
-- **Tasarım referansı:** https://claude.ai/artifact/UAsgyPwjed7Mq9fx3fuw6J. Ekranlar: "Ana Sayfa", "Kurumsal · Hakkımızda", "Klinik Alanlar · öneri".
-- **Palet:**
-  - Ana #1E5AA8, hover #2468C2
-  - Derin #12365F (header, footer, tek koyu bant)
-  - Aqua Splash #4CBDB4 (vurgu), teal #1C9AA0 / #17707A (etiket)
-  - Zeminler: Cloud Dancer #F0EEE9, buz #EAF2FB, #F4F8FC
-  - Metin #1A2B3C, ikincil #5B6B7A
-- **Nefes alan tasarım:** bölüm arası 96–112 px, radius 22–24, iki tonlu başlıklar, sayfada tek koyu bant, her ekranda tek vurgu.
-- **Görseller:** branş görsellerinin üstüne perde koyma; organ hologramları görünür kalmalı.
-- **CLAUDE.md "Asla yapma" maddeleri geçerli:** prototip adresi, Pro işleyişi, gizli bilgi.
-- **WordPress teması:** her görevde v2src/wp ve build_wp.py da güncellenir.
-11. **Revize 22: hücre bölümü, Kurumsal film ve iş birlikleri, Klinik Alanlar, soru-cevap** → `docs/revize-22-hucre-kurumsal-sss.md`
-12. **WordPress test teması** → `docs/wp-test-temasi.md` (Revize 22 yayınlandıktan sonra; test.intrafarma.com.tr)
-13. **Revize 23: Safari video ve play düğmeleri** → `docs/revize-23-safari-video.md` (kısa iş; WordPress temasından önce yap)
-14. **Revize 24: İletişim sayfasına Medya Merkezi bloğu** → `docs/revize-24-iletisim-medya.md` (Revize 23'ten sonra, WordPress temasından önce)
-15. **Revize 25: hücre bölümü kompakt, iki sütun** → `docs/revize-25-hucre-kompakt.md` (Revize 24'ten sonra, WordPress temasından önce)
-16. **Revize 26: mobil düzen** → `docs/revize-26-mobil.md` (Revize 25'ten sonra, WordPress temasından önce)
+- **Dil:** yeni metinler yalnız TR. Diğer dillere çeviri **ekleme**; tema onaylanınca tek seferde yapılacak (7 dil, Arapça RTL). Liste uzunlukları dillere göre kaymamalı.
+- **Renkler:** yalnız `--k-*` tokenleri.
+  - Ana #1E5AA8, hover #2468C2.
+  - Derin #12365F (header, footer, tek koyu bant).
+  - Aqua #4CBDB4 (vurgu), teal #1C9AA0 / #17707A (etiket).
+  - Zeminler #F0EEE9 / #EAF2FB / #F4F8FC.
+  - Metin #1A2B3C, ikincil #5B6B7A.
+- **Rakamlar:** tek kaynak `IF_CMS.rakam`: 15 yıl / 20+ alan / 38 ürün / 34+ ortak / 196+ kongre.
+- **Boşluk:**
+  - Masaüstü: bölüm arası 96–112 px, radius 22–24, iki tonlu başlıklar, sayfada tek koyu bant.
+  - Mobil: bölüm 56 px, her bölüm en fazla 1 ekran (Revize 26).
+- **Video:** Revize 23 kuralları (poster, `preload="none"`, ekrana yaklaşınca yükle, Safari düğmesi gizli, play düğmeleri tek tıkla). Yeni video 2 MB'ı geçmesin.
+- **Görseller:** branş görsellerinin üstüne perde koyma. Regenyal görselleri azaltıldı; Intrafarma'nın kendi görsellerini (bina, lobi, depo, ambalaj, eğitim) tercih et.
+- **CLAUDE.md "Asla yapma" maddeleri:** prototip adresi, Pro işleyişi, gizli bilgi.
+- **WordPress:** her görevde WordPress'i etkileyen değişikliği `docs/WP-BEKLEYENLER.md`'ye yaz. Tema paketi yalnız "WordPress test teması" görevinde üretilir.
