@@ -1103,6 +1103,21 @@ window.k22Mq=g=>{const it=[...g.querySelectorAll(':scope>.k12-lg')];if(!it.lengt
 {const g=$('#hkPt');if(g&&!g.classList.contains('k22-mq')&&g.querySelector(':scope>.k12-lg'))k22Mq(g);}
 /* 4 · soru-cevap: tek düzen (Bilim örneği). Pro'daki SSS hariç */
 $$('section.fq, #vHakkimizda section.k12-sss').forEach(s=>{if(!s.closest('#pro'))s.classList.add('k22-qa');});
+
+/* ===== Revize 24 · Medya Merkezi: Güncel listelerinin en son öğesi (ilk article) ya da yer tutucu ===== */
+window.k24Fill=function(){document.querySelectorAll('#medya-merkezi .k24-c').forEach(c=>{
+ const s=document.getElementById(c.dataset.k24),a=s&&s.querySelector('article');
+ const t=c.querySelector('.k24-t'),d=c.querySelector('.k24-d'),p=c.querySelector('.k24-p'),im=c.querySelector('.k24-im');
+ if(!c.dataset.h0)c.dataset.h0=c.getAttribute('href');
+ const old=im.querySelector('img');if(old)old.remove();
+ if(!a){c.href=c.dataset.h0;c.classList.remove('k24-on');d.textContent='';d.removeAttribute('datetime');return;}
+ const h=a.querySelector('h3,h2'),tm=a.querySelector('time'),g=a.querySelector('img'),l=a.querySelector('a[href]');
+ c.classList.add('k24-on');if(h)t.textContent=h.textContent.trim();
+ d.textContent=tm?tm.textContent.trim():'';if(tm&&tm.getAttribute('datetime'))d.setAttribute('datetime',tm.getAttribute('datetime'));
+ if(g){const i=document.createElement('img');i.src=g.currentSrc||g.src;i.alt='';i.loading='lazy';im.appendChild(i);}
+ if(l)c.href=l.getAttribute('href');
+});};
+document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,600);});
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};

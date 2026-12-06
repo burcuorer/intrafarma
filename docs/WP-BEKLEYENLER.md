@@ -121,6 +121,13 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Önbellek eklentisi önerisi:** sayfa önbelleği + gzip/brotli + uzun süreli statik dosya önbelleği. Örnek: WP Super Cache ya da LiteSpeed Cache (sunucuya göre). Bu eklenti JS'i birleştirmemeli ve ertelememeli: `K23` betiği diğer betiklerden önce çalışmalı.
 - **Kalan:** gizli görünümlerdeki hemen yüklenen görseller (≈ 330 KB) temada şablon başına çıktı verildiği için zaten inmeyecek. Her sayfa yalnız kendi bölümünü basar.
 
+## Revize 24 — İletişim · Medya Merkezi bloğu
+- **Yer:** İletişim sayfasının sonu, `#yan-etki` formundan sonra, footer'dan önce (`#medya-merkezi`). Sabit şablonun parçası: editör bloğu silemez/taşıyamaz, yalnız yazı ekleyerek kart içeriğini değiştirir.
+- **Kartlar:** Basında Biz / Haberler / Videolar. Her kart, Yazılar'daki aynı adlı kategorinin **en son yazısından** otomatik dolar: öne çıkan görsel (16:10), başlık, tarih, yazı bağlantısı (`docs/wp-test-temasi.md` madde 3.2). Videolar'da kapak YouTube küçük resmi olabilir; buton metni "İzle".
+- **Boş kategori:** yer tutucu (buz zemin + ince çizgili ikon, kategori adı, "… yakında burada." metni); kart Güncel sayfasındaki ilgili bölüme (`guncel.html#basinda-biz` / `#haberler` / `#videolar`) gider.
+- **Prototipte:** JS (`k24Fill`) Güncel sayfasındaki ilgili bölümün ilk `<article>`'ını (img, h3, time, a) okur; temada bu PHP sorgusuyla (WP_Query, kategori başına 1 yazı) yapılmalı.
+- "Tümünü Görüntüle" → Güncel sayfası. İletişim mega menüsü değişmedi.
+
 ## Revize 25 — hücre bölümü iki sütun, tek ekrana sığar
 - **Düzen (masaüstü, ≥ 1024 px):** 1180 px kapsayıcı, iki sütun (5fr / 6fr, 48 px aralık), dikeyde ortalı. Bölüm 100vh'yi geçmez; kısa dizüstü ekranlarında (≤ 820 px yükseklik) dış boşluk 72 → 40 px.
   - Sol sütun: eyebrow, başlık, metin, yönlendirme satırı, butonlar, 3 adım (kompakt dikey liste).

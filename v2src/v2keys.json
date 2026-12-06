@@ -590,7 +590,15 @@
     "k22_film_ey": "/ Tanıtım Filmi",
     "k22_film_h": "Intrafarma'yı <em>Yakından Tanıyın</em>",
     "k22_film_p": "Üretimden kaliteye, bilimden iş birliklerine Intrafarma'nın yolculuğu.",
-    "k22_film_b": "Filmi İzleyin"
+    "k22_film_b": "Filmi İzleyin",
+    "k24_ey": "/ Medya Merkezi",
+    "k24_h": "Basında ve Gündemde <em>Intrafarma</em>",
+    "k24_all": "Tümünü Görüntüle",
+    "k24_more": "Devamını Oku",
+    "k24_watch": "İzle",
+    "k24_bs_p": "Basında yer alan haberlerimiz yakında burada.",
+    "k24_hb_p": "Kurumsal haberlerimiz yakında burada.",
+    "k24_vd_p": "Tanıtım ve eğitim videolarımız yakında burada."
   },
   "en": {
     "draft": "Test version · text, figures and images are samples",
