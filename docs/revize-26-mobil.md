@@ -94,7 +94,7 @@ Bugün hücre dar bir alanda, alt yarısı "Eksozom nedir?" kartının arkasınd
   - Kart ile "/ PROFESYONEL ÇALIŞMA ALANI" başlığı arasında 32 px.
 - **Pro'nun işleyişi** (giriş, sekmeler, arama, katalog, Pro geçişi) değişmez. Yalnız bu bölümün mobil yerleşimi.
 - **Sıra:** başlık önce gelsin, hücre ve kart sonra.
-  - Mobilde ilk ekranda "Bilim, bir tık yakınınızda." ve arama görünsün; hücre ve "Eksozom nedir?" aramanın altına insin. Burcu onaylarsa uygula, planda ayrıca sor.
+  - **Burcu onayladı (06.12):** mobilde ilk ekranda "/ PROFESYONEL ÇALIŞMA ALANI", "Bilim, bir tık yakınınızda.", kısa metin ve arama görünür. Hücre ve "Eksozom nedir?" kartı aramanın (ve Ürün kataloğu kartının) altına iner. Masaüstü sırası değişmez.
 
 ## Kontrol
 - **Ekranlar:** her madde için 390×844 öncesi/sonrası ekran görüntüleri.
