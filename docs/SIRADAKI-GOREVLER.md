@@ -40,3 +40,4 @@ Revize 11, 12 ve 13 uygulandı. Sıradakiler: **14, 15, 16** (bu sırayla; 14 uy
 13. **Revize 23: Safari video ve play düğmeleri** → `docs/revize-23-safari-video.md` (kısa iş; WordPress temasından önce yap)
 14. **Revize 24: İletişim sayfasına Medya Merkezi bloğu** → `docs/revize-24-iletisim-medya.md` (Revize 23'ten sonra, WordPress temasından önce)
 15. **Revize 25: hücre bölümü kompakt, iki sütun** → `docs/revize-25-hucre-kompakt.md` (Revize 24'ten sonra, WordPress temasından önce)
+16. **Revize 26: mobil düzen** → `docs/revize-26-mobil.md` (Revize 25'ten sonra, WordPress temasından önce)
