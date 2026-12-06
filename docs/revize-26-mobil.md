@@ -17,7 +17,7 @@ Bugün neredeyse her bölüm bir ya da birkaç ekran boyu tutuyor. Hedef: tipik 
 - **Bölüm boşluğu:** dikey 56 px (bugün 96–120). Bölüm başlığından içeriğe 20 px.
 - **Başlık ve metin:**
   - h2: `clamp(28px, 7.4vw, 34px)`, satır yüksekliği 1.1. Hero h1: `clamp(32px, 9vw, 40px)`.
-  - Gövde metni: 16 px, satır yüksekliği 1.55. Açıklama paragrafları en fazla 3 satır görünsün, uzunsa kısalt; metin anahtarı aynı, yalnız CSS `line-clamp` yok, metin kısaltma yapma, yalnız font ve boşluk.
+  - Gövde metni: 16 px, satır yüksekliği 1.55. Metinlere dokunma (kısaltma, `line-clamp` yok); yalnız font ve boşluk küçülür.
 - **Butonlar:** yükseklik 48 px. Tam genişlik değil, içerik kadar. Yanındaki halka ikonu 28 px.
 
 **Ekran ekran:**
