@@ -120,3 +120,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
   - Uzun ve büyük videolar YouTube'a gitsin.
 - **Önbellek eklentisi önerisi:** sayfa önbelleği + gzip/brotli + uzun süreli statik dosya önbelleği. Örnek: WP Super Cache ya da LiteSpeed Cache (sunucuya göre). Bu eklenti JS'i birleştirmemeli ve ertelememeli: `K23` betiği diğer betiklerden önce çalışmalı.
 - **Kalan:** gizli görünümlerdeki hemen yüklenen görseller (≈ 330 KB) temada şablon başına çıktı verildiği için zaten inmeyecek. Her sayfa yalnız kendi bölümünü basar.
+
+## Revize 25 — hücre bölümü iki sütun, tek ekrana sığar
+- **Düzen (masaüstü, ≥ 1024 px):** 1180 px kapsayıcı, iki sütun (5fr / 6fr, 48 px aralık), dikeyde ortalı. Bölüm 100vh'yi geçmez; kısa dizüstü ekranlarında (≤ 820 px yükseklik) dış boşluk 72 → 40 px.
+  - Sol sütun: eyebrow, başlık, metin, yönlendirme satırı, butonlar, 3 adım (kompakt dikey liste).
+  - Sağ sütun: sahne, yükseklik `min(460px, 58vh)`.
+- **Tablet ve telefon:** tek sütun. Sıra: başlık → sahne (380 / 300 px) → giriş butonu → 3 adım. Açılır pencere açıkken sahne eskisi gibi 680 px.
+- **Temada şablon:** sol sütundaki butonlar şablonda doğrudan sol sütuna yazılmalı. Prototipte JS ile kopyalanıp sahnedeki özgün düğmelere tıklatılıyor: `.k25-btns`, `#pub .pub-hero` genel görünümde gizli. Tam ekran, kapı ve Pro'da özgün düğmeler eskisi gibi görünür; Pro akışına dokunulmadı.
+- **Açılır pencere:** masaüstünde en fazla 300 px, büyüteç halkasının yanında. Sol sütuna taşabilir, sayfa dışına taşmaz (`--k25x` / `--k25y`, JS).
+- **RTL:** sütunlar ızgara ile kendiliğinden yer değiştirir; adım çizgisi `border-inline-start`.

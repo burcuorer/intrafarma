@@ -1304,4 +1304,36 @@ ytInit();
 if(complete())google();else banner();
 })();
 
+/* ===== Revize 25 · hücre bölümü iki sütun: sol sütunda butonlar. Kopyalar sahnedeki özgün düğmelere tıklar,
+   özgünler sahnede kalır (Pro geçişi ve kapı aynı). Açılır pencere masaüstünde baloncuğun yanında, en fazla 300 px ===== */
+{const sec=document.getElementById('hucre'),cw=sec&&sec.querySelector('.cw'),st=document.getElementById('stage'),
+  g=document.querySelector('#pub .pub-hero [data-gate]'),hb=g&&g.parentElement,ob=()=>document.getElementById('emitBtn')||document.getElementById('tourBtn'),em=ob();
+ if(sec&&cw&&st&&g&&hb&&em&&!sec.querySelector('.k25-btns')){
+  const kopya=o=>{const c=o.cloneNode(true);['id','data-gate','data-magnet'].forEach(a=>c.removeAttribute(a));c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return c;};
+  const box=document.createElement('div');box.className='k25-btns';
+  const cg=kopya(g),ce=kopya(em);ce.classList.add('k25-em');box.append(cg,ce);
+  cg.addEventListener('click',e=>{e.preventDefault();g.click();});
+  ce.addEventListener('click',e=>{e.preventDefault();const o=ob();if(o)o.click();});
+  /* özgün "Eksozom salgılat" düğmesinin durumu (etiket, oynuyor / durdu) kopyaya yansır. Hücre modülü yüklenince
+     tourBtn yerini emitBtn'e bırakır; bu yüzden düğmelerin kapsayıcısı izlenir */
+  const esle=()=>{const o=ob();if(!o)return;const c=kopya(o);ce.className=c.className+' k25-em';ce.innerHTML=c.innerHTML;
+   ['aria-label','aria-pressed','title'].forEach(a=>{if(o.hasAttribute(a))ce.setAttribute(a,o.getAttribute(a));else ce.removeAttribute(a);});};
+  esle();new MutationObserver(esle).observe(hb,{attributes:true,childList:true,subtree:true,characterData:true});
+  cw.after(box);sec.classList.add('k25');
+  /* açılır pencere konumu: halkanın (büyüteç) yanında; sığmazsa altında. Sol sütuna taşabilir, sayfa dışına taşmaz */
+  const desk=matchMedia('(min-width:1024px)');let raf=0;
+  const yerlestir=()=>{raf=0;const xi=st.querySelector('.x-info'),ring=st.querySelector('.x-ring');
+   if(!xi)return;const on=desk.matches&&!document.documentElement.classList.contains('stage-full')&&xi.classList.contains('on')&&ring;
+   xi.classList.toggle('k25-xi',!!on);if(!on)return;
+   const S=st.getBoundingClientRect(),R=ring.getBoundingClientRect(),W=300,G=16,H=xi.offsetHeight||260,vw=document.documentElement.clientWidth;
+   let x=R.left-S.left-W-G;                /* halkanın solunda */
+   if(S.left+x<16)x=R.right-S.left+G;      /* sığmazsa sağında */
+   let y=R.top-S.top+R.height/2-H/2;
+   if(S.left+x+W>vw-16){x=Math.min(Math.max(R.left-S.left+R.width/2-W/2,16-S.left),vw-16-W-S.left);y=R.bottom-S.top+G;}
+   y=Math.max(8,Math.min(y,S.height-H-8));
+   xi.style.setProperty('--k25x',Math.round(x)+'px');xi.style.setProperty('--k25y',Math.round(y)+'px');
+   raf=requestAnimationFrame(yerlestir);};
+  new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(yerlestir);}).observe(st,{attributes:true,attributeFilter:['class'],subtree:true});
+ }}
+
 
