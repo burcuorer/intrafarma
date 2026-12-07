@@ -149,3 +149,11 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Regenyal hapı:** bütünü bağlantı (`https://www.regenyal.eu`, yeni sekme, ↗). Adres panelden düzenlenebilir: `IF_CMS.orn.ortakUrl`; hapın metni (`k12_ort`) ve iki görseli de panelden.
 - **Hücre ilk boyama:** eski opak `.bg-pub` zemini silindi; telefonda poster şeffaf zeminli yeni görsel (`media/cell-poster-seffaf.webp`), hemen yüklenir. Temada aynı dosya ve kural kullanılmalı.
 - **Pro genel bakış (telefon):** sıra başlık → metin → arama → Ürün kataloğu → hücre (300 px yer tutucu `.k26-ph`, hücre %70) → "Eksozom nedir?" kartı (zemin `rgba(255,255,255,.45)`, blur 10, başlık 20 / metin 15 px). Hücre yer tutucunun konumunu izler (`IF.k26P`), nefes 1 → 1.03 / 4 s. Pro'nun işleyişi değişmedi.
+
+## Revize 27 — hücre bölümünde derinlik (sakin arka plan, canlı hücre)
+- **Arka plan videoları** (`#hucre .k16-hv-lab`, `.k15-hv`): `playbackRate 0.4` (her play, seek ve döngü başında yeniden atanır), `filter: blur(3px)` (mobil 2 px), `scale(1.04)`, katman opaklığı %35. Eski `::after` örtüsü ve `backdrop-filter` kaldırıldı. Mobilde kare hızı 40'ın altına düşerse blur kapanır (`.k27-nb`).
+- **Vinyet** (`.k27-vin`, videoların üstünde): hücrenin bulunduğu noktada saydam, kenarlarda `rgba(18,54,95,.35)`; merkez JS ile (`--k27x/--k27y`).
+- **Hale** (`#stage .k27-halo`, kanvasın arkasında): `radial-gradient(closest-side, rgba(76,189,180,.12), transparent)`, hücrenin 1.4 katı, 5,7 sn nefes ritmi. Pro'da gizli.
+- **Hücre:** organel doygunluk düşüşü %15 → %10; palet pembe `#D98FA3`, sarı `#E8C97A`, mavi `#2E6CC0`, mor `#6F8FD6`; zar kenarı %15 koyu (`uEd`). Parlama Revize 22'deki azaltılmış hâlinde. Hepsi `k = 1 − ct` ile yalnız kurumsal sahnede; Pro değişmedi.
+- **Yedek görünüm:** `#hucre.k27-still` — video yerine poster, 20 sn yavaş zoom (ileri-geri). Prototipte önizleme: adres sonuna `?k27=still`. Burcu seçince temada tek görünüm kalmalı (tercih panelden bir anahtar da olabilir).
+- **Safari:** `playbackRate` döngüde yeniden atanıyor; gerçek iPhone/Safari'de ayrıca kontrol edilmeli (prototip ortamında WebKit yok).

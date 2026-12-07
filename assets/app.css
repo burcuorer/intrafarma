@@ -5152,3 +5152,25 @@ html:not(.stage-full) #hucre #stage .fb{display:none}
  html body #pro .pro-ui>.ex-cap p{font-size:15px!important;line-height:1.5!important;margin:0!important}
  html body #pro .pro-ui>.ex-cap+.cards{margin-top:32px!important}
 }
+
+/* ===== Revize 27 · hücre bölümünde derinlik: video → vinyet → hale → hücre → etiketler ===== */
+html body #hucre :is(.k16-hv-lab,.k15-hv){opacity:.35!important}
+html body #hucre :is(.k16-hv-lab,.k15-hv)::after{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #hucre :is(.k16-hv-lab,.k15-hv) video{filter:blur(3px);transform:scale(1.04);transform-origin:50% 50%}
+@media (max-width:767px){html body #hucre :is(.k16-hv-lab,.k15-hv) video{filter:blur(2px)}}
+html body #hucre.k27-nb :is(.k16-hv-lab,.k15-hv) video{filter:none}
+/* vinyet: merkez (hücre) saydam, kenarlar koyu */
+#hucre>.k27-vin{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 75% at var(--k27x,70%) var(--k27y,50%),rgba(18,54,95,0) 30%,rgba(18,54,95,.35) 100%)}
+html.stage-full #hucre>.k27-vin{display:none}
+/* hale: hücrenin hemen arkasında, 1.4 kat, aynı nefes ritmi */
+#stage>.k27-halo{position:absolute;left:50%;top:42%;width:0;height:0;z-index:0;pointer-events:none;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(76,189,180,.12),rgba(76,189,180,0));animation:k27b 5.7s ease-in-out infinite alternate}
+@keyframes k27b{from{transform:scale(.985)}to{transform:scale(1.015)}}
+html.stage-full #stage>.k27-halo{display:none}
+/* yedek: video yerine poster, yavaş zoom (20 s, ileri-geri) */
+#hucre.k27-still :is(.k16-hv-lab,.k15-hv) video{visibility:hidden}
+#hucre.k27-still :is(.k16-hv-lab,.k15-hv)::before{content:"";position:absolute;inset:0;background:var(--k27po) center/cover no-repeat;filter:blur(3px);animation:k27z 20s ease-in-out infinite alternate}
+#hucre.k27-still .k15-hv::before{mix-blend-mode:screen}
+@keyframes k27z{from{transform:scale(1.04)}to{transform:scale(1.09)}}
+@media (max-width:767px){#hucre.k27-still :is(.k16-hv-lab,.k15-hv)::before{filter:blur(2px)}}
+@media (prefers-reduced-motion:reduce){#stage>.k27-halo,#hucre.k27-still :is(.k16-hv-lab,.k15-hv)::before{animation:none}}

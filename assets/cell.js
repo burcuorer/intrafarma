@@ -172,11 +172,11 @@ vObj=dispP;
 vec3 objectTangent=vec3(tangent.xyz);
 #endif`;
 const ATT_PUB=new THREE.Color('#D2F6EC'),ATT_PRO=new THREE.Color('#BFEFEF');
-const MU={uRT:{value:rt.texture},uFull:{value:new THREE.Vector2(1,1)},uTint:{value:new THREE.Color()},uRim:{value:new THREE.Color()},uGlow:{value:0}};
+const MU={uRT:{value:rt.texture},uFull:{value:new THREE.Vector2(1,1)},uTint:{value:new THREE.Color()},uRim:{value:new THREE.Color()},uGlow:{value:0},uEd:{value:0}};
 const RIM_PUB=new THREE.Color('#7FE6D2'),RIM_PRO=new THREE.Color('#0F4A70');
 const memMat=new THREE.MeshPhysicalMaterial({color:0x000000,roughness:0.07,iridescence:.2,iridescenceIOR:1.28,iridescenceThicknessRange:[140,640],clearcoat:.6,clearcoatRoughness:0.06,envMapIntensity:1.0,specularIntensity:.8});
 memMat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,MU);
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uRT;uniform vec2 uFull;uniform vec3 uTint;uniform vec3 uRim;uniform float uGlow;uniform float uTime;uniform mat3 uNM;varying vec3 vObj;\n'+NOISEF+'\nfloat rid(vec3 q){return 1.0-abs(snoise(q));}')
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uRT;uniform vec2 uFull;uniform vec3 uTint;uniform vec3 uRim;uniform float uGlow;uniform float uEd;uniform float uTime;uniform mat3 uNM;varying vec3 vObj;\n'+NOISEF+'\nfloat rid(vec3 q){return 1.0-abs(snoise(q));}')
  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
  {vec3 q=vObj*6.5+vec3(0.0,uTime*0.1,uTime*0.04);float n0=rid(q);vec3 gr=vec3(rid(q+vec3(.02,0.,0.))-n0,rid(q+vec3(0.,.02,0.))-n0,rid(q+vec3(0.,0.,.02))-n0)/.02;vec3 gv=uNM*gr;normal=normalize(normal-(gv-dot(gv,normal)*normal)*0.026);}`)
  .replace('#include <opaque_fragment>',`{
@@ -185,7 +185,7 @@ memMat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,MU);
   vec2 off=nv.xy*(0.03+0.05*fr);
   vec3 rf=vec3(texture2D(uRT,suv-off*0.94).r,texture2D(uRT,suv-off).g,texture2D(uRT,suv-off*1.06).b);
   rf*=mix(vec3(1.0),uTint,0.45+0.3*fr);
-  outgoingLight=rf*(1.0-0.5*fr)+uRim*fr*0.75+outgoingLight+uGlow*vec3(0.55,0.9,0.95)*(0.25+fr*1.2);
+  outgoingLight=rf*(1.0-0.5*fr)+uRim*fr*0.75+outgoingLight+uGlow*vec3(0.55,0.9,0.95)*(0.25+fr*1.2);outgoingLight*=1.0-uEd*fr;
  }
 #include <opaque_fragment>`);
  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+SNOISE).replace('#include <beginnormal_vertex>',NORMAL_CODE).replace('#include <begin_vertex>','vec3 transformed=dispP;');};
@@ -337,7 +337,7 @@ const K22=(()=>{const U={value:1},mats=new Set(),O=new Map();let k=1,lk=-1;
  const FM=[];exo.forEach((e,i)=>{e.k22h=i%2===1;e.m.traverse(x=>{if(!x.isMesh)return;const o=x.material,c=o.clone();c.onBeforeCompile=o.onBeforeCompile;c.customProgramCacheKey=o.customProgramCacheKey;c.transparent=true;x.material=c;FM.push(c);});});
  [A.g,B.g,lensScene].forEach(o=>o.traverse(x=>{if(x.material)[].concat(x.material).forEach(add);}));
  add(exoMat);cargoMats.forEach(add);FM.forEach(add);
- const PAL=[[h=>h>.83||h<.05,'#D9A3B0'],[h=>h>=.05&&h<.17,'#E6D3A0'],[h=>h>=.45&&h<.7,'#5E8FC8'],[h=>h>=.7&&h<=.83,'#8FA6D6']];
+ const PAL=[[h=>h>.83||h<.05,'#D98FA3'],[h=>h>=.05&&h<.17,'#E8C97A'],[h=>h>=.45&&h<.7,'#2E6CC0'],[h=>h>=.7&&h<=.83,'#6F8FD6']];
  const hsl={};
  mats.forEach(m=>{const o={cc:m.clearcoat,env:m.envMapIntensity,sp:m.specularIntensity,sh:m.sheen,r:m.roughness,ir:m.iridescence,c:m.color.clone(),pc:null};
   m.color.getHSL(hsl);if(hsl.s>.15&&hsl.l<.92){const t=PAL.find(p=>p[0](hsl.h));if(t)o.pc=m.color.clone().lerp(new THREE.Color(t[1]),.55);}
@@ -345,13 +345,13 @@ const K22=(()=>{const U={value:1},mats=new Set(),O=new Map();let k=1,lk=-1;
   const pb=m.onBeforeCompile,ck=m.customProgramCacheKey();
   m.onBeforeCompile=function(sh,r){if(pb)pb.call(this,sh,r);sh.uniforms.uK22=U;
    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uK22;')
-    .replace('#include <opaque_fragment>','{float l22=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(outgoingLight,vec3(l22),.15*uK22);}\n#include <opaque_fragment>');};
+    .replace('#include <opaque_fragment>','{float l22=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(outgoingLight,vec3(l22),.10*uK22);}\n#include <opaque_fragment>');};
   m.customProgramCacheKey=()=>'k22|'+ck;m.needsUpdate=true;});
  const L0={rim:rim.intensity,inner:innerL.intensity,key:key.intensity};
  let last=null,acc=0;
  return {
   time:raw=>{if(last===null)last=raw;let d=raw-last;last=raw;if(d<0)d=0;acc+=d*(IF.mode==='public'?.7:1);return acc;},
-  upd:ct=>{k=1-ct;U.value=k;MU.uGlow.value*=1-.2*k;dustMat.uniforms.uA.value=(1-ct)*(1-.4*k);
+  upd:ct=>{k=1-ct;U.value=k;MU.uEd.value=.15*k;MU.uGlow.value*=1-.2*k;dustMat.uniforms.uA.value=(1-ct)*(1-.4*k);
    if(Math.abs(k-lk)<.001)return;lk=k;const q=1-.15*k;
    O.forEach((o,m)=>{if(o.cc)m.clearcoat=o.cc*q;if(o.sh)m.sheen=o.sh*q;if(o.ir)m.iridescence=o.ir*q;m.envMapIntensity=o.env*q;if(o.sp!=null)m.specularIntensity=o.sp*q;m.roughness=Math.min(1,o.r+.05*k);
     if(o.pc)m.color.copy(o.c).lerp(o.pc,k);});

@@ -5155,6 +5155,28 @@ html:not(.stage-full) #hucre #stage .fb{display:none}
  html body #pro .pro-ui>.ex-cap p{font-size:15px!important;line-height:1.5!important;margin:0!important}
  html body #pro .pro-ui>.ex-cap+.cards{margin-top:32px!important}
 }
+
+/* ===== Revize 27 · hücre bölümünde derinlik: video → vinyet → hale → hücre → etiketler ===== */
+html body #hucre :is(.k16-hv-lab,.k15-hv){opacity:.35!important}
+html body #hucre :is(.k16-hv-lab,.k15-hv)::after{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #hucre :is(.k16-hv-lab,.k15-hv) video{filter:blur(3px);transform:scale(1.04);transform-origin:50% 50%}
+@media (max-width:767px){html body #hucre :is(.k16-hv-lab,.k15-hv) video{filter:blur(2px)}}
+html body #hucre.k27-nb :is(.k16-hv-lab,.k15-hv) video{filter:none}
+/* vinyet: merkez (hücre) saydam, kenarlar koyu */
+#hucre>.k27-vin{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 75% at var(--k27x,70%) var(--k27y,50%),rgba(18,54,95,0) 30%,rgba(18,54,95,.35) 100%)}
+html.stage-full #hucre>.k27-vin{display:none}
+/* hale: hücrenin hemen arkasında, 1.4 kat, aynı nefes ritmi */
+#stage>.k27-halo{position:absolute;left:50%;top:42%;width:0;height:0;z-index:0;pointer-events:none;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(76,189,180,.12),rgba(76,189,180,0));animation:k27b 5.7s ease-in-out infinite alternate}
+@keyframes k27b{from{transform:scale(.985)}to{transform:scale(1.015)}}
+html.stage-full #stage>.k27-halo{display:none}
+/* yedek: video yerine poster, yavaş zoom (20 s, ileri-geri) */
+#hucre.k27-still :is(.k16-hv-lab,.k15-hv) video{visibility:hidden}
+#hucre.k27-still :is(.k16-hv-lab,.k15-hv)::before{content:"";position:absolute;inset:0;background:var(--k27po) center/cover no-repeat;filter:blur(3px);animation:k27z 20s ease-in-out infinite alternate}
+#hucre.k27-still .k15-hv::before{mix-blend-mode:screen}
+@keyframes k27z{from{transform:scale(1.04)}to{transform:scale(1.09)}}
+@media (max-width:767px){#hucre.k27-still :is(.k16-hv-lab,.k15-hv)::before{filter:blur(2px)}}
+@media (prefers-reduced-motion:reduce){#stage>.k27-halo,#hucre.k27-still :is(.k16-hv-lab,.k15-hv)::before{animation:none}}
 </style>
 </head><body>
 
@@ -5211,13 +5233,13 @@ html:not(.stage-full) #hucre #stage .fb{display:none}
       <div class="k13-ua-l"><div class="k13-ua-top"><p class="eyebrow" data-t="ua_ey"></p><h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p><div class="k13-chips" id="uaChips" role="group"></div><a class="k13-all" href="uzmanlik.html"><span data-t="k13_all"></span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></div><div class="k13-nav"><button type="button" class="k13-ar k13-prev" id="uaPrev" data-tl="v_prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="k13-ar k13-next" id="uaNext" data-tl="v_next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><span class="k13-cnt" aria-live="polite"><b id="uaCur">01</b> / <span id="uaTot">08</span></span></div><div class="k13-prog" aria-hidden="true"><i id="uaBar"></i></div></div>
       <div class="ua-g k13-strip" id="uaG"></div>
     </section>
-    <div class="cell-sec band dark" id="hucre"><div class="k16-hv-lab" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" data-po="{{BASE}}media/video/lab-tezgah-poster.webp" data-src="{{BASE}}media/video/lab-tezgah.mp4"></video></div><div class="k15-hv" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" data-po="{{BASE}}media/video/flakon-dna-poster.webp" data-src="{{BASE}}media/video/flakon-dna.mp4"></video></div>
+    <div class="cell-sec band dark" id="hucre"><div class="k16-hv-lab" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" data-po="{{BASE}}media/video/lab-tezgah-poster.webp" data-src="{{BASE}}media/video/lab-tezgah.mp4"></video></div><div class="k15-hv" aria-hidden="true"><video class="k15-bgv" muted loop playsinline preload="none" data-po="{{BASE}}media/video/flakon-dna-poster.webp" data-src="{{BASE}}media/video/flakon-dna.mp4"></video></div><div class="k27-vin" aria-hidden="true"></div>
       <div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="c_ey"></p><h2 data-t="c_h"></h2><p data-t="c_lede"></p></div>
   <div class="cw">
   <div class="stage" id="stage">
     <div class="bg-pub" aria-hidden="true"></div>
     <div class="bg-pro" id="bgPro" aria-hidden="true" hidden></div>
-    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="k27-halo" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas>
     <div class="fb" aria-hidden="true"></div>
 
     <section class="pub-ui" id="pub" aria-label="Intrafarma">
@@ -7384,6 +7406,33 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
   setTimeout(()=>{dispatchEvent(new Event('resize'));},0);
   (function loop(){q();setTimeout(loop,400);})();}
 })();
+
+/* ===== Revize 27 · hücre bölümü: sakin arka plan (0.4×, Safari'de döngüde yeniden), vinyet merkezi, hale konumu, mobil blur kapatma, yedek durağan zoom ===== */
+(function(){
+ const sec=document.getElementById('hucre');if(!sec)return;
+ const R=.4,V=[...sec.querySelectorAll(':scope>.k16-hv-lab video,:scope>.k15-hv video')];
+ const fix=v=>{try{if(v.defaultPlaybackRate!==R)v.defaultPlaybackRate=R;if(Math.abs(v.playbackRate-R)>.01)v.playbackRate=R;}catch(e){}};
+ V.forEach(v=>{fix(v);['loadedmetadata','play','playing','seeked','ratechange'].forEach(x=>v.addEventListener(x,()=>fix(v)));
+  let lt=0;v.addEventListener('timeupdate',()=>{if(v.currentTime<lt)fix(v);lt=v.currentTime;});});
+ /* yedek: poster + yavaş zoom */
+ V.forEach(v=>{const l=v.parentElement,po=v.dataset.po||v.getAttribute('poster');if(l&&po)l.style.setProperty('--k27po','url("'+po+'")');});
+ try{if(/[?&]k27=still\b/.test(location.search))sec.classList.add('k27-still');}catch(e){}
+ if(sec.classList.contains('k27-still'))V.forEach(v=>{const s=()=>{try{v.pause();}catch(e){}};s();v.addEventListener('play',s);});
+ /* vinyet ve hale: hücrenin bulunduğu yere göre */
+ const st=document.getElementById('stage'),ha=st&&st.querySelector('.k27-halo');
+ let vis=false,raf=0;
+ const place=()=>{raf=0;if(!st||!vis||document.documentElement.classList.contains('stage-full'))return;
+  const sr=st.getBoundingClientRect(),hr=sec.getBoundingClientRect();const c=window.IF&&IF.cell;
+  const x=c&&c.r>0?c.x:sr.width/2,y=c&&c.r>0?c.y:sr.height*.42,r=c&&c.r>0?c.r:Math.min(sr.width,sr.height)*.32;
+  sec.style.setProperty('--k27x',Math.round(sr.left-hr.left+x)+'px');sec.style.setProperty('--k27y',Math.round(sr.top-hr.top+y)+'px');
+  if(ha){const d=Math.round(r*2.8);ha.style.width=ha.style.height=d+'px';ha.style.left=Math.round(x-d/2)+'px';ha.style.top=Math.round(y-d/2)+'px';}
+  raf=requestAnimationFrame(place);};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(place);}).observe(sec);
+ /* mobil: kare hızı düşerse blur kapanır, yalnız opaklık kalır */
+ if(matchMedia('(max-width:767px)').matches){let done=false;new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;
+  let n=0;const t0=performance.now();const f=()=>{n++;const dt=performance.now()-t0;if(dt<2000)requestAnimationFrame(f);else if(n/(dt/1000)<40)sec.classList.add('k27-nb');};
+  setTimeout(()=>requestAnimationFrame(f),1200);}).observe(sec);}
+})();
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};
@@ -7797,11 +7846,11 @@ vObj=dispP;
 vec3 objectTangent=vec3(tangent.xyz);
 #endif`;
 const ATT_PUB=new THREE.Color('#D2F6EC'),ATT_PRO=new THREE.Color('#BFEFEF');
-const MU={uRT:{value:rt.texture},uFull:{value:new THREE.Vector2(1,1)},uTint:{value:new THREE.Color()},uRim:{value:new THREE.Color()},uGlow:{value:0}};
+const MU={uRT:{value:rt.texture},uFull:{value:new THREE.Vector2(1,1)},uTint:{value:new THREE.Color()},uRim:{value:new THREE.Color()},uGlow:{value:0},uEd:{value:0}};
 const RIM_PUB=new THREE.Color('#7FE6D2'),RIM_PRO=new THREE.Color('#0F4A70');
 const memMat=new THREE.MeshPhysicalMaterial({color:0x000000,roughness:0.07,iridescence:.2,iridescenceIOR:1.28,iridescenceThicknessRange:[140,640],clearcoat:.6,clearcoatRoughness:0.06,envMapIntensity:1.0,specularIntensity:.8});
 memMat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,MU);
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uRT;uniform vec2 uFull;uniform vec3 uTint;uniform vec3 uRim;uniform float uGlow;uniform float uTime;uniform mat3 uNM;varying vec3 vObj;\n'+NOISEF+'\nfloat rid(vec3 q){return 1.0-abs(snoise(q));}')
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uRT;uniform vec2 uFull;uniform vec3 uTint;uniform vec3 uRim;uniform float uGlow;uniform float uEd;uniform float uTime;uniform mat3 uNM;varying vec3 vObj;\n'+NOISEF+'\nfloat rid(vec3 q){return 1.0-abs(snoise(q));}')
  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
  {vec3 q=vObj*6.5+vec3(0.0,uTime*0.1,uTime*0.04);float n0=rid(q);vec3 gr=vec3(rid(q+vec3(.02,0.,0.))-n0,rid(q+vec3(0.,.02,0.))-n0,rid(q+vec3(0.,0.,.02))-n0)/.02;vec3 gv=uNM*gr;normal=normalize(normal-(gv-dot(gv,normal)*normal)*0.026);}`)
  .replace('#include <opaque_fragment>',`{
@@ -7810,7 +7859,7 @@ memMat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,MU);
   vec2 off=nv.xy*(0.03+0.05*fr);
   vec3 rf=vec3(texture2D(uRT,suv-off*0.94).r,texture2D(uRT,suv-off).g,texture2D(uRT,suv-off*1.06).b);
   rf*=mix(vec3(1.0),uTint,0.45+0.3*fr);
-  outgoingLight=rf*(1.0-0.5*fr)+uRim*fr*0.75+outgoingLight+uGlow*vec3(0.55,0.9,0.95)*(0.25+fr*1.2);
+  outgoingLight=rf*(1.0-0.5*fr)+uRim*fr*0.75+outgoingLight+uGlow*vec3(0.55,0.9,0.95)*(0.25+fr*1.2);outgoingLight*=1.0-uEd*fr;
  }
 #include <opaque_fragment>`);
  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+SNOISE).replace('#include <beginnormal_vertex>',NORMAL_CODE).replace('#include <begin_vertex>','vec3 transformed=dispP;');};
@@ -7962,7 +8011,7 @@ const K22=(()=>{const U={value:1},mats=new Set(),O=new Map();let k=1,lk=-1;
  const FM=[];exo.forEach((e,i)=>{e.k22h=i%2===1;e.m.traverse(x=>{if(!x.isMesh)return;const o=x.material,c=o.clone();c.onBeforeCompile=o.onBeforeCompile;c.customProgramCacheKey=o.customProgramCacheKey;c.transparent=true;x.material=c;FM.push(c);});});
  [A.g,B.g,lensScene].forEach(o=>o.traverse(x=>{if(x.material)[].concat(x.material).forEach(add);}));
  add(exoMat);cargoMats.forEach(add);FM.forEach(add);
- const PAL=[[h=>h>.83||h<.05,'#D9A3B0'],[h=>h>=.05&&h<.17,'#E6D3A0'],[h=>h>=.45&&h<.7,'#5E8FC8'],[h=>h>=.7&&h<=.83,'#8FA6D6']];
+ const PAL=[[h=>h>.83||h<.05,'#D98FA3'],[h=>h>=.05&&h<.17,'#E8C97A'],[h=>h>=.45&&h<.7,'#2E6CC0'],[h=>h>=.7&&h<=.83,'#6F8FD6']];
  const hsl={};
  mats.forEach(m=>{const o={cc:m.clearcoat,env:m.envMapIntensity,sp:m.specularIntensity,sh:m.sheen,r:m.roughness,ir:m.iridescence,c:m.color.clone(),pc:null};
   m.color.getHSL(hsl);if(hsl.s>.15&&hsl.l<.92){const t=PAL.find(p=>p[0](hsl.h));if(t)o.pc=m.color.clone().lerp(new THREE.Color(t[1]),.55);}
@@ -7970,13 +8019,13 @@ const K22=(()=>{const U={value:1},mats=new Set(),O=new Map();let k=1,lk=-1;
   const pb=m.onBeforeCompile,ck=m.customProgramCacheKey();
   m.onBeforeCompile=function(sh,r){if(pb)pb.call(this,sh,r);sh.uniforms.uK22=U;
    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uK22;')
-    .replace('#include <opaque_fragment>','{float l22=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(outgoingLight,vec3(l22),.15*uK22);}\n#include <opaque_fragment>');};
+    .replace('#include <opaque_fragment>','{float l22=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(outgoingLight,vec3(l22),.10*uK22);}\n#include <opaque_fragment>');};
   m.customProgramCacheKey=()=>'k22|'+ck;m.needsUpdate=true;});
  const L0={rim:rim.intensity,inner:innerL.intensity,key:key.intensity};
  let last=null,acc=0;
  return {
   time:raw=>{if(last===null)last=raw;let d=raw-last;last=raw;if(d<0)d=0;acc+=d*(IF.mode==='public'?.7:1);return acc;},
-  upd:ct=>{k=1-ct;U.value=k;MU.uGlow.value*=1-.2*k;dustMat.uniforms.uA.value=(1-ct)*(1-.4*k);
+  upd:ct=>{k=1-ct;U.value=k;MU.uEd.value=.15*k;MU.uGlow.value*=1-.2*k;dustMat.uniforms.uA.value=(1-ct)*(1-.4*k);
    if(Math.abs(k-lk)<.001)return;lk=k;const q=1-.15*k;
    O.forEach((o,m)=>{if(o.cc)m.clearcoat=o.cc*q;if(o.sh)m.sheen=o.sh*q;if(o.ir)m.iridescence=o.ir*q;m.envMapIntensity=o.env*q;if(o.sp!=null)m.specularIntensity=o.sp*q;m.roughness=Math.min(1,o.r+.05*k);
     if(o.pc)m.color.copy(o.c).lerp(o.pc,k);});

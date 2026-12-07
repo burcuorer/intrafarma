@@ -1174,6 +1174,33 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
   setTimeout(()=>{dispatchEvent(new Event('resize'));},0);
   (function loop(){q();setTimeout(loop,400);})();}
 })();
+
+/* ===== Revize 27 · hücre bölümü: sakin arka plan (0.4×, Safari'de döngüde yeniden), vinyet merkezi, hale konumu, mobil blur kapatma, yedek durağan zoom ===== */
+(function(){
+ const sec=document.getElementById('hucre');if(!sec)return;
+ const R=.4,V=[...sec.querySelectorAll(':scope>.k16-hv-lab video,:scope>.k15-hv video')];
+ const fix=v=>{try{if(v.defaultPlaybackRate!==R)v.defaultPlaybackRate=R;if(Math.abs(v.playbackRate-R)>.01)v.playbackRate=R;}catch(e){}};
+ V.forEach(v=>{fix(v);['loadedmetadata','play','playing','seeked','ratechange'].forEach(x=>v.addEventListener(x,()=>fix(v)));
+  let lt=0;v.addEventListener('timeupdate',()=>{if(v.currentTime<lt)fix(v);lt=v.currentTime;});});
+ /* yedek: poster + yavaş zoom */
+ V.forEach(v=>{const l=v.parentElement,po=v.dataset.po||v.getAttribute('poster');if(l&&po)l.style.setProperty('--k27po','url("'+po+'")');});
+ try{if(/[?&]k27=still\b/.test(location.search))sec.classList.add('k27-still');}catch(e){}
+ if(sec.classList.contains('k27-still'))V.forEach(v=>{const s=()=>{try{v.pause();}catch(e){}};s();v.addEventListener('play',s);});
+ /* vinyet ve hale: hücrenin bulunduğu yere göre */
+ const st=document.getElementById('stage'),ha=st&&st.querySelector('.k27-halo');
+ let vis=false,raf=0;
+ const place=()=>{raf=0;if(!st||!vis||document.documentElement.classList.contains('stage-full'))return;
+  const sr=st.getBoundingClientRect(),hr=sec.getBoundingClientRect();const c=window.IF&&IF.cell;
+  const x=c&&c.r>0?c.x:sr.width/2,y=c&&c.r>0?c.y:sr.height*.42,r=c&&c.r>0?c.r:Math.min(sr.width,sr.height)*.32;
+  sec.style.setProperty('--k27x',Math.round(sr.left-hr.left+x)+'px');sec.style.setProperty('--k27y',Math.round(sr.top-hr.top+y)+'px');
+  if(ha){const d=Math.round(r*2.8);ha.style.width=ha.style.height=d+'px';ha.style.left=Math.round(x-d/2)+'px';ha.style.top=Math.round(y-d/2)+'px';}
+  raf=requestAnimationFrame(place);};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(place);}).observe(sec);
+ /* mobil: kare hızı düşerse blur kapanır, yalnız opaklık kalır */
+ if(matchMedia('(max-width:767px)').matches){let done=false;new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;
+  let n=0;const t0=performance.now();const f=()=>{n++;const dt=performance.now()-t0;if(dt<2000)requestAnimationFrame(f);else if(n/(dt/1000)<40)sec.classList.add('k27-nb');};
+  setTimeout(()=>requestAnimationFrame(f),1200);}).observe(sec);}
+})();
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};
