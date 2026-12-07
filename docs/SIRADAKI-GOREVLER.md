@@ -5,8 +5,7 @@ Görevleri **bu sırayla** uygula; her biri ayrı commit.
 - **Commit mesajı:** hangi revize olduğunu yaz.
 
 ## Sıradakiler
-1. **Revize 24: İletişim sayfasına Medya Merkezi bloğu** → `docs/revize-24-iletisim-medya.md` (kısa iş)
-2. **Revize 26: mobil düzen**
+1. **Revize 26: mobil düzen**
    - **Dosya:** `docs/revize-26-mobil.md`
    - **Kapsam:**
      - mobil yoğunluk (bölüm ≤ 1 ekran);
@@ -15,8 +14,8 @@ Görevleri **bu sırayla** uygula; her biri ayrı commit.
      - Regenyal bağlantısı;
      - hücre ilk boyama;
      - Pro mobil sıralama (Burcu onayladı).
-3. **Revize 27: hücre bölümünde derinlik** → `docs/revize-27-hucre-kontrast.md` (kısa iş; arka plan yavaş/bulanık, organeller canlı)
-4. **WordPress test teması** → `docs/wp-test-temasi.md`
+2. **Revize 27: hücre bölümünde derinlik** → `docs/revize-27-hucre-kontrast.md` (kısa iş; arka plan yavaş/bulanık, organeller canlı)
+3. **WordPress test teması** → `docs/wp-test-temasi.md`
    - Revize 27 yayınlandıktan sonra.
    - Test sitesi: test.intrafarma.com.tr.
    - **Çıktı:** `intrafarma-2026-tema-0.6.0.zip`. Repoya ekleme; Burcu'ya dosya olarak ver.
@@ -29,6 +28,7 @@ Görevleri **bu sırayla** uygula; her biri ayrı commit.
 | 21 | CSS 3D kutu kaldırıldı | uygulandı (bceded6) |
 | 22 | Hücre bölümü, Kurumsal film ve iş birlikleri, Klinik Alanlar, soru-cevap, Pro "Eksozom nedir?" | uygulandı (160feb5, 81d3fbd) |
 | 23 | Video envanteri, Safari video, açılış hızı | uygulandı (676d209); envanter: `docs/video-envanteri.md` |
+| 24 | İletişim'e Medya Merkezi bloğu | uygulandı (2f2dc95) |
 | 25 | Hücre bölümü iki sütun, tek ekran | uygulandı (f724684) |
 
 ## Bekleyen dış girdiler (kod işi değil)
