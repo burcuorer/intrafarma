@@ -75,6 +75,17 @@ Mevcut alt menüler korunur; eksikler eklenir. Her alanda **"Varsayılana dön"*
 - **Panelde:** diğer dillerin alanları görünür, "çeviriler onaydan sonra eklenecek" notuyla. Boş dil TR'ye düşer (mevcut kural).
 - Çeviri işi bu görevin kapsamında değil.
 
+## 4b. Prototip ürün görselleri
+- GitHub prototipindeki ürün görselleri iki kaynaktan geliyor:
+  - `v2src/wp_urun_gorselleri.json`: eski canlı siteden bağlantılar;
+  - `media/urun/`: Drive'daki telefon fotoğraflarından kırpılanlar.
+- Bunlar yalnız fikir vermek içindir.
+- **Temada:**
+  - eski siteye (intrafarma.com.tr/wp-content) bağlantı **olmasın**;
+  - ürün görseli panelden yüklenir;
+  - boşsa sade, nötr bir yer tutucu gösterilir.
+- **Gerçek görseller:** müşterinin stüdyo çekimleri gelince panelden eklenir.
+
 ## 5. Test sitesi ve kurulum
 - **Çıktı:** `python3 v2src/build_wp.py <sürüm> dist`.
   - Paket: `dist/intrafarma-2026-<sürüm>.zip` (sürüm 0.6.0).
