@@ -136,3 +136,16 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Temada şablon:** sol sütundaki butonlar şablonda doğrudan sol sütuna yazılmalı. Prototipte JS ile kopyalanıp sahnedeki özgün düğmelere tıklatılıyor: `.k25-btns`, `#pub .pub-hero` genel görünümde gizli. Tam ekran, kapı ve Pro'da özgün düğmeler eskisi gibi görünür; Pro akışına dokunulmadı.
 - **Açılır pencere:** masaüstünde en fazla 300 px, büyüteç halkasının yanında. Sol sütuna taşabilir, sayfa dışına taşmaz (`--k25x` / `--k25y`, JS).
 - **RTL:** sütunlar ızgara ile kendiliğinden yer değiştirir; adım çizgisi `border-inline-start`.
+
+## Revize 26 — mobil yoğunluk, menü paneli, video ikonu, Regenyal bağlantısı, hücre ilk boyama, Pro mobil hücre
+- **Kapsam:** < 768 px (menü paneli hamburgerin göründüğü ≤ 1100 px). Masaüstü ve 1024 px tablet ölçüleri değişmedi.
+- **Genel mobil kural (temanın mobil CSS'ine taşınmalı):** bölüm boşluğu 56 px, başlıktan içeriğe 20 px; h2 `clamp(28px,7.4vw,34px)` / 1.1, hero h1 `clamp(32px,9vw,40px)`, gövde 16 px / 1.55; butonlar 48 px, içerik genişliğinde, halka 28 px. Prototipte kurallar `!important` ile eski katmanların üstüne yazıldı; temada tek kaynak olmalı.
+- **Ana sayfa hero (telefon):** görsel üstte 16:10 (en fazla `min(240px,27vh)`), metin altında düz lacivert zemin, kontroller (40 px) metnin altında sağda.
+- **Kalite belgeleri (ana sayfa):** 2×2 hap. Belge görseli yüklenince hapın içinde küçük (32 px) görünür.
+- **Kurumsal:** 4 ikonlu kart 2×2 (ikon 40 px); 4 adım 2×2 (numara 32 px solda); Değerlerimiz 2×2 küçük kart; Biz kimiz fotoğrafları yan yana; Kalite belgeleri 2×2.
+- **Alt sabit öğeler:** sayfa altına `calc(76px + env(safe-area-inset-bottom))` boşluk; sekme çubuğu 64 px; "yukarı çık" 44 px, bir ekran kaydırılınca görünür; TEST etiketi yalnız ilk ekranda (canlıda zaten yok).
+- **Menü:** soldan açılan panel `min(86vw,360px)`, header'ın altından ekranın 16 px üstüne; sağda karartılmış perde (dokununca kapanır), Esc, ✕ ve sola sürükleme ile kapanır; odak panelde kalır; satırlar 52 px, alt menüler akordeon; diller tek satır 36 px; "Sağlık Profesyonelleri" en altta tam genişlik. Arapçada sağdan açılır.
+- **Tanıtım filmi ▶:** sessiz önizleme oynarken düğme sağ altta 44 px "Filmi sesli izle" (aria-label) olur; poster dururken ortada büyük. Bu kural tüm genişliklerde geçerli.
+- **Regenyal hapı:** bütünü bağlantı (`https://www.regenyal.eu`, yeni sekme, ↗). Adres panelden düzenlenebilir: `IF_CMS.orn.ortakUrl`; hapın metni (`k12_ort`) ve iki görseli de panelden.
+- **Hücre ilk boyama:** eski opak `.bg-pub` zemini silindi; telefonda poster şeffaf zeminli yeni görsel (`media/cell-poster-seffaf.webp`), hemen yüklenir. Temada aynı dosya ve kural kullanılmalı.
+- **Pro genel bakış (telefon):** sıra başlık → metin → arama → Ürün kataloğu → hücre (300 px yer tutucu `.k26-ph`, hücre %70) → "Eksozom nedir?" kartı (zemin `rgba(255,255,255,.45)`, blur 10, başlık 20 / metin 15 px). Hücre yer tutucunun konumunu izler (`IF.k26P`), nefes 1 → 1.03 / 4 s. Pro'nun işleyişi değişmedi.

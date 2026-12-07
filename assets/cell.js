@@ -367,7 +367,7 @@ function resize(){
  vh=2*cam.position.z*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));vw=vh*cam.aspect;
  const n=W<760;RTS=n?.75:1;bgMat.uniforms.uK.value=RTS;
 {const Hh=Math.max(1,H),R2=Math.min(200,Math.max(110,(Hh-124)/2));place(L.pub,.5,n?.42:(Hh-104-R2)/Hh,n?.32:R2/Hh);}
- if(n)place(L.pro,.5,Math.min(.33,260/H),Math.min(.15,96/H));else{const K=IF.k22P;place(L.pro,.63,K?K.fy:.44,K?K.rf:.23);}
+ IF.k26Pro=()=>{if(W<760&&IF.k26P)place(L.pro,.5,IF.k26P.fy,IF.k26P.rf);};if(n){const K=IF.k26P;place(L.pro,.5,K?K.fy:Math.min(.33,260/H),K?K.rf:Math.min(.15,96/H));}else{const K=IF.k22P;place(L.pro,.63,K?K.fy:.44,K?K.rf:.23);}
  const v=new THREE.Vector2();renderer.getDrawingBufferSize(v);const rw=Math.max(2,Math.round(v.x*RTS)),rh=Math.max(2,Math.round(v.y*RTS));rt.setSize(rw,rh);bgMat.uniforms.uRes.value.set(rw,rh);cpMat.uniforms.uRes.value.copy(v);MU.uFull.value.copy(v);
  dustMat.uniforms.uVW.value=vw*1.15;dustMat.uniforms.uVH.value=vh*1.15;dustMat.uniforms.uPR.value=renderer.getPixelRatio();
  if(xReady)xLayout();
@@ -592,7 +592,7 @@ function frame(){
  const s=IF.mode==='transition'?IF.p:(IF.mode==='pro'?1:0);
  if(IF.mode!==lastMode){if(IF.mode!=='public'){closeX();stage.style.cursor='';U.uBud.value.forEach(b=>b.w=-99);pend.length=0;}lastMode=IF.mode;}
  const P=L.pub,Q=L.pro;
- const breath=1+.012*Math.sin(t*1.1);
+ const breath=(W<760&&IF.mode==='pro')?1.015+.015*Math.sin(t*Math.PI/2):1+.012*Math.sin(t*1.1);
  let ax,ay,aR,showB=false,bx=0,by=0,bR=0;
  const S1=.48,SNAP=.78,DR=.68;
  /* phase: 0 interphase · 1 dividing (one membrane) · 2 two daughters */

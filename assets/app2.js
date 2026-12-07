@@ -1118,6 +1118,62 @@ window.k24Fill=function(){document.querySelectorAll('#medya-merkezi .k24-c').for
  if(l)c.href=l.getAttribute('href');
 });};
 document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,600);});
+
+/* ===== Revize 26 · mobil: kaydırma durumları, menü paneli, film ikonu, Regenyal bağlantısı, Pro mobil hücre ===== */
+(function(){
+ const D=document,de=D.documentElement,mq=matchMedia('(max-width:767px)'),mqN=matchMedia('(max-width:1100px)');
+ /* 1 · kaydırma durumu: TEST etiketi yalnız ilk ekranda, "yukarı çık" bir ekran kaydırınca */
+ let tk=0;const sc=()=>{tk=0;const y=scrollY,h=innerHeight;de.classList.toggle('k26-s0',y>h*.35);de.classList.toggle('k26-s1',y>h*.9);};
+ addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(sc);}},{passive:true});addEventListener('resize',sc);sc();
+
+ /* 2 · hamburger: soldan açılan panel — arka perde, odak tuzağı, sola sürükleyerek kapatma */
+ const site=D.querySelector('.site'),nav=D.getElementById('pubNav'),bg=D.getElementById('nvBurger');
+ if(site&&nav&&bg){
+  const scr=D.createElement('div');scr.className='k26-scr';scr.setAttribute('aria-hidden','true');(nav.parentElement||D.body).insertBefore(scr,nav);
+  const open=()=>site.classList.contains('nav-open');const close=()=>{if(open())bg.click();};
+  scr.addEventListener('click',close);
+  new MutationObserver(()=>{const o=open();de.classList.toggle('k26-nv',o&&mqN.matches);if(o&&mqN.matches){const f=nav.querySelector('a,button');if(f)setTimeout(()=>f.focus({preventScroll:true}),60);}}).observe(site,{attributes:true,attributeFilter:['class']});
+  D.addEventListener('keydown',e=>{if(e.key!=='Tab'||!open()||!mqN.matches)return;
+   const L=[bg,...nav.querySelectorAll('a[href],button,input,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent&&!x.disabled);if(!L.length)return;
+   const i=L.indexOf(D.activeElement),n=e.shiftKey?(i<=0?L.length-1:i-1):(i<0||i>=L.length-1?0:i+1);e.preventDefault();L[n].focus();});
+  let sx=0,sy=0,dx=0,dr=false;const rtl=()=>de.dir==='rtl';
+  nav.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;dr=false;},{passive:true});
+  nav.addEventListener('touchmove',e=>{const t=e.touches[0];dx=(t.clientX-sx)*(rtl()?-1:1);const dy=t.clientY-sy;
+   if(!dr&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4)dr=true;if(dr&&dx<0)nav.style.transform='translateX('+(rtl()?-dx:dx)+'px)';},{passive:true});
+  nav.addEventListener('touchend',()=>{nav.style.transform='';if(dr&&dx<-70)close();dr=false;});
+ }
+
+ /* 3 · tanıtım filmi: sessiz önizleme oynarken ▶ köşeye küçülür ("Filmi sesli izle"); poster dururken ortada */
+ const fc=()=>D.querySelectorAll('.k19-fc');
+ const bind=f=>{if(f.k26)return;const v=f.querySelector('video.k22-pv');if(!v)return;f.k26=1;const b=f.querySelector(':scope>button');
+  const a0=b?b.getAttribute('aria-label'):null;
+  const st=()=>{const on=!v.paused&&!v.ended&&v.readyState>2&&v.isConnected;f.classList.toggle('k26-pv',on);
+   if(b){if(on)b.setAttribute('aria-label','Filmi sesli izle');else if(a0!==null)b.setAttribute('aria-label',a0);else b.removeAttribute('aria-label');}};
+  ['playing','pause','ended','emptied','waiting'].forEach(x=>v.addEventListener(x,st));st();};
+ const scan=()=>fc().forEach(f=>{bind(f);if(f.k26&&!f.querySelector('video.k22-pv'))f.classList.remove('k26-pv');});
+ new MutationObserver(scan).observe(D.body,{childList:true,subtree:true});scan();
+
+ /* 4 · Regenyal hapı: adres panelden (IF_CMS.orn.ortakUrl) */
+ const ou=window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.ortakUrl;if(ou)D.querySelectorAll('a.k26-ort').forEach(a=>a.href=ou);
+
+ /* 6 · Pro genel bakış (telefon): hücre aramanın / Ürün kataloğu kartının altında, yer tutucuyu kaydırmayla izler */
+ const pro=D.getElementById('pro');
+ window.k26Ph=function(){const hero=pro&&pro.querySelector('.pro-hero');if(!hero)return null;let ph=pro.querySelector('.k26-ph');
+  if(!ph){ph=D.createElement('div');ph.className='k26-ph';ph.setAttribute('aria-hidden','true');}
+  if(ph.previousElementSibling!==hero)hero.after(ph);return ph;};
+ if(pro){let raf=0;
+  const upd=()=>{raf=0;if(!(window.IF&&IF.k26Pro))return;
+   if(innerWidth>=760||!de.classList.contains('stage-full')){if(IF.k26P){IF.k26P=null;}return;}
+   const ph=pro.querySelector('.k26-ph');if(!ph||!ph.offsetParent)return;const st=D.getElementById('stage');
+   const r=ph.getBoundingClientRect(),s=st?st.getBoundingClientRect():{top:0,height:innerHeight},H=s.height||innerHeight;
+   const pu=ph.closest('.pro-ui'),sy=pu?pu.scrollTop:0;/* hücre zaten IF.proSY ile içerikle birlikte kayar: konum kaydırma 0'a göre */
+   const K={fy:(r.top+sy+r.height/2-s.top)/H,rf:(r.height*.35)/H},P=IF.k26P;if(!P||Math.abs(P.fy-K.fy)>.001||Math.abs(P.rf-K.rf)>.001){IF.k26P=K;IF.k26Pro();}};
+  const q=()=>{if(!raf)raf=requestAnimationFrame(upd);};
+  addEventListener('resize',q);
+  new MutationObserver(q).observe(de,{attributes:true,attributeFilter:['class']});
+  setTimeout(()=>{dispatchEvent(new Event('resize'));},0);
+  (function loop(){q();setTimeout(loop,400);})();}
+})();
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};
@@ -1174,7 +1230,7 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
      const al=()=>{const a=document.getElementById('an6'),ar=a&&+getComputedStyle(a).opacity>.5?a.getBoundingClientRect():null;
       let x=ar?(rtl?ar.right-w:ar.left):(rtl?cx+r*1.6-w:cx-r*1.6);x=Math.max(24,Math.min(W-w-24,x));n.style.left=Math.round(x)+'px';};
      al();requestAnimationFrame(()=>requestAnimationFrame(al));setTimeout(al,700);}}
-   else{n.classList.remove('ex-abs','k22-cap');n.style.top=n.style.left=n.style.transform='';if(IF.k22P){IF.k22P=null;if(IF.relayout)IF.relayout();}const ey=hero.querySelector('.eyebrow');if(n.nextSibling!==ey||n.parentNode!==(ey||hero).parentNode)(ey?ey.parentNode:hero).insertBefore(n,ey||hero.firstChild);}};
+   else{n.classList.remove('ex-abs','k22-cap');n.style.top=n.style.left=n.style.transform='';if(IF.k22P){IF.k22P=null;if(IF.relayout)IF.relayout();}const ph=W<760&&window.k26Ph?k26Ph():null;if(ph){if(n.previousElementSibling!==ph)ph.after(n);}else{const ey=hero.querySelector('.eyebrow');if(n.nextSibling!==ey||n.parentNode!==(ey||hero).parentNode)(ey?ey.parentNode:hero).insertBefore(n,ey||hero.firstChild);}}};
   put();addEventListener('resize',put);IF.onLang.push(put);new MutationObserver(()=>requestAnimationFrame(put)).observe(pro,{attributes:true,attributeFilter:['hidden','class']});}}
 
 labels();
