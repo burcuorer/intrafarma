@@ -6,7 +6,7 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 1. **Ürün fotoğrafları (stüdyo çekimi):**
    - **İstenen:** tüm ürünler aynı düz önden açı, aynı ışık, düz beyaz/açık gri zemin, en az 3000 px, JPG/PNG (HEIC değil).
    - **Mevcut durum:** Drive'da 24 ürünün telefon fotoğrafı var (HEIC, ışık/açı tutarsız).
-   - **Hiç fotoğrafı olmayanlar (prototip listesine göre):** Mezenkimal Kök Hücre, Vivexo, PEXT, SW-ABMC, Hyanish, Chronohyal Volume, Chronohyal Time, Biyoaktif Kolajen Peptitleri, Kolajen Membran, Kolajen Shot, Seawon ACP, Intrakin, Easy PRP Kit, IF PRP Kit, Intranova PRP, Collpeak, Nuvohla, Wellisair, Hipsafe, Taşınabilir Ultrason Cihazı.
+   - **Hiç fotoğrafı olmayanlar (07.12 güncel, ayrıntı `docs/urun-gorsel-durumu.md`):** Vivexo, PEXT, Hyanish, Chronohyal Volume, Chronohyal Time, Biyoaktif Kolajen Peptitleri, Kolajen Membran, Kolajen Shot, Seawon ACP, Intrakin, Intranova PRP, Collpeak, Nuvohla, Wellisair, Taşınabilir Ultrason Cihazı. (Easy PRP Kit, IF PRP Kit, Hipsafe, SW-ABMC ve Mezenkimal Kök Hücre eski siteden geçici olarak eklendi.)
    - **3D kutu görünümü için:** kutulu ürünlerde aynı çekimde yan ve üst yüz (ya da 45° açılı çekim). Bu gelmeden 3D kutu yapılmaz.
 2. **Kesin ürün listesi (38 ürün):** prototip verisinde 35 kayıt var. Ürün adları, kategori ve klinik alan eşleştirmesiyle güncel liste.
 3. **Veteriner Hekimlik alanının ürün eşleştirmesi.**
