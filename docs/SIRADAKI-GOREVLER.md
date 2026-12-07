@@ -1,11 +1,15 @@
-# Claude Code: sıradaki görevler (güncel: 06.12.2026)
+# Claude Code: sıradaki görevler (güncel: 07.12.2026)
 
 Görevleri **bu sırayla** uygula; her biri ayrı commit.
 - **Akış:** her görevde dosyadaki "plan göster" notuna uy. Uygula, kontrol et, ekran görüntülerini göster, GitHub Pages'te yayınla.
 - **Commit mesajı:** hangi revize olduğunu yaz.
 
 ## Sıradakiler
-1. **Revize 26: mobil düzen**
+0. **Kısa iş, önce bunu yap: yeni ürün görsellerini yayına al.**
+   - **Durum:** `media/urun/` içine 5 yeni dekupe görsel eklendi (`easy-prp-kit`, `if-prp-kit`, `hipsafe` / `hip-safe`, `sw-abmc`, `mezenkimal-kok-hucre`). `build.py` bunları `IF_IMG`'ye otomatik alır ve eski sitedeki arka planlı görsellerin yerine geçer.
+   - **Yapılacak:** `python3 v2src/build.py` çalıştır. Ürün listesinde, mega menüde ve ürün detayında görüntülerin doğru oturduğunu ekran görüntüsüyle kontrol et, yayınla.
+   - **Ayrıntı:** `docs/urun-gorsel-durumu.md`.
+1. ~~Revize 26: mobil düzen~~ (uygulandı, fc19a38)
    - **Dosya:** `docs/revize-26-mobil.md`
    - **Kapsam:**
      - mobil yoğunluk (bölüm ≤ 1 ekran);
@@ -14,7 +18,7 @@ Görevleri **bu sırayla** uygula; her biri ayrı commit.
      - Regenyal bağlantısı;
      - hücre ilk boyama;
      - Pro mobil sıralama (Burcu onayladı).
-2. **Revize 27: hücre bölümünde derinlik** → `docs/revize-27-hucre-kontrast.md` (kısa iş; arka plan yavaş/bulanık, organeller canlı)
+2. ~~Revize 27: hücre bölümünde derinlik~~ (uygulandı, d11a78e) → `docs/revize-27-hucre-kontrast.md` (kısa iş; arka plan yavaş/bulanık, organeller canlı)
 3. **WordPress test teması** → `docs/wp-test-temasi.md`
    - Revize 27 yayınlandıktan sonra.
    - Test sitesi: test.intrafarma.com.tr.
