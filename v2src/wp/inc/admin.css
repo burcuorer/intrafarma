@@ -81,3 +81,22 @@
 .if-st.yeni{background:#e2f3f4;color:#14646c}
 .if-st.yanit{background:#eef0f2;color:#5b6573}
 .if-warn{color:#b32d2e}
+
+/* 0.6.0 · ürün arama, çöp kutusu, sürükleme; bölüm medyası */
+.if-pbar{border-top:1px solid #c3c4c7;border-radius:6px}
+.if-sortable>.if-item>summary{cursor:grab}
+.if-sort-ph{height:52px;margin:0 0 8px;border:2px dashed #8fa6d6;border-radius:8px;background:#f0f4fb}
+.if-coptag{display:none;margin-left:auto;color:#b32d2e;font-weight:600;gap:8px;align-items:center}
+.if-item.if-cop{opacity:.7}.if-item.if-cop>summary .if-coptag{display:inline-flex}.if-item.if-cop>summary .if-tools{display:none}
+.if-k3{margin-top:10px}
+.if-vrow{flex-wrap:wrap}.if-vrow input[data-vf=baslik]{flex:1 1 200px}.if-vrow .if-yt{flex:2 1 260px}
+.if-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin:8px 0 22px}
+.if-mr{display:flex;flex-direction:column;background:#fff;border:1px solid #dcdcde;border-radius:10px;overflow:hidden}
+.if-mr.if-changed{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1}
+.if-mprev{position:relative;aspect-ratio:16/9;background:#f0f0f1 repeating-conic-gradient(#e5e5e7 0 25%,#f6f6f7 0 50%) 0 0/16px 16px;overflow:hidden}
+.if-mr[data-t=image] .if-mprev{cursor:crosshair}
+.if-mprev img,.if-mprev video{width:100%;height:100%;object-fit:cover;display:block}
+.if-mr[data-t=image] .if-mprev::after{content:"";position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.5);pointer-events:none}
+.if-minfo{padding:12px 14px;display:flex;flex-direction:column;gap:4px}.if-minfo small{color:#50575e}.if-minfo code{font-size:11px;align-self:flex-start}
+.if-minfo p{margin:6px 0 0}.if-fp input{width:64px}
+.if-warn{color:#996800;background:#fcf9e8;border-left:3px solid #dba617;padding:6px 8px}

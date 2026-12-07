@@ -1,5 +1,7 @@
 # WordPress'e yansıtılacaklar (onaydan sonra tek seferde)
 
+**Durum (07.12.2026):** bu listedeki maddeler WordPress test teması 0.6.0'a işlendi (ön deneme). Ayrıntı ve eksikler: `docs/wp-test-raporu.md`, kurulum: `docs/wp-kurulum.md`.
+
 CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her revizyonda WordPress'i etkileyen değişiklikler buraya yazılır; onaydan sonra `v2src/wp` ve `build_wp.py` bu listeye göre güncellenir.
 
 Çeviriler de onaydan sonra tek seferde: yeni metinler şimdilik yalnız TR'de (`v2keys.json` → `tr`); diğer dillerde site TR'ye düşer (`IF.tr`: dil → EN → TR).

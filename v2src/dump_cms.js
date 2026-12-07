@@ -21,8 +21,8 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
   /* form, KVKK ve yan etki metinleri tek yerde: İletişim */
   Object.keys(tx.tr).forEach(k=>{if(/^(f_|yan_|ys_|ft_kvkk|ft_cookie|rq_kvkk|ck_ps|ck_ok)/.test(k))grp[k]=/^(ck_|ft_)/.test(k)?(k.startsWith('ck_')?'Çerez bandı ve video':'Alt bilgi'):'İletişim';});
   Object.keys(tx.tr).forEach(k=>{if(!grp[k]){for(const [re,name] of PF){if(re.test(k)){grp[k]=name;break;}}}});
-  const prods=D.PRODS.map(p=>Object.assign({n:p.n,a:p.a,open:!!p.open},p.pr?{pr:true}:{},p.nw?{nw:true}:{}));
-  return {langs,tx,grp,prods,axca:D.AXCA};});
+  const prods=D.PRODS.map(p=>{const o={n:p.n,a:p.a,open:!!p.open};if(p.pr)o.pr=true;if(p.nw)o.nw=true;['s','k','kutu','kutu3d'].forEach(k=>{if(p[k])o[k]=p[k];});['ca','xa','videolar','docs'].forEach(k=>{if(Array.isArray(p[k])&&p[k].length)o[k]=p[k];});['d','u','f','t'].forEach(k=>{if(p[k]&&Object.keys(p[k]).length)o[k]=p[k];});return o;});
+  return {langs,tx,grp,prods,axca:D.AXCA,alk:(window.IFU&&IFU.AL)||[],rakam:window.IF_RAKAM||{}};});
  /* iş ortakları kaynak koddan */
  const src=fs.readFileSync(path.join(__dirname,'app.html'),'utf8');const m=/\|\|(\[\[.*?\]\]);\s*\nconst track/s.exec(src);
  out.partners=(m?eval(m[1]):[]).map(([f,n,u,dk])=>({f,n,u:u||'',dk:!!dk}));

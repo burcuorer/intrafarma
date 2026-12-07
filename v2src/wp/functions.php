@@ -191,6 +191,9 @@ require get_template_directory() . '/inc/cerez.php';
 require get_template_directory() . '/inc/icerik.php';
 require get_template_directory() . '/inc/yonlendirme.php';
 require get_template_directory() . '/inc/talep.php';
+require get_template_directory() . '/inc/editor.php';
+require get_template_directory() . '/inc/medya.php';
+require get_template_directory() . '/inc/yazilar.php';
 
 /** KVKK metninin varsayılanı (imzalı metin, tema içinde) */
 function intrafarma_kvkk_default() {
@@ -213,6 +216,7 @@ function intrafarma_kvkk_html() {
 function intrafarma_render($page) {
     $body = file_get_contents(get_template_directory() . '/parts/body.html');
     $u = intrafarma_urls();
+    $body = intrafarma_medya_apply($body);   // panelde değiştirilen görsel/video dosyaları ve slayt perdeleri
     $body = str_replace('{{KVKK}}', intrafarma_kvkk_html(), $body);   // önce: varsayılan metindeki {{U:...}} bağlantıları da çözülsün
     $body = str_replace('{{THEME}}', esc_url(intrafarma_uri()), $body);
     $body = preg_replace_callback('/\{\{U:([a-z]+)\}\}/', function ($m) use ($u) { return esc_url(isset($u[$m[1]]) ? $u[$m[1]] : home_url('/')); }, $body);
@@ -222,6 +226,8 @@ function intrafarma_render($page) {
 <meta charset="<?php bloginfo('charset'); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="<?php echo esc_url(intrafarma_uri() . '/assets/favicon.png'); ?>">
+<link rel="preload" href="<?php echo esc_url(intrafarma_uri() . '/assets/fonts/schibsted-grotesk-latin-800-normal.woff2'); ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?php echo esc_url(intrafarma_uri() . '/assets/fonts/ibm-plex-sans-latin-400-normal.woff2'); ?>" as="font" type="font/woff2" crossorigin>
 <?php wp_head(); ?>
 </head>
 <body>

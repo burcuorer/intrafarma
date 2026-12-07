@@ -5,10 +5,10 @@ if (!defined('ABSPATH')) { exit; }
  * Burada kaydedilen her şey sitedeki varsayılan içeriğin üzerine yazılır; hiçbir şey kaydedilmemişse
  * tema kendi varsayılanlarıyla (data/varsayilan.json) çalışır. Kod bilgisi gerekmez.
  */
-define('INTRAFARMA_CAP', 'edit_pages');
+define('INTRAFARMA_CAP', 'intrafarma_icerik');   // yönetici ve Intrafarma Editör (inc/editor.php)
 define('INTRAFARMA_LANG_NAMES', array('tr' => 'Türkçe', 'en' => 'English', 'es' => 'Español', 'fr' => 'Français', 'ar' => 'العربية', 'it' => 'Italiano', 'ru' => 'Русский'));
 define('INTRAFARMA_GROUPS', array('Ana sayfa', 'Menü', 'Uzmanlık', 'Ürünler', 'Üretim', 'Bilim', 'Güncel', 'İletişim', 'Hakkımızda',
-    'Sağlık profesyoneli girişi', 'Sağlık profesyonelleri alanı (Pro)', 'Alt bilgi', 'Çerez bandı ve video'));
+    'Sağlık çalışanı girişi', 'Sağlık çalışanları alanı (Pro)', 'Alt bilgi', 'Çerez bandı ve video'));
 /* iletişim bilgileri ayrı sayfadan yönetilir */
 define('INTRAFARMA_TX_SKIP', array('il_av', 'il_tv', 'il_mv'));
 
@@ -61,7 +61,7 @@ function intrafarma_cms_payload() {
     if ($portfolio) { $out['home_product_image'] = esc_url_raw(intrafarma_media_url($portfolio)); }
     $tx = array_filter(array_map(function ($a) { return is_array($a) ? array_filter($a, 'strlen') : array(); }, intrafarma_cms_tx()));
     if ($tx) { $out['tx'] = $tx; }
-    $out['prods'] = array_map(function ($p) { if (!empty($p['img'])) { $p['img'] = intrafarma_media_url($p['img']); } if (!empty($p['v'])) { $p['v'] = intrafarma_media_url($p['v']); } if (!empty($p['docs'])) { foreach ($p['docs'] as &$dc) { if (!empty($dc['url'])) { $dc['url'] = intrafarma_media_url($dc['url']); } } unset($dc); } return $p; }, array_values(intrafarma_cms_prods()));
+    $out['prods'] = array_values(array_filter(array_map(function ($p) { if (!empty($p['cop'])) { return null; } if (!empty($p['img'])) { $p['img'] = intrafarma_media_url($p['img']); } if (!empty($p['v'])) { $p['v'] = intrafarma_media_url($p['v']); } if (!empty($p['docs'])) { foreach ($p['docs'] as &$dc) { if (!empty($dc['url'])) { $dc['url'] = intrafarma_media_url($dc['url']); } } unset($dc); } return $p; }, array_values(intrafarma_cms_prods()))));
     $pt = get_option('intrafarma_partners');
     if (is_array($pt) && $pt) {
         $out['partners'] = array_values(array_map(function ($x) { return array($x['f'], $x['n'], isset($x['u']) ? $x['u'] : '', !empty($x['dk'])); }, $pt));
@@ -70,6 +70,7 @@ function intrafarma_cms_payload() {
     if (is_array($s)) { foreach (array('katalog_tr', 'katalog_en') as $kk) { if (!empty($s[$kk])) { $s[$kk] = intrafarma_media_url($s[$kk]); } } $out['set'] = $s; }
     $o = get_option('intrafarma_orn');
     if (is_array($o) && $o) { $out['orn'] = intrafarma_orn_public($o); }
+    intrafarma_medya_payload($out);
     return $out;
 }
 
@@ -85,9 +86,9 @@ add_action('admin_menu', function () {
 });
 add_action('admin_enqueue_scripts', function ($hook) {
     if (strpos((string) $hook, 'intrafarma') === false) { return; }
-    wp_enqueue_media();
+    wp_enqueue_media(); wp_enqueue_script('jquery-ui-sortable');
     wp_enqueue_style('intrafarma-admin', intrafarma_uri() . '/inc/admin.css', array(), INTRAFARMA_VER);
-    wp_enqueue_script('intrafarma-admin', intrafarma_uri() . '/inc/admin.js', array('jquery'), INTRAFARMA_VER, true);
+    wp_enqueue_script('intrafarma-admin', intrafarma_uri() . '/inc/admin.js', array('jquery', 'jquery-ui-sortable'), INTRAFARMA_VER, true);
 });
 
 function intrafarma_admin_url($page, $args = array()) { return add_query_arg(array('page' => $page) + $args, admin_url('admin.php')); }
@@ -112,16 +113,19 @@ function intrafarma_admin_back($page, $args = array()) {
 function intrafarma_admin_home() {
     intrafarma_admin_head('Intrafarma içerik yönetimi', 'Sitedeki yazıları, ürünleri, iş ortaklarını ve iletişim bilgilerini buradan değiştirirsiniz. Kod bilgisi gerekmez; kaydettiğiniz değişiklik hemen yayına girer.');
     $cards = array(
-        array('intrafarma-metinler', 'Metinler', 'Sitedeki tüm başlık, paragraf ve düğme yazıları. Altı dilin her biri ayrı düzenlenir.', 'dashicons-editor-textcolor'),
+        array('intrafarma-metinler', 'Metinler', 'Sitedeki tüm başlık, paragraf ve düğme yazıları. Şimdilik Türkçe; diğer diller çeviriler onaylanınca eklenecek.', 'dashicons-editor-textcolor'),
         array('intrafarma-urunler', 'Ürünler', 'Ürün ekleme, silme, sıralama; ad, kategori, görsel ve açıklama.', 'dashicons-products'),
         array('intrafarma-ortaklar', 'İş ortakları', 'Ana sayfa ve Hakkımızda\'daki logo şeridi: logo, ad ve web adresi.', 'dashicons-groups'),
+        array('intrafarma-medya', 'Bölüm medyası', 'Sayfalardaki tüm görseller ve videolar (açılış slaytları dahil): yerinde değiştirme, odak noktası, varsayılana dönme.', 'dashicons-format-video'),
+        array('intrafarma-rakam', 'Rakamlar ve bağlantılar', 'Sayaçlar (15 / 20+ / 38 / 34+ / 196+), tanıtım filmi YouTube bağlantısı, Regenyal adresi, kalite belgeleri.', 'dashicons-chart-bar'),
+        array('edit.php', 'Yazılar', 'Basında Biz, Haberler, Videolar, Güncel, Bilimsel Platform, Hekim Röportajı, Makale Özeti. Kartlar sitede kendiliğinden dolar.', 'dashicons-admin-post'),
         array('intrafarma-bolumler', 'Bölüm görselleri', 'Klinik alan ve üretim fotoğrafları, danışma kurulu fotoğrafları, yazı kapakları, tanıtım filmi; kart sayıları ve "Örnektir" etiketi.', 'dashicons-format-gallery'),
         array('intrafarma-talepler', 'Talepler', 'Sitedeki belge ve bilgi talepleri; e-postanın gideceği adres. Yanıtı siz elle gönderirsiniz.', 'dashicons-email-alt'),
         array('intrafarma-iletisim', 'İletişim ve sosyal medya', 'Adres, telefon, e-posta ve sosyal medya bağlantıları.', 'dashicons-location'),
     );
     echo '<div class="if-cards">';
     foreach ($cards as $c) {
-        echo '<a class="if-card" href="' . esc_url(intrafarma_admin_url($c[0])) . '"><span class="dashicons ' . esc_attr($c[3]) . '"></span><b>' . esc_html($c[1]) . '</b><span>' . esc_html($c[2]) . '</span></a>';
+        echo '<a class="if-card" href="' . esc_url(strpos($c[0], '.php') ? admin_url($c[0]) : intrafarma_admin_url($c[0])) . '"><span class="dashicons ' . esc_attr($c[3]) . '"></span><b>' . esc_html($c[1]) . '</b><span>' . esc_html($c[2]) . '</span></a>';
     }
     echo '</div>';
     $u = intrafarma_urls();
@@ -144,8 +148,15 @@ function intrafarma_admin_home() {
         <p><b>Intrafarma → İletişim ve sosyal medya</b>. Bir sosyal medya kutusunu boş bırakırsanız o simge sitede gizlenir.</p></details>
       <details><summary>Değişiklik sitede görünmüyorsa</summary>
         <p>Üst çubuktaki <b>Purge cache</b>'e basın, sonra siteyi <b>Ctrl/Cmd + Shift + R</b> ile yenileyin. Tarayıcı eski hali bir süre saklayabilir.</p></details>
-      <details><summary>Çerez bandı ve eski adresler</summary>
-        <p>Google Analytics / Ads kodları: <a href="<?php echo esc_url(admin_url('customize.php')); ?>">Görünüm → Özelleştir</a> → "Intrafarma · Çerezler". Onay kayıtları: <a href="<?php echo esc_url(admin_url('tools.php?page=intrafarma-ck')); ?>">Araçlar → Çerez onayları</a>. Eski site adreslerinin yönlendirmesi: Özelleştir → "Intrafarma · Yönlendirme".</p></details>
+      <details><summary>Bölüm videosu ya da görseli nasıl değişir</summary>
+        <ol><li><b>Intrafarma → Bölüm medyası</b>'na girin, üstten sayfayı seçin (ör. Ana sayfa).</li><li>Değiştirmek istediğiniz dosyanın kartında <b>Videoyu değiştir</b> / <b>Görseli değiştir</b>'e basın, dosyayı yükleyin ya da kütüphaneden seçin.</li><li>Video: MP4 (H.264), sessiz, en fazla 25 MB; 4 MB üstünde uyarı çıkar. Uzun videoları YouTube'a yükleyip bağlantısını kullanın. Posteri (videonun ilk karesi) aynı listedeki “-poster” kartından değiştirin.</li><li>Görselde <b>odak noktası</b>: telefonda kırpılırken korunacak nokta. Önizlemeye tıklayarak seçebilirsiniz.</li><li><b>Kaydet</b>. Eskiye dönmek için kartta <b>Varsayılana dön</b>.</li></ol>
+        <p>Açılış slaytlarının sayısı sabittir (3); her slaytın videosu, posteri, perdesi ve yazıları değişir.</p></details>
+      <details><summary>Yazı nasıl yayımlanır</summary>
+        <ol><li>Soldaki <b>Yazılar → Yeni ekle</b>.</li><li>Başlık ve metni yazın; sağda <b>Kategori</b> seçin (Basında Biz, Haberler, Videolar, Güncel, Bilimsel Platform, Hekim Röportajı, Makale Özeti).</li><li><b>Öne çıkan görsel</b> ekleyin: sitedeki kartın görseli budur (yatay, 16:10).</li><li>Videolar kategorisinde YouTube bağlantısını metnin içine yapıştırın; görsel yoksa YouTube kapağı kullanılır.</li><li><b>Yayımla</b>. Kart Güncel / Bilim sayfasında ve İletişim'deki Medya Merkezi'nde kendiliğinden görünür. Kategoride yazı yoksa “yakında” kartı görünür.</li></ol></details>
+      <details><summary>Neyi değiştiremezsiniz ve neden</summary>
+        <p>Sayfaların iskeleti, bölümlerin sırası ve yerleşimi, renkler, yazı tipleri, boşluklar, üst menü ve alt bilgi düzeni, hücre animasyonu ve sağlık profesyonelleri (Pro) alanının işleyişi temaya kilitlidir. Tema, eklenti, kullanıcı ve Özelleştirici ekranları bu rolde kapalıdır; sabit sayfalar silinemez. Böylece içerik güncellenirken sitenin tasarımı ve çalışması bozulmaz. Tasarım değişikliği gerekirse site yöneticisine yazın.</p></details>
+      <?php if (current_user_can('manage_options')) : ?><details><summary>Çerez bandı ve eski adresler (yalnız yönetici)</summary>
+        <p>Google Analytics / Ads kodları: <a href="<?php echo esc_url(admin_url('customize.php')); ?>">Görünüm → Özelleştir</a> → "Intrafarma · Çerezler". Onay kayıtları: <a href="<?php echo esc_url(admin_url('tools.php?page=intrafarma-ck')); ?>">Araçlar → Çerez onayları</a>. Eski site adreslerinin yönlendirmesi: Özelleştir → "Intrafarma · Yönlendirme".</p></details><?php endif; ?>
     </div>
     <p class="if-ver">Tema sürümü <?php echo esc_html(INTRAFARMA_VER); ?></p></div>
     <?php
@@ -174,6 +185,7 @@ function intrafarma_admin_tx() {
         echo '<a class="nav-tab' . ($l === $lang ? ' nav-tab-active' : '') . '" href="' . esc_url(intrafarma_admin_url('intrafarma-metinler', array('dil' => $l, 'grup' => $grp, 'ara' => $ara))) . '">' . esc_html($name) . ($n ? ' <span class="if-n" title="Değiştirilen metin sayısı">' . (int) $n . '</span>' : '') . '</a>';
     }
     echo '</nav>';
+    if ($lang !== 'tr') { echo '<div class="notice notice-info inline"><p><b>Çeviriler onaydan sonra eklenecek.</b> Bu dilde boş bırakılan yazılar sitede Türkçe görünür.</p></div>'; }
     // bölüm ve arama
     echo '<form class="if-bar" method="get" action="' . esc_url(admin_url('admin.php')) . '"><input type="hidden" name="page" value="intrafarma-metinler"><input type="hidden" name="dil" value="' . esc_attr($lang) . '">';
     echo '<label>Bölüm <select name="grup" onchange="this.form.ara.value=\'\';this.form.submit()">';
@@ -240,9 +252,10 @@ add_action('admin_post_intrafarma_save_tx', function () {
 function intrafarma_row_tools() {
     return '<span class="if-tools"><button type="button" class="button if-up" title="Yukarı taşı" aria-label="Yukarı taşı">↑</button><button type="button" class="button if-down" title="Aşağı taşı" aria-label="Aşağı taşı">↓</button><button type="button" class="button-link-delete if-del">Sil</button></span>';
 }
-function intrafarma_reset_form($action, $label) {
+function intrafarma_reset_form($action, $label, $extra = array()) {
     echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="if-resetform" onsubmit="return confirm(\'Bu sayfada yaptığınız tüm değişiklikler silinecek ve ilk listeye dönülecek. Emin misiniz?\')">';
     wp_nonce_field($action);
+    foreach ($extra as $k => $v) { echo '<input type="hidden" name="' . esc_attr($k) . '" value="' . esc_attr($v) . '">'; }
     echo '<input type="hidden" name="action" value="' . esc_attr($action) . '"><button class="button-link-delete">' . esc_html($label) . '</button></form>';
 }
 
@@ -250,7 +263,8 @@ function intrafarma_reset_form($action, $label) {
 define('INTRAFARMA_DOC_TYPES', array('Kullanım talimatı (IFU)', 'Teknik bilgi formu', 'Broşür', 'Sertifika', 'Yayın'));
 /** ürün grubu sayısı (Metinler → ax_0 … ax_9 ile adları değişir) */
 if (!defined('INTRAFARMA_AX_N')) { define('INTRAFARMA_AX_N', 10); }
-function intrafarma_ca_names() { $o = array(); for ($i = 0; $i < 6; $i++) { $o[$i] = intrafarma_cms_text('tr', 'ca_' . $i); } return $o; }
+function intrafarma_ca_n() { $d = intrafarma_cms_defaults(); return !empty($d['alk']) ? count($d['alk']) : 9; }
+function intrafarma_ca_names() { $o = array(); for ($i = 0; $i < intrafarma_ca_n(); $i++) { $o[$i] = intrafarma_cms_text('tr', 'ca_' . $i); } return $o; }
 function intrafarma_doc_row($x) {
     $x += array('n' => '', 'ty' => 0, 'url' => '');
     $h = '<div class="if-doc"><input type="text" class="regular-text" data-df="n" value="' . esc_attr($x['n']) . '" placeholder="Belge adı (ör. Kullanım talimatı TR)">';
@@ -259,10 +273,28 @@ function intrafarma_doc_row($x) {
     $h .= '<button type="button" class="button-link-delete if-ddel">Sil</button></div>';
     return $h;
 }
+function intrafarma_vid_row($x) {
+    $x += array('baslik' => '', 'youtube' => '', 'sure' => '', 'alan' => '', 'dil' => 'tr');
+    $d = intrafarma_cms_defaults(); $alk = isset($d['alk']) ? $d['alk'] : array(); $can = intrafarma_ca_names();
+    $h = '<div class="if-doc if-vrow"><input type="text" data-vf="baslik" value="' . esc_attr($x['baslik']) . '" placeholder="Başlık (ör. Diz içi uygulama)">';
+    $h .= '<input type="url" class="if-yt" data-vf="youtube" value="' . esc_attr($x['youtube'] !== '' && preg_match('/^[\w-]{11}$/', $x['youtube']) ? 'https://youtu.be/' . $x['youtube'] : $x['youtube']) . '" placeholder="YouTube bağlantısı">';
+    $h .= '<input type="text" class="small-text" data-vf="sure" value="' . esc_attr($x['sure']) . '" placeholder="Süre 3:20">';
+    $h .= '<select data-vf="alan"><option value="">Klinik alan (isteğe bağlı)</option>'; foreach ($alk as $ai => $ak) { $h .= '<option value="' . esc_attr($ak) . '"' . selected($x['alan'], $ak, false) . '>' . esc_html(isset($can[$ai]) ? $can[$ai] : $ak) . '</option>'; } $h .= '</select>';
+    $h .= '<select data-vf="dil">'; foreach (INTRAFARMA_LANG_NAMES as $l => $ln) { $h .= '<option value="' . $l . '"' . selected($x['dil'], $l, false) . '>' . esc_html($ln) . '</option>'; } $h .= '</select>';
+    $h .= '<button type="button" class="button-link-delete if-vdel">Sil</button></div>';
+    return $h;
+}
+function intrafarma_yt_id($u) {
+    $u = trim((string) $u);
+    if (preg_match('/^[\w-]{11}$/', $u)) { return $u; }
+    return preg_match('#(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/))([\w-]{11})#i', $u, $m) ? $m[1] : '';
+}
 function intrafarma_prod_row($i, $p, $axes) {
-    $p += array('n' => '', 'a' => 0, 'open' => false, 'pr' => false, 'nw' => false, 'img' => '', 'd' => array(), 'u' => array(), 'f' => array(), 't' => array(), 'v' => '', 'ca' => array(), 'docs' => array(), 'crop' => array());
+    $p += array('n' => '', 'a' => 0, 'open' => false, 'pr' => false, 'nw' => false, 'img' => '', 'd' => array(), 'u' => array(), 'f' => array(), 't' => array(), 'v' => '', 'ca' => array(), 'docs' => array(), 'crop' => array(), 's' => '', 'k' => '', 'xa' => array(), 'kutu' => '', 'kutu3d' => '', 'videolar' => array(), 'cop' => false);
     $L = INTRAFARMA_LANG_NAMES;
-    $h = '<details class="if-item if-prod"' . ($p['n'] === '' ? ' open' : '') . '><summary><span class="if-thumb">' . ($p['img'] ? '<img src="' . esc_url(intrafarma_media_url($p['img'])) . '" alt="">' : '') . '</span><span class="if-title">' . ($p['n'] !== '' ? esc_html($p['n']) : 'Yeni ürün') . '</span><span class="if-sub">' . esc_html(isset($axes[$p['a']]) ? $axes[$p['a']] : '') . '</span>' . intrafarma_row_tools() . '</summary><div class="if-body">';
+    $h = '<details class="if-item if-prod' . (!empty($p['cop']) ? ' if-cop' : '') . '"' . ($p['n'] === '' ? ' open' : '') . ' data-a="' . (int) $p['a'] . '"><summary><span class="if-thumb">' . ($p['img'] ? '<img src="' . esc_url(intrafarma_media_url($p['img'])) . '" alt="">' : '') . '</span><span class="if-title">' . ($p['n'] !== '' ? esc_html($p['n']) : 'Yeni ürün') . '</span><span class="if-sub">' . esc_html(isset($axes[$p['a']]) ? $axes[$p['a']] : '') . '</span>' . intrafarma_row_tools() . '<span class="if-coptag">Çöp kutusunda <button type="button" class="button if-undel">Geri al</button></span></summary><div class="if-body">';
+    // sitede kullanılan, panelde görünmeyen alanlar (alt grup, adres anahtarı, ek gruplar): kayıtta korunur
+    $h .= '<input type="hidden" data-f="cop" value="' . (!empty($p['cop']) ? '1' : '') . '"><input type="hidden" data-f="s" value="' . esc_attr($p['s']) . '"><input type="hidden" data-f="k" value="' . esc_attr($p['k']) . '"><input type="hidden" data-f="kutu" value="' . esc_attr(is_string($p['kutu']) ? $p['kutu'] : '') . '"><input type="hidden" data-f="xa" value="' . esc_attr(implode(',', array_map('intval', (array) $p['xa']))) . '">';
     // 1. temel bilgiler
     $h .= '<h3 class="if-h">1 · Temel bilgiler</h3><div class="if-grid"><label>Ürün adı<input type="text" class="if-name regular-text" data-f="n" value="' . esc_attr($p['n']) . '" required></label>';
     $h .= '<label>Ürün grubu<select data-f="a">';
@@ -274,6 +306,7 @@ function intrafarma_prod_row($i, $p, $axes) {
     $h .= '<p class="description">Hiçbiri işaretli değilse ürün grubunun alanlarında görünür.</p></fieldset>';
     // 2. görsel
     $h .= '<h3 class="if-h">2 · Görsel</h3><div class="if-media"><div class="if-prev">' . ($p['img'] ? '<img src="' . esc_url(intrafarma_media_url($p['img'])) . '" alt="">' : '<span>Görsel yok</span>') . '</div><div><input type="hidden" data-f="img" value="' . esc_attr($p['img']) . '"><button type="button" class="button if-pick">Görsel seç</button> <button type="button" class="button-link if-clear">Görseli kaldır</button><p class="description">Ürün kartında ve ürün sayfasında görünür. Yatay, en az 1200 px genişlikte bir fotoğraf önerilir.</p></div></div>';
+    $h .= '<div class="if-media if-k3"><div class="if-prev">' . ($p['kutu3d'] ? '<img src="' . esc_url(intrafarma_media_url($p['kutu3d'])) . '" alt="">' : '<span>3D kutu yok</span>') . '</div><div><input type="hidden" data-f="kutu3d" value="' . esc_attr($p['kutu3d']) . '"><button type="button" class="button if-pick">3D kutu görseli seç</button> <button type="button" class="button-link if-clear">Kaldır</button><p class="description">İsteğe bağlı. Kutunun 3D render görseli (şeffaf zeminli PNG/WebP); doluysa ürün görselinin yerine gösterilir.</p></div></div>';
     $crop = (array) $p['crop'];
     $h .= '<details class="if-more"><summary>Kart görselinde odak ve yakınlık</summary><div class="if-grid if-crop">';
     foreach (array('x' => array('Yatay odak (%)', 50, 0, 100, 1), 'y' => array('Dikey odak (%)', 45, 0, 100, 1), 'zoom' => array('Yakınlık', 1.65, 1, 3, 0.05)) as $key => $cfg) {
@@ -283,6 +316,11 @@ function intrafarma_prod_row($i, $p, $axes) {
     $h .= '</div><p class="description">Orijinal görsel değişmez; yalnız karttaki kadraj ayarlanır.</p></details>';
     // 3. video
     $h .= '<h3 class="if-h">3 · Video</h3><div class="if-file if-vid"><input type="url" class="large-text if-url" data-f="v" value="' . esc_attr($p['v']) . '" placeholder="YouTube ya da Vimeo bağlantısı, veya yüklenmiş MP4"><button type="button" class="button if-pickf" data-type="video">Videoyu yükle / seç</button></div><p class="description">Boş bırakılırsa ürün sayfasında video alanı görünmez. YouTube videoları ziyaretçi tıklayınca yüklenir.</p>';
+    // 3b. uygulama videoları (Revize 20): en fazla 6, YouTube
+    $h .= '<h3 class="if-h">Uygulama videoları <small>YouTube, en fazla 6 · Pro ürün penceresinde oynar, kurumsal tarafta kilitli kart</small></h3><div class="if-vids">';
+    $vl = array_values((array) $p['videolar']); if (!$vl) { $vl = array(array(), array()); }
+    foreach (array_slice($vl, 0, 6) as $vv) { $h .= intrafarma_vid_row((array) $vv); }
+    $h .= '</div><p><button type="button" class="button if-vadd">+ Video ekle</button></p><p class="description">Bağlantı tam YouTube adresi (watch, youtu.be, shorts) olabilir; kayıtta video kimliğine çevrilir. Boş satırlar kaydedilmez.</p>';
     // 4. yazılar, dil sekmeli
     $h .= '<h3 class="if-h">4 · Yazılar</h3><div class="if-tabs" role="tablist">';
     $first = true; foreach ($L as $l => $ln) { $h .= '<button type="button" class="button' . ($first ? ' on' : '') . '" data-lang="' . $l . '">' . esc_html($ln) . '</button>'; $first = false; }
@@ -312,9 +350,9 @@ function intrafarma_admin_prods() {
     intrafarma_admin_head('Ürünler', 'Her ürün beş bölümden oluşur: temel bilgiler, görsel, video, yazılar (6 dil) ve belgeler. Düzenlemek için ürünün adına tıklayın; yeni ürün için en alttaki “+ Ürün ekle”. Sıra, sitedeki sıradır.');
     echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="if-form if-list-form" data-name="prods">';
     wp_nonce_field('intrafarma_save_prods');
-    echo '<input type="hidden" name="action" value="intrafarma_save_prods"><input type="hidden" name="json" value=""><p class="if-count"><span class="if-total">' . count($prods) . '</span> ürün</p><div class="if-list">';
+    echo '<input type="hidden" name="action" value="intrafarma_save_prods"><input type="hidden" name="json" value=""><div class="if-bar if-pbar"><label class="if-search">Ürün ara <input type="search" class="if-q" placeholder="Ürün adı"></label><label>Ürün grubu <select class="if-qa"><option value="">Tümü</option>' . implode('', array_map(function ($ai) use ($axes) { return '<option value="' . $ai . '">' . esc_html($axes[$ai]) . '</option>'; }, array_keys(array_filter($axes, 'strlen')))) . '</select></label><label class="if-check"><input type="checkbox" class="if-qc"> Çöp kutusunu göster</label></div><p class="if-count"><span class="if-total">' . count($prods) . '</span> ürün · sırayı sürükleyerek ya da ↑ ↓ ile değiştirin</p><div class="if-list if-sortable">';
     foreach ($prods as $i => $p) { echo intrafarma_prod_row($i, (array) $p, $axes); }
-    echo '</div><template class="if-tpl">' . intrafarma_prod_row(0, array(), $axes) . '</template><template class="if-dtpl">' . intrafarma_doc_row(array()) . '</template>';
+    echo '</div><template class="if-tpl">' . intrafarma_prod_row(0, array(), $axes) . '</template><template class="if-dtpl">' . intrafarma_doc_row(array()) . '</template><template class="if-vtpl">' . intrafarma_vid_row(array()) . '</template>';
     echo '<p><button type="button" class="button if-add">+ Ürün ekle</button></p><div class="if-save"><button class="button button-primary button-hero">Kaydet</button></div></form>';
     intrafarma_reset_form('intrafarma_reset_prods', 'İlk ürün listesine dön');
     echo '</div>';
@@ -348,7 +386,7 @@ add_action('admin_post_intrafarma_save_prods', function () {
         $v = isset($p['v']) ? esc_url_raw(trim((string) $p['v'])) : '';
         if ($v !== '') { $row['v'] = $v; }
         $ca = array();
-        foreach (isset($p['ca']) && is_array($p['ca']) ? $p['ca'] : array() as $c) { $c = (int) $c; if ($c >= 0 && $c < 6 && !in_array($c, $ca, true)) { $ca[] = $c; } }
+        foreach (isset($p['ca']) && is_array($p['ca']) ? $p['ca'] : array() as $c) { $c = (int) $c; if ($c >= 0 && $c < intrafarma_ca_n() && !in_array($c, $ca, true)) { $ca[] = $c; } }
         if ($ca) { sort($ca); $row['ca'] = $ca; }
         $docs = array();
         foreach (isset($p['docs']) && is_array($p['docs']) ? array_slice($p['docs'], 0, 30) : array() as $dc) {
@@ -356,6 +394,22 @@ add_action('admin_post_intrafarma_save_prods', function () {
             $docs[] = array('n' => $dn, 'ty' => max(0, min(4, isset($dc['ty']) ? (int) $dc['ty'] : 0)), 'url' => isset($dc['url']) ? esc_url_raw(trim((string) $dc['url'])) : '');
         }
         if ($docs) { $row['docs'] = $docs; }
+        $s2 = isset($p['s']) ? sanitize_title($p['s']) : ''; if ($s2 !== '') { $row['s'] = $s2; }
+        $k2 = isset($p['k']) ? sanitize_title($p['k']) : ''; if ($k2 !== '') { $row['k'] = $k2; }
+        $xa = array_values(array_filter(array_map('intval', explode(',', isset($p['xa']) ? (string) $p['xa'] : '')), function ($x) { return $x > 0 || $x === 0; }));
+        if (isset($p['xa']) && trim((string) $p['xa']) !== '' && $xa) { $row['xa'] = $xa; }
+        $kt = isset($p['kutu']) ? sanitize_text_field($p['kutu']) : ''; if ($kt !== '') { $row['kutu'] = $kt; }
+        $k3 = isset($p['kutu3d']) ? esc_url_raw($p['kutu3d']) : ''; if ($k3 !== '') { $row['kutu3d'] = $k3; }
+        $vids = array(); $alk = intrafarma_cms_defaults(); $alk = isset($alk['alk']) ? $alk['alk'] : array();
+        foreach (isset($p['videolar']) && is_array($p['videolar']) ? $p['videolar'] : array() as $vv) {
+            $id = intrafarma_yt_id(isset($vv['youtube']) ? $vv['youtube'] : ''); if ($id === '') { continue; }
+            $vr = array('baslik' => isset($vv['baslik']) ? sanitize_text_field($vv['baslik']) : '', 'youtube' => $id, 'sure' => isset($vv['sure']) ? sanitize_text_field($vv['sure']) : '');
+            if (!empty($vv['alan']) && in_array($vv['alan'], $alk, true)) { $vr['alan'] = $vv['alan']; }
+            $vr['dil'] = isset($vv['dil']) && in_array($vv['dil'], INTRAFARMA_LANGS, true) ? $vv['dil'] : 'tr';
+            $vids[] = $vr; if (count($vids) >= 6) { break; }
+        }
+        if ($vids) { $row['videolar'] = $vids; }
+        if (!empty($p['cop'])) { $row['cop'] = true; }
         $out[] = $row;
     }
     if ($out) { update_option('intrafarma_prods', $out); }
