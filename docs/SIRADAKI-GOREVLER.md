@@ -5,10 +5,6 @@ Görevleri **bu sırayla** uygula; her biri ayrı commit.
 - **Commit mesajı:** hangi revize olduğunu yaz.
 
 ## Sıradakiler
-0. **Kısa iş, önce bunu yap: yeni ürün görsellerini yayına al.**
-   - **Durum:** `media/urun/` içine 5 yeni dekupe görsel eklendi (`easy-prp-kit`, `if-prp-kit`, `hipsafe` / `hip-safe`, `sw-abmc`, `mezenkimal-kok-hucre`). `build.py` bunları `IF_IMG`'ye otomatik alır ve eski sitedeki arka planlı görsellerin yerine geçer.
-   - **Yapılacak:** `python3 v2src/build.py` çalıştır. Ürün listesinde, mega menüde ve ürün detayında görüntülerin doğru oturduğunu ekran görüntüsüyle kontrol et, yayınla.
-   - **Ayrıntı:** `docs/urun-gorsel-durumu.md`.
 1. ~~Revize 26: mobil düzen~~ (uygulandı, fc19a38)
    - **Dosya:** `docs/revize-26-mobil.md`
    - **Kapsam:**
