@@ -1,11 +1,11 @@
-# WordPress test teması (Revize 22'den sonra)
+# WordPress test teması (Revize 27'den sonra)
 
 Burcu (05.12): eksik materyaller ve çeviriler tamamlanmadan WordPress uyumlu bir **test teması** hazırlanıp test.intrafarma.com.tr üzerinde denensin. Bu, CLAUDE.md akışındaki WordPress aşamasının başlangıcı; Burcu onay verdi.
 
-- **Ne zaman:** Revize 22 uygulanıp GitHub Pages'te yayınlandıktan sonra başla.
+- **Ne zaman:** Revize 24, 26 ve 27 uygulanıp GitHub Pages'te yayınlandıktan sonra başla.
 - **Önce:** kısa planı göster, onay al.
 - **Mevcut altyapı:** `v2src/wp/` ve `v2src/build_wp.py`. Sıfırdan yazma, bunları güncelle.
-- **Bekleyen işler:** `docs/WP-BEKLEYENLER.md`'deki bütün maddeler (Revize 12–22) temaya işlenir.
+- **Bekleyen işler:** `docs/WP-BEKLEYENLER.md`'deki bütün maddeler (Revize 12–27) temaya işlenir.
 
 ## 1. Temel ilke: içerik serbest, tasarım kilitli
 Müşteri ekibine **içerikte en geniş hareket özgürlüğü**, **tasarımda sıfır değişiklik izni**.
@@ -77,7 +77,7 @@ Mevcut alt menüler korunur; eksikler eklenir. Her alanda **"Varsayılana dön"*
 
 ## 5. Test sitesi ve kurulum
 - **Çıktı:** `python3 v2src/build_wp.py <sürüm> dist`.
-  - Paket: `dist/intrafarma-2026-<sürüm>.zip` (sürüm 0.3.0).
+  - Paket: `dist/intrafarma-2026-<sürüm>.zip` (sürüm 0.6.0).
   - Zip repoya eklenmez; Burcu'ya dosya olarak verilir.
 - **Kurulum notu:** `docs/wp-kurulum.md`, kısa.
   - Gerekli eklentiler (yalnız gerçekten gerekenler).
@@ -121,4 +121,4 @@ Mevcut alt menüler korunur; eksikler eklenir. Her alanda **"Varsayılana dön"*
 - Repoya şifre, erişim bilgisi, iletişim bilgisi, analitik kodu ekleme.
 - Canlı alan adına (intrafarma.com.tr) kurulum.
 
-Commit: "WordPress test teması 0.3.0: Revize 12–22 temaya işlendi, Intrafarma Editör rolü (içerik serbest, tasarım kilitli), bölüm medya yönetimi, kurulum notu ve test raporu"
+Commit: "WordPress test teması 0.6.0: Revize 12–27 temaya işlendi, Intrafarma Editör rolü (içerik serbest, tasarım kilitli), bölüm medya yönetimi, kurulum notu ve test raporu"

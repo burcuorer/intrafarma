@@ -15,11 +15,12 @@ Görevleri **bu sırayla** uygula; her biri ayrı commit.
      - Regenyal bağlantısı;
      - hücre ilk boyama;
      - Pro mobil sıralama (Burcu onayladı).
-3. **WordPress test teması** → `docs/wp-test-temasi.md`
-   - Revize 26 yayınlandıktan sonra.
+3. **Revize 27: hücre bölümünde derinlik** → `docs/revize-27-hucre-kontrast.md` (kısa iş; arka plan yavaş/bulanık, organeller canlı)
+4. **WordPress test teması** → `docs/wp-test-temasi.md`
+   - Revize 27 yayınlandıktan sonra.
    - Test sitesi: test.intrafarma.com.tr.
    - **Çıktı:** `intrafarma-2026-tema-0.6.0.zip`. Repoya ekleme; Burcu'ya dosya olarak ver.
-   - **Eski sürümler:** Burcu'nun bilgisayarında 0.3.1–0.5.1 var (Kasım). Bunlar Revize 12 öncesi; yeni paket bunların yerine geçer. `docs/WP-BEKLEYENLER.md`'deki bütün maddeler (Revize 12–26) işlenmiş olmalı.
+   - **Eski sürümler:** Burcu'nun bilgisayarında 0.3.1–0.5.1 var (Kasım). Bunlar Revize 12 öncesi; yeni paket bunların yerine geçer. `docs/WP-BEKLEYENLER.md`'deki bütün maddeler (Revize 12–27) işlenmiş olmalı.
 
 ## Tamamlananlar
 | Revize | Konu | Durum |
