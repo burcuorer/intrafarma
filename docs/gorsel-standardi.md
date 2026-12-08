@@ -1,0 +1,34 @@
+# Ürün görsel standardı (site + katalog)
+
+Revize 29'da Regenflex Kit ile oturtuldu. Bütün ürünlere aynı kural uygulanır; sitede ve katalog PDF'inde aynı dosyalar kullanılır.
+
+## Dosyalar (ürün başına 3)
+| Ne | Yol | Biçim | Ölçü |
+|---|---|---|---|
+| Ana görsel: 3/4 açı | `media/urun/3d/<slug>.webp` | WebP, şeffaf zemin, gölge render'ın içinde | uzun kenar 1600 px'e kadar; sıkı kırpılmış |
+| Karşıdan görsel | `media/urun/3d/on/<slug>.webp` | WebP, şeffaf zemin, aynı kırpma kuralı | 1600 px genişlik |
+| 3D model | `media/urun/3d/glb/<slug>.glb` | glTF binary, kaplamalar en fazla 2048 px JPEG; Draco/KTX2 sıkıştırma yok | ~2 MB'ı geçmemeli |
+
+- `<slug>` ürün adresindeki ad: `urunler.html?urun=regenflex-kit` → `regenflex-kit`.
+- Ürün adı dosyaya yazılmaz; kod slug'a bakar. Dosya varsa kendiliğinden devreye girer, yoksa eski görsel kalır.
+- Model ürün verisinde `model3d` alanıyla da verilebilir. Alan boşsa `glb/<slug>.glb` aranır, o da yoksa 3D düğmesi çıkmaz.
+
+## Nerede hangisi
+- **3/4 görsel:** ana sayfa premium kit kaydırıcısı, mega menü kartı, Ürünler ve klinik alan kartları, arama sonucu, Pro ürün listesi, ürün sayfası ve Pro ürün penceresinde galerinin 1. karesi.
+- **Karşıdan görsel:** ürün sayfası ve Pro ürün penceresinde galerinin 2. karesi; katalog PDF'inde ürün sayfası.
+- **3D model:** yalnız ürün sayfası ve Pro ürün penceresi. Köşedeki "3D" düğmesine basınca yüklenir, kendiliğinden açılmaz.
+
+## Yerleşim kuralları
+- **Doluluk:** ürün kartın genişliğinin %78'i, ortada. Tek yerde tanımlı: CSS `--urun-doluluk: 78%`. Ürün başına sabit sayı yazılmaz.
+- **Boşluk:** alt boşluk üst boşluktan biraz fazla (üst %30, alt %60 oranında), gölge kesilmez.
+- **Ölçek:** ürünler gerçek boyutta değil, aynı doluluk oranıyla görünür (kutu genişliğe, şişe yüksekliğe göre).
+- **Zemin:** kartın kendi açık zemini; görsel şeffaf.
+- **Filtre yok:** görselin üstüne ek gölge, çerçeve, beyaz perde, maske ya da `filter` konmaz.
+
+## Render notları (yeni ürün hazırlanırken)
+- Kamera 3/4 görselde yaklaşık 35° yan, 72° yükseklik (3D'nin başlangıç açısıyla aynı: `camera-orbit="35deg 72deg auto"`).
+- Karşıdan görselde kamera tam ön yüze dik.
+- Işık ve gölge iki görselde ve modelde aynı; zemin şeffaf.
+
+## Katalog PDF'i
+Aynı iki WebP kullanılır (baskı için gerekirse aynı render'dan yüksek çözünürlüklü PNG/TIFF alınır; açı ve kırpma değişmez). Ürün sayfasında karşıdan görsel, içindekiler ve liste sayfalarında 3/4 görsel.

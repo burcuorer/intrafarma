@@ -11,7 +11,7 @@ Görevleri **bu sırayla** uygula; her biri ayrı commit.
    - "Yukarı çık" düğmesi, Danışma Kurulu yatay kaydırma, bölüm yükseklikleri.
    - Yeni kalıcı adım: her revizede mobil regresyon taraması (`v2src/mobil_tarama.py`).
    - Sonra WordPress tema 0.6.1.
-0b. **Revize 29: Regenflex Kit 3D pilotu** → `docs/revize-29-regenflex-3d.md` (Revize 28'den sonra)
+0b. ~~Revize 29: Regenflex Kit 3D pilotu~~ (uygulandı, 08.12.2026) → `docs/revize-29-regenflex-3d.md` (Revize 28'den sonra)
    - Dosyalar repoda: `media/urun/3d/regenflex-kit.webp` (3/4), `media/urun/3d/on/regenflex-kit.webp` (karşıdan), `media/urun/3d/glb/regenflex-kit.glb`.
    - Sitede ve katalogda tek görsel standardı; kurumsal + Pro'da 9 yerin denetimi; ürün sayfası ve Pro penceresinde döndürülebilir 3D (`<model-viewer>`).
 1. ~~Revize 26: mobil düzen~~ (uygulandı, fc19a38)

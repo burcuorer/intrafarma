@@ -923,9 +923,9 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
    Object.assign(bx.style,{left:L+'px',top:T+'px',width:W+'px',height:H+'px'});bx.style.setProperty('--d',Math.round(Math.min(W,H*1.6)*.22)+'px');};
   img.__b3=place;place();if(RO&&!img.__b3o){img.__b3o=1;RO.observe(img);}};
  const scan=()=>{const M=pmap();
-  $$('.uc-art>img.uc-ci,.uc-vis>img,.kb-c>img,.mg-im>img').forEach(img=>{if(img.dataset.b3==='1'&&img.parentElement.querySelector(':scope>.box3d'))return;
+  $$('.uc-art>img.uc-ci,.uc-vis>img:not(.u29-x),.kb-c>img,.mg-im>img,.srch-r img,.pthumb>img,.pph>img:not(.u29-x),.u29-th>img').forEach(img=>{if(img.closest('.u29-th'))return;if(img.dataset.b3==='1'&&img.parentElement.querySelector(':scope>.box3d'))return;
    const p=M[base(img.getAttribute('src'))];if(!p)return;img.dataset.b3='1';
-   {const K3D=[],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp':'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;return;}}
+   {const K3D=["regenflex-kit"],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp':'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}
    return; /* Revize 21: CSS 3D kutu kaldırıldı (gerçek render gelene kadar düz fotoğraf) */
    const go=()=>info(img.getAttribute('src')).then(I=>{if(I)make(img,I);});
    if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});});};
@@ -1226,6 +1226,52 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
  new MutationObserver(fit).observe(de,{attributes:true,attributeFilter:['class']});
  (mq.addEventListener?mq.addEventListener('change',fit):mq.addListener(fit));
  addEventListener('load',fit);fit();
+})();
+
+/* ===== Revize 29 · ürün 3D: galeri (3/4 + karşıdan) ve döndürülebilir model (model-viewer, düğmeyle yüklenir) ===== */
+(function(){
+ const ON=["regenflex-kit"],GLB=["regenflex-kit"],B=()=>window.IF_BASE||'';
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const T=()=>{const l=(document.documentElement.lang||'tr').slice(0,2);return {
+  on:{tr:'Karşıdan',en:'Front'}[l]||'Karşıdan',tq:{tr:'3/4 görünüm',en:'3/4 view'}[l]||'3/4 görünüm',
+  d3:{tr:'3D modeli göster',en:'Show 3D model'}[l]||'3D modeli göster',im:{tr:'Görsele dön',en:'Back to image'}[l]||'Görsele dön'};};
+ let lib=null;const load=()=>lib||(lib=new Promise((res,rej)=>{if(window.customElements&&customElements.get('model-viewer'))return res();
+  const s=document.createElement('script');s.type='module';s.src=B()+'assets/vendor/model-viewer/model-viewer.min.js';
+  s.onload=()=>customElements.whenDefined('model-viewer').then(res);s.onerror=()=>{lib=null;rej(new Error('model-viewer'));};document.head.appendChild(s);}));
+ /* galeri: .uc-vis (kurumsal ürün sayfası) ve .pph (Pro ürün penceresi) */
+ const mark=(img,p,sl)=>{const c=img.parentElement;if(!c||!c.matches('.uc-vis,.pph'))return;
+  if(c.dataset.u29===sl)return;c.dataset.u29=sl;
+  c.querySelectorAll(':scope>.u29-x,:scope>.u29-bar,:scope>model-viewer').forEach(e=>e.remove());c.classList.remove('u29-3d-on');img.hidden=false;
+  const on=ON.includes(sl)?B()+'media/urun/3d/on/'+sl+'.webp':'',glb=(p&&p.model3d)||(GLB.includes(sl)?B()+'media/urun/3d/glb/'+sl+'.glb':'');
+  if(!on&&!glb)return;
+  const t=T(),bar=document.createElement('div');bar.className='u29-bar';
+  const fr=[img];if(on){const i2=document.createElement('img');i2.className='u29-x u3d';i2.src=on;i2.alt=(img.alt||'')+' · '+t.on;i2.loading='lazy';i2.decoding='async';i2.hidden=true;img.after(i2);fr.push(i2);}
+  let cur=0;const show=k=>{cur=k;fr.forEach((f,j)=>f.hidden=j!==k);th.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));};
+  const th=fr.length>1?fr.map((f,k)=>{const b=document.createElement('button');b.type='button';b.className='u29-th';b.setAttribute('aria-label',k?t.on:t.tq);
+   b.innerHTML='<img alt="" src="'+(k?on:img.getAttribute('src'))+'">';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();close3();show(k);});bar.appendChild(b);return b;}):[];
+  let mv=null;const btn=glb?document.createElement('button'):null;
+  const close3=()=>{if(!mv)return;mv.remove();mv=null;c.classList.remove('u29-3d-on');if(btn){btn.textContent='3D';btn.setAttribute('aria-label',t.d3);btn.setAttribute('aria-pressed','false');}show(cur);};
+  const fail=()=>{close3();if(btn)btn.remove();};
+  if(btn){btn.type='button';btn.className='u29-3d';btn.textContent='3D';btn.setAttribute('aria-label',t.d3);btn.setAttribute('aria-pressed','false');
+   btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(mv){close3();return;}
+    btn.classList.add('ld');load().then(()=>{btn.classList.remove('ld');
+     mv=document.createElement('model-viewer');mv.className='u29-mv';
+     const A={src:glb,alt:(p&&p.n?p.n:'Ürün')+' 3D model','camera-controls':'','touch-action':'pan-y','shadow-intensity':'0.6',exposure:'1','environment-image':'neutral',
+      'interaction-prompt':'none','camera-orbit':'35deg 72deg auto','min-camera-orbit':'auto 30deg auto','max-camera-orbit':'auto 88deg auto',
+      'min-field-of-view':'24deg','max-field-of-view':'30deg','field-of-view':'30deg','disable-pan':'',loading:'eager'};
+     if(!RM){A['auto-rotate']='';A['auto-rotate-delay']='0';A['rotation-per-second']='14deg';}
+     Object.keys(A).forEach(k=>mv.setAttribute(k,A[k]));
+     mv.addEventListener('error',fail);
+     mv.addEventListener('load',()=>{try{const r=mv.getCameraOrbit().radius;mv.minCameraOrbit='auto 30deg '+(r*.9).toFixed(3)+'m';mv.maxCameraOrbit='auto 88deg '+(r*1.3).toFixed(3)+'m';}catch(e){}},{once:true});
+     fr.forEach(f=>f.hidden=true);fr[0].after(mv);c.classList.add('u29-3d-on');
+     btn.innerHTML='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';btn.setAttribute('aria-label',t.im);btn.setAttribute('aria-pressed','true');}).catch(()=>{btn.classList.remove('ld');fail();});});
+   bar.appendChild(btn);}
+  c.appendChild(bar);};
+ window.IF29={mark};
+ /* görsel yeniden kullanılırsa (src değişirse) işaret ve galeri sıfırlanır; tarama yeniden tetiklenir */
+ new MutationObserver(ms=>{let k=false;ms.forEach(m=>{const i=m.target;if(i.tagName!=='IMG'||i.classList.contains('u29-x'))return;
+  if(i.classList.contains('u3d')&&!/\/3d\//.test(i.getAttribute('src')||'')){i.classList.remove('u3d');const c=i.parentElement;if(c){c.classList.remove('has-u3d','u29-3d-on');delete c.dataset.u29;c.querySelectorAll(':scope>.u29-x,:scope>.u29-bar,:scope>model-viewer').forEach(e=>e.remove());}}
+  k=true;});if(k){const n=document.createComment('u29');document.body.appendChild(n);n.remove();}}).observe(document.body,{attributes:true,attributeFilter:['src'],subtree:true});
 })();
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */

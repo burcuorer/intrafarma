@@ -545,7 +545,7 @@ function loop(t){
   if(S.telefon)T[l].il_tv='<a href="tel:'+escH(S.telefon.replace(/[^+\d]/g,''))+'">'+escH(S.telefon)+'</a>';
   if(S.eposta)T[l].il_mv='<a href="mailto:'+escH(S.eposta)+'">'+escH(S.eposta)+'</a>';});
  /* ürünler: [{n,a,open,img,d:{dil:açıklama}}] */
- if(Array.isArray(C.prods)&&C.prods.length){PRODS.length=0;C.prods.forEach(p=>{if(p&&p.n)PRODS.push({n:String(p.n),a:Math.max(0,Math.min(AXCA.length-1,+p.a||0)),open:!!p.open,img:p.img||'',kutu:p.kutu,kutu3d:p.kutu3d||'',videolar:Array.isArray(p.videolar)?p.videolar:undefined,d:p.d||{},crop:p.crop||{},u:p.u||{},f:p.f||{},t:p.t||{},v:p.v||'',ca:Array.isArray(p.ca)?p.ca.map(Number).filter(x=>x>=0&&x<CA.tr.length):[],docs:Array.isArray(p.docs)?p.docs:[],pr:!!p.pr,s:AXSUB[p.s]?String(p.s):'',xa:Array.isArray(p.xa)?p.xa.map(Number).filter(x=>x>=0&&x<AXCA.length):[],k:p.k||''});});}
+ if(Array.isArray(C.prods)&&C.prods.length){PRODS.length=0;C.prods.forEach(p=>{if(p&&p.n)PRODS.push({n:String(p.n),a:Math.max(0,Math.min(AXCA.length-1,+p.a||0)),open:!!p.open,img:p.img||'',kutu:p.kutu,kutu3d:p.kutu3d||'',model3d:p.model3d||'',videolar:Array.isArray(p.videolar)?p.videolar:undefined,d:p.d||{},crop:p.crop||{},u:p.u||{},f:p.f||{},t:p.t||{},v:p.v||'',ca:Array.isArray(p.ca)?p.ca.map(Number).filter(x=>x>=0&&x<CA.tr.length):[],docs:Array.isArray(p.docs)?p.docs:[],pr:!!p.pr,s:AXSUB[p.s]?String(p.s):'',xa:Array.isArray(p.xa)?p.xa.map(Number).filter(x=>x>=0&&x<AXCA.length):[],k:p.k||''});});}
  /* Revize 7: "Sitede gizle" işaretli ürünler silinmez; listede, aramada, sayaçta ve formlarda görünmez */
  if(Array.isArray(C.prods)){HIDDEN.length=0;C.prods.forEach(p=>{if(p&&p.gz)HIDDEN.push(p);});for(let i=PRODS.length-1;i>=0;i--)if(C.prods.find(q=>q&&q.gz&&q.n===PRODS[i].n))PRODS.splice(i,1);}
 })();

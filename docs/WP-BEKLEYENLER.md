@@ -171,3 +171,13 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Danışma Kurulu (ana sayfa, telefon):** kartlar yatay kaydırmalı tek satır (kart %62, `scroll-snap`, görsel 4:3); iş ortakları şeridinin üst boşluğu azaltıldı.
 - **Ürünler (ana sayfa, telefon):** kit görsel alanı 236 px, boşluklar sıkıştı; metin değişmedi.
 - **Kalıcı adım:** `python3 v2src/mobil_tarama.py` — bütün görünümlerin 390×664 şeritleri ve rapor `dist/mobil-tarama/`. Temada da test sitesinde aynı görünümler bu sırayla kontrol edilmeli.
+
+## Revize 29 — ürün görsel standardı ve döndürülebilir 3D (Regenflex Kit pilotu)
+- **Standart:** `docs/gorsel-standardi.md`. Temada aynı kural: `--urun-doluluk: 78%` tek değişken; görselde filtre/maske/perde yok.
+- **Ürün alanları (ACF vb.):** "3D görsel (3/4)" (WebP), "Karşıdan görsel" (WebP), "3D model (.glb)". Editör rolü üçünü de yükleyip değiştirebilmeli.
+- **Yükleme izni:** `.glb` dosya türüne izin (`upload_mimes`: `glb` → `model/gltf-binary`; WordPress tür denetimi için `application/octet-stream` da kabul edilmeli). Yalnız bu alanlar için.
+- **Veri:** ürün verisinde `model3d` alanı (dosya adresi). Boşsa 3D düğmesi çıkmaz. Prototipte derleme anında `media/urun/3d/glb/<slug>.glb` ve `media/urun/3d/on/<slug>.webp` listeleniyor; temada bunlar ürün alanlarından gelir.
+- **Galeri:** ürün sayfası ve Pro ürün penceresi: 1. kare 3/4, 2. kare karşıdan; altta küçük resimler (48 px, telefonda 44 px) ve sağda "3D" düğmesi. 3D açılınca düğme ✕ olur, görsele döner.
+- **model-viewer:** 4.4.0, temada `assets/vendor/model-viewer/model-viewer.min.js` olarak kendi sunucudan (dış CDN yok). Sayfa açılışında yüklenmez; ilk "3D" tıklamasında `type="module"` ile yüklenir, sonra model.
+- **Ayarlar:** `camera-controls`, `touch-action="pan-y"`, `auto-rotate` (14°/sn, dokununca durur; `prefers-reduced-motion` ise kapalı), `shadow-intensity="0.6"`, `exposure="1"`, `environment-image="neutral"`, `interaction-prompt="none"`, `camera-orbit="35deg 72deg auto"`, `disable-pan`, yükseklik 30°–88° (alttan bakılmaz), yakınlaştırma: model yüklenince ideal mesafenin ×0,9–×1,3'ü, görüş açısı 24°–30°. Model yüklenemezse görsel kalır, düğme gizlenir.
+- **Safari:** WebGL gerçek iPhone'da ayrıca kontrol edilmeli (prototip ortamında WebKit yok).
