@@ -1201,6 +1201,32 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
   let n=0;const t0=performance.now();const f=()=>{n++;const dt=performance.now()-t0;if(dt<2000)requestAnimationFrame(f);else if(n/(dt/1000)<40)sec.classList.add('k27-nb');};
   setTimeout(()=>requestAnimationFrame(f),1200);}).observe(sec);}
 })();
+
+/* ===== Revize 28 · mobil: organel kartı yalnız daireye dokununca açılır (varsayılan kapalı) ===== */
+(function(){
+ const sec=document.getElementById('hucre'),tabs=document.getElementById('ocTabs'),st=document.getElementById('stage');
+ if(!sec||!tabs)return;
+ const mq=matchMedia('(max-width:767px)');let cur=null;
+ const sync=()=>{[...tabs.children].forEach(b=>b.setAttribute('aria-expanded',String(mq.matches?(sec.classList.contains('r28-oc')&&b.dataset.o===cur):true)));};
+ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!mq.matches)return;
+  if(sec.classList.contains('r28-oc')&&cur===b.dataset.o){sec.classList.remove('r28-oc');cur=null;e.stopPropagation();sync();return;}
+  sec.classList.add('r28-oc');cur=b.dataset.o;sync();},true);
+ if(st)st.addEventListener('click',e=>{const m=mq.matches&&e.target.closest&&e.target.closest('.mk');if(m){sec.classList.add('r28-oc');cur=m.dataset.o;sync();}},true);
+ setTimeout(sync,0);
+})();
+/* ===== Revize 28 · mobil: eksozom kartı alt sayfa (body'de; Pro'da ve masaüstünde sahnede kalır) ===== */
+(function(){
+ const st=document.getElementById('stage');if(!st)return;
+ const mq=matchMedia('(max-width:767px)'),de=document.documentElement;
+ const fit=()=>{const xi=document.querySelector('aside.x-info');if(!xi)return;
+  const sheet=mq.matches&&!de.classList.contains('stage-full')&&de.dataset.page==='home';
+  if(sheet&&xi.parentNode!==document.body){document.body.appendChild(xi);xi.classList.add('r28-sheet');}
+  else if(!sheet&&xi.parentNode!==st){st.appendChild(xi);xi.classList.remove('r28-sheet');}};
+ new MutationObserver(fit).observe(st,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(fit).observe(de,{attributes:true,attributeFilter:['class']});
+ (mq.addEventListener?mq.addEventListener('change',fit):mq.addListener(fit));
+ addEventListener('load',fit);fit();
+})();
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
    Varsayılan CSS'te 50% 25%. WordPress'te her görselin "Odak noktası" alanı IF_CMS.odak olarak gelir ve bu listenin üzerine yazar. */
 {const IF_ODAK={'premium-poster':'72% 50%','diger-banner':'74% 62%','veteriner-banner':'72% 45%'};

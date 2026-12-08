@@ -5,7 +5,7 @@ Görevleri **bu sırayla** uygula; her biri ayrı commit.
 - **Commit mesajı:** hangi revize olduğunu yaz.
 
 ## Sıradakiler
-0. **Revize 28: mobil düzeltmeler** → `docs/revize-28-mobil-duzeltmeler.md` (öncelikli)
+0. ~~Revize 28: mobil düzeltmeler~~ (uygulandı, 08.12.2026) → `docs/revize-28-mobil-duzeltmeler.md`
    - **Kritik:** mobilde bütün iç sayfaların tepesinde ana sayfa hero'su çıkıyor (Revize 26 kuralı, satır 98).
    - Hücre bölümü mobilde 1 ekrana sadeleşir; animasyon ve Pro geçişi aynen kalır.
    - "Yukarı çık" düğmesi, Danışma Kurulu yatay kaydırma, bölüm yükseklikleri.

@@ -498,5 +498,6 @@ exec(io.open(os.path.join(HERE, 'revize24.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize25.py'), encoding='utf-8').read()); _h = revize25(_h)  # Revize 25 (06.12.2026): hücre bölümü iki sütun, tek ekrana sığar
 exec(io.open(os.path.join(HERE, 'revize26.py'), encoding='utf-8').read()); _h = revize26(_h)  # Revize 26 (07.12.2026): mobil yoğunluk, menü paneli, video ikonu, Regenyal, hücre ilk boyama, Pro mobil hücre
 exec(io.open(os.path.join(HERE, 'revize27.py'), encoding='utf-8').read()); _h = revize27(_h)  # Revize 27 (07.12.2026): hücre bölümünde derinlik (sakin arka plan, canlı hücre)
+exec(io.open(os.path.join(HERE, 'revize28.py'), encoding='utf-8').read()); _h = revize28(_h)  # Revize 28 (08.12.2026): mobil düzeltmeler (iç sayfa hero, hücre tek ekran, yukarı çık, kurul, ürünler)
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))
