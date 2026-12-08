@@ -7582,11 +7582,11 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
      mv=document.createElement('model-viewer');mv.className='u29-mv';
      const A={src:glb,alt:(p&&p.n?p.n:'Ürün')+' 3D model','camera-controls':'','touch-action':'pan-y','shadow-intensity':'0.6',exposure:'1','environment-image':'neutral',
       'interaction-prompt':'none','camera-orbit':'35deg 72deg auto','min-camera-orbit':'auto 30deg auto','max-camera-orbit':'auto 88deg auto',
-      'min-field-of-view':'24deg','max-field-of-view':'30deg','field-of-view':'30deg','disable-pan':'',loading:'eager'};
+      'min-field-of-view':'27deg','max-field-of-view':'30deg','field-of-view':'30deg','disable-pan':'',loading:'eager'};
      if(!RM){A['auto-rotate']='';A['auto-rotate-delay']='0';A['rotation-per-second']='14deg';}
      Object.keys(A).forEach(k=>mv.setAttribute(k,A[k]));
      mv.addEventListener('error',fail);
-     mv.addEventListener('load',()=>{try{const r=mv.getCameraOrbit().radius;mv.minCameraOrbit='auto 30deg '+(r*.9).toFixed(3)+'m';mv.maxCameraOrbit='auto 88deg '+(r*1.3).toFixed(3)+'m';}catch(e){}},{once:true});
+     mv.addEventListener('load',()=>{try{const r=mv.getCameraOrbit().radius;mv.minCameraOrbit='auto 30deg '+(r*1.05).toFixed(3)+'m';mv.maxCameraOrbit='auto 88deg '+(r*1.4).toFixed(3)+'m';}catch(e){}},{once:true});
      fr.forEach(f=>f.hidden=true);fr[0].after(mv);c.classList.add('u29-3d-on');
      btn.innerHTML='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';btn.setAttribute('aria-label',t.im);btn.setAttribute('aria-pressed','true');}).catch(()=>{btn.classList.remove('ld');fail();});});
    bar.appendChild(btn);}
