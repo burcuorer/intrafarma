@@ -11,6 +11,8 @@ Kullanım (repo kökünden):
 
 Gerekenler: node + playwright (npm), Python Pillow. Sunucuyu kendisi başlatır (python3 -m http.server).
 Çıktı dist/ altında olduğu için repoya eklenmez.
+Ürün görünümleri: 05 kurumsal ürün sayfası (Regenflex Kit); 14 Pro ürün kütüphanesi ve 15 Pro ürün penceresi
+(sağlık profesyoneli onayı betikle verilir; pencere değil görünümün kendi iç kabı — #catBody, .z-in — adım adım kaydırılır).
 Kurallar: iç sayfalarda #vh = 0 olmalı; bölüm > 1 ekran (844 px) olanlar raporda işaretlenir (Revize 26 kuralı)."""
 import argparse, json, os, subprocess, sys, time, socket, tempfile
 
@@ -21,7 +23,7 @@ ALANLAR = ['ortopedi-fiziksel-tip', 'noroloji', 'uroloji-androloji', 'kadin-hast
 GORUNUMLER = [('01-ana-sayfa', 'index.html', None), ('02-klinik-alanlar', 'uzmanlik.html', None)] + \
     [('03-alan-%s' % a, 'uzmanlik.html?alan=' + a, None) for a in ALANLAR] + [
     ('04-urunler', 'urunler.html', None),
-    ('05-urun-sayfasi', 'urunler.html?urun=regenflex-kit', 'gate'),
+    ('05-urun-sayfasi', 'urunler.html?urun=regenflex-kit', None),
     ('06-hakkimizda', 'hakkimizda.html', None),
     ('07-bilim', 'bilim.html', None),
     ('08-guncel', 'guncel.html', None),
@@ -30,7 +32,10 @@ GORUNUMLER = [('01-ana-sayfa', 'index.html', None), ('02-klinik-alanlar', 'uzman
     ('11-kvkk', 'kvkk.html', None),
     ('12-pro-giris', 'index.html', 'pro-giris'),
     ('13-pro-ana', 'index.html', 'pro'),
+    ('14-pro-urun-kutuphanesi', 'index.html', 'pro-kutuphane'),
+    ('15-pro-urun-penceresi', 'index.html', 'pro-urun'),
 ]
+URUN = 'Regenflex Kit'  # Pro ürün penceresi adımında açılan ürün
 
 JS = r"""
 const pw=require('playwright');const fs=require('fs');const [,,cfgF]=process.argv;const C=JSON.parse(fs.readFileSync(cfgF,'utf8'));
@@ -45,18 +50,27 @@ for(const eng of C.engines){let b;try{b=await pw[eng].launch(eng==='chromium'?{a
   await p.evaluate(()=>{const k=document.querySelector('.ck-bar button');if(k)k.click();});
   let scr='win';
   const gate=async()=>{await p.waitForTimeout(800);return p.evaluate(()=>{const f=document.getElementById('gForm');if(!f)return false;f.querySelector('input[value=p1]').click();document.getElementById('gDecl').checked=true;f.querySelector('.g-go').click();return true;});};
-  if(mod==='pro-giris'||mod==='pro'){await p.evaluate(()=>{const g=[...document.querySelectorAll('[data-gate]')].find(x=>x.offsetParent)||document.querySelector('[data-gate]');g.click();});await p.waitForTimeout(900);scr='gate';}
-  if(mod==='pro'){await gate();await p.waitForFunction(()=>window.IF&&IF.mode==='pro',null,{timeout:15000});await p.waitForTimeout(3000);scr='pro';}
-  if(mod==='gate'){await gate();await p.waitForTimeout(4000);}
+  const pro=/^pro/.test(mod||'')&&mod!=='pro-giris';
+  if(mod==='pro-giris'||pro){await p.evaluate(()=>{const g=[...document.querySelectorAll('[data-gate]')].find(x=>x.offsetParent)||document.querySelector('[data-gate]');g.click();});await p.waitForTimeout(900);scr='gate';}
+  if(pro){await gate();await p.waitForFunction(()=>window.IF&&IF.mode==='pro',null,{timeout:15000});await p.waitForTimeout(3000);scr='pro';}
+  /* Pro ürün kütüphanesi: Pro üst sekmesindeki "Ürünler"; kendi iç kabı #catBody kaydırılır */
+  if(mod==='pro-kutuphane'||mod==='pro-urun'){
+   await p.evaluate(()=>{const t=[...document.querySelectorAll('.pro-ui button,.pro-ui [role=tab],.pro-ui a')].find(x=>x.textContent.trim()==='Ürünler'&&x.getClientRects().length);if(t)t.click();});
+   await p.waitForFunction(()=>{const e=document.getElementById('catBody');return e&&e.getClientRects().length&&e.querySelector('.pcard');},null,{timeout:10000});await p.waitForTimeout(1500);}
+  /* Pro ürün penceresi: ürünü aç; kendi iç kabı .z-in kaydırılır */
+  if(mod==='pro-urun'){
+   const ok=await p.evaluate(n=>{const c=[...document.querySelectorAll('#catBody .pcard')].find(x=>x.textContent.includes(n));if(!c)return false;c.scrollIntoView({block:'center'});c.click();return true;},C.urun);
+   if(!ok)throw new Error('ürün bulunamadı: '+C.urun);
+   await p.waitForFunction(()=>{const z=document.querySelector('.z-in');return z&&z.getClientRects().length;},null,{timeout:10000});await p.waitForTimeout(2000);}
   const info=await p.evaluate(()=>{const vh=document.getElementById('vh');const r=vh?vh.getBoundingClientRect():null;
    const secs=[...document.querySelectorAll('#vHome>section,#vHome>.cell-sec,.view>section,.view>.pg,.view>div.pg-sec')].filter(e=>e.offsetHeight>0&&e.offsetParent!==null).map(e=>({id:e.id||(e.className||'').split(' ')[0],h:e.offsetHeight}));
    return {vh:vh?{h:vh.offsetHeight,gorunur:!!(r&&r.height>0&&getComputedStyle(vh).display!=='none')}:null,sayfa:document.documentElement.scrollHeight,bolumler:secs};});
-  /* onay/Pro sonrası: içerik sabit bir panelde kayıyorsa o paneli kaydır */
-  const el=mod?await p.evaluate(()=>{let best=null,ba=0;for(const e of document.querySelectorAll('body *')){const cs=getComputedStyle(e);if(!/(auto|scroll)/.test(cs.overflowY)||e.scrollHeight<=e.clientHeight+40)continue;const r=e.getBoundingClientRect();const a=Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));if(a>ba){ba=a;best=e;}}
-   if(!best||ba<innerWidth*innerHeight*.5)return null;best.setAttribute('data-tarama','1');return '[data-tarama="1"]';}):null;
-  const H=await p.evaluate(s=>s?document.querySelector(s).scrollHeight:document.documentElement.scrollHeight,el);
-  const n=Math.min(C.max,Math.ceil(H/664));const files=[];
-  for(let i=0;i<n;i++){await p.evaluate(([s,y])=>{if(s)document.querySelector(s).scrollTo(0,y);else scrollTo(0,y);},[el,i*664]);await p.waitForTimeout(i?700:300);
+  /* kaydırma kabı: görünümün kendi iç kabı (pencere değil) */
+  const el=mod==='pro'?'.pro-ui':mod==='pro-kutuphane'?'#catBody':mod==='pro-urun'?'.z-in':null;
+  const [H,step]=await p.evaluate(s=>{const e=s&&[...document.querySelectorAll(s)].find(x=>x.getClientRects().length&&x.scrollHeight>x.clientHeight);if(s&&e){document.querySelectorAll('[data-tarama]').forEach(x=>x.removeAttribute('data-tarama'));e.setAttribute('data-tarama','1');return [e.scrollHeight,e.clientHeight];}return [document.documentElement.scrollHeight,innerHeight];},el);
+  const sel=el?'[data-tarama="1"]':null;
+  const n=Math.min(C.max,Math.ceil(H/step));const files=[];
+  for(let i=0;i<n;i++){await p.evaluate(([s,y])=>{if(s)document.querySelector(s).scrollTo(0,y);else scrollTo(0,y);},[sel,i*step]);await p.waitForTimeout(i?700:300);
    const f=`${C.tmp}/${eng}-${ad}-${String(i).padStart(2,'0')}.png`;await p.screenshot({path:f});files.push(f);}
   out[eng][ad]={url,...info,kareler:files,kirpildi:Math.ceil(H/664)>n,hatalar:E};
   }catch(e){out[eng][ad]={url,hata:String(e.message).split('\n')[0],kareler:[],hatalar:E};}
@@ -86,7 +100,7 @@ def main():
         srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(a.port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         time.sleep(1)
     tmp = tempfile.mkdtemp(prefix='mobil-tarama-')
-    cfg = dict(base='http://127.0.0.1:%d/' % a.port, views=[g for g in GORUNUMLER if a.sadece in g[0]], engines=['chromium'] + (['webkit'] if a.webkit else []),
+    cfg = dict(urun=URUN, base='http://127.0.0.1:%d/' % a.port, views=[g for g in GORUNUMLER if a.sadece in g[0]], engines=['chromium'] + (['webkit'] if a.webkit else []),
                tmp=tmp, res=os.path.join(tmp, 'sonuc.json'), max=a.max)
     open(os.path.join(tmp, 'cfg.json'), 'w').write(json.dumps(cfg))
     open(os.path.join(tmp, 'tara.js'), 'w').write(JS)
@@ -116,7 +130,7 @@ def main():
                 d.text((4, 5), '%s  %s  (%d ekran%s)' % (ad, g['url'], len(ks), ', kırpıldı' if g.get('kirpildi') else ''), fill='#12365F')
                 S.save(os.path.join(a.out, '%s-%s.png' % (eng, ad)))
             vh = g.get('vh')
-            ic = not ad.startswith('01-') and not ad.startswith('12-') and not ad.startswith('13-')
+            ic = not ad.startswith(('01-', '12-', '13-', '14-', '15-'))
             vhs = '-' if not vh else ('%d px%s' % (vh['h'], ' ✗' if (ic and vh['gorunur']) else ''))
             if ic and vh and vh['gorunur']:
                 sorun += 1

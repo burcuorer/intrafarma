@@ -163,7 +163,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 28 — mobil düzeltmeler (tema 0.6.1)
 - **Kapsam:** yalnız < 768 px. Masaüstü (1440 ve 1024 px) ölçüleri değişmedi; Pro (`html.stage-full`) değişmedi.
 - **İç sayfalarda ana sayfa hero'su:** Revize 26'nın mobil hero kuralı (`#vHome #vh.vh{display:flex!important}`) iç sayfa görünümünde `#vh`'yi açıyordu. Temada mobil hero kuralı yalnız ana sayfa görünümünde geçerli olmalı; prototipte `.site.on-view #vHome #vh.vh{display:none!important}` ile kapatıldı.
-- **Hücre bölümü (telefon):** ipucu satırı (`.cell-tip`) ve "…tıklandığında" listesi (`ol.k18-steps`) gizli; giriş metni `c_lede_t` 15 px; sahne kare 300×300 (eksozom açıkken de); bölüm ≈ 640 px.
+- **Hücre bölümü (telefon):** ipucu satırı (`.cell-tip`) ve "…tıklandığında" listesi (`ol.k18-steps`) gizli; giriş metni `c_lede_t` 15 px; sahne kare 300×300 (eksozom açıkken de); bölüm ≈ 595 px.
+- **`c_lede_t` (yalnız TR) yeni metin:** "Kök hücreler, içi protein, mRNA ve büyüme faktörleriyle dolu eksozomlarla iletişim kurar. Hücreye dokunun; eksozomun içini görün." (390 px'te 3 satır). Masaüstü metni `c_lede` aynı; diğer diller çeviri turunda.
 - **Organel kartları (telefon):** varsayılan kapalı; daireye (ya da hücredeki işarete) dokununca açılır, aynı daireye tekrar dokununca kapanır (`#hucre.r28-oc`, `aria-expanded`).
 - **Eksozom kartı (telefon):** alt sayfa. Mobilde `aside.x-info` sahneden `body`'ye taşınır (`.r28-sheet`), `position:fixed`, en fazla `60dvh`, iç kaydırma, ✕ 44 px. Pro'da ve masaüstünde kart sahnede kalır. Temada aynı JS kullanılmalı (sahnenin `overflow:clip` ve katman sırası yüzünden CSS tek başına yetmiyor).
 - **"Yukarı çık":** 44 px, sağdan 12 px, sekme çubuğunun 12 px üstünde (`calc(88px + env(safe-area-inset-bottom))`), yarı saydam beyaz zemin + blur, ok lacivert; bir ekran kaydırılınca görünür.
