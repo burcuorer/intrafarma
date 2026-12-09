@@ -20,12 +20,14 @@ Revize 29'da Regenflex Kit ile oturtuldu. Bütün ürünlere aynı kural uygulan
 
 ## Yerleşim kuralları
 - **Doluluk:** ürün kartın genişliğinin %78'i, ortada. Tek yerde tanımlı: CSS `--urun-doluluk: 78%`. Ürün başına sabit sayı yazılmaz.
+- **Küçük resimler (Pro ürün listesi, arama sonucu):** ayrı değişken `--urun-doluluk-kucuk: 94%`; alt boşluk azaltılmış (üst %30, alt %35 oranında). Büyük kartlar %78'de kalır. Pro liste küçük resmi yatay (yaklaşık 2:1) olduğu için ürün yüksekliği doldurur, genişlikte ≈%77 görünür. Arama sonucundaki 48 px karede dolgu piksel olarak verilir (≈1 px), çünkü yüzde dolgu satır genişliğine göre hesaplanır.
 - **Boşluk:** alt boşluk üst boşluktan biraz fazla (üst %30, alt %60 oranında), gölge kesilmez.
 - **Ölçek:** ürünler gerçek boyutta değil, aynı doluluk oranıyla görünür (kutu genişliğe, şişe yüksekliğe göre).
 - **Zemin:** kartın kendi açık zemini; görsel şeffaf.
 - **Filtre yok:** görselin üstüne ek gölge, çerçeve, beyaz perde, maske ya da `filter` konmaz.
 
 ## Render notları (yeni ürün hazırlanırken)
+- 3D modelde `tone-mapping="neutral"` ve `exposure="0.85"`: bu değerde modelin beyazı 3/4 render'ın beyazıyla aynı görünür (ölçüm: beyaz piksellerin ortancası render 236, 3D 237). Yeni ürünlerde de aynı ışık ve aynı değer kullanılır; render ışığı değişirse exposure yeniden ölçülür.
 - Kamera 3/4 görselde yaklaşık 35° yan, 72° yükseklik (3D'nin başlangıç açısıyla aynı: `camera-orbit="35deg 72deg auto"`).
 - Karşıdan görselde kamera tam ön yüze dik.
 - Işık ve gölge iki görselde ve modelde aynı; zemin şeffaf.

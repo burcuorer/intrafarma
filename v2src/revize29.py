@@ -51,7 +51,7 @@ _JS29 = r"""
    btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(mv){close3();return;}
     btn.classList.add('ld');load().then(()=>{btn.classList.remove('ld');
      mv=document.createElement('model-viewer');mv.className='u29-mv';
-     const A={src:glb,alt:(p&&p.n?p.n:'Ürün')+' 3D model','camera-controls':'','touch-action':'pan-y','shadow-intensity':'0.6',exposure:'1','environment-image':'neutral',
+     const A={src:glb,alt:(p&&p.n?p.n:'Ürün')+' 3D model','camera-controls':'','touch-action':'pan-y','shadow-intensity':'0.6',exposure:'0.85','tone-mapping':'neutral','environment-image':'neutral',
       'interaction-prompt':'none','camera-orbit':'35deg 72deg auto','min-camera-orbit':'auto 30deg auto','max-camera-orbit':'auto 88deg auto',
       'min-field-of-view':'27deg','max-field-of-view':'30deg','field-of-view':'30deg','disable-pan':'',loading:'eager'};
      if(!RM){A['auto-rotate']='';A['auto-rotate-delay']='0';A['rotation-per-second']='14deg';}
@@ -72,7 +72,7 @@ _JS29 = r"""
 
 _CSS29 = r"""
 /* ===== Revize 29 · tek ürün görseli standardı (3/4 render, şeffaf zemin, gölge render'da) ===== */
-:root{--urun-doluluk:78%}
+:root{--urun-doluluk:78%;--urun-doluluk-kucuk:94%}
 html body img.u3d{filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;mix-blend-mode:normal!important;box-shadow:none!important;opacity:1!important;animation:none!important;transform:none!important;
  object-fit:contain!important;object-position:50% 50%!important;box-sizing:border-box!important;background:none!important;border-radius:0!important;
  padding:calc((100% - var(--urun-doluluk))*.3) calc((100% - var(--urun-doluluk))/2) calc((100% - var(--urun-doluluk))*.6)!important}
@@ -83,11 +83,14 @@ html body .uc-c .uc-art.has-u3d::after{display:none!important}
 html body .pthumb.has-u3d .pack-haze{display:none!important}
 html body .pthumb.has-u3d{background:#f1f7f8!important}
 html body .pthumb.has-u3d img.u3d{inset:0!important;width:100%!important;height:100%!important}
+/* küçük resimler (Pro liste, arama): ayrı doluluk, alt boşluk azaltılmış */
+html body .pthumb.has-u3d img.u3d{padding:calc((100% - var(--urun-doluluk-kucuk))*.3) calc((100% - var(--urun-doluluk-kucuk))/2) calc((100% - var(--urun-doluluk-kucuk))*.35)!important}
 html body #vHome #urunler .hp-f .kb-c.has-u3d>img.u3d,html body .kb-c.has-u3d>img.u3d{width:100%!important;max-width:none!important;max-height:none!important;flex:1 1 auto;min-height:0!important;height:auto}
 html body .mg-im.has-u3d img.u3d{width:100%!important;height:100%!important}
 html body .uc-vis.has-u3d img.u3d{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
 html body .pph.has-u3d>img.u3d{flex:1 1 auto!important;min-height:0!important;width:100%!important;height:auto!important}
-html body .srch-r img.u3d{padding:2px!important}
+/* arama 48 px kare: yüzde dolgu satır genişliğine göre hesaplandığı için piksel; 48 px'te %94 ≈ 1,5 px yan, 1 px üst/alt */
+html body .srch-r img.u3d{padding:1px 1.5px 1px!important}
 /* galeri çubuğu: küçük kareler solda, 3D düğmesi sağda */
 .u29-bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;pointer-events:none}
 .u29-bar>*{pointer-events:auto}
@@ -118,6 +121,16 @@ def revize29(h):
              "$$('.uc-art>img.uc-ci,.uc-vis>img:not(.u29-x),.kb-c>img,.mg-im>img,.srch-r img,.pthumb>img,.pph>img:not(.u29-x),.u29-th>img').forEach(img=>{if(img.closest('.u29-th'))return;", h)
     h = _r29("if(k3){if(img.getAttribute('src')!==k3)img.src=k3;return;}}",
              "if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}", h)
+    # Revize 29 düzeltme 3: --im göreli adresi CSS'te assets/ klasörüne göre çözülüyor (404, katman hiç görünmüyordu).
+    # Görünümü değiştirmemek için --im yalnız dış (https) görsellerde yazılır; yerel görselde istek de katman da yok.
+    for _a, _b in (
+        ("(p.img?';--im:url(&quot;'+esc2(encodeURI(p.img))+'&quot;)':'')",
+         "(/^https?:/.test(p.img||'')?';--im:url(&quot;'+esc2(encodeURI(p.img))+'&quot;)':'')"),
+        ("const im=p.img?' style=\"--im:url(&quot;'+esc2(encodeURI(p.img))+'&quot;)\"':'';",
+         "const im=/^https?:/.test(p.img||'')?' style=\"--im:url(&quot;'+esc2(encodeURI(p.img))+'&quot;)\"':'';")):
+        if h.count(_a) != 1:
+            raise SystemExit('revize29: --im kalıbı bulunamadı: ' + _a[:40])
+        h = h.replace(_a, _b)
     js = _JS29.replace('__ON__', _json29.dumps(ON)).replace('__GLB__', _json29.dumps(GLB))
     h = _r29('/* Revize 3 · görsel odak noktası:', js + '/* Revize 3 · görsel odak noktası:', h)
     k = h.rindex('</style>')
