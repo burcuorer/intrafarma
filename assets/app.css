@@ -5272,3 +5272,7 @@ html body .u29-bar .u29-th img{position:static!important;inset:auto!important;wi
 
 /* ===== Revize 30 · 3D render kartta büyük ===== */
 html body .uc-g .uc-c.uc-c .uc-art.has-u3d .uc-ci.uc-ci.u3d,html body .al-g .al-cards .uc-c.uc-c .uc-art.has-u3d .uc-ci.uc-ci.u3d{inset:2px 4px!important;width:calc(100% - 8px)!important;height:calc(100% - 4px)!important}
+
+/* ===== Revize 30 madde 9 · klinik alan / ürün numaraları yok ===== */
+html body .mg-gi>i,html body .mg-im .mg-no,html body .ua-c .ua-n,html body .hp-l li a>i,html body .uc-t>i{display:none!important}
+html body .hp-l li a,html body #urunler .hp-l li a{grid-template-columns:1fr auto!important}
