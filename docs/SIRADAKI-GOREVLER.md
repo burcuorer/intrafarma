@@ -1,10 +1,11 @@
-# Claude Code: sıradaki görevler (güncel: 07.12.2026)
+# Claude Code: sıradaki görevler (güncel: 10.12.2026)
 
 Görevleri **bu sırayla** uygula; her biri ayrı commit.
 - **Akış:** her görevde dosyadaki "plan göster" notuna uy. Uygula, kontrol et, ekran görüntülerini göster, GitHub Pages'te yayınla.
 - **Commit mesajı:** hangi revize olduğunu yaz.
 
 ## Sıradakiler
+00. **Revize 30: müşteri geri bildirimi** → `docs/revize-30-musteri-geri-bildirimi.md` (plan; font ve üst menü seçimi beklenirken 7–8'e başlama, diğer maddeler dosyaları geldikçe).
 0. ~~Revize 28: mobil düzeltmeler~~ (uygulandı, 08.12.2026) → `docs/revize-28-mobil-duzeltmeler.md`
    - **Kritik:** mobilde bütün iç sayfaların tepesinde ana sayfa hero'su çıkıyor (Revize 26 kuralı, satır 98).
    - Hücre bölümü mobilde 1 ekrana sadeleşir; animasyon ve Pro geçişi aynen kalır.
