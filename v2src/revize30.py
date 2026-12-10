@@ -53,6 +53,45 @@ def revize30(h):
         raise SystemExit('REVİZE 30: çift başlık uygulanamadı (%d)' % ikili)
     h = h[:mca.start()] + '\nconst CA=' + _j30.dumps(CA, ensure_ascii=False) + ';\nconst CA2=' + _j30.dumps(CA2, ensure_ascii=False) + ';\n' + h[mca.end():]
     LOG.append('Revize 30: çift başlık %d' % ikili)
+    # madde 11: ana sayfa "Her Branşa Özel Çözüm" şeridi. Masaüstünde 3 tam + yarım kart görünür; kart üstü eyebrow'la,
+    # altı ilerleme çizgisiyle hizalı; sol sütun yazı ve boşlukları kart yüksekliğine göre küçülür. Kaydırma kodu kart
+    # genişliğini ölçtüğü için davranış aynı kalır. <= 1100 px (tek sütun) değişmez.
+    k = h.rindex('</style>')
+    h = h[:k] + ("\n/* ===== Revize 30 madde 11 · klinik alan şeridi 3,5 kart ===== */\n"
+      "@media (min-width:1101px){"
+      "html body .hs.ua.k13-ua{--k30w:clamp(220px,calc((100vw - 528px) / 3.5),340px);--k30h:max(360px,calc(var(--k30w) * 1.38))}"
+      "html body .ua .k13-strip .ua-c{flex:0 0 var(--k30w)!important;width:var(--k30w)!important;height:var(--k30h)!important;border-radius:18px}"
+      "html body .k13-ua .k13-ua-l{height:var(--k30h)}"
+      "html body .k13-ua .eyebrow{margin-bottom:10px}"
+      "html body .k13-ua .k13-h2{font-size:30px!important;line-height:1.08!important;margin-bottom:10px}"
+      "html body .k13-ua .k13-ua-p{font-size:14px;line-height:1.5;margin-bottom:12px}"
+      "html body .k13-ua .k13-chips{gap:5px;margin-bottom:12px}"
+      "html body .k13-ua .k13-chips .k13-chip{font-size:11.5px!important;padding:5px 10px!important}"
+      "html body .k13-ua .k13-all{font-size:14px}"
+      "html body .k13-ua .k13-ar{width:42px!important;height:42px!important}"
+      "html body .k13-ua .k13-prog{margin-top:10px}"
+      "html body .ua .k13-strip .ua-c .ua-x{left:14px!important;right:14px!important;bottom:14px!important;gap:8px!important}"
+      "html body .hs.ua.k13-ua .k13-strip .ua-c.ua-c .ua-tt b{font-size:14px!important;line-height:1.22!important}"
+      "html body .ua .k13-strip .ua-c .ua-i,html body .ua .k13-strip .ua-c .ua-x>i{width:28px!important;height:28px!important}"
+      "html body .ua .k13-strip .ua-c .ua-i{padding:5px!important}"
+      "}\n") + h[k:]
+    # madde 12: Klinik Alanlar sayfası. Baştaki hero görseli kalkar; başlık kısa bir bant olur ve 9 alan ilk ekrana sığar.
+    k = h.rindex('</style>')
+    S = 'html body #vUzmanlik>.pg.k17-hero.k17-hero'
+    h = h[:k] + ("\n/* ===== Revize 30 madde 12 · Klinik Alanlar: hero görseli yok, alanlar ilk ekranda ===== */\n"
+      + S + " :is(.k17-m,.pg-vid)," + S + ".k17-sade::after," + S + "::before{display:none!important}"
+      + S + "{min-height:0!important;height:auto!important;background:var(--k-bg,#f5f8fb)!important;padding:calc(var(--hdr,72px) + 22px) 0 6px!important}"
+      + S + " .pg-in{padding-top:0!important;padding-bottom:0!important;min-height:0!important}"
+      + S + " .eyebrow{display:none!important}"
+      + S + " h1{font-size:clamp(28px,2.6vw,36px)!important;line-height:1.1!important;margin:6px 0 4px!important}"
+      + S + " .pg-in>p:not(.eyebrow){font-size:15px!important;line-height:1.5!important;margin:0!important;max-width:720px!important}"
+      "html body #vUzmanlik>.hs.uz{padding-top:18px!important}"
+      "@media (min-width:1101px){html body #vUzmanlik #uzG.uz-g{row-gap:18px!important}"
+      "html body #vUzmanlik #uzG.uz-g .ua-c.ua-c{height:auto!important}"
+      "html body #vUzmanlik #uzG.uz-g{margin-top:0!important;padding-top:0!important}"
+      "html:not([data-page=home]) body #vUzmanlik#vUzmanlik>section.hs.hs.hs.uz.uz{padding-top:18px!important}"
+      "html body #vUzmanlik #uzG.uz-g .ua-c.ua-c.ua-c::after{aspect-ratio:auto!important;height:clamp(118px,calc((100vh - 486px) / 2),180px)!important}"
+      "html body #vUzmanlik #uzG.uz-g .ua-c.ua-c>img{aspect-ratio:auto!important;height:clamp(118px,calc((100vh - 486px) / 2),180px)!important;object-fit:cover!important}}\n") + h[k:]
     # tuval üzerindeki yazılar (hücre etiketleri) aynı aileyi kullanır
     h = _r30("const FD='\"Schibsted Grotesk\", Arial, sans-serif'", "const FD='\"Poppins\", Arial, sans-serif'", h)
     # Poppins geniş bir aile: eski başlık yazısı için verilen sıkı harf aralıkları yarıdan fazla açılır
