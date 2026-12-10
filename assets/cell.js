@@ -402,7 +402,7 @@ let P3=null;
 function cvTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
 const LOGO_IMG=new Image(),MARK_IMG=new Image();{const cs=getComputedStyle(document.documentElement),u=v=>(v.match(/url\(["']?([^"')]+)/)||[])[1]||'';LOGO_IMG.src=u(cs.getPropertyValue('--logo'));MARK_IMG.src=u(cs.getPropertyValue('--mark'));}
 const imgOk=i=>i.complete&&i.naturalWidth>0;
-const FD='"Schibsted Grotesk", Arial, sans-serif', FM='"IBM Plex Mono", Menlo, monospace';
+const FD='"Poppins", Arial, sans-serif', FM='"IBM Plex Mono", Menlo, monospace';
 function gradFill(g,x0,y0,x1,y1){const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'#104068');gr.addColorStop(1,'#209098');return gr;}
 function buildSyringe(){
  const outer=new THREE.Group(),inner=new THREE.Group();outer.add(inner);

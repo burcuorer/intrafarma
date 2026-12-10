@@ -51,3 +51,7 @@ Diğer maddeler, dosyaları geldikçe sırayla uygulanır; her madde ayrı commi
 - ISO belgesini veren kuruluş, belge numarası, geçerlilik; CE onaylanmış kuruluş numarası; kısa açıklamalar; PDF'ler.
 - Hero kit animasyonu için zemin rengi (açık stüdyo önerilir).
 - Laboratuvar videosu (Burcu, Gemini).
+
+## Uygulama notları (10.12.2026)
+- **Madde 1 (açı):** 18 ürün sağa dönük yeni açıyla `media/urun/3d/` altında. Ek geri bildirim "kutular çok küçük": render'lar kutuya göre kırpıldı (4:3, %10 pay, kenar yumuşatma), kartlardaki 18–24 px iç boşluk 3D render'lı kartlarda 2–4 px'e indi, büyük kart doluluğu %78 → %96.
+- **Madde 7 (font):** müşteri seçimi Poppins (öncelikli tercih). Avenir Next ve Helvetica lisanslı olduğu için web'de kullanılamadı. Başlık ve metin Poppins (400–700); 800 kalınlık yüklenmez, başlıklar 700 ile çizilir. Sıkı harf aralıkları Poppins için açıldı. Rusça: Poppins'te Kiril yok, IBM Plex Sans kalır. Arapça değişmedi. Etiketlerdeki IBM Plex Mono değişmedi. Kod: `v2src/revize30.py`.

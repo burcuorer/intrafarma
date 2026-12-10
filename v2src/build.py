@@ -61,7 +61,7 @@ cellmod = '<script type="text/x-cell-module" id="cellMod" data-src="assets/cell.
 
 # fontlar yerel
 if os.path.isdir(NM):
-    FONTS = {'ibm-plex-mono': [400, 500], 'ibm-plex-sans': [400, 500, 600], 'ibm-plex-sans-arabic': [400, 500, 600, 700], 'schibsted-grotesk': [500, 600, 700, 800]}
+    FONTS = {'ibm-plex-mono': [400, 500], 'ibm-plex-sans': [400, 500, 600], 'ibm-plex-sans-arabic': [400, 500, 600, 700], 'schibsted-grotesk': [500, 600, 700, 800], 'poppins': [400, 500, 600, 700]}
     fcss = []
     for pkg, ws in FONTS.items():
         for w in ws:
@@ -85,7 +85,7 @@ else:
 for fn, pid, title in PAGES:
     h = re.sub(r'<html lang="tr"[^>]*>', '<html lang="tr" data-page="%s">' % pid, head, count=1)
     need('data-page="%s"' % pid in h, 'html etiketi')
-    h = h.replace('</head>', '<title>%s</title>\n<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="assets/fonts.css?v=%s">\n<link rel="stylesheet" href="assets/app.css?v=%s">\n<script>window.IF_BASE=%r;window.IF_IMG=__IFIMG__;window.IF_CK={ga:\"\",ads:\"\",live:[\"intrafarma.com.tr\",\"www.intrafarma.com.tr\"],log:\"\",policy:\"kvkk.html#cerez\",simple:true};</script>\n</head>' % (title, h_f, h_css, BASE)).replace('__IFIMG__', IFIMG)
+    h = h.replace('</head>', '<title>%s</title>\n<link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="assets/fonts.css?v=%s">\n<link rel="stylesheet" href="assets/app.css?v=%s">\n<script>window.IF_BASE=%r;window.IF_IMG=__IFIMG__;window.IF_CK={ga:\"\",ads:\"\",live:[\"intrafarma.com.tr\",\"www.intrafarma.com.tr\"],log:\"\",policy:\"kvkk.html#cerez\",simple:true};</script>\n</head>' % (title, h_f, h_css, BASE)).replace('__IFIMG__', IFIMG)
     if '</head>' not in head:
         sys.exit('head kapanışı yok')
     html = (h + '<body>' + body +
