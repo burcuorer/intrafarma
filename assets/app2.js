@@ -836,7 +836,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
 /* ===== Revize 17 ===== */
 /* iç sayfa hero görselleri (tek bileşen .k17-hero); ana sayfa hero'su ayrı, dokunulmaz */
 {const B=window.IF_BASE||'',RM=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
- const M={urunler:{v:'lab-siringa',fp:'70% 50%'},uretim:{i:'genis/ozel-uretim-hero.webp',fp:'78% 50%'}};
+ const M={urunler:{v:'lab-siringa',fp:'70% 50%'},uretim:{i:'genis/ozel-uretim-hero.webp',fp:'74% 64%'}};
  const pg=document.querySelector('.view:not([hidden])>.pg.k17-hero'),key=(document.documentElement.dataset.page||'').toLowerCase(),o=M[key];
  if(pg&&o&&!pg.querySelector('.k17-m')){const f=document.createElement('figure');f.className='k17-m';f.setAttribute('aria-hidden','true');
   if(o.v){const po=B+'media/video/'+o.v+'-poster.webp';

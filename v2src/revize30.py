@@ -92,6 +92,12 @@ def revize30(h):
       "html:not([data-page=home]) body #vUzmanlik#vUzmanlik>section.hs.hs.hs.uz.uz{padding-top:18px!important}"
       "html body #vUzmanlik #uzG.uz-g .ua-c.ua-c.ua-c::after{aspect-ratio:auto!important;height:clamp(118px,calc((100vh - 486px) / 2),180px)!important}"
       "html body #vUzmanlik #uzG.uz-g .ua-c.ua-c>img{aspect-ratio:auto!important;height:clamp(118px,calc((100vh - 486px) / 2),180px)!important;object-fit:cover!important}}\n") + h[k:]
+    # madde 5: Markanıza Özel Üretim hero görseli yenilendi (aynı dosya adı, media/genis/ozel-uretim-hero.webp);
+    # nesneler sağ altta olduğu için odak noktası aşağı alınır
+    h = _r30("uretim:{i:'genis/ozel-uretim-hero.webp',fp:'78% 50%'}", "uretim:{i:'genis/ozel-uretim-hero.webp',fp:'74% 64%'}", h)
+    # madde 6: "Bizim uzmanlığımız, sizin markanız" bölümünde üç premium kit (ArthroPlus, Regenflex Kit, PlusFlex; hiçbiri diğerinin önünü kapatmaz)
+    h = _r30('<figure class="k16-pl-f"><img src="{{BASE}}media/genis/portfolio-regenflex-studio.webp" alt=""',
+             '<figure class="k16-pl-f"><img src="{{BASE}}media/genis/premium-kitler.webp" alt="ArthroPlus Kit, Regenflex Kit ve PlusFlex Kit"', h)
     # tuval üzerindeki yazılar (hücre etiketleri) aynı aileyi kullanır
     h = _r30("const FD='\"Schibsted Grotesk\", Arial, sans-serif'", "const FD='\"Poppins\", Arial, sans-serif'", h)
     # Poppins geniş bir aile: eski başlık yazısı için verilen sıkı harf aralıkları yarıdan fazla açılır
