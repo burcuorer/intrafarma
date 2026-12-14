@@ -121,6 +121,19 @@ _k('k31_c3', 'Ürün Takip Sistemi', 'Product Tracking System', 'نظام تتب
 _k('k31_c3p', *([_P31] * 7))
 
 
+# ---- madde 9: Kurumsal SSS — "Intrafarma üretici mi?" ve "ÜTS kaydı var mı?" kalkar; "Eğitim…" cevabı müşteriden bekleniyor
+_k('k12_q2', 'Ürünleri kimler kullanabilir?', 'Who can use the products?', 'من يمكنه استخدام المنتجات؟', 'Chi può utilizzare i prodotti?', 'Кто может использовать продукты?', '¿Quién puede utilizar los productos?', 'Qui peut utiliser les produits ?')
+_k('k12_a2',
+   'Ürünlerimiz ilgili uzmanlık alanındaki yetkili sağlık profesyonellerine yöneliktir. Bilimsel ve teknik içeriklere Pro alanından erişilebilir.',
+   'Our products are intended for authorised healthcare professionals in the relevant specialty. Scientific and technical content is available in the Pro area.',
+   'منتجاتنا مخصصة لأخصائيي الرعاية الصحية المعتمدين في مجال التخصص المعني. يمكن الوصول إلى المحتوى العلمي والتقني من منطقة Pro.',
+   'I nostri prodotti sono destinati ai professionisti sanitari autorizzati della specialità di riferimento. I contenuti scientifici e tecnici sono disponibili nell’area Pro.',
+   'Наша продукция предназначена для уполномоченных специалистов здравоохранения соответствующего профиля. Научные и технические материалы доступны в разделе Pro.',
+   'Nuestros productos están dirigidos a profesionales sanitarios autorizados de la especialidad correspondiente. El contenido científico y técnico está disponible en el área Pro.',
+   'Nos produits sont destinés aux professionnels de santé habilités de la spécialité concernée. Les contenus scientifiques et techniques sont accessibles depuis l’espace Pro.')
+_k('k12_q4', 'Eğitim ve klinik destek veriyor musunuz?', 'Do you provide training and clinical support?', 'هل تقدمون التدريب والدعم السريري؟', 'Offrite formazione e supporto clinico?', 'Проводите ли вы обучение и клиническую поддержку?', '¿Ofrecen formación y apoyo clínico?', 'Proposez-vous des formations et un accompagnement clinique ?')
+
+
 def revize31(h):
     # madde 1: ana sayfa şeridinde ayrı metin anahtarı; şerit ölçüleri (Revize 30 madde 11) aynı
     h = _r31('<h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p>',
@@ -171,6 +184,11 @@ html body #vHakkimizda .k31-cert3 .k12-ce small{display:block;margin-top:4px;lin
 @media (max-width:760px){html body #vHakkimizda .k12-cert-g.k31-cert3{grid-template-columns:1fr!important}
  html body #vHakkimizda .k31-cert3 .k12-ce{flex-direction:row!important;align-items:center!important}}
 ''')
+    # madde 9: SSS'den iki soru kalkar (tüm dillerde; sayfada yapılandırılmış SSS verisi yok); ilk soru açık başlar
+    h = _r31('<details class="k12-q" name="k12sss" open><summary><b data-t="k12_q1"></b><span class="k12-qi" aria-hidden="true"></span></summary><p data-t="k12_a1"></p></details>'
+             '<details class="k12-q" name="k12sss"><summary><b data-t="k12_q2"></b>',
+             '<details class="k12-q" name="k12sss" open><summary><b data-t="k12_q2"></b>', h)
+    h = _r31('<details class="k12-q" name="k12sss"><summary><b data-t="k12_q3"></b><span class="k12-qi" aria-hidden="true"></span></summary><p data-t="k12_a3"></p></details>', '', h)
     # metinler: v2keys.json'dan sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K31.items()} for l in L31}
     h = _r31('const IF=window.IF=', 'for(const [l,o] of Object.entries(%s))Object.assign(T[l]=T[l]||{},o);\nconst IF=window.IF=' % _j31.dumps(by_lang, ensure_ascii=False), h)
