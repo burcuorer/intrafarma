@@ -213,6 +213,15 @@ html body #vHakkimizda .k31-cert3 .k12-ce small{display:block;margin-top:4px;lin
 .soon-kur .dr31 small{font:400 13px/1.5 var(--f-b);color:var(--k-tx2,#5B6B7B)}
 @media (max-width:760px){.soon-kur .dr31 b{font-size:14.5px}.soon-kur .dr31 span,.soon-kur .dr31 small{font-size:12.5px}}
 ''')
+    # madde 12 (Revize 30 madde 2 ek): ≤600px'te dikey laboratuvar videosu. Masaüstü dikey dosyayı hiç istemez:
+    # hero'da yatay kaynak ilk sırada ve media ile sınırlı; Ürünler sayfasında kaynak JS'te genişliğe göre seçilir
+    h = _r31('<video class="vh-v" muted playsinline preload="none" data-po="{{BASE}}media/video/lab-siringa-poster.webp" data-cap="v_cap2" data-lv="siringa" data-veil="acik"><source src="{{BASE}}media/video/lab-siringa.mp4" type="video/mp4"></video>',
+             '<video class="vh-v" muted playsinline preload="none" data-po="{{BASE}}media/video/lab-siringa-poster.webp" data-po-m="{{BASE}}media/video/lab-siringa-dikey-poster.webp" data-cap="v_cap2" data-lv="siringa" data-veil="acik">'
+             '<source src="{{BASE}}media/video/lab-siringa.mp4" type="video/mp4" media="(min-width:601px)"><source src="{{BASE}}media/video/lab-siringa-dikey.mp4" type="video/mp4"></video>', h)
+    # telefon posteri: K23.po data-po'yu okur; poster atanmadan önce dikey olanla değiştirilir
+    h = _r31('const IF=window.IF=', "if(matchMedia('(max-width:600px)').matches)document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('video[data-po-m]').forEach(v=>{v.dataset.po=v.dataset.poM;if(v.getAttribute('poster'))v.poster=v.dataset.poM;}));\nconst IF=window.IF=", h)
+    h = _r31("const M={urunler:{v:'lab-siringa',fp:'70% 50%'}", "const M={urunler:{v:'lab-siringa',vm:'lab-siringa-dikey',fp:'70% 50%'}", h)
+    h = _r31("if(o.v){const po=B+'media/video/'+o.v+'-poster.webp';", "if(o.v){if(o.vm&&matchMedia('(max-width:600px)').matches){o.v=o.vm;o.fp='50% 50%';}const po=B+'media/video/'+o.v+'-poster.webp';", h)
     # metinler: v2keys.json'dan sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K31.items()} for l in L31}
     h = _r31('const IF=window.IF=', 'for(const [l,o] of Object.entries(%s))Object.assign(T[l]=T[l]||{},o);\nconst IF=window.IF=' % _j31.dumps(by_lang, ensure_ascii=False), h)
