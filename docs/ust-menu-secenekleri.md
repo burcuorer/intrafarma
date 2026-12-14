@@ -12,11 +12,13 @@ Karar: üst menü açık (beyaz) olacak. Müşteriye 4 yerleşim × 2 font (Popp
 
 Ortak kurallar (hepsinde): her öğe şeridin dikey ortasında (`align-items:center`, üst boşluk yok); logo 1 px yukarı alınır (logo görselinde yazı alta yakın); lacivert yazı #12365F, aktif sayfa altında turkuaz 2 px çizgi; Pro düğmesi lacivert dolu (Minimal'de çerçeveli); mega menüler yeni yüksekliğin altından açılır (`.nv-m{top:<yükseklik>}`, `--hdr`).
 
-## Koyu videolu sayfalar
-Sayfa başı görselleri koyu menüye göre üretildi. Sayfaların çoğunun başı solda beyazdan sağa görsele geçiyor ve açık menüyle uyumlu; asıl risk **ana sayfanın koyu videosu**.
-- **A. Beyazdan silinen:** videonun üst kenarında beyaz sis bandı oluşur.
-- **B. Uyarlanır (öneri):** ana sayfada menü en üstte saydam, logo `filter:brightness(0) invert(1)` ile beyaz, yazılar beyaz, Pro beyaz dolu; hafif lacivert gölge geçişi. `#vh>.vh-media` ve `.vh-veil` `top:0` ile menünün altına uzanır. Kaydırınca (`header.site-top.scrolled`) beyaz şeride döner. Diğer sayfalarda her zaman beyaz. Videolar yeniden üretilmez.
-- **C. Yüzen kapsül:** her zeminde aynı; yerleşim 2 ile gelir. Uygulamada ana sayfa videosu kapsülün arkasına, en üste uzatılmalı.
+## Ana sayfa slaytları ve logo kuralı
+- **Logo her zaman firmanın renkli logosu.** Başlıkta beyaz/negatif logo kullanılmaz (Burcu, 14.12.2026).
+- Ana sayfa başı 3 slayt: 1 koyu turkuaz mikro video, 2 açık laboratuvar videosu, 3 koyu lacivert premium kit. Menü slayta göre renk değiştirmez.
+- "Uyarlanır" (saydam başlık, beyaz yazı ve logo) seçeneği **elendi**: açık slaytta okunmaz ve negatif logo gerektirir.
+- **A. Beyazdan aşağı silinen:** açık slaytta doğal; koyu slaytlarda videonun üst kenarında gri sis bandı.
+- **B. Düz beyaz şerit (öneri):** silinme yok, altta 1 px ince çizgi; video menünün hemen altından başlar (bugünkü gibi). Üç slaytta da temiz; videolar yeniden üretilmez. Açık zeminli diğer sayfalarda istenirse kısa silinme eklenebilir.
+- **C. Yüzen kapsül:** her slaytta aynı; uygulamada ana sayfa videosu (`#vh>.vh-media`, `.vh-veil`) `top:0` ile kapsülün arkasına uzatılmalı, yoksa arkasında beyaz şerit kalır.
 
 ## Font
 - **Poppins** (sitede şu an).
