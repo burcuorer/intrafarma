@@ -56,6 +56,25 @@ _k('ft_tag',
    'Fuerza científica. Visión global.',
    'Force scientifique. Vision globale.')
 
+# ---- madde 3: Kurumsal sayfa başlığı ve "Biz Kimiz" başlığı (gövde metinleri müşteriden gelince)
+_k('k12_h',
+   'Bilimsel Güç.<br><em>Küresel Vizyon.</em>',
+   'Scientific Strength.<br><em>Global Vision.</em>',
+   'قوة علمية.<br><em>رؤية عالمية.</em>',
+   'Forza scientifica.<br><em>Visione globale.</em>',
+   'Научная сила.<br><em>Глобальное видение.</em>',
+   'Fuerza científica.<br><em>Visión global.</em>',
+   'Force scientifique.<br><em>Vision globale.</em>')
+_k('k12_biz_h',
+   'Bilimi, Teknolojiyi ve Üretimi Buluşturan<br><em>Güvenilir Bir Köprü</em>',
+   'A Trusted Bridge<br><em>between Science, Technology and Manufacturing</em>',
+   'جسر موثوق<br><em>يجمع بين العلم والتكنولوجيا والتصنيع</em>',
+   'Un ponte affidabile<br><em>tra scienza, tecnologia e produzione</em>',
+   'Надёжный мост<br><em>между наукой, технологиями и производством</em>',
+   'Un puente de confianza<br><em>entre ciencia, tecnología y fabricación</em>',
+   'Un pont de confiance<br><em>entre science, technologie et production</em>')
+
+
 def revize31(h):
     # madde 1: ana sayfa şeridinde ayrı metin anahtarı; şerit ölçüleri (Revize 30 madde 11) aynı
     h = _r31('<h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p>',
