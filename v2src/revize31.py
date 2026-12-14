@@ -95,6 +95,13 @@ _I31 = {  # sitedeki mevcut ikonlar
     't': '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"/>'}
 
 
+# ---- madde 7: süreç adımları 01–04 başlıkları (açıklamalar mevcut metin; müşterinin metinleri gelince değişir)
+_k('hk_s1', 'Doğru Ürün, Güvenilir İş Ortağı Seçimi', 'Choosing the Right Product and a Reliable Partner', 'اختيار المنتج المناسب والشريك الموثوق', 'Scelta del prodotto giusto e di un partner affidabile', 'Выбор правильного продукта и надёжного партнёра', 'Selección del producto adecuado y de un socio fiable', 'Choix du bon produit et d’un partenaire fiable')
+_k('hk_s2', 'Ruhsatlandırma ve Ürün Kayıtları', 'Licensing and Product Registration', 'الترخيص وتسجيل المنتجات', 'Autorizzazioni e registrazione dei prodotti', 'Лицензирование и регистрация продуктов', 'Licencias y registro de productos', 'Autorisations et enregistrement des produits')
+_k('hk_s3', 'Klinik Uzmanlık ve Eğitim', 'Clinical Expertise and Training', 'الخبرة السريرية والتدريب', 'Competenza clinica e formazione', 'Клиническая экспертиза и обучение', 'Experiencia clínica y formación', 'Expertise clinique et formation')
+_k('hk_s4', 'Tedarik ve Lojistik Güvencesi', 'Supply and Logistics Assurance', 'ضمان التوريد والخدمات اللوجستية', 'Garanzia di fornitura e logistica', 'Гарантия поставок и логистики', 'Garantía de suministro y logística', 'Garantie d’approvisionnement et de logistique')
+
+
 def revize31(h):
     # madde 1: ana sayfa şeridinde ayrı metin anahtarı; şerit ölçüleri (Revize 30 madde 11) aynı
     h = _r31('<h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p>',
@@ -104,7 +111,7 @@ def revize31(h):
              '<a class="k12-b k12-b1" href="#biz"><span data-t="k12_b1"></span> →</a>', h)
     # madde 6: 4 kart → 5 kart (masaüstü 5 sütun; 1100px altı 2+3; telefonda tek sütun)
     i = h.index('<div class="k12-feat-w"><div class="k12-w k12-feat">')
-    j = h.index('</div></div>', h.index('data-t="k12_f4p"', i)) + len('</div></div>')
+    j = h.index('</div></div></div>', h.index('data-t="k12_f4p"', i)) + len('</div></div></div>')
     if h.count('<div class="k12-feat-w">') != 1:
         raise SystemExit('REVİZE 31: k12-feat-w birden fazla')
     kart = lambda n, cl, ic: ('<div class="k12-f"><span class="k12-fi %s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span>'
