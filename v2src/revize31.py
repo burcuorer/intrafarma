@@ -79,6 +79,9 @@ def revize31(h):
     # madde 1: ana sayfa şeridinde ayrı metin anahtarı; şerit ölçüleri (Revize 30 madde 11) aynı
     h = _r31('<h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p>',
              '<h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="k31_ua_p"></p>', h)
+    # madde 5: Kurumsal hero'dan "Kalite Politikamız" düğmesi kalkar; "Bizi Tanıyın" kalır
+    h = _r31('<a class="k12-b k12-b1" href="#biz"><span data-t="k12_b1"></span> →</a><a class="k12-b k12-b2" href="#kalite" data-t="nv_kal"></a>',
+             '<a class="k12-b k12-b1" href="#biz"><span data-t="k12_b1"></span> →</a>', h)
     # metinler: v2keys.json'dan sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K31.items()} for l in L31}
     h = _r31('const IF=window.IF=', 'for(const [l,o] of Object.entries(%s))Object.assign(T[l]=T[l]||{},o);\nconst IF=window.IF=' % _j31.dumps(by_lang, ensure_ascii=False), h)
