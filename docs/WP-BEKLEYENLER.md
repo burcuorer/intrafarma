@@ -183,3 +183,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Safari:** WebGL gerçek iPhone'da ayrıca kontrol edilmeli (prototip ortamında WebKit yok).
 - **Küçük resimler:** Pro ürün listesi ve arama sonucu `--urun-doluluk-kucuk: 94%` (alt boşluk azaltılmış); büyük kartlar `--urun-doluluk: 78%`.
 - **`--im` arka plan katmanı:** ürün görseli yerelse yazılmaz (prototipte CSS'e göre çözülüp 404 veriyordu, katman zaten görünmüyordu). Temada görsel adresleri mutlak olacağı için bu katman canlıda açılabilir; açılacaksa standartla (filtre yok) çelişir, temada kaldırılması önerilir.
+
+## Revize 31 (14.12.2026)
+- Yeni metin anahtarları 7 dilde `v2src/revize31.py` → `K31` (liste: `docs/revize-31-ceviriler.md`). WordPress "Metinler" ekranına aktarılmalı.
+- Kurumsal 5'li kart (`k31_f1..f5`), belgeler bandı 3 kart (`k31_c1..c3`), SSS'de 2 soru; danışman hekim kartı (`k31_dr_*`, `media/hekim/benedetto-pinto.webp`) WordPress'te düzenlenebilir kart olmalı.
+- Dikey laboratuvar videosu: hero 2. slayt ve Ürünler başı ≤600px'te `lab-siringa-dikey.mp4`; panelden video değiştirilirken mobil sürüm alanı da olmalı.
