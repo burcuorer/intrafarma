@@ -134,6 +134,13 @@ _k('k12_a2',
 _k('k12_q4', 'Eğitim ve klinik destek veriyor musunuz?', 'Do you provide training and clinical support?', 'هل تقدمون التدريب والدعم السريري؟', 'Offrite formazione e supporto clinico?', 'Проводите ли вы обучение и клиническую поддержку?', '¿Ofrecen formación y apoyo clínico?', 'Proposez-vous des formations et un accompagnement clinique ?')
 
 
+# ---- madde 10: Bilimsel Platform, ilk danışman hekim kartı. Yalnız ad, unvan ve uzmanlık satırı; CV'deki kişisel/iletişim bilgisi yok
+_DR = 'Prof. Ph. MD. Dr. Benedetto Pinto'
+_k('k31_dr_n', *([_DR] * 7))
+_k('k31_dr_r', 'Ortopedi ve Travmatoloji Cerrahı · Danışman Hekim', 'Orthopaedic and Trauma Surgeon · Consultant Physician', 'جرّاح العظام والرضوض · طبيب استشاري', 'Chirurgo ortopedico e traumatologo · Medico consulente', 'Хирург-ортопед и травматолог · Врач-консультант', 'Cirujano ortopédico y traumatólogo · Médico consultor', 'Chirurgien orthopédiste et traumatologue · Médecin consultant')
+_k('k31_dr_d', 'Diz, kalça, omuz ve omurga cerrahisi · Rejeneratif tıp', 'Knee, hip, shoulder and spine surgery · Regenerative medicine', 'جراحة الركبة والورك والكتف والعمود الفقري · الطب التجديدي', 'Chirurgia di ginocchio, anca, spalla e colonna · Medicina rigenerativa', 'Хирургия коленного, тазобедренного и плечевого суставов и позвоночника · Регенеративная медицина', 'Cirugía de rodilla, cadera, hombro y columna · Medicina regenerativa', 'Chirurgie du genou, de la hanche, de l’épaule et du rachis · Médecine régénérative')
+
+
 def revize31(h):
     # madde 1: ana sayfa şeridinde ayrı metin anahtarı; şerit ölçüleri (Revize 30 madde 11) aynı
     h = _r31('<h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p>',
@@ -189,6 +196,23 @@ html body #vHakkimizda .k31-cert3 .k12-ce small{display:block;margin-top:4px;lin
              '<details class="k12-q" name="k12sss"><summary><b data-t="k12_q2"></b>',
              '<details class="k12-q" name="k12sss" open><summary><b data-t="k12_q2"></b>', h)
     h = _r31('<details class="k12-q" name="k12sss"><summary><b data-t="k12_q3"></b><span class="k12-qi" aria-hidden="true"></span></summary><p data-t="k12_a3"></p></details>', '', h)
+    # madde 10: danışma kurulu iskeletinde ilk kart gerçek hekim kartı; diğer 3 kart "Yakında" (yalnız iskeletler aria-hidden)
+    h = _r31("const kk=id==='#kurul';d.className='soon-w'+(kk?' soon-kur':'');d.innerHTML='<div class=\"soon-g\" aria-hidden=\"true\">'+(kk?[0,1,2,3]:[0,1,2]).map(j=>'<div class=\"soon-c\" style=\"--i:'+j+'\">",
+             "const kk=id==='#kurul';d.className='soon-w'+(kk?' soon-kur':'');d.innerHTML='<div class=\"soon-g\"'+(kk?'':' aria-hidden=\"true\"')+'>'+(kk?[0,1,2,3]:[0,1,2]).map(j=>kk&&j===0?"
+             "'<figure class=\"soon-c dr31\" style=\"--i:0\"><span class=\"dr31-ph\"><img src=\"'+(window.IF_BASE||'')+'media/hekim/benedetto-pinto.webp\" alt=\"\" width=\"200\" height=\"200\" loading=\"lazy\" decoding=\"async\"></span>"
+             "<figcaption><b data-t=\"k31_dr_n\">'+esc2(tr('k31_dr_n'))+'</b><span data-t=\"k31_dr_r\">'+esc2(tr('k31_dr_r'))+'</span><small data-t=\"k31_dr_d\">'+esc2(tr('k31_dr_d'))+'</small></figcaption></figure>'"
+             ":'<div class=\"soon-c\"'+(kk?' aria-hidden=\"true\"':'')+' style=\"--i:'+j+'\">", h)
+    h = _css31(h, '''
+/* Revize 31 madde 10: danışman hekim kartı (fotoğraf en fazla 200px, yuvarlak) */
+.soon-kur .dr31{margin:0;text-align:center;justify-content:flex-start}
+.soon-kur .dr31-ph{display:block;width:62%;max-width:200px;aspect-ratio:1/1;margin:10px auto 8px;border-radius:50%;overflow:hidden;background:#E6EEF2}
+.soon-kur .dr31-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.soon-kur .dr31 figcaption{display:flex;flex-direction:column;gap:4px;padding:0 6px}
+.soon-kur .dr31 b{font:700 16px/1.3 var(--f-d);color:var(--k-d,#12365F)}
+.soon-kur .dr31 span{font:500 13.5px/1.45 var(--f-b);color:var(--k-a,#1F5AA6)}
+.soon-kur .dr31 small{font:400 13px/1.5 var(--f-b);color:var(--k-tx2,#5B6B7B)}
+@media (max-width:760px){.soon-kur .dr31 b{font-size:14.5px}.soon-kur .dr31 span,.soon-kur .dr31 small{font-size:12.5px}}
+''')
     # metinler: v2keys.json'dan sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K31.items()} for l in L31}
     h = _r31('const IF=window.IF=', 'for(const [l,o] of Object.entries(%s))Object.assign(T[l]=T[l]||{},o);\nconst IF=window.IF=' % _j31.dumps(by_lang, ensure_ascii=False), h)

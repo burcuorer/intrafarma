@@ -5305,3 +5305,13 @@ html body #vHakkimizda .k12-cert-g.k31-cert3{grid-template-columns:repeat(3,minm
 html body #vHakkimizda .k31-cert3 .k12-ce small{display:block;margin-top:4px;line-height:1.45}
 @media (max-width:760px){html body #vHakkimizda .k12-cert-g.k31-cert3{grid-template-columns:1fr!important}
  html body #vHakkimizda .k31-cert3 .k12-ce{flex-direction:row!important;align-items:center!important}}
+
+/* Revize 31 madde 10: danışman hekim kartı (fotoğraf en fazla 200px, yuvarlak) */
+.soon-kur .dr31{margin:0;text-align:center;justify-content:flex-start}
+.soon-kur .dr31-ph{display:block;width:62%;max-width:200px;aspect-ratio:1/1;margin:10px auto 8px;border-radius:50%;overflow:hidden;background:#E6EEF2}
+.soon-kur .dr31-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.soon-kur .dr31 figcaption{display:flex;flex-direction:column;gap:4px;padding:0 6px}
+.soon-kur .dr31 b{font:700 16px/1.3 var(--f-d);color:var(--k-d,#12365F)}
+.soon-kur .dr31 span{font:500 13.5px/1.45 var(--f-b);color:var(--k-a,#1F5AA6)}
+.soon-kur .dr31 small{font:400 13px/1.5 var(--f-b);color:var(--k-tx2,#5B6B7B)}
+@media (max-width:760px){.soon-kur .dr31 b{font-size:14.5px}.soon-kur .dr31 span,.soon-kur .dr31 small{font-size:12.5px}}
