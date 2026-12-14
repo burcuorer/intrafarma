@@ -75,6 +75,26 @@ _k('k12_biz_h',
    'Un pont de confiance<br><em>entre science, technologie et production</em>')
 
 
+# ---- madde 6: Kurumsal 5'li kart. Açıklamalar: mevcut onaylı kısa metinler; "Avrupa Mevzuatına Uygunluk" açıklaması müşteriden bekleniyor
+_P31 = '[Açıklama Intrafarma onayıyla eklenecek.]'
+_k('k31_f1', 'GMP Üretim Standartları', 'GMP Manufacturing Standards', 'معايير التصنيع وفق GMP', 'Standard produttivi GMP', 'Производственные стандарты GMP', 'Estándares de fabricación GMP', 'Normes de fabrication GMP')
+_k('k31_f1p', 'GMP koşullarında üreten ortak laboratuvarlar.', 'Partner laboratories manufacturing under GMP conditions.', 'مختبرات شريكة تُصنّع وفق شروط GMP.', 'Laboratori partner che producono in condizioni GMP.', 'Партнёрские лаборатории, работающие по стандартам GMP.', 'Laboratorios asociados que fabrican en condiciones GMP.', 'Des laboratoires partenaires produisant dans des conditions GMP.')
+_k('k31_f2', 'Avrupa Mevzuatına Uygunluk', 'Compliance with European Regulations', 'الامتثال للتشريعات الأوروبية', 'Conformità alla normativa europea', 'Соответствие европейскому законодательству', 'Conformidad con la normativa europea', 'Conformité à la réglementation européenne')
+_k('k31_f2p', *([_P31] * 7))
+_k('k31_f3', 'Regülasyon ve Mevzuat Uyumu', 'Regulatory and Legislative Compliance', 'الامتثال التنظيمي والتشريعي', 'Conformità regolatoria e normativa', 'Регуляторное и нормативное соответствие', 'Cumplimiento regulatorio y normativo', 'Conformité réglementaire et légale')
+_k('k31_f3p', 'Ruhsat, CE ve ÜTS süreçleri bizde.', 'We handle licensing, CE marking and ÜTS registration.', 'نتولى إجراءات الترخيص وعلامة CE والتسجيل في ÜTS.', 'Gestiamo autorizzazioni, marcatura CE e registrazione ÜTS.', 'Мы ведём регистрацию, маркировку CE и внесение в ÜTS.', 'Gestionamos licencias, marcado CE y registro en ÜTS.', 'Nous gérons les autorisations, le marquage CE et l’enregistrement ÜTS.')
+_k('k31_f4', 'Eğitim ve Klinik Destek', 'Training and Clinical Support', 'التدريب والدعم السريري', 'Formazione e supporto clinico', 'Обучение и клиническая поддержка', 'Formación y apoyo clínico', 'Formation et accompagnement clinique')
+_k('k31_f4p', 'Uygulama eğitimi ve sahada klinik destek.', 'Application training and on-site clinical support.', 'تدريب على التطبيق ودعم سريري ميداني.', 'Formazione applicativa e supporto clinico sul campo.', 'Обучение применению и клиническая поддержка на месте.', 'Formación en la aplicación y apoyo clínico in situ.', 'Formation à l’application et accompagnement clinique sur le terrain.')
+_k('k31_f5', 'Güvenilir Tedarik Zinciri', 'Reliable Supply Chain', 'سلسلة توريد موثوقة', 'Catena di fornitura affidabile', 'Надёжная цепочка поставок', 'Cadena de suministro fiable', 'Chaîne d’approvisionnement fiable')
+_k('k31_f5p', 'Soğuk zincirle zamanında teslim.', 'On-time delivery with cold chain.', 'تسليم في الوقت المحدد عبر سلسلة التبريد.', 'Consegna puntuale con catena del freddo.', 'Своевременная доставка с соблюдением холодовой цепи.', 'Entrega puntual con cadena de frío.', 'Livraison dans les délais, en chaîne du froid.')
+_I31 = {  # sitedeki mevcut ikonlar
+    'f': '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+    's': '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4"/>',
+    'e': '<path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+    'c': '<path d="M3 8l9-4 9 4-9 4zM7 10v5c3 2 7 2 10 0v-5"/>',
+    't': '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"/>'}
+
+
 def revize31(h):
     # madde 1: ana sayfa şeridinde ayrı metin anahtarı; şerit ölçüleri (Revize 30 madde 11) aynı
     h = _r31('<h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p>',
@@ -82,6 +102,33 @@ def revize31(h):
     # madde 5: Kurumsal hero'dan "Kalite Politikamız" düğmesi kalkar; "Bizi Tanıyın" kalır
     h = _r31('<a class="k12-b k12-b1" href="#biz"><span data-t="k12_b1"></span> →</a><a class="k12-b k12-b2" href="#kalite" data-t="nv_kal"></a>',
              '<a class="k12-b k12-b1" href="#biz"><span data-t="k12_b1"></span> →</a>', h)
+    # madde 6: 4 kart → 5 kart (masaüstü 5 sütun; 1100px altı 2+3; telefonda tek sütun)
+    i = h.index('<div class="k12-feat-w"><div class="k12-w k12-feat">')
+    j = h.index('</div></div>', h.index('data-t="k12_f4p"', i)) + len('</div></div>')
+    if h.count('<div class="k12-feat-w">') != 1:
+        raise SystemExit('REVİZE 31: k12-feat-w birden fazla')
+    kart = lambda n, cl, ic: ('<div class="k12-f"><span class="k12-fi %s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span>'
+                              '<b data-t="k31_f%d"></b><span data-t="k31_f%dp"></span></div>') % (cl, _I31[ic], n, n)
+    h = h[:i] + ('<div class="k12-feat-w"><div class="k12-w k12-feat k31-f5">' + kart(1, 'k12-fi1', 'f') + kart(2, 'k12-fi2', 's')
+                 + kart(3, 'k12-fi4', 'e') + kart(4, 'k12-fi3', 'c') + kart(5, 'k12-fi1', 't') + '</div></div>') + h[j:]
+    h = _css31(h, '''
+/* Revize 31 madde 6: 5'li kart */
+html body #vHakkimizda .k12-feat.k31-f5{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html body #vHakkimizda .k31-f5 .k12-f{padding:28px 22px}
+html body #vHakkimizda .k31-f5 .k12-f b{font-size:16px;line-height:1.3}
+@media (max-width:1100px){
+ html body #vHakkimizda .k12-feat.k31-f5{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important}
+ html body #vHakkimizda .k31-f5 .k12-f{grid-column:span 2;border-bottom:1px solid #EEF3F8;border-inline-end:1px solid #EEF3F8}
+ html body #vHakkimizda .k31-f5 .k12-f:nth-child(-n+2){grid-column:span 3}
+ html body #vHakkimizda .k31-f5 .k12-f:nth-child(2),html body #vHakkimizda .k31-f5 .k12-f:nth-child(5){border-inline-end:0}
+ html body #vHakkimizda .k31-f5 .k12-f:nth-child(n+3){border-bottom:0}}
+@media (max-width:600px){
+ html body #vHakkimizda .k12-feat.k31-f5{grid-template-columns:1fr!important;gap:0!important}
+ html body #vHakkimizda .k31-f5 .k12-f,html body #vHakkimizda .k31-f5 .k12-f:nth-child(-n+2){grid-column:auto;display:grid!important;grid-template-columns:40px 1fr;column-gap:14px!important;row-gap:2px!important;align-items:center!important;border-inline-end:0!important;border-bottom:1px solid #EEF3F8!important}
+ html body #vHakkimizda .k31-f5 .k12-f:last-child{border-bottom:0!important}
+ html body #vHakkimizda .k31-f5 .k12-fi{grid-row:span 2;margin:0!important}
+ html body #vHakkimizda .k31-f5 .k12-f>span:last-child{font-size:14px!important}}
+''')
     # metinler: v2keys.json'dan sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K31.items()} for l in L31}
     h = _r31('const IF=window.IF=', 'for(const [l,o] of Object.entries(%s))Object.assign(T[l]=T[l]||{},o);\nconst IF=window.IF=' % _j31.dumps(by_lang, ensure_ascii=False), h)
