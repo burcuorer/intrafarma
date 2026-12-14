@@ -46,6 +46,16 @@ _k('k31_ua_p',
    'Des solutions innovantes sur un large spectre clinique, de la santé musculosquelettique à la santé reproductive.')
 
 
+# ---- madde 2: alt bilgi marka cümlesi (madde 3'te Kurumsal başlığı da aynı cümle)
+_k('ft_tag',
+   'Bilimsel Güç. Küresel Vizyon.',
+   'Scientific Strength. Global Vision.',
+   'قوة علمية. رؤية عالمية.',
+   'Forza scientifica. Visione globale.',
+   'Научная сила. Глобальное видение.',
+   'Fuerza científica. Visión global.',
+   'Force scientifique. Vision globale.')
+
 def revize31(h):
     # madde 1: ana sayfa şeridinde ayrı metin anahtarı; şerit ölçüleri (Revize 30 madde 11) aynı
     h = _r31('<h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p>',
