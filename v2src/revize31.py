@@ -102,6 +102,25 @@ _k('hk_s3', 'Klinik Uzmanlık ve Eğitim', 'Clinical Expertise and Training', '�
 _k('hk_s4', 'Tedarik ve Lojistik Güvencesi', 'Supply and Logistics Assurance', 'ضمان التوريد والخدمات اللوجستية', 'Garanzia di fornitura e logistica', 'Гарантия поставок и логистики', 'Garantía de suministro y logística', 'Garantie d’approvisionnement et de logistique')
 
 
+# ---- madde 8: belgeler bandı (GMP · CE · ÜTS); CE ve ÜTS açıklamaları müşteriden bekleniyor
+_k('k12_e_cert', 'Sertifikalar ve belgeler', 'Certificates and documents', 'الشهادات والوثائق', 'Certificati e documenti', 'Сертификаты и документы', 'Certificados y documentos', 'Certificats et documents')
+_k('k12_cert_h', 'Kaliteye Bağlılık,<br><em>Size Bağlılık</em>', 'Committed to Quality,<br><em>Committed to You</em>', 'التزام بالجودة،<br><em>والتزام تجاهكم</em>', 'Impegno per la qualità,<br><em>impegno per voi</em>', 'Верность качеству,<br><em>верность вам</em>', 'Compromiso con la calidad,<br><em>compromiso con usted</em>', 'Engagés pour la qualité,<br><em>engagés pour vous</em>')
+_k('k12_cert_p',
+   'Uluslararası kalite standartlarını, ürün güvenliğini, izlenebilirliği ve mevzuata uygunluğu tüm süreçlerimizin merkezine alıyoruz.',
+   'We place international quality standards, product safety, traceability and regulatory compliance at the heart of all our processes.',
+   'نضع معايير الجودة الدولية وسلامة المنتجات وإمكانية التتبع والامتثال للتشريعات في صميم جميع عملياتنا.',
+   'Mettiamo gli standard di qualità internazionali, la sicurezza dei prodotti, la tracciabilità e la conformità normativa al centro di tutti i nostri processi.',
+   'Международные стандарты качества, безопасность продукции, прослеживаемость и соответствие законодательству — в центре всех наших процессов.',
+   'Situamos los estándares internacionales de calidad, la seguridad de los productos, la trazabilidad y el cumplimiento normativo en el centro de todos nuestros procesos.',
+   'Nous plaçons les normes de qualité internationales, la sécurité des produits, la traçabilité et la conformité réglementaire au cœur de tous nos processus.')
+_k('k31_c1', 'İyi Üretim Uygulamaları', 'Good Manufacturing Practice', 'ممارسات التصنيع الجيدة', 'Buone pratiche di fabbricazione', 'Надлежащая производственная практика', 'Buenas prácticas de fabricación', 'Bonnes pratiques de fabrication')
+_k('k31_c1p', 'GMP koşullarında hücresel üretim.', 'Cellular manufacturing under GMP conditions.', 'تصنيع خلوي وفق شروط GMP.', 'Produzione cellulare in condizioni GMP.', 'Клеточное производство по стандартам GMP.', 'Producción celular en condiciones GMP.', 'Production cellulaire dans des conditions GMP.')
+_k('k31_c2', 'Avrupa Uygunluk İşareti', 'European Conformity Marking', 'علامة المطابقة الأوروبية', 'Marcatura di conformità europea', 'Европейский знак соответствия', 'Marcado de conformidad europea', 'Marquage de conformité européenne')
+_k('k31_c2p', *([_P31] * 7))
+_k('k31_c3', 'Ürün Takip Sistemi', 'Product Tracking System', 'نظام تتبع المنتجات', 'Sistema di tracciabilità dei prodotti', 'Система отслеживания продукции', 'Sistema de seguimiento de productos', 'Système de suivi des produits')
+_k('k31_c3p', *([_P31] * 7))
+
+
 def revize31(h):
     # madde 1: ana sayfa şeridinde ayrı metin anahtarı; şerit ölçüleri (Revize 30 madde 11) aynı
     h = _r31('<h2 id="uaH" class="k13-h2" data-t="k13_ua_h"></h2><p class="k13-ua-p" data-t="ua_p"></p>',
@@ -135,6 +154,22 @@ html body #vHakkimizda .k31-f5 .k12-f b{font-size:16px;line-height:1.3}
  html body #vHakkimizda .k31-f5 .k12-f:last-child{border-bottom:0!important}
  html body #vHakkimizda .k31-f5 .k12-fi{grid-row:span 2;margin:0!important}
  html body #vHakkimizda .k31-f5 .k12-f>span:last-child{font-size:14px!important}}
+''')
+    # madde 8: belgeler bandı — GMP · CE · ÜTS (ISO kalkar); "Belge yakında" ve alt not kalkar; rozetler açık çizgi, logo yok
+    h = _r31('<div class="k12-cert-g"><div class="k12-ce"><span class="k12-cr">[GMP]</span><span><b data-t="k12_c1"></b><small data-t="cert_c"></small></span></div>'
+             '<div class="k12-ce"><span class="k12-cr">[ISO]</span><span><b data-t="k12_c2"></b><small data-t="cert_c"></small></span></div>'
+             '<div class="k12-ce"><span class="k12-cr">[CE]</span><span><b data-t="k12_c3"></b><small data-t="cert_c"></small></span></div>'
+             '<div class="k12-ce"><span class="k12-cr">[ÜTS]</span><span><b data-t="k12_c4"></b><small data-t="cert_c"></small></span></div></div>'
+             '<p class="k12-cert-n" data-t="cert_n"></p>',
+             '<div class="k12-cert-g k31-cert3">'
+             + ''.join('<div class="k12-ce"><span class="k12-cr">%s</span><span><b data-t="k31_c%d"></b><small data-t="k31_c%dp"></small></span></div>' % (b, n, n)
+                       for n, b in ((1, 'GMP'), (2, 'CE'), (3, 'ÜTS'))) + '</div>', h)
+    h = _css31(h, '''
+/* Revize 31 madde 8: 3 belge */
+html body #vHakkimizda .k12-cert-g.k31-cert3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body #vHakkimizda .k31-cert3 .k12-ce small{display:block;margin-top:4px;line-height:1.45}
+@media (max-width:760px){html body #vHakkimizda .k12-cert-g.k31-cert3{grid-template-columns:1fr!important}
+ html body #vHakkimizda .k31-cert3 .k12-ce{flex-direction:row!important;align-items:center!important}}
 ''')
     # metinler: v2keys.json'dan sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K31.items()} for l in L31}
