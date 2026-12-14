@@ -501,5 +501,6 @@ exec(io.open(os.path.join(HERE, 'revize27.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize28.py'), encoding='utf-8').read()); _h = revize28(_h)  # Revize 28 (08.12.2026): mobil düzeltmeler (iç sayfa hero, hücre tek ekran, yukarı çık, kurul, ürünler)
 exec(io.open(os.path.join(HERE, 'revize29.py'), encoding='utf-8').read()); _h = revize29(_h)  # Revize 29 (08.12.2026): ürün 3D standardı, galeri (3/4 + karşıdan), döndürülebilir model (model-viewer)
 exec(io.open(os.path.join(HERE, 'revize30.py'), encoding='utf-8').read()); _h = revize30(_h)  # Revize 30 (10.12.2026): yazı ailesi Poppins
+exec(io.open(os.path.join(HERE, 'revize31.py'), encoding='utf-8').read()); _h = revize31(_h)  # Revize 31 (14.12.2026): müşteri metinleri, Vizyon/Misyon/Değerler, danışman hekim, mobil dikey video
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))
