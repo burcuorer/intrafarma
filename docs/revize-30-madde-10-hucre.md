@@ -88,3 +88,9 @@ Yöntem: yerel kaydırma ve `position: sticky`. Fare tekerleği veya dokunma ola
 
 1. "Eksozom salgılat" düğmesi tamamen kalksın mı, yoksa son sahneden sonra "Baştan oynat" olarak kalsın mı?
 2. Masaüstünde de kaydırmayla sahne geçişi istensin mi, yoksa yalnız mobilde mi? (Plan ikisini de içeriyor. Masaüstünde sabitleme bölümü yaklaşık 3 ekran uzatır.)
+
+## Müşteri cevabı (15.12.2026) — yalnız not, kodda henüz uygulanmadı
+- Kaydırınca sahne değişmesi **yalnızca mobilde**.
+- "Eksozom salgılat" yerine **"Keşife Başla"** düğmesi.
+- Revize 32 kapsamında animasyona ve "Eksozom salgılat" düğmesine dokunulmadı; bu cevaplar hücre revizesi başladığında plana işlenecek.
+

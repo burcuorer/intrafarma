@@ -11,8 +11,8 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
    - **3D kutu görünümü için:** kutulu ürünlerde aynı çekimde yan ve üst yüz (ya da 45° açılı çekim). Bu gelmeden 3D kutu yapılmaz.
 2. **Kesin ürün listesi (38 ürün):** prototip verisinde 35 kayıt var. Ürün adları, kategori ve klinik alan eşleştirmesiyle güncel liste.
 3. **Veteriner Hekimlik alanının ürün eşleştirmesi.**
-4. **Sertifika/belgeler:** GMP, ISO, CE, ÜTS (sitede şu an yer tutucu).
-5. **Vizyon, Misyon, Kalite Politikası metinleri** (Kurumsal sekmeler boş bekliyor).
+4. ~~**Sertifika/belgeler:** GMP, ISO, CE, ÜTS (sitede şu an yer tutucu).~~ **GELDİ (15.12.2026):** belge yayınlanmayacak; 3 kart (GMP, CE, ÜTS) yalnız metin. ISO kalktı.
+5. ~~**Vizyon, Misyon, Kalite Politikası metinleri**~~ **GELDİ (15.12.2026):** Vizyon ve Misyon metinleri geldi; Kalite Politikası sekmesi kaldırıldı.
 6. **Videolar (YouTube bağlantısı):**
    - şirket tanıtım filmi ve basın videoları (Hakkımızda, Basında Biz);
    - ürün uygulama videoları (ürün başına en fazla 6; şu an "yakında" yer tutucusu).
@@ -31,3 +31,21 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 - Tanıtım filmi montajı (lobi, paketleme, depo, eğitim klipleri; Gemini video kotası).
 - 7 dile çeviri (tema onayından sonra).
 - WordPress teması (GitHub onayından sonra).
+
+## Revize 32 — müşteri cevapları (15.12.2026)
+**Geldi (uygulandı):**
+- Üst menü seçimi: P1 + B (düz beyaz şerit, renkli logo, Poppins).
+- Kurumsal sayfa başı metni, Biz Kimiz metni.
+- Vizyon ve Misyon metinleri (Kalite Politikası sekmesi kalktı).
+- Değerlerimiz: 5 başlık.
+- Kurumsal 5 kart açıklamaları ve süreç adımları 01–04 açıklamaları.
+- Kaliteye Bağlılık bandı: 3 kart (GMP, CE, ÜTS), belge yok.
+- SSS "Eğitim ve klinik destek" cevabı.
+- Danışman hekim: Prof. Ph. MD. Dr. Benedetto Pinto (ana sayfa ve Bilimsel Platform aynı veri).
+- Hücre animasyonu soruları cevaplandı (not olarak `docs/revize-30-madde-10-hucre.md`; kodda henüz yok).
+
+**Hâlâ bekleniyor:**
+- Çevirilerin müşteri kontrolü (`docs/revize-31-ceviriler.md`, Revize 31 ve Revize 32 tabloları).
+- Diğer konuşmacı/danışman hekimler (ad, unvan, fotoğraf).
+- Tanıtım filmi içeriği.
+- Hücre animasyonu revizesi (Revize 30 madde 10; plan onayı ve uygulama).

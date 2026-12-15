@@ -188,3 +188,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Yeni metin anahtarları 7 dilde `v2src/revize31.py` → `K31` (liste: `docs/revize-31-ceviriler.md`). WordPress "Metinler" ekranına aktarılmalı.
 - Kurumsal 5'li kart (`k31_f1..f5`), belgeler bandı 3 kart (`k31_c1..c3`), SSS'de 2 soru; danışman hekim kartı (`k31_dr_*`, `media/hekim/benedetto-pinto.webp`) WordPress'te düzenlenebilir kart olmalı.
 - Dikey laboratuvar videosu: hero 2. slayt ve Ürünler başı ≤600px'te `lab-siringa-dikey.mp4`; panelden video değiştirilirken mobil sürüm alanı da olmalı.
+
+## Revize 32 (15.12.2026)
+- **Yeni/değişen metin anahtarları** 7 dilde `v2src/revize32.py` → `K32` (liste: `docs/revize-31-ceviriler.md` "Revize 32"). WordPress "Metinler" ekranına aktarılmalı; K32, K31 ve önceki değerlerin üzerine yazar.
+- **Üst menü:** P1 + B. Masaüstü 84 px, 1100 px altı 72 px düz beyaz şerit; renkli logo her zaman; menü slayta göre renk değiştirmez; videolar şeridin altından başlar. Pro alanı başlığı değişmedi.
+- **Vizyon / Misyon:** panelde düzenlenebilir 2 sekme (her biri: başlık + metin). Kalite Politikası sekmesi ve ona giden bağlantılar yok; menüdeki ve ana sayfadaki kalite bağlantısı "Kaliteye Bağlılık" (`hakkimizda.html#kalite`).
+- **Değerlerimiz:** panelde düzenlenebilir 5 madde (ikon + başlık; açıklama alanı yok).
+- **Kaliteye Bağlılık bandı (Kurumsal + ana sayfa `#kalite-belgeler`):** tek veri, 3 kart (kısaltma + başlık + kısa açıklama). **Belge/dosya alanı yok**; indirme, "yakında", görüntüleme bağlantısı yok. Eski `IF_CMS.orn.belge` görsel alanı ana sayfada artık kullanılmıyor, temada kaldırılmalı.
+- **Danışman hekim kartı:** ana sayfa özeti ve Bilimsel Platform aynı kayıttan (`k31_dr_*` + foto). Diğer kartlar "Yakında". Kayıtta yalnız ad, unvan, uzmanlık ve foto; CV'deki iletişim bilgileri hiçbir alana girmez.
+
