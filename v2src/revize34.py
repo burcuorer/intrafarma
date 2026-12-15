@@ -110,11 +110,39 @@ _CSS4 = """
 """
 
 
+# ---- madde 5: kalite bandı (ana sayfa #kalite-belgeler ve Kurumsal Kaliteye Bağlılık aynı stil) — dolu turkuaz rozet,
+# lacivert yazı; kart zemini bir ton açık; görünür olunca kartlar 120 ms arayla süzülür, rozet mühür gibi oturur, tek parlama.
+_CSS5 = """
+/* Revize 34 madde 5: kalite bandı — rozet, kart, giriş animasyonu */
+html body :is(#vHome .k32-qc,#vHakkimizda .k31-cert3 .k12-ce){background:rgba(255,255,255,.08)!important;border:1px solid rgba(143,220,224,.5)!important}
+html body :is(#vHome .k32-qr,#vHakkimizda .k31-cert3 .k12-cr){position:relative;overflow:hidden;background:#4CBDB4!important;color:#12365F!important;border:0!important;font-weight:700!important;box-shadow:0 0 0 3px rgba(76,189,180,.18)}
+html body :is(#vHome .k32-qr,#vHakkimizda .k31-cert3 .k12-cr)::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ html body .k34-q :is(.k32-qc,.k12-ce){opacity:0;transform:translate(-14px,14px)}
+ html[dir=rtl] body .k34-q :is(.k32-qc,.k12-ce){transform:translate(14px,14px)}
+ html body .k34-q :is(.k32-qr,.k12-cr){transform:scale(.55);opacity:0}
+ html body .k34-q.k34-in :is(.k32-qc,.k12-ce){opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--q,0) * 120ms)}
+ html body .k34-q.k34-in :is(.k32-qr,.k12-cr){animation:k34Muhur .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--q,0) * 120ms + 220ms)}
+ html body .k34-q.k34-in :is(.k32-qr,.k12-cr)::after{animation:k34Parla .9s ease-out 1 both;animation-delay:calc(var(--q,0) * 120ms + 700ms)}
+}
+@keyframes k34Muhur{0%{transform:scale(.55);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes k34Parla{0%{left:-60%;opacity:0}15%{opacity:1}100%{left:130%;opacity:0}}
+"""
+_JS5 = ("\n/* Revize 34 madde 5: kalite bandı — görünür olunca bir kez oynar (sonsuz döngü yok; hareket azaltmada CSS kapalı) */\n"
+        "{const G=[...document.querySelectorAll('#vHome #qlG,#vHakkimizda .k31-cert3')];if(G.length&&'IntersectionObserver' in window){"
+        "G.forEach(g=>{[...g.children].forEach((c,i)=>c.style.setProperty('--q',i));g.classList.add('k34-q');});"
+        "const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('k34-in');o.unobserve(e.target);}}),{threshold:.35});"
+        "G.forEach(g=>o.observe(g));}}\n")
+
+
 def revize34(h):
     h = _css34(h, _CSS1)
     h = _css34(h, _CSS3)
     h = _css34(h, _CSS2)
     h = _css34(h, _CSS4)
+    h = _css34(h, _CSS5)
+    h = _r34("if(!window.IFU||IFU.page==='home')go(RM?1:0);", "if(!window.IFU||IFU.page==='home')go(RM?1:0);" + _JS5, h)
+    h = _r34('<h2 id="qlH"><span data-t="ql_h1"></span><br><em data-t="ql_h2"></em></h2>', '<h2 id="qlH" data-t="k12_cert_h"></h2>', h)
     # Klinik Alanlar mega menü kartı: tek satır kısa ad (TR'de ana sayfa çipleriyle aynı kısa adlar; diğer dillerde ilk bölüm)
     h = _r34("t.firstChild.textContent=CA[i];const k='k15_alt_'",
              "{const sk='k13_s'+i,sv=L==='tr'?tr(sk):'';t.firstChild.textContent=sv&&sv!==sk?sv:String(CA[i]).split(/\\s[\\/&]\\s/)[0];}const k='k15_alt_'", h)

@@ -5442,3 +5442,18 @@ html[lang="ru"]:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre
  /* Ürünler */
  html body .site-top #nvHp .mg-gi{padding-block:5px!important}
 }
+
+/* Revize 34 madde 5: kalite bandı — rozet, kart, giriş animasyonu */
+html body :is(#vHome .k32-qc,#vHakkimizda .k31-cert3 .k12-ce){background:rgba(255,255,255,.08)!important;border:1px solid rgba(143,220,224,.5)!important}
+html body :is(#vHome .k32-qr,#vHakkimizda .k31-cert3 .k12-cr){position:relative;overflow:hidden;background:#4CBDB4!important;color:#12365F!important;border:0!important;font-weight:700!important;box-shadow:0 0 0 3px rgba(76,189,180,.18)}
+html body :is(#vHome .k32-qr,#vHakkimizda .k31-cert3 .k12-cr)::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ html body .k34-q :is(.k32-qc,.k12-ce){opacity:0;transform:translate(-14px,14px)}
+ html[dir=rtl] body .k34-q :is(.k32-qc,.k12-ce){transform:translate(14px,14px)}
+ html body .k34-q :is(.k32-qr,.k12-cr){transform:scale(.55);opacity:0}
+ html body .k34-q.k34-in :is(.k32-qc,.k12-ce){opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--q,0) * 120ms)}
+ html body .k34-q.k34-in :is(.k32-qr,.k12-cr){animation:k34Muhur .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--q,0) * 120ms + 220ms)}
+ html body .k34-q.k34-in :is(.k32-qr,.k12-cr)::after{animation:k34Parla .9s ease-out 1 both;animation-delay:calc(var(--q,0) * 120ms + 700ms)}
+}
+@keyframes k34Muhur{0%{transform:scale(.55);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes k34Parla{0%{left:-60%;opacity:0}15%{opacity:1}100%{left:130%;opacity:0}}

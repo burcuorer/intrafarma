@@ -5445,6 +5445,21 @@ html[lang="ru"]:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre
  /* Ürünler */
  html body .site-top #nvHp .mg-gi{padding-block:5px!important}
 }
+
+/* Revize 34 madde 5: kalite bandı — rozet, kart, giriş animasyonu */
+html body :is(#vHome .k32-qc,#vHakkimizda .k31-cert3 .k12-ce){background:rgba(255,255,255,.08)!important;border:1px solid rgba(143,220,224,.5)!important}
+html body :is(#vHome .k32-qr,#vHakkimizda .k31-cert3 .k12-cr){position:relative;overflow:hidden;background:#4CBDB4!important;color:#12365F!important;border:0!important;font-weight:700!important;box-shadow:0 0 0 3px rgba(76,189,180,.18)}
+html body :is(#vHome .k32-qr,#vHakkimizda .k31-cert3 .k12-cr)::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ html body .k34-q :is(.k32-qc,.k12-ce){opacity:0;transform:translate(-14px,14px)}
+ html[dir=rtl] body .k34-q :is(.k32-qc,.k12-ce){transform:translate(14px,14px)}
+ html body .k34-q :is(.k32-qr,.k12-cr){transform:scale(.55);opacity:0}
+ html body .k34-q.k34-in :is(.k32-qc,.k12-ce){opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--q,0) * 120ms)}
+ html body .k34-q.k34-in :is(.k32-qr,.k12-cr){animation:k34Muhur .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--q,0) * 120ms + 220ms)}
+ html body .k34-q.k34-in :is(.k32-qr,.k12-cr)::after{animation:k34Parla .9s ease-out 1 both;animation-delay:calc(var(--q,0) * 120ms + 700ms)}
+}
+@keyframes k34Muhur{0%{transform:scale(.55);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes k34Parla{0%{left:-60%;opacity:0}15%{opacity:1}100%{left:130%;opacity:0}}
 </style>
 </head><body>
 
@@ -5714,7 +5729,7 @@ html[lang="ru"]:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre
         <a class="b-pri" href="urunler.html"><span data-t="hp_cta"></span><span class="o"></span></a>
       </div>
     </section>
-    <section class="k13-ql" id="kalite-belgeler" aria-labelledby="qlH"><div class="k13-ql-in"><div class="k13-ql-t"><p class="k13-ql-ey" data-t="ql_ey"></p><h2 id="qlH"><span data-t="ql_h1"></span><br><em data-t="ql_h2"></em></h2><p class="k13-ql-p" data-t="k12_cert_p"></p><a class="k13-ql-b" href="hakkimizda.html#kalite"><span data-t="k32_kal_l"></span> →</a></div><div class="k13-ql-g k32-ql" id="qlG"><div class="k32-qc"><span class="k32-qr">GMP</span><span class="k32-qx"><b data-t="k31_c1"></b><small data-t="k31_c1p"></small></span></div><div class="k32-qc"><span class="k32-qr">CE</span><span class="k32-qx"><b data-t="k31_c2"></b><small data-t="k31_c2p"></small></span></div><div class="k32-qc"><span class="k32-qr">ÜTS</span><span class="k32-qx"><b data-t="k31_c3"></b><small data-t="k31_c3p"></small></span></div></div></div></section>
+    <section class="k13-ql" id="kalite-belgeler" aria-labelledby="qlH"><div class="k13-ql-in"><div class="k13-ql-t"><p class="k13-ql-ey" data-t="ql_ey"></p><h2 id="qlH" data-t="k12_cert_h"></h2><p class="k13-ql-p" data-t="k12_cert_p"></p><a class="k13-ql-b" href="hakkimizda.html#kalite"><span data-t="k32_kal_l"></span> →</a></div><div class="k13-ql-g k32-ql" id="qlG"><div class="k32-qc"><span class="k32-qr">GMP</span><span class="k32-qx"><b data-t="k31_c1"></b><small data-t="k31_c1p"></small></span></div><div class="k32-qc"><span class="k32-qr">CE</span><span class="k32-qx"><b data-t="k31_c2"></b><small data-t="k31_c2p"></small></span></div><div class="k32-qc"><span class="k32-qr">ÜTS</span><span class="k32-qx"><b data-t="k31_c3"></b><small data-t="k31_c3p"></small></span></div></div></div></section>
     <section class="hs st" aria-labelledby="stH">
       <div class="st-in">
         <div class="st-h" data-rv="rise"><p class="eyebrow" data-t="st_ey"></p><h2 id="stH" data-t="st_h"></h2></div>
@@ -6545,6 +6560,9 @@ $('#vhNext').addEventListener('click',()=>go(cur+1,true));
 pp.addEventListener('click',()=>{playing=!playing;const v=vs[cur];if(playing){if(v.ended)go(cur+1);else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}else v.pause();labels();});
 new IntersectionObserver(es=>{inView=es[0].isIntersecting;const v=vs[cur];if(!inView)v.pause();else if(playing){const p=v.play();if(p&&p.catch)p.catch(()=>{});}},{threshold:.15}).observe($('#vh'));
 if(!window.IFU||IFU.page==='home')go(RM?1:0);
+/* Revize 34 madde 5: kalite bandı — görünür olunca bir kez oynar (sonsuz döngü yok; hareket azaltmada CSS kapalı) */
+{const G=[...document.querySelectorAll('#vHome #qlG,#vHakkimizda .k31-cert3')];if(G.length&&'IntersectionObserver' in window){G.forEach(g=>{[...g.children].forEach((c,i)=>c.style.setProperty('--q',i));g.classList.add('k34-q');});const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('k34-in');o.unobserve(e.target);}}),{threshold:.35});G.forEach(g=>o.observe(g));}}
+
 {const f=$('#vh .k33-film');if(f){const fit=()=>{const r=f.getBoundingClientRect();if(!r.width||!r.height)return;const va=f.videoWidth&&f.videoHeight?f.videoWidth/f.videoHeight:(matchMedia('(max-width:600px)').matches?9/16:16/9),ba=r.width/r.height;f.classList.toggle('k33-fit',Math.min(ba/va,va/ba)<.86);};f.addEventListener('loadedmetadata',fit);addEventListener('resize',fit,{passive:true});new MutationObserver(fit).observe($('#vh'),{attributes:true,attributeFilter:['data-s']});fit();}}
 
 /* keep the second language picker and aria labels in sync with applyLang */
