@@ -5384,6 +5384,15 @@ html body #vh .vh-media:has(.k33-film.on){background:#071726}
 /* telefon/tablet şeridi: film slaytında alan filmin oranına açılır (≤600 dikey, 601–767 yatay) */
 @media (max-width:767px){html body #vHome #vh[data-s="0"] .vh-media{aspect-ratio:16/9!important;max-height:none!important}}
 @media (max-width:600px){html body #vHome #vh[data-s="0"] .vh-media{aspect-ratio:auto!important;height:min(177.78vw,calc(100svh - var(--hdr) - 150px))!important}}
+
+/* Revize 34 madde 1: satır aralığı (Poppins aksanları üst satıra değmesin) */
+html:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre *):not(.k17-hd h2){line-height:1.18!important}
+html:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre *) :is(span,em,b,i,strong,a){line-height:inherit!important}
+html:not(.stage-full) body :is(h3,h4,h5,.k12-n,.k15-gl b,.st-g b,.kb-tx b,.kb-sl,.uc-c b,.mg-tx,.k32-qx b,.k12-ce b,.k12-val-g h3,.ua-c b,.ua-c h3,.hp-l b,figcaption b):not(#hucre *):not(.k15-f figcaption b):not(ol.hk-steps h3):not(ol.k12-steps h3){line-height:1.25!important}
+@media (max-width:767px){html:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre *):not(.k17-hd h2){line-height:1.25!important}}
+/* Arapça ve Kiril: aksan/harf yüksekliği daha fazla */
+html[lang="ar"]:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre *):not(.k17-hd h2){line-height:1.35!important}
+html[lang="ru"]:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre *):not(.k17-hd h2){line-height:1.2!important}
 </style>
 </head><body>
 
