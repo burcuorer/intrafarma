@@ -5363,3 +5363,7 @@ html body #vHome .k32-qx{display:flex;flex-direction:column;gap:3px;min-width:0}
 html body #vHome .k32-qx b{font:600 16px/1.3 var(--f-b);color:#fff}
 html body #vHome .k32-qx small{font-size:14px;line-height:1.45;color:#CFE0F2}
 @media (max-width:900px){html body #vHome #qlG.k32-ql{max-width:none!important;width:100%!important}}
+
+/* Revize 32 madde 10: ana sayfa danışman hekim kartı */
+html body #krG .dr32 .mk-av img{display:block;width:100%;height:100%;object-fit:cover}
+html body #krG .kr32-s figcaption b{color:#8AA6C4!important;font-weight:600!important}

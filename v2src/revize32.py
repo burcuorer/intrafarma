@@ -202,6 +202,14 @@ html body #vHome .k32-qx b{font:600 16px/1.3 var(--f-b);color:#fff}
 html body #vHome .k32-qx small{font-size:14px;line-height:1.45;color:#CFE0F2}
 @media (max-width:900px){html body #vHome #qlG.k32-ql{max-width:none!important;width:100%!important}}
 ''')
+    # madde 10: ana sayfa danışman hekim özeti — ilk kart Bilimsel Platform'daki hekim kartıyla aynı veri (k31_dr_*, aynı foto); "ÖRNEKTİR" ve "Prof. Dr. Ad Soyad" kalkar, diğerleri "Yakında"
+    h = _r32("""g.innerHTML=Array.from({length:N},(_,j)=>{const i=j+1,ph=(Array.isArray(O.kurul)&&O.kurul[j]||{}).img;return '<figure data-rv="up" style="--i:'+j+'"><div class="mk-av a'+i+(ph?' has-img':'')+'">'+(ph?'<img src="'+esc2(ph)+'" alt="" loading="lazy" decoding="async">':AV)+(ON?'<em class="ornek" data-t="ornek">'+esc2(tr('ornek'))+'</em>':'')+'</div><figcaption><b data-t="bk'+i+'_n">'+esc2(tr('bk'+i+'_n'))+'</b><span data-t="bk'+i+'_r">'+esc2(tr('bk'+i+'_r'))+'</span></figcaption></figure>';}).join('');""",
+             """g.innerHTML=Array.from({length:Math.max(N,1)},(_,j)=>{const i=j+1;return j===0?'<figure class="dr32" data-rv="up" style="--i:0"><div class="mk-av a1 has-img"><img src="'+(window.IF_BASE||'')+'media/hekim/benedetto-pinto.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></div><figcaption><b data-t="k31_dr_n">'+esc2(tr('k31_dr_n'))+'</b><span data-t="k31_dr_r">'+esc2(tr('k31_dr_r'))+'</span></figcaption></figure>':'<figure class="kr32-s" data-rv="up" aria-hidden="true" style="--i:'+j+'"><div class="mk-av a'+i+'">'+AV+'</div><figcaption><b data-t="soon_t">'+esc2(tr('soon_t'))+'</b></figcaption></figure>';}).join('');""", h)
+    h = _css32(h, '''
+/* Revize 32 madde 10: ana sayfa danışman hekim kartı */
+html body #krG .dr32 .mk-av img{display:block;width:100%;height:100%;object-fit:cover}
+html body #krG .kr32-s figcaption b{color:#8AA6C4!important;font-weight:600!important}
+''')
     # metinler: Revize 31'den sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K32.items()} for l in L32}
     h = _r32('const IF=window.IF=', 'for(const [l,o] of Object.entries(%s))Object.assign(T[l]=T[l]||{},o);\nconst IF=window.IF=' % _j32.dumps(by_lang, ensure_ascii=False), h)
