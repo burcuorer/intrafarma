@@ -68,7 +68,19 @@ _CSS3 = """
 """ % {'c1': _P34 % (1, 1), 'c2': _P34 % (2, 2), 'c3': _P34 % (3, 3), 'c4': _P34 % (4, 4), 'c5': _P34 % (5, 5)}
 
 
+# ---- madde 2: hero — metin menünün 104 px altından başlar (96–112 aralığı; hero Revize 33 ile ekran boyunda olduğu için üstten hizalı), oklarla çakışmaz (tüm slaytlar, premium dahil).
+# Kısa ekranda (ör. 1280×600) metin kesilmesin diye hero en az 740 px; alt 112 px oklar/noktalar için boş.
+_CSS2 = """
+/* Revize 34 madde 2: hero üst boşluğu */
+@media (min-width:768px){
+ html body #vHome #vh.vh{align-items:flex-start!important;padding-top:calc(var(--hdr) + 104px)!important;padding-bottom:112px!important;min-height:740px!important;box-sizing:border-box!important}
+ html body #vHome #vh .vh-copy.k18-c{margin-top:0!important;margin-bottom:0!important;align-self:flex-start!important}
+}
+"""
+
+
 def revize34(h):
     h = _css34(h, _CSS1)
     h = _css34(h, _CSS3)
+    h = _css34(h, _CSS2)
     return h
