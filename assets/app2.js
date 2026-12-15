@@ -39,7 +39,8 @@ $('#vhPrev').addEventListener('click',()=>go(cur-1,true));
 $('#vhNext').addEventListener('click',()=>go(cur+1,true));
 pp.addEventListener('click',()=>{playing=!playing;const v=vs[cur];if(playing){if(v.ended)go(cur+1);else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}else v.pause();labels();});
 new IntersectionObserver(es=>{inView=es[0].isIntersecting;const v=vs[cur];if(!inView)v.pause();else if(playing){const p=v.play();if(p&&p.catch)p.catch(()=>{});}},{threshold:.15}).observe($('#vh'));
-if(!window.IFU||IFU.page==='home')go(0);
+if(!window.IFU||IFU.page==='home')go(RM?1:0);
+{const f=$('#vh .k33-film');if(f){const fit=()=>{const r=f.getBoundingClientRect();if(!r.width||!r.height)return;const va=f.videoWidth&&f.videoHeight?f.videoWidth/f.videoHeight:(matchMedia('(max-width:600px)').matches?9/16:16/9),ba=r.width/r.height;f.classList.toggle('k33-fit',Math.min(ba/va,va/ba)<.86);};f.addEventListener('loadedmetadata',fit);addEventListener('resize',fit,{passive:true});new MutationObserver(fit).observe($('#vh'),{attributes:true,attributeFilter:['data-s']});fit();}}
 
 /* keep the second language picker and aria labels in sync with applyLang */
 const sel2=$('#langSel2');

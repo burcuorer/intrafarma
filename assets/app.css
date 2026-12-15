@@ -5367,3 +5367,17 @@ html body #vHome .k32-qx small{font-size:14px;line-height:1.45;color:#CFE0F2}
 /* Revize 32 madde 10: ana sayfa danışman hekim kartı */
 html body #krG .dr32 .mk-av img{display:block;width:100%;height:100%;object-fit:cover}
 html body #krG .kr32-s figcaption b{color:#8AA6C4!important;font-weight:600!important}
+
+/* Revize 33: açılış filmi (1. slayt) — HTML metni görünmez; yalnız oklar, noktalar, durdur */
+.k33-sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+html body #vh .vh-copy.k33-copy{display:none!important}
+html body #vh[data-s="0"] .vh-copy{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html body #vh[data-veil="film"] .vh-veil{opacity:0!important;background:none!important}
+html body #vh .vh-media .k33-film{object-fit:cover;object-position:50% 50%;background:#071726}
+html body #vh .vh-media .k33-film.k33-fit{object-fit:contain!important}
+html body #vh .vh-media:has(.k33-film.on){background:#071726}
+/* masaüstü: video alanı 16:9'a yakın olsun diye hero = menü + genişliğin 9/16'sı (en fazla ekran yüksekliği); tüm slaytlarda aynı, sayfa zıplamaz */
+@media (min-width:768px){html body #vHome #vh.vh{aspect-ratio:auto!important;height:min(calc(var(--hdr) + 56.25vw),100svh)!important;min-height:540px!important}}
+/* telefon/tablet şeridi: film slaytında alan filmin oranına açılır (≤600 dikey, 601–767 yatay) */
+@media (max-width:767px){html body #vHome #vh[data-s="0"] .vh-media{aspect-ratio:16/9!important;max-height:none!important}}
+@media (max-width:600px){html body #vHome #vh[data-s="0"] .vh-media{aspect-ratio:auto!important;height:min(177.78vw,calc(100svh - var(--hdr) - 150px))!important}}

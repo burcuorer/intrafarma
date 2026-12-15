@@ -197,3 +197,9 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Kaliteye Bağlılık bandı (Kurumsal + ana sayfa `#kalite-belgeler`):** tek veri, 3 kart (kısaltma + başlık + kısa açıklama). **Belge/dosya alanı yok**; indirme, "yakında", görüntüleme bağlantısı yok. Eski `IF_CMS.orn.belge` görsel alanı ana sayfada artık kullanılmıyor, temada kaldırılmalı.
 - **Danışman hekim kartı:** ana sayfa özeti ve Bilimsel Platform aynı kayıttan (`k31_dr_*` + foto). Diğer kartlar "Yakında". Kayıtta yalnız ad, unvan, uzmanlık ve foto; CV'deki iletişim bilgileri hiçbir alana girmez.
 
+
+## Revize 33 (15.12.2026) — ana sayfa açılış filmi
+- **Ana sayfa açılış filmi:** panelde 1. slayt videosu (yatay + dikey + posterler), "bir kez oynat" ayarı; büyük videolar kilitli alan.
+- Dosyalar: `media/video/acilis.mp4` (1280×720), `acilis-dikey.mp4` (720×1280), `acilis-poster.webp`, `acilis-dikey-poster.webp`. ≤600 px dikey dosya + dikey poster; masaüstü dikey dosyayı istemez (yatay kaynak `media="(min-width:601px)"` ile ilk sırada).
+- Film slaytında HTML başlık/metin/düğme gizli (filmde yazı ve logo var); yalnız oklar, noktalar, durdur. Ekran okuyucu başlığı `k33_film_h`. Loop yok; `ended` ile 2. slayta geçer. Hareket azaltmada film oynamaz, dizi 2. slayttan başlar.
+- Masaüstü (≥768 px) hero yüksekliği: menü + genişliğin 9/16'sı, en fazla ekran yüksekliği (tüm slaytlar). Video alanı 16:9'dan çok saparsa (kısa laptop ekranı) film `contain` ile gösterilir, kenarlar koyu zemin.
