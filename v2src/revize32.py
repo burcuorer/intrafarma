@@ -38,6 +38,17 @@ _k('hk_lede',
    'Du système musculosquelettique à la santé reproductive, de la pneumologie à l’ophtalmologie, nous associons l’innovation scientifique à la pratique clinique dans un large éventail de spécialités.')
 
 
+# ---- madde 3: Biz Kimiz metni ("üretici değil" cümlesi ve "[Kuruluş hikâyesi …]" notu kalkar)
+_k('hk_pos_p',
+   '2011 yılından bu yana rejeneratif tıp ve sağlık teknolojileri alanında faaliyet gösteren İntrafarma; uluslararası iş birlikleri, yenilikçi ürün portföyü ve markalara özel üretim çözümleriyle bilimsel gelişmeleri sağlık sektörüne kazandırmaktadır.',
+   'Active in regenerative medicine and health technologies since 2011, Intrafarma brings scientific advances to the healthcare sector through international partnerships, an innovative product portfolio and private-label manufacturing solutions.',
+   'تعمل إنترافارما منذ عام 2011 في مجال الطب التجديدي وتقنيات الرعاية الصحية، وتنقل التطورات العلمية إلى قطاع الرعاية الصحية من خلال شراكات دولية ومحفظة منتجات مبتكرة وحلول تصنيع خاصة بالعلامات التجارية.',
+   'Attiva dal 2011 nella medicina rigenerativa e nelle tecnologie sanitarie, Intrafarma porta i progressi scientifici nel settore sanitario attraverso collaborazioni internazionali, un portafoglio di prodotti innovativi e soluzioni di produzione per conto terzi.',
+   'Работая с 2011 года в области регенеративной медицины и медицинских технологий, Intrafarma внедряет научные достижения в здравоохранение благодаря международному сотрудничеству, инновационному портфелю продуктов и контрактному производству под марками партнёров.',
+   'Activa desde 2011 en medicina regenerativa y tecnologías sanitarias, Intrafarma acerca los avances científicos al sector sanitario mediante colaboraciones internacionales, una cartera de productos innovadora y soluciones de fabricación para marcas propias.',
+   'Active depuis 2011 dans la médecine régénérative et les technologies de santé, Intrafarma met les avancées scientifiques au service du secteur de la santé grâce à des partenariats internationaux, un portefeuille de produits innovants et des solutions de fabrication sous marque propre.')
+
+
 def revize32(h):
     # madde 1: üst menü — müşteri seçimi P1 (Ferah) + ana sayfada B (düz beyaz şerit, silinme yok, 1 px alt çizgi).
     # Logo her zaman renkli; menü slayta göre renk değiştirmez; videolar --hdr'nin hemen altından başlar (mevcut kural).
@@ -65,6 +76,8 @@ html body .site-top>.hcp:hover,html body .site-top>.hcp:focus-visible{background
 html body .site-top .pub-nav>a.nv-ct{color:#12365F!important;border-color:rgba(18,54,95,.3)!important}
 html body .site-top .pub-nav>a.nv-ct:hover,html body .site-top .pub-nav>a.nv-ct.cur{background:#12365F!important;border-color:#12365F!important;color:#fff!important}
 ''')
+    # madde 3: Biz Kimiz — tek paragraf; yer tutucu not kalkar
+    h = _r32('<p class="k12-p" data-t="hk_pos_p"></p><p class="k12-p2" data-t="k12_biz_p2"></p>', '<p class="k12-p" data-t="hk_pos_p"></p>', h)
     # metinler: Revize 31'den sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K32.items()} for l in L32}
     h = _r32('const IF=window.IF=', 'for(const [l,o] of Object.entries(%s))Object.assign(T[l]=T[l]||{},o);\nconst IF=window.IF=' % _j32.dumps(by_lang, ensure_ascii=False), h)
