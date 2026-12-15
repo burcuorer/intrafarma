@@ -99,6 +99,13 @@ _k('k31_f4p', 'Bilimsel eğitim, uygulama ve klinik saha desteği', 'Scientific 
 _k('k31_f5p', 'Kontrollü lojistik ve ürüne özgü soğuk zincir güvencesi', 'Controlled logistics and product-specific cold-chain assurance', 'خدمات لوجستية مضبوطة وضمان سلسلة تبريد خاصة بكل منتج', 'Logistica controllata e catena del freddo specifica per ogni prodotto', 'Контролируемая логистика и холодовая цепь с учётом требований продукта', 'Logística controlada y cadena de frío específica para cada producto', 'Logistique maîtrisée et chaîne du froid adaptée à chaque produit')
 
 
+# ---- madde 7: süreç adımları açıklamaları (başlıklar Revize 31'de)
+_k('hk_s1p', 'Bilimsel kanıt, klinik ihtiyaç ve uluslararası kalite kriterleri doğrultusunda ürün ve iş ortaklarımızı belirliyoruz.', 'We select our products and partners on the basis of scientific evidence, clinical need and international quality criteria.', 'نختار منتجاتنا وشركاءنا وفقًا للأدلة العلمية والاحتياجات السريرية ومعايير الجودة الدولية.', 'Selezioniamo prodotti e partner in base a evidenze scientifiche, esigenze cliniche e criteri di qualità internazionali.', 'Мы выбираем продукты и партнёров с учётом научных данных, клинических потребностей и международных критериев качества.', 'Seleccionamos nuestros productos y socios según la evidencia científica, la necesidad clínica y los criterios internacionales de calidad.', 'Nous choisissons nos produits et nos partenaires selon les preuves scientifiques, les besoins cliniques et les critères de qualité internationaux.')
+_k('hk_s2p', 'Ürünlerin ruhsat, CE uygunluğu ve ÜTS kayıt süreçlerini yönetiyoruz.', 'We manage licensing, CE conformity and ÜTS registration for our products.', 'ندير إجراءات الترخيص ومطابقة CE والتسجيل في ÜTS لمنتجاتنا.', 'Gestiamo autorizzazioni, conformità CE e registrazione ÜTS dei prodotti.', 'Мы ведём процессы регистрации, подтверждения соответствия CE и внесения продуктов в ÜTS.', 'Gestionamos las licencias, la conformidad CE y el registro en ÜTS de los productos.', 'Nous gérons les autorisations, la conformité CE et l’enregistrement ÜTS des produits.')
+_k('hk_s3p', 'Medikal ürün eğitimleri ve klinik uygulama desteği sunuyoruz.', 'We provide medical product training and clinical application support.', 'نقدم تدريبًا على المنتجات الطبية ودعمًا للتطبيق السريري.', 'Offriamo formazione sui prodotti medicali e supporto all’applicazione clinica.', 'Мы проводим обучение по медицинским продуктам и оказываем поддержку в клиническом применении.', 'Ofrecemos formación en productos médicos y apoyo en la aplicación clínica.', 'Nous proposons des formations sur les produits médicaux et un accompagnement à l’application clinique.')
+_k('hk_s4p', 'Ürüne özgü taşıma koşulları ile güvenli ve zamanında teslimat sağlıyoruz.', 'We ensure safe, on-time delivery under product-specific transport conditions.', 'نضمن تسليمًا آمنًا وفي الوقت المحدد وفق ظروف نقل خاصة بكل منتج.', 'Garantiamo consegne sicure e puntuali con condizioni di trasporto specifiche per ogni prodotto.', 'Мы обеспечиваем безопасную и своевременную доставку в условиях транспортировки, подходящих для каждого продукта.', 'Garantizamos entregas seguras y puntuales con condiciones de transporte específicas para cada producto.', 'Nous assurons une livraison sûre et ponctuelle dans des conditions de transport adaptées à chaque produit.')
+
+
 def revize32(h):
     # madde 1: üst menü — müşteri seçimi P1 (Ferah) + ana sayfada B (düz beyaz şerit, silinme yok, 1 px alt çizgi).
     # Logo her zaman renkli; menü slayta göre renk değiştirmez; videolar --hdr'nin hemen altından başlar (mevcut kural).
@@ -148,7 +155,7 @@ html body .site-top .pub-nav>a.nv-ct:hover,html body .site-top .pub-nav>a.nv-ct.
         raise SystemExit('REVİZE 32: Değerler bloğu beklenen yerde değil')
     h = h[:i] + '<div class="k12-val-g k32-val5">' + ''.join(
         '<article class="k12-v"><span class="k12-vi"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span><h3 data-t="k32_v%d"></h3></article>' % (_V32[n - 1], n)
-        for n in range(1, 6)) + '</div>' + h[j:]
+        for n in range(1, 6)) + h[j:]  # h[j:] Değerler ızgarasının kendi kapanışıyla başlar
     h = _css32(h, '''
 /* Revize 32 madde 5: Değerlerimiz, 5 kart (ikon + başlık) */
 html body #vHakkimizda .k12-val-g.k32-val5{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:18px!important;align-items:stretch}
