@@ -49,6 +49,33 @@ _k('hk_pos_p',
    'Active depuis 2011 dans la médecine régénérative et les technologies de santé, Intrafarma met les avancées scientifiques au service du secteur de la santé grâce à des partenariats internationaux, un portefeuille de produits innovants et des solutions de fabrication sous marque propre.')
 
 
+# ---- madde 4: Vizyon / Misyon (Kalite Politikası sekmesi kalkar)
+_k('k16_vmk_ey', '/ Bizi yönlendiren ilkeler', '/ Principles that guide us', '/ المبادئ التي توجهنا', '/ I principi che ci guidano', '/ Принципы, которые нами движут', '/ Los principios que nos guían', '/ Les principes qui nous guident')
+_k('k16_vmk_h', 'Vizyon <em>ve Misyon</em>', 'Vision <em>and Mission</em>', 'الرؤية <em>والرسالة</em>', 'Visione <em>e missione</em>', 'Видение <em>и миссия</em>', 'Visión <em>y misión</em>', 'Vision <em>et mission</em>')
+_k('k16_t1', 'Vizyon', 'Vision', 'الرؤية', 'Visione', 'Видение', 'Visión', 'Vision')
+_k('k16_t2', 'Misyon', 'Mission', 'الرسالة', 'Missione', 'Миссия', 'Misión', 'Mission')
+_k('k32_vz_t', 'Sağlığın geleceğinde öncü bir imza.', 'A pioneering signature in the future of health.', 'بصمة رائدة في مستقبل الصحة.', 'Una firma pionieristica nel futuro della salute.', 'Новаторский почерк в будущем здравоохранения.', 'Una firma pionera en el futuro de la salud.', 'Une signature pionnière dans l’avenir de la santé.')
+_k('hk_vzp',
+   'Rejeneratif tıp ve yenilikçi sağlık teknolojileri alanında öncü kimliğimizi güçlendirerek, ulusal ve uluslararası ölçekte referans gösterilen, bilimsel gelişmelere yön veren ve sürdürülebilir değer yaratan bir sağlık markası olmak.',
+   'To strengthen our pioneering identity in regenerative medicine and innovative health technologies and become a health brand that is cited as a reference nationally and internationally, shapes scientific progress and creates sustainable value.',
+   'تعزيز هويتنا الرائدة في مجال الطب التجديدي وتقنيات الرعاية الصحية المبتكرة، لنصبح علامة صحية يُستشهد بها مرجعًا على المستويين الوطني والدولي، توجّه التطورات العلمية وتخلق قيمة مستدامة.',
+   'Rafforzare la nostra identità pionieristica nella medicina rigenerativa e nelle tecnologie sanitarie innovative, per diventare un marchio sanitario di riferimento a livello nazionale e internazionale, che orienta i progressi scientifici e crea valore sostenibile.',
+   'Укрепляя роль первопроходца в регенеративной медицине и инновационных медицинских технологиях, стать брендом здравоохранения, который служит ориентиром в стране и за рубежом, задаёт направление научному развитию и создаёт устойчивую ценность.',
+   'Fortalecer nuestra identidad pionera en medicina regenerativa y tecnologías sanitarias innovadoras para ser una marca de salud de referencia a escala nacional e internacional, que oriente los avances científicos y cree valor sostenible.',
+   'Renforcer notre identité de pionnier en médecine régénérative et en technologies de santé innovantes pour devenir une marque de santé de référence à l’échelle nationale et internationale, qui oriente les avancées scientifiques et crée une valeur durable.')
+_k('k32_ms_t', 'Bilimsel potansiyeli, insan sağlığı için değere dönüştürmek.', 'Turning scientific potential into value for human health.', 'تحويل الإمكانات العلمية إلى قيمة لصحة الإنسان.', 'Trasformare il potenziale scientifico in valore per la salute umana.', 'Превращать научный потенциал в ценность для здоровья человека.', 'Convertir el potencial científico en valor para la salud humana.', 'Transformer le potentiel scientifique en valeur pour la santé humaine.')
+_k('hk_msp',
+   'Bilimsel gelişmeleri yenilikçi ürün ve tedavi yaklaşımlarıyla buluşturmak; farklı klinik ihtiyaçlara yönelik nitelikli çözümler geliştirmek ve sağlık profesyonellerinin güvenilir çözüm ortağı olarak yaşam kalitesinin iyileştirilmesine katkı sağlamak.',
+   'To bring scientific advances together with innovative products and treatment approaches, to develop high-quality solutions for diverse clinical needs and, as a trusted partner to healthcare professionals, to help improve quality of life.',
+   'الجمع بين التطورات العلمية والمنتجات والمقاربات العلاجية المبتكرة، وتطوير حلول عالية الجودة تلبي الاحتياجات السريرية المختلفة، والمساهمة في تحسين جودة الحياة بصفتنا شريكًا موثوقًا لأخصائيي الرعاية الصحية.',
+   'Unire i progressi scientifici a prodotti e approcci terapeutici innovativi, sviluppare soluzioni di qualità per diverse esigenze cliniche e, come partner affidabile dei professionisti sanitari, contribuire a migliorare la qualità della vita.',
+   'Соединять научные достижения с инновационными продуктами и подходами к лечению, разрабатывать качественные решения для различных клинических задач и, будучи надёжным партнёром специалистов здравоохранения, способствовать повышению качества жизни.',
+   'Unir los avances científicos con productos y enfoques terapéuticos innovadores, desarrollar soluciones de calidad para distintas necesidades clínicas y, como socio de confianza de los profesionales sanitarios, contribuir a mejorar la calidad de vida.',
+   'Associer les avancées scientifiques à des produits et approches thérapeutiques innovants, développer des solutions de qualité pour des besoins cliniques variés et, en partenaire de confiance des professionnels de santé, contribuer à améliorer la qualité de vie.')
+# "Kalite Politikamız" bağlantılarının yeni adı (Kurumsal sayfadaki Kalite bandına gider)
+_k('k32_kal_l', 'Kaliteye Bağlılık', 'Commitment to Quality', 'الالتزام بالجودة', 'Impegno per la qualità', 'Приверженность качеству', 'Compromiso con la calidad', 'Engagement qualité')
+
+
 def revize32(h):
     # madde 1: üst menü — müşteri seçimi P1 (Ferah) + ana sayfada B (düz beyaz şerit, silinme yok, 1 px alt çizgi).
     # Logo her zaman renkli; menü slayta göre renk değiştirmez; videolar --hdr'nin hemen altından başlar (mevcut kural).
@@ -78,6 +105,19 @@ html body .site-top .pub-nav>a.nv-ct:hover,html body .site-top .pub-nav>a.nv-ct.
 ''')
     # madde 3: Biz Kimiz — tek paragraf; yer tutucu not kalkar
     h = _r32('<p class="k12-p" data-t="hk_pos_p"></p><p class="k12-p2" data-t="k12_biz_p2"></p>', '<p class="k12-p" data-t="hk_pos_p"></p>', h)
+    # madde 4: Vizyon / Misyon — 2 sekme; her bölmede küçük etiket, kısa başlık, metin; Kalite Politikası sekmesi kalkar
+    h = _r32('<button type="button" role="tab" id="k16t3" aria-controls="k16p3" aria-selected="false" tabindex="-1" data-t="k16_t3"></button>', '', h)
+    h = _r32('<h3 data-t="hk_vz"></h3><p data-t="hk_vzp"></p>', '<p class="k32-pe" data-t="hk_vz"></p><h3 data-t="k32_vz_t"></h3><p data-t="hk_vzp"></p>', h)
+    h = _r32('<h3 data-t="hk_ms"></h3><p data-t="hk_msp"></p>', '<p class="k32-pe" data-t="hk_ms"></p><h3 data-t="k32_ms_t"></h3><p data-t="hk_msp"></p>', h)
+    h = _r32('<div class="k16-pane" role="tabpanel" id="k16p3" aria-labelledby="k16t3" hidden><h3 data-t="nv_kal"></h3><p data-t="k12_kalp"></p><a class="k12-lnk" href="#kalite"><span data-t="k16_cert"></span> →</a></div>', '', h)
+    # sitedeki diğer "Kalite Politikamız" bağlantıları: Kurumsal sayfadaki Kalite bandına, yeni adla
+    h = _r32('<a class="mg-l" href="hakkimizda.html#kalite" data-t="nv_kal"></a>', '<a class="mg-l" href="hakkimizda.html#kalite" data-t="k32_kal_l"></a>', h)
+    h = _r32('<a class="k13-ql-b" href="hakkimizda.html#kalite"><span data-t="ql_cta"></span> →</a>', '<a class="k13-ql-b" href="hakkimizda.html#kalite"><span data-t="k32_kal_l"></span> →</a>', h)
+    h = _css32(h, '''
+/* Revize 32 madde 4: Vizyon / Misyon bölmesi */
+#vHakkimizda .k16-pane .k32-pe{margin:0 0 6px;font:600 12px/1.3 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--k-t2)}
+#vHakkimizda .k16-pane h3{margin-top:0}
+''')
     # metinler: Revize 31'den sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K32.items()} for l in L32}
     h = _r32('const IF=window.IF=', 'for(const [l,o] of Object.entries(%s))Object.assign(T[l]=T[l]||{},o);\nconst IF=window.IF=' % _j32.dumps(by_lang, ensure_ascii=False), h)
