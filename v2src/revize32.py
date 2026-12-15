@@ -76,6 +76,21 @@ _k('hk_msp',
 _k('k32_kal_l', 'Kaliteye Bağlılık', 'Commitment to Quality', 'الالتزام بالجودة', 'Impegno per la qualità', 'Приверженность качеству', 'Compromiso con la calidad', 'Engagement qualité')
 
 
+# ---- madde 5: Değerlerimiz — 5 başlık, açıklama yok ("Dört İlkeyle Çalışıyoruz" yerine)
+_k('k12_e_deg', 'Değerlerimiz', 'Our values', 'قيمنا', 'I nostri valori', 'Наши ценности', 'Nuestros valores', 'Nos valeurs')
+_k('k12_deg_h', 'Bilimle şekillenen, <em>değerlerle güçlenen bir kimlik.</em>', 'An identity shaped by science, <em>strengthened by values.</em>', 'هوية يصوغها العلم <em>وتعززها القيم.</em>', 'Un’identità plasmata dalla scienza, <em>rafforzata dai valori.</em>', 'Идентичность, сформированная наукой <em>и укреплённая ценностями.</em>', 'Una identidad forjada por la ciencia, <em>fortalecida por los valores.</em>', 'Une identité façonnée par la science, <em>renforcée par des valeurs.</em>')
+_k('k32_v1', 'İnsan Odaklılık', 'Human-Centred Approach', 'التركيز على الإنسان', 'Centralità della persona', 'Ориентация на человека', 'Enfoque en las personas', 'L’humain au centre')
+_k('k32_v2', 'Bilimsel Derinlik', 'Scientific Depth', 'العمق العلمي', 'Profondità scientifica', 'Научная глубина', 'Profundidad científica', 'Profondeur scientifique')
+_k('k32_v3', 'Yenilikçilik ve Öncülük', 'Innovation and Leadership', 'الابتكار والريادة', 'Innovazione e leadership', 'Инновации и лидерство', 'Innovación y liderazgo', 'Innovation et leadership')
+_k('k32_v4', 'Küresel İş Birliği', 'Global Collaboration', 'التعاون العالمي', 'Collaborazione globale', 'Глобальное сотрудничество', 'Colaboración global', 'Collaboration mondiale')
+_k('k32_v5', 'Çok Disiplinli Yaklaşım', 'Multidisciplinary Approach', 'نهج متعدد التخصصات', 'Approccio multidisciplinare', 'Междисциплинарный подход', 'Enfoque multidisciplinar', 'Approche pluridisciplinaire')
+_V32 = ('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+        '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+        '<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
+        '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+        '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')
+
+
 def revize32(h):
     # madde 1: üst menü — müşteri seçimi P1 (Ferah) + ana sayfada B (düz beyaz şerit, silinme yok, 1 px alt çizgi).
     # Logo her zaman renkli; menü slayta göre renk değiştirmez; videolar --hdr'nin hemen altından başlar (mevcut kural).
@@ -117,6 +132,27 @@ html body .site-top .pub-nav>a.nv-ct:hover,html body .site-top .pub-nav>a.nv-ct.
 /* Revize 32 madde 4: Vizyon / Misyon bölmesi */
 #vHakkimizda .k16-pane .k32-pe{margin:0 0 6px;font:600 12px/1.3 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--k-t2)}
 #vHakkimizda .k16-pane h3{margin-top:0}
+''')
+    # madde 5: Değerlerimiz — eski 4 ilke kalkar; 5 kart: ikon + başlık, eşit yükseklik; masaüstü 5 sütun, mobilde 2 sütun
+    i = h.index('<div class="k12-val-g">')
+    j = h.index('</div></div></section>', i)
+    if h.count('<div class="k12-val-g">') != 1 or 'data-t="hk_v4p"' not in h[i:j]:
+        raise SystemExit('REVİZE 32: Değerler bloğu beklenen yerde değil')
+    h = h[:i] + '<div class="k12-val-g k32-val5">' + ''.join(
+        '<article class="k12-v"><span class="k12-vi"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span><h3 data-t="k32_v%d"></h3></article>' % (_V32[n - 1], n)
+        for n in range(1, 6)) + '</div>' + h[j:]
+    h = _css32(h, '''
+/* Revize 32 madde 5: Değerlerimiz, 5 kart (ikon + başlık) */
+html body #vHakkimizda .k12-val-g.k32-val5{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:18px!important;align-items:stretch}
+html body #vHakkimizda .k32-val5 .k12-v{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center!important;padding:26px 16px!important;min-height:150px}
+html body #vHakkimizda .k32-val5 .k12-v h3{margin:0!important;font-size:17px!important;line-height:1.3}
+@media (max-width:1100px){html body #vHakkimizda .k12-val-g.k32-val5{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:760px){
+ html body #vHakkimizda .k12-val-g.k32-val5{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ html body #vHakkimizda .k32-val5 .k12-v{padding:18px 12px!important;min-height:128px;align-items:center!important;text-align:center!important}
+ html body #vHakkimizda .k32-val5 .k12-vi{margin:0 auto 10px!important}
+ html body #vHakkimizda .k32-val5 .k12-v:last-child{grid-column:1/-1}
+ html body #vHakkimizda .k32-val5 .k12-v h3{font-size:15px!important}}
 ''')
     # metinler: Revize 31'den sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K32.items()} for l in L32}

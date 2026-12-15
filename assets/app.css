@@ -5342,3 +5342,15 @@ html body .site-top .pub-nav>a.nv-ct:hover,html body .site-top .pub-nav>a.nv-ct.
 /* Revize 32 madde 4: Vizyon / Misyon bölmesi */
 #vHakkimizda .k16-pane .k32-pe{margin:0 0 6px;font:600 12px/1.3 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--k-t2)}
 #vHakkimizda .k16-pane h3{margin-top:0}
+
+/* Revize 32 madde 5: Değerlerimiz, 5 kart (ikon + başlık) */
+html body #vHakkimizda .k12-val-g.k32-val5{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:18px!important;align-items:stretch}
+html body #vHakkimizda .k32-val5 .k12-v{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center!important;padding:26px 16px!important;min-height:150px}
+html body #vHakkimizda .k32-val5 .k12-v h3{margin:0!important;font-size:17px!important;line-height:1.3}
+@media (max-width:1100px){html body #vHakkimizda .k12-val-g.k32-val5{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:760px){
+ html body #vHakkimizda .k12-val-g.k32-val5{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ html body #vHakkimizda .k32-val5 .k12-v{padding:18px 12px!important;min-height:128px;align-items:center!important;text-align:center!important}
+ html body #vHakkimizda .k32-val5 .k12-vi{margin:0 auto 10px!important}
+ html body #vHakkimizda .k32-val5 .k12-v:last-child{grid-column:1/-1}
+ html body #vHakkimizda .k32-val5 .k12-v h3{font-size:15px!important}}
