@@ -91,6 +91,14 @@ _V32 = ('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-
         '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')
 
 
+# ---- madde 6: Kurumsal 5 kartın açıklamaları (müşteri metni)
+_k('k31_f1p', 'GMP standartlarına uygun hücresel ürünler', 'Cellular products compliant with GMP standards', 'منتجات خلوية مطابقة لمعايير GMP', 'Prodotti cellulari conformi agli standard GMP', 'Клеточные продукты, соответствующие стандартам GMP', 'Productos celulares conformes a los estándares GMP', 'Produits cellulaires conformes aux normes GMP')
+_k('k31_f2p', 'AB mevzuatına uygun, CE işaretli tıbbi cihazlar', 'CE-marked medical devices compliant with EU regulations', 'أجهزة طبية تحمل علامة CE ومطابقة لتشريعات الاتحاد الأوروبي', 'Dispositivi medici con marcatura CE conformi alla normativa UE', 'Медицинские изделия с маркировкой CE, соответствующие законодательству ЕС', 'Productos sanitarios con marcado CE conformes a la normativa de la UE', 'Dispositifs médicaux marqués CE, conformes à la réglementation de l’UE')
+_k('k31_f3p', 'Ruhsatlandırma ve ÜTS kayıt süreçlerinde profesyonel yönetim', 'Professional management of licensing and ÜTS registration', 'إدارة احترافية لإجراءات الترخيص والتسجيل في ÜTS', 'Gestione professionale di autorizzazioni e registrazione ÜTS', 'Профессиональное ведение лицензирования и регистрации в ÜTS', 'Gestión profesional de licencias y registro en ÜTS', 'Gestion professionnelle des autorisations et de l’enregistrement ÜTS')
+_k('k31_f4p', 'Bilimsel eğitim, uygulama ve klinik saha desteği', 'Scientific training, application and on-site clinical support', 'تدريب علمي وتطبيقي ودعم سريري ميداني', 'Formazione scientifica e applicativa, supporto clinico sul campo', 'Научное обучение, обучение применению и клиническая поддержка на местах', 'Formación científica y práctica, apoyo clínico sobre el terreno', 'Formation scientifique et pratique, accompagnement clinique sur le terrain')
+_k('k31_f5p', 'Kontrollü lojistik ve ürüne özgü soğuk zincir güvencesi', 'Controlled logistics and product-specific cold-chain assurance', 'خدمات لوجستية مضبوطة وضمان سلسلة تبريد خاصة بكل منتج', 'Logistica controllata e catena del freddo specifica per ogni prodotto', 'Контролируемая логистика и холодовая цепь с учётом требований продукта', 'Logística controlada y cadena de frío específica para cada producto', 'Logistique maîtrisée et chaîne du froid adaptée à chaque produit')
+
+
 def revize32(h):
     # madde 1: üst menü — müşteri seçimi P1 (Ferah) + ana sayfada B (düz beyaz şerit, silinme yok, 1 px alt çizgi).
     # Logo her zaman renkli; menü slayta göre renk değiştirmez; videolar --hdr'nin hemen altından başlar (mevcut kural).
