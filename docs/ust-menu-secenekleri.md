@@ -1,6 +1,6 @@
 # Üst menü (Revize 30 madde 8) — açık renk seçenekleri
 
-**DURUM: MÜŞTERİ SEÇİMİ BEKLENİYOR. Seçim gelmeden Claude Code'a uygulatılmaz.**
+**DURUM: MÜŞTERİ SEÇTİ: P1 + B (15.12.2026), uygulandı.** Kod: `v2src/revize32.py` madde 1 (masaüstü 84 px, 1100 px altı 72 px beyaz şerit, renkli logo, lacivert yazı, 1 px alt çizgi, silinme yok; font Poppins).
 
 Karar: üst menü açık (beyaz) olacak. Müşteriye 4 yerleşim × 2 font (Poppins, Inter) sunuldu; görseller Drive'da "Revize 30 - Ust Menu Analiz" klasöründe.
 
