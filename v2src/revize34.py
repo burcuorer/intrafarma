@@ -45,6 +45,30 @@ html[lang="ru"]:not(.stage-full) body :is(%(big)s):not(#hucre *):not(.k17-hd h2)
 ''' % {'big': _BIG34, 'mid': _MID34}
 
 
+# ---- madde 3: üst menü — yazı 16 px (600), logo ~168×40, şerit 92 px. Sığmazsa sıra (JS html.nv-c1…c5 aynı):
+# c1 boşluk → c2 "Pro" kısaltması → c3 ok işaretleri gizli → c4 yazı 15 px, logo 36 → c5 yazı 14 px, logo 32. Mobil menü (≤1100) değişmez.
+_P34 = 'html.nv-c%d:root body .site-top .pub-nav .nv-t,html.nv-c%d:root body .site-top .pub-nav>a.nv-ct'
+_CSS3 = """
+/* Revize 34 madde 3: üst menü büyür — yazı 16 px, logo 40 px, şerit 92 px */
+@media (min-width:1101px){
+ html:root{--hdr:92px}
+ html body .site-top .pub-nav .nv-t,html body .site-top .pub-nav>a.nv-ct{font-size:16px!important;font-weight:600!important;-webkit-text-stroke:0}
+ html body .site-top>.logo-a .logo{height:40px!important;width:auto!important;transform:none}
+ html body .site-top.scrolled>.logo-a .logo{height:34px!important}
+ %(c1)s,%(c2)s,%(c3)s{font-size:16px!important}
+ html.nv-c2:root body .site-top>.hcp{font-size:0!important;padding:0 18px!important;min-width:0}
+ html.nv-c2:root body .site-top>.hcp::after{content:"Pro"!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;border:0!important;opacity:1!important;transform:none!important;color:inherit;font:600 15px/1 var(--f-b)}
+ html.nv-c3:root body .site-top .nv-t::after{display:none!important}
+ html.nv-c3:root body .site-top .nv-t{gap:0!important}
+ %(c4)s{font-size:15px!important}
+ html.nv-c4:root body .site-top>.logo-a .logo{height:36px!important}
+ %(c5)s{font-size:14px!important}
+ html.nv-c5:root body .site-top>.logo-a .logo{height:32px!important}
+}
+""" % {'c1': _P34 % (1, 1), 'c2': _P34 % (2, 2), 'c3': _P34 % (3, 3), 'c4': _P34 % (4, 4), 'c5': _P34 % (5, 5)}
+
+
 def revize34(h):
     h = _css34(h, _CSS1)
+    h = _css34(h, _CSS3)
     return h
