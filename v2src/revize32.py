@@ -27,6 +27,17 @@ def _k(key, *vals):
     K32[key] = dict(zip(L32, vals))
 
 
+# ---- madde 2: Kurumsal sayfa başı metni (başlık ve düğme Revize 31'de)
+_k('hk_lede',
+   'Kas-iskelet sisteminden üreme sağlığına, göğüs hastalıklarından oftalmolojiye kadar geniş bir uzmanlık yelpazesinde bilimsel yenilikleri klinik uygulamalarla buluşturuyoruz.',
+   'From the musculoskeletal system to reproductive health, from pulmonology to ophthalmology, we bring scientific innovation together with clinical practice across a broad range of specialties.',
+   'من الجهاز العضلي الهيكلي إلى الصحة الإنجابية، ومن أمراض الصدر إلى طب العيون، نجمع بين الابتكارات العلمية والتطبيقات السريرية في طيف واسع من التخصصات.',
+   'Dal sistema muscolo-scheletrico alla salute riproduttiva, dalla pneumologia all’oftalmologia, uniamo l’innovazione scientifica alla pratica clinica in un’ampia gamma di specialità.',
+   'От опорно-двигательного аппарата до репродуктивного здоровья, от пульмонологии до офтальмологии — мы соединяем научные инновации с клинической практикой в широком спектре специальностей.',
+   'Del sistema musculoesquelético a la salud reproductiva, de la neumología a la oftalmología, unimos la innovación científica con la práctica clínica en un amplio abanico de especialidades.',
+   'Du système musculosquelettique à la santé reproductive, de la pneumologie à l’ophtalmologie, nous associons l’innovation scientifique à la pratique clinique dans un large éventail de spécialités.')
+
+
 def revize32(h):
     # madde 1: üst menü — müşteri seçimi P1 (Ferah) + ana sayfada B (düz beyaz şerit, silinme yok, 1 px alt çizgi).
     # Logo her zaman renkli; menü slayta göre renk değiştirmez; videolar --hdr'nin hemen altından başlar (mevcut kural).
