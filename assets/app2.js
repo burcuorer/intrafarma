@@ -624,7 +624,7 @@ soonCards();
    const ONE=(Array.isArray(O.oneAlan)&&O.oneAlan.length?O.oneAlan:['ortopedi-fiziksel-tip','dermatoloji-medikal-estetik','oftalmoloji']).map(k=>IFU.AL.indexOf(k)).filter(i=>i>=0).slice(0,3);
    const pw=document.createElement('div');pw.className='mg-pk';pw.innerHTML='<p class="mg-h"></p><div class="mg-pkg"></div>';pw.firstChild.textContent=tr('k15_one');
    ONE.forEach(i=>{const c=card(IFU.alan(i),'',AK[i]||(UA_IMG[i]?B()+'media/brans/'+UA_IMG[i]+'-kart.webp':''));const no=document.createElement('span');no.className='mg-no';no.textContent=String(i+1).padStart(2,'0');c.querySelector('.mg-im').appendChild(no);
-    const t=c.querySelector('.mg-tx');t.innerHTML='<b></b><small></small>';t.firstChild.textContent=CA[i];const k='k15_alt_'+IFU.AL[i],s=tr(k);t.lastChild.textContent=s&&s!==k?s:(C2[i]||'');pw.lastChild.appendChild(c);});
+    const t=c.querySelector('.mg-tx');t.innerHTML='<b></b><small></small>';{const sk='k13_s'+i,sv=L==='tr'?tr(sk):'';t.firstChild.textContent=sv&&sv!==sk?sv:String(CA[i]).split(/\s[\/&]\s/)[0];}const k='k15_alt_'+IFU.AL[i],s=tr(k);t.lastChild.textContent=s&&s!==k?s:(C2[i]||'');pw.lastChild.appendChild(c);});
    ua.replaceChildren(lst,pw);}
   /* Revize 7 · Ürünler: solda 9 grubun listesi (Hyaluronik Asitler'in üzerine gelince yanda alt kategoriler; telefonda dokununca alt alta),
      yanda premium kitler. WordPress: grup adları ve alt kategoriler Ürünler panelinden, premium işareti üründen. */

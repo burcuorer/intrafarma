@@ -79,8 +79,43 @@ _CSS2 = """
 """
 
 
+# ---- madde 4: mega menüler ~340 px (Bilimsel Platform ölçüsü), hiçbiri 60vh'ı geçmez.
+# Klinik Alanlar: 9 başlık iki sütun (5 + 4); 3 kart basık görsel (3:2, ~140 px), tek satır kısa ad + kısa açıklama;
+# "Tüm Klinik Alanlar" panelin sağ üstünde. Ürünler: kart görselleri 3:2, "Tümünü Görüntüle" sağ üstte.
+_CSS4 = """
+/* Revize 34 madde 4: mega menüler kısa */
+@media (min-width:1101px){
+ html body .site-top .nv-m{max-height:60vh!important;box-sizing:border-box!important;overflow-y:auto!important;overscroll-behavior:contain}
+ html body .site-top :is(#mg-uzmanlik,#mg-urunler) .mg-in{position:relative!important}
+ html body .site-top :is(#mg-uzmanlik,#mg-urunler) .mg-all{position:absolute!important;top:-4px!important;inset-inline-end:0!important;margin:0!important}
+ /* Klinik Alanlar */
+ html body .site-top #nvUa{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,580px)!important;gap:28px!important;align-items:start}
+ html body .site-top #nvUa .mg-gl{display:block!important;column-count:2!important;column-gap:16px!important;margin:0!important;padding:0!important}
+ html body .site-top #nvUa .mg-gl>li{break-inside:avoid;margin:0 0 2px!important}
+ html body .site-top #nvUa .mg-gl>li:nth-child(6){break-before:column}
+ html body .site-top #nvUa .mg-gi{padding:4px 8px!important;min-height:0!important;font-size:14px!important;line-height:1.28!important;align-items:flex-start!important}
+ html body .site-top #mg-uzmanlik.nv-m{padding-top:24px!important;padding-bottom:18px!important}
+ html body .site-top #nvUa .mg-gi i{flex:none}
+ html body .site-top #nvUa .mg-pkg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+ html body .site-top :is(#nvUa,#nvHp) .mg-c{padding:8px 8px 0!important;height:auto!important}
+ html body .site-top :is(#nvUa,#nvHp) .mg-c .mg-im{width:100%!important;height:auto!important;aspect-ratio:3/2!important;max-height:140px}
+ html body .site-top :is(#nvUa,#nvHp) .mg-c .mg-im img{width:100%!important;height:100%!important;object-fit:cover}
+ html body .site-top #nvHp .mg-c .mg-im img{object-fit:contain!important}
+ html body .site-top :is(#nvUa,#nvHp) .mg-tx{padding:10px 4px 12px!important;min-height:0!important}
+ html body .site-top #nvUa .mg-tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px!important;line-height:1.25!important}
+ html body .site-top #nvUa .mg-tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+ /* Ürünler */
+ html body .site-top #nvHp .mg-gi{padding-block:5px!important}
+}
+"""
+
+
 def revize34(h):
     h = _css34(h, _CSS1)
     h = _css34(h, _CSS3)
     h = _css34(h, _CSS2)
+    h = _css34(h, _CSS4)
+    # Klinik Alanlar mega menü kartı: tek satır kısa ad (TR'de ana sayfa çipleriyle aynı kısa adlar; diğer dillerde ilk bölüm)
+    h = _r34("t.firstChild.textContent=CA[i];const k='k15_alt_'",
+             "{const sk='k13_s'+i,sv=L==='tr'?tr(sk):'';t.firstChild.textContent=sv&&sv!==sk?sv:String(CA[i]).split(/\\s[\\/&]\\s/)[0];}const k='k15_alt_'", h)
     return h
