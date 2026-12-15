@@ -54,6 +54,10 @@ def revize33(h):
 .k33-sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
 html body #vh .vh-copy.k33-copy{display:none!important}
 html body #vh[data-s="0"] .vh-copy{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+/* Revize 18'in slayt numarasına bağlı kuralları bir kaydı: metin blokları artık 1-2-3 */
+html body .vh[data-s="3"] .vh-copy.k18-c[data-s="3"]{display:block!important;animation:vkIn .7s ease both}
+html body .vh .vh-copy.k18-c[data-s="2"] .big{max-width:19ch;font-size:clamp(34px,4.4vw,60px);line-height:1.06}
+@media (max-width:760px){html body .vh .vh-copy.k18-c[data-s="2"] .big{font-size:32px}}
 html body #vh[data-veil="film"] .vh-veil{opacity:0!important;background:none!important}
 html body #vh .vh-media .k33-film{object-fit:cover;object-position:50% 50%;background:#071726}
 html body #vh .vh-media .k33-film.k33-fit{object-fit:contain!important}
