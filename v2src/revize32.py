@@ -106,6 +106,12 @@ _k('hk_s3p', 'Medikal ürün eğitimleri ve klinik uygulama desteği sunuyoruz.'
 _k('hk_s4p', 'Ürüne özgü taşıma koşulları ile güvenli ve zamanında teslimat sağlıyoruz.', 'We ensure safe, on-time delivery under product-specific transport conditions.', 'نضمن تسليمًا آمنًا وفي الوقت المحدد وفق ظروف نقل خاصة بكل منتج.', 'Garantiamo consegne sicure e puntuali con condizioni di trasporto specifiche per ogni prodotto.', 'Мы обеспечиваем безопасную и своевременную доставку в условиях транспортировки, подходящих для каждого продукта.', 'Garantizamos entregas seguras y puntuales con condiciones de transporte específicas para cada producto.', 'Nous assurons une livraison sûre et ponctuelle dans des conditions de transport adaptées à chaque produit.')
 
 
+# madde 8: Kaliteye Bağlılık — 3 kart (GMP · CE · ÜTS), belge yok; ana sayfa bandı da aynı anahtarlar
+_k('k31_c2', 'Avrupa Mevzuatına Uygunluk', 'Compliance with European Regulations', 'المطابقة للتشريعات الأوروبية', 'Conformità alla normativa europea', 'Соответствие европейскому законодательству', 'Conformidad con la normativa europea', 'Conformité à la réglementation européenne')
+_k('k31_c2p', 'CE işaretli tıbbi cihazlar.', 'CE-marked medical devices.', 'أجهزة طبية تحمل علامة CE.', 'Dispositivi medici con marcatura CE.', 'Медицинские изделия с маркировкой CE.', 'Productos sanitarios con marcado CE.', 'Dispositifs médicaux marqués CE.')
+_k('k31_c3p', 'Ürün kaydı ve izlenebilirlik.', 'Product registration and traceability.', 'تسجيل المنتجات وإمكانية تتبعها.', 'Registrazione e tracciabilità dei prodotti.', 'Регистрация продукции и прослеживаемость.', 'Registro y trazabilidad de los productos.', 'Enregistrement et traçabilité des produits.')
+
+
 def revize32(h):
     # madde 1: üst menü — müşteri seçimi P1 (Ferah) + ana sayfada B (düz beyaz şerit, silinme yok, 1 px alt çizgi).
     # Logo her zaman renkli; menü slayta göre renk değiştirmez; videolar --hdr'nin hemen altından başlar (mevcut kural).
@@ -168,6 +174,22 @@ html body #vHakkimizda .k32-val5 .k12-v h3{margin:0!important;font-size:17px!imp
  html body #vHakkimizda .k32-val5 .k12-vi{margin:0 auto 10px!important}
  html body #vHakkimizda .k32-val5 .k12-v:last-child{grid-column:1/-1}
  html body #vHakkimizda .k32-val5 .k12-v h3{font-size:15px!important}}
+''')
+    # madde 8: ana sayfa #kalite-belgeler — 4 daire (ISO + "yakında" + CMS belge görseli) yerine Kurumsal ile aynı 3 kart; metin de Kurumsal ile aynı
+    i = h.index('<div class="k13-ql-g" id="qlG">'); j = h.index('</div></div></section>', i)
+    h = h[:i] + '<div class="k13-ql-g k32-ql" id="qlG">' + ''.join(
+        '<div class="k32-qc"><span class="k32-qr">%s</span><span class="k32-qx"><b data-t="k31_c%d"></b><small data-t="k31_c%dp"></small></span></div>' % (b, n, n)
+        for n, b in ((1, 'GMP'), (2, 'CE'), (3, 'ÜTS'))) + h[j:]
+    h = _r32('<p class="k13-ql-p" data-t="ql_p"></p>', '<p class="k13-ql-p" data-t="k12_cert_p"></p>', h)
+    h = _css32(h, '''
+/* Revize 32 madde 8: ana sayfa kalite bandı — 3 kart, belge yok */
+html body #vHome #qlG.k32-ql{display:flex!important;flex-direction:column!important;gap:12px!important;grid-template-columns:none!important;flex:1 1 440px;max-width:560px!important}
+html body #vHome .k32-qc{display:flex;align-items:center;gap:16px;padding:14px 18px;border:1px solid rgba(143,220,224,.35);border-radius:14px;background:rgba(255,255,255,.04)}
+html body #vHome .k32-qr{flex:0 0 64px;height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(143,220,224,.55);border-radius:999px;font:700 15px/1 var(--f-b);color:#fff}
+html body #vHome .k32-qx{display:flex;flex-direction:column;gap:3px;min-width:0}
+html body #vHome .k32-qx b{font:600 16px/1.3 var(--f-b);color:#fff}
+html body #vHome .k32-qx small{font-size:14px;line-height:1.45;color:#CFE0F2}
+@media (max-width:900px){html body #vHome #qlG.k32-ql{max-width:none!important;width:100%!important}}
 ''')
     # metinler: Revize 31'den sonra, 7 dil
     by_lang = {l: {k: v[l] for k, v in K32.items()} for l in L32}
