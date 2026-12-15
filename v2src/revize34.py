@@ -135,12 +135,32 @@ _JS5 = ("\n/* Revize 34 madde 5: kalite bandı — görünür olunca bir kez oyn
         "G.forEach(g=>o.observe(g));}}\n")
 
 
+# ---- madde 6: Klinik Alanlar sayfası kartları + "Test sürümü" etiketi
+_CSS6 = """
+/* Revize 34 madde 6: Klinik Alanlar kartları — yumuşak lacivert gölge + 1 px açık kenar, hover'da hafif yükselme; eşit yükseklik, başlık en çok 3 satır */
+html body #vUzmanlik #uzG.uz-g .ua-c.ua-c.ua-c{box-sizing:border-box;border:1px solid rgba(18,54,95,.09)!important;box-shadow:0 10px 30px rgba(18,54,95,.10)!important;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease!important}
+html body #vUzmanlik #uzG.uz-g .ua-c.ua-c.ua-c:hover,html body #vUzmanlik #uzG.uz-g .ua-c.ua-c.ua-c:focus-visible{transform:translateY(-5px)!important;box-shadow:0 18px 42px rgba(18,54,95,.17)!important}
+html body #vUzmanlik #uzG.uz-g .ua-c.ua-c.ua-c .ua-tt{min-height:calc(3 * 1.25 * 15.5px + 6px);align-self:flex-start}
+html body #vUzmanlik #uzG.uz-g .ua-c.ua-c.ua-c .ua-tt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.25!important}
+@media (prefers-reduced-motion:reduce){html body #vUzmanlik #uzG.uz-g .ua-c.ua-c.ua-c:hover{transform:none!important}}
+/* "Test sürümü" etiketi: küçük, sağ altta, yukarı ok düğmesinin solunda (çakışmaz); RTL'de ayna */
+html body #draftChip.draft-chip{left:auto!important;right:84px!important;bottom:22px!important;transform:none!important;padding:5px 11px!important;font-size:11px!important;opacity:.8;max-width:min(300px,calc(100vw - 110px))}
+html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:84px!important}
+@media (max-width:640px){
+ html body #draftChip.draft-chip{right:68px!important;bottom:calc(99px + env(safe-area-inset-bottom,0px))!important;padding:5px 9px!important;font-size:0!important}
+ html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:68px!important}
+ html body #draftChip.draft-chip.dc-hide{transform:translateY(8px)!important}
+}
+"""
+
+
 def revize34(h):
     h = _css34(h, _CSS1)
     h = _css34(h, _CSS3)
     h = _css34(h, _CSS2)
     h = _css34(h, _CSS4)
     h = _css34(h, _CSS5)
+    h = _css34(h, _CSS6)
     h = _r34("if(!window.IFU||IFU.page==='home')go(RM?1:0);", "if(!window.IFU||IFU.page==='home')go(RM?1:0);" + _JS5, h)
     h = _r34('<h2 id="qlH"><span data-t="ql_h1"></span><br><em data-t="ql_h2"></em></h2>', '<h2 id="qlH" data-t="k12_cert_h"></h2>', h)
     # Klinik Alanlar mega menü kartı: tek satır kısa ad (TR'de ana sayfa çipleriyle aynı kısa adlar; diğer dillerde ilk bölüm)
