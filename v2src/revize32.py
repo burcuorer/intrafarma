@@ -112,6 +112,17 @@ _k('k31_c2p', 'CE işaretli tıbbi cihazlar.', 'CE-marked medical devices.', 'أ
 _k('k31_c3p', 'Ürün kaydı ve izlenebilirlik.', 'Product registration and traceability.', 'تسجيل المنتجات وإمكانية تتبعها.', 'Registrazione e tracciabilità dei prodotti.', 'Регистрация продукции и прослеживаемость.', 'Registro y trazabilidad de los productos.', 'Enregistrement et traçabilité des produits.')
 
 
+# madde 9: SSS — Eğitim ve klinik destek cevabı
+_k('k12_a4',
+   'Evet. İntrafarma olarak sağlık profesyonellerine, bayi ağımıza ve çalışanlarımıza yönelik kapsamlı medikal eğitimler, bilimsel bilgilendirmeler ve uzmanlık odaklı eğitim programları düzenliyoruz. Hekimlerimize sunduğumuz klinik uygulama desteğiyle bilimsel bilgi ve saha deneyimini bir araya getiriyor, sürekli gelişimi kurumsal yaklaşımımızın temelinde konumlandırıyoruz.',
+   'Yes. At Intrafarma, we organise comprehensive medical training, scientific briefings and specialised education programmes for healthcare professionals, our distributor network and our employees. Through the clinical application support we offer physicians, we bring scientific knowledge and field experience together, placing continuous development at the heart of our corporate approach.',
+   'نعم. في إنترافارما ننظّم برامج تدريب طبي شاملة وجلسات توعية علمية وبرامج تعليمية متخصصة لأخصائيي الرعاية الصحية وشبكة موزّعينا وموظفينا. ومن خلال دعم التطبيق السريري الذي نقدّمه للأطباء نجمع بين المعرفة العلمية والخبرة الميدانية، ونضع التطوير المستمر في صميم نهجنا المؤسسي.',
+   'Sì. In Intrafarma organizziamo formazione medica completa, aggiornamenti scientifici e programmi formativi specialistici per professionisti sanitari, la nostra rete di distributori e i nostri dipendenti. Con il supporto all’applicazione clinica che offriamo ai medici uniamo conoscenza scientifica ed esperienza sul campo, ponendo lo sviluppo continuo alla base del nostro approccio aziendale.',
+   'Да. Intrafarma проводит комплексное медицинское обучение, научные информационные мероприятия и специализированные образовательные программы для медицинских специалистов, нашей дистрибьюторской сети и сотрудников. Благодаря поддержке клинического применения, которую мы оказываем врачам, мы объединяем научные знания и практический опыт, ставя непрерывное развитие в основу нашего корпоративного подхода.',
+   'Sí. En Intrafarma organizamos formación médica integral, sesiones de información científica y programas formativos especializados para profesionales sanitarios, nuestra red de distribuidores y nuestros empleados. Con el apoyo a la aplicación clínica que ofrecemos a los médicos, unimos el conocimiento científico y la experiencia práctica, situando el desarrollo continuo en la base de nuestro enfoque corporativo.',
+   'Oui. Chez Intrafarma, nous organisons des formations médicales complètes, des sessions d’information scientifique et des programmes de formation spécialisés pour les professionnels de santé, notre réseau de distributeurs et nos collaborateurs. Grâce au soutien à l’application clinique que nous offrons aux médecins, nous réunissons connaissances scientifiques et expérience de terrain, en plaçant le développement continu au cœur de notre approche d’entreprise.')
+
+
 def revize32(h):
     # madde 1: üst menü — müşteri seçimi P1 (Ferah) + ana sayfada B (düz beyaz şerit, silinme yok, 1 px alt çizgi).
     # Logo her zaman renkli; menü slayta göre renk değiştirmez; videolar --hdr'nin hemen altından başlar (mevcut kural).
