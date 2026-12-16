@@ -254,3 +254,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - ≤767 px: ana sayfa "Alanında Öncü Hekimlerle" kartları Bilim / Danışma Kurulu kartıyla aynı düzende: ortalı yuvarlak renkli foto (90 px, cover), ad (kalın), unvan (mavi), kısa açıklama (gri), açık zemin + ince kenar. Yatay kaydırma korunur; kartlar eşit yükseklikte. "Yakında" yer tutucuları da yuvarlak.
 - Veri tek kaynak (`IF_HEKIM`): kısa açıklama ana sayfa kartına da yazılır, masaüstünde gizli. Masaüstü düzeni değişmedi (onay gelirse ayrıca).
 - Pro alanında ve ürün sayfalarında hekim görseli yok.
+
+## Revize 39 (17.12.2026) — 8 ürüne 3D kutu
+- Dosyalar: `media/urun/3d/<slug>.webp` (3/4), `3d/on/<slug>.webp` (karşıdan), `3d/glb/<slug>.glb`: hyalint, hyaluaura, hyaluzen, moveura, nemplus, synchro-forte, osblass-sase, lipocell-mini.
+- Ürün verisinde yalnız Synchro Forte var: listede, ürün sayfasında ve Pro penceresinde 3/4 görsel, galeride karşıdan görsel ve "3D" düğmesi. model-viewer ayarları Regenflex Kit ile aynı (ortak bileşen); uzun kutu kadraja sığıyor.
+- Diğer 7 ürün veriye eklenmedi; ürün kaydı açılınca aynı slug ile kendiliğinden bağlanır (temada `kutu3d`, `model3d` ve karşıdan görsel alanları).

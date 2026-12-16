@@ -961,7 +961,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
  const scan=()=>{const M=pmap();
   $$('.uc-art>img.uc-ci,.uc-vis>img:not(.u29-x),.kb-c>img,.mg-im>img,.srch-r img,.pthumb>img,.pph>img:not(.u29-x),.u29-th>img').forEach(img=>{if(img.closest('.u29-th'))return;if(img.dataset.b3==='1'&&img.parentElement.querySelector(':scope>.box3d'))return;
    const p=M[base(img.getAttribute('src'))];if(!p)return;img.dataset.b3='1';
-   {const K3D=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "collpeak", "collygen-membran", "inartro", "intra-type-ii", "lipocell-mini-svf", "milliexo", "nemact", "osblass", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m"],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp':'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}
+   {const K3D=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "collpeak", "collygen-membran", "hyalint", "hyaluaura", "hyaluzen", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "milliexo", "moveura", "nemact", "nemplus", "osblass", "osblass-sase", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "synchro-forte"],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp':'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}
    return; /* Revize 21: CSS 3D kutu kaldırıldı (gerçek render gelene kadar düz fotoğraf) */
    const go=()=>info(img.getAttribute('src')).then(I=>{if(I)make(img,I);});
    if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});});};
@@ -1266,7 +1266,7 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
 
 /* ===== Revize 29 · ürün 3D: galeri (3/4 + karşıdan) ve döndürülebilir model (model-viewer, düğmeyle yüklenir) ===== */
 (function(){
- const ON=["regenflex-kit"],GLB=["regenflex-kit"],B=()=>window.IF_BASE||'';
+ const ON=["hyalint", "hyaluaura", "hyaluzen", "lipocell-mini", "moveura", "nemplus", "osblass-sase", "regenflex-kit", "synchro-forte"],GLB=["hyalint", "hyaluaura", "hyaluzen", "lipocell-mini", "moveura", "nemplus", "osblass-sase", "regenflex-kit", "synchro-forte"],B=()=>window.IF_BASE||'';
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const T=()=>{const l=(document.documentElement.lang||'tr').slice(0,2);return {
   on:{tr:'Karşıdan',en:'Front'}[l]||'Karşıdan',tq:{tr:'3/4 görünüm',en:'3/4 view'}[l]||'3/4 görünüm',
