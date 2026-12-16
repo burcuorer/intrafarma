@@ -52,3 +52,8 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 
 ## Revize 35 (16.12.2026)
 - Ana sayfa açılış videosu: yeni konsept hazırlanıyor (Burcu). Ana sayfada şimdilik yer tutucu yok; hero 3 slayt.
+
+## Revize 36 (17.12.2026)
+- Prof. Dr. Italo Capparucci: unvan ve uzmanlık bilgisi.
+- ArthroPlus broşürü (sıkıştırılmış PDF) — Pro alanına bağlanacak.
+- Diğer ürünler için slogan, kısa açıklama, faz ve 4 kart metinleri (şablon hazır, boşsa gizli).

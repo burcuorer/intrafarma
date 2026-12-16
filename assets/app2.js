@@ -40,6 +40,8 @@ $('#vhNext').addEventListener('click',()=>go(cur+1,true));
 pp.addEventListener('click',()=>{playing=!playing;const v=vs[cur];if(playing){if(v.ended)go(cur+1);else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}else v.pause();labels();});
 new IntersectionObserver(es=>{inView=es[0].isIntersecting;const v=vs[cur];if(!inView)v.pause();else if(playing){const p=v.play();if(p&&p.catch)p.catch(()=>{});}},{threshold:.15}).observe($('#vh'));
 if(!window.IFU||IFU.page==='home')go(0);
+/* Revize 36: ürün sayfasından gelen numune / bilgi talebi — ürün adı forma */
+{const u=new URLSearchParams(location.search).get('urun'),t=document.querySelector('#form textarea[name=not]');if(u&&t&&!t.value){const T0=(window.IF&&IF.T&&IF.T[IF.lang||'tr'])||{};t.value=(T0.k36_num_pre||'Numune / bilgi talebi: {n}').replace('{n}',u.slice(0,120))+'\n';}}
 /* Revize 34 madde 5: kalite bandı — görünür olunca bir kez oynar (sonsuz döngü yok; hareket azaltmada CSS kapalı) */
 {const G=[...document.querySelectorAll('#vHome #qlG,#vHakkimizda .k31-cert3')];if(G.length&&'IntersectionObserver' in window){G.forEach(g=>{[...g.children].forEach((c,i)=>c.style.setProperty('--q',i));g.classList.add('k34-q');});const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('k34-in');o.unobserve(e.target);}}),{threshold:.35});G.forEach(g=>o.observe(g));}}
 
@@ -223,11 +225,42 @@ function renderUC(){
    '<div class="uc-info"><dl class="uc-meta"><div><dt>'+esc2(tr('d_ax'))+'</dt><dd><a href="'+ucHref({ax:p.a,ca:-1})+'">'+String(p.a+1).padStart(2,'0')+' '+esc2(axn)+'</a></dd></div>'+
    '<div><dt>'+esc2(tr('d_ca'))+'</dt><dd class="uc-areas">'+areas+'</dd></div><div><dt>'+esc2(tr('d_lang'))+'</dt><dd>TR · EN</dd></div></dl>'+
    (open?'<div class="uc-box open"><h2>'+tr('op_t')+'</h2><p>'+tr('op_b')+'</p><button type="button" class="b-pri" data-gate><span>'+esc2(tr('pd_cta'))+'</span><span class="o"></span></button></div>'
-        :'<div class="uc-box lock"><h2>'+tr('lk_t')+'</h2><p>'+tr('lk_b')+'</p><button type="button" class="b-pri" id="ucGate"><span>'+esc2(tr('pd_cta'))+'</span><span class="o"></span></button></div>')+
+        :'<div class="uc-box lock"><h2>'+esc2(tr('k36_lk_t'))+'</h2><p>'+esc2(tr('k36_lk_b'))+'</p><button type="button" class="b-pri" id="ucGate"><span>'+esc2(tr('k36_lk_go'))+'</span><span class="o"></span></button></div>')+
    '</div></div>'+
    (more.length?'<div class="uc-more"><h2>'+esc2(tr('uc_sim'))+'</h2><div class="uc-g">'+more.map(o=>ucCard(o.x,o.i,L,AX)).join('')+'</div></div>':'');
-  const g=$('#ucGate');if(g)g.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});ucExtra(p,L);if(window.k20Lock)k20Lock(p);
+  const g=$('#ucGate');if(g)g.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});ucExtra(p,L);if(window.k20Lock)k20Lock(p);k36Det(p,L,axn);
  }
+}
+
+/* Revize 36: ürün detay şablonu — alanlar ürün verisinden (p.k36 ya da UD36[ad]); boş alanın bloğu çizilmez */
+const UD36={'ArthroPlus Kit':{slg:'k36_ap_slg',d:'k36_ap_d',
+ faz:[['k36_ap_f1g','k36_ap_f1t','k36_ap_f1a'],['k36_ap_f2g','k36_ap_f2t','k36_ap_f2a']],
+ oz:[['seq','k36_ap_o1t','k36_ap_o1d'],['syn','k36_ap_o2t','k36_ap_o2d'],['tgt','k36_ap_o3t','k36_ap_o3d'],['doc','k36_ap_o4t','k36_ap_o4d']]}};
+const IC36={seq:'<circle cx="6" cy="12" r="3.2"/><circle cx="18" cy="12" r="3.2"/><path d="M9.6 12h4.8M12.6 9.8l2 2.2-2 2.2"/>',
+ syn:'<path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6.3z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/>',
+ tgt:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.2"/>',
+ doc:'<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 15.5h6M9.5 9.5h2.5"/>'};
+function k36Det(p,L,axn){const D=$('#ucD');if(!D)return;
+ const x=Object.assign({},UD36[p.n]||{},p.k36||{}),tv=k=>{if(!k)return'';const v=tr(k);return v&&v!==k?v:'';},R=['I','II','III','IV'];
+ const sb=p.s&&SUBS()[p.s]?tr(SUBS()[p.s][1]):'',ey=[axn,sb].filter(Boolean).join(' · ');
+ const ds=tv(x.d)||(p.d&&(p.d[L]||p.d.en||p.d.tr))||tr('d_lede').replace('{n}',p.n).replace('{a}',axn),slg=tv(x.slg);
+ const faz=(x.faz||[]).map((f,i)=>({g:tv(f[0]),t:tv(f[1]),a:tv(f[2]),i})).filter(f=>f.g||f.t);
+ const oz=(x.oz||[]).map(o=>({ic:IC36[o[0]]||IC36.doc,t:tv(o[1]),d:tv(o[2])})).filter(o=>o.t);
+ const info=D.querySelector('.uc-info'),dg=D.querySelector('.uc-dg'),box=D.querySelector('.uc-box');if(!info||!dg)return;
+ D.insertAdjacentHTML('afterbegin','<nav class="k36-bc" aria-label="'+esc2(tr('bc_l')!=='bc_l'?tr('bc_l'):'Sayfa yolu')+'"><ol></ol></nav>');
+ setTimeout(()=>{const s=document.querySelector('#vUrunler .pg-det .bc ol'),t=D.querySelector('.k36-bc ol');if(s&&t)t.innerHTML=s.innerHTML;},0);
+ info.insertAdjacentHTML('afterbegin','<div class="k36-hd"><p class="k36-ey">'+esc2(ey)+'</p><h1 class="k36-h">'+esc2(p.n)+'</h1>'
+  +(slg?'<p class="k36-slg">'+esc2(slg)+'</p>':'')+'<p class="k36-p">'+esc2(ds)+'</p></div>'
+  +(faz.length?'<ol class="k36-faz">'+faz.map(f=>'<li><span class="k36-fn">'+esc2(tr('k36_faz')+' '+R[f.i])+'</span>'+(f.g?'<b>'+esc2(f.g)+'</b>':'')
+     +(f.t?'<strong>'+esc2(f.t)+'</strong>':'')+(f.a?'<small>'+esc2(f.a)+'</small>':'')+'</li>').join('')+'</ol>':'')
+  +'<div class="k36-cta"><a class="b-pri k36-num" href="'+esc2((window.IF_BASE||'')+'iletisim.html?urun='+encodeURIComponent(p.n)+'#form')+'"><span>'+esc2(tr('k36_num'))+'</span><span class="o"></span></a>'
+  +'<button type="button" class="k36-bro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span>'+esc2(tr('k36_bro'))+'</span></button></div>');
+ const bro=info.querySelector('.k36-bro');if(bro)bro.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});
+ let at=dg;
+ if(oz.length){dg.insertAdjacentHTML('afterend','<section class="k36-band" aria-labelledby="k36OzH"><h2 class="k36-sr" id="k36OzH">'+esc2(tr('k36_oz_h'))+'</h2><div class="k36-oz">'
+   +oz.map(o=>'<div class="k36-oc"><span class="k36-oi"><svg viewBox="0 0 24 24" aria-hidden="true">'+o.ic+'</svg></span><h3>'+esc2(o.t)+'</h3>'+(o.d?'<p>'+esc2(o.d)+'</p>':'')+'</div>').join('')+'</div></section>');
+  at=dg.nextElementSibling;}
+ if(box){box.classList.add('k36-lk');at.insertAdjacentElement('afterend',box);}
 }
 function ucGo(href,push){history[push?'pushState':'replaceState']({ifuc:1},'',href);ucRead();renderUC();crumbs();titleSync();pgMode();}
 if(P==='urunler'){
@@ -524,7 +557,7 @@ if(matchMedia('(max-width:640px)').matches){addEventListener('scroll',()=>{const
 {const g=$('#krG');if(g){const O=(window.IF_CMS&&IF_CMS.orn)||{},ON=O.tag!==false,v=parseInt(O.n_kurul,10),N=isNaN(v)?4:Math.max(0,Math.min(4,v));
  const AV='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="45" r="20"/><path d="M17 121c2-27 19-41 43-41s41 14 43 41z"/><path class="c" d="M47 81l13 17 13-17"/></svg>';
  if(!N)$('#kurul-ozet').hidden=true;
- g.innerHTML=Array.from({length:Math.max(N,1)},(_,j)=>{const i=j+1;return j===0?'<figure class="dr32" data-rv="up" style="--i:0"><div class="mk-av a1 has-img"><img src="'+(window.IF_BASE||'')+'media/hekim/benedetto-pinto.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></div><figcaption><b data-t="k31_dr_n">'+esc2(tr('k31_dr_n'))+'</b><span data-t="k31_dr_r">'+esc2(tr('k31_dr_r'))+'</span></figcaption></figure>':'<figure class="kr32-s" data-rv="up" aria-hidden="true" style="--i:'+j+'"><div class="mk-av a'+i+'">'+AV+'</div><figcaption><b data-t="soon_t">'+esc2(tr('soon_t'))+'</b></figcaption></figure>';}).join('');
+ g.innerHTML=Array.from({length:Math.max(N,1)},(_,j)=>{const i=j+1;return j<IF_HEKIM.length?k36Dr(j,'ana',tr,esc2):'<figure class="kr32-s" data-rv="up" aria-hidden="true" style="--i:'+j+'"><div class="mk-av a'+i+'">'+AV+'</div><figcaption><b data-t="soon_t">'+esc2(tr('soon_t'))+'</b></figcaption></figure>';}).join('');
  g.querySelectorAll('[data-rv]').forEach(e=>io.observe(e));}}
 
 /* Pro: ürün kataloğu yalnızca Pro alanında indirilir (WordPress → İletişim ve sosyal medya → Ürün kataloğu) */
@@ -591,7 +624,7 @@ $$('.if-fm-f').forEach(f=>{f.querySelectorAll('input,textarea,select').forEach(x
 /* Medya: içerik gelene kadar tek satırlık not yerine "Yakında" iskelet kartları */
 function soonCards(){['#haberler','#etkinlikler','#duyurular','#kurul','#blog'].forEach(id=>{const pc=$(id+' > .pend-card');if(!pc)return;const sp=pc.querySelector('span[data-t]'),k=sp?sp.dataset.t:'';
  const d=document.createElement('div');d.className='soon-w';
- const kk=id==='#kurul';d.className='soon-w'+(kk?' soon-kur':'');d.innerHTML='<div class="soon-g"'+(kk?'':' aria-hidden="true"')+'>'+(kk?[0,1,2,3]:[0,1,2]).map(j=>kk&&j===0?'<figure class="soon-c dr31" style="--i:0"><span class="dr31-ph"><img src="'+(window.IF_BASE||'')+'media/hekim/benedetto-pinto.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span><figcaption><b data-t="k31_dr_n">'+esc2(tr('k31_dr_n'))+'</b><span data-t="k31_dr_r">'+esc2(tr('k31_dr_r'))+'</span><small data-t="k31_dr_d">'+esc2(tr('k31_dr_d'))+'</small></figcaption></figure>':'<div class="soon-c"'+(kk?' aria-hidden="true"':'')+' style="--i:'+j+'"><span class="soon-im"><em data-t="soon_t">'+esc2(tr('soon_t'))+'</em></span><i></i><i></i><i class="s"></i></div>').join('')+'</div><p class="soon-n"><span'+(k?' data-t="'+k+'"':'')+'>'+esc2(k?tr(k):'')+'</span></p>';
+ const kk=id==='#kurul';d.className='soon-w'+(kk?' soon-kur':'');d.innerHTML='<div class="soon-g"'+(kk?'':' aria-hidden="true"')+'>'+(kk?[0,1,2,3]:[0,1,2]).map(j=>kk&&j<IF_HEKIM.length?k36Dr(j,'kur',tr,esc2):'<div class="soon-c"'+(kk?' aria-hidden="true"':'')+' style="--i:'+j+'"><span class="soon-im"><em data-t="soon_t">'+esc2(tr('soon_t'))+'</em></span><i></i><i></i><i class="s"></i></div>').join('')+'</div><p class="soon-n"><span'+(k?' data-t="'+k+'"':'')+'>'+esc2(k?tr(k):'')+'</span></p>';
  pc.replaceWith(d);});}
 soonCards();
 /* Hakkımızda: tanıtım filmi/basın içeriği yoksa tek satırlık notla bölüm açmayalım */
@@ -609,7 +642,7 @@ soonCards();
  IF.onLang.push(()=>{nb.setAttribute('aria-label',tr('mb_lab'));nb.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));});}
 /* Revize 2 · mega menü: her başlık tam genişlikte, yukarıdan açılan panel; alt öğeler görselli kart.
    Görseli olmayan kart nötr yer tutucuyla görünür (gerçek fotoğraf gelince MG_IMG'ye ya da panelden IF_CMS.orn.menu'ya eklenir). */
-{const MG_IMG={nav_kurul:'genis/kurul-hekim.webp',nv_yay:'genis/hero-bilim.webp',ft_sss:'genis/hero-laboratuvar.webp',nv_urg:'genis/intrafarma-depo-1200.webp',nv_urs:'genis/intrafarma-flakon-paket-1200.webp',nv_ozc:'genis/ozel-uretim-hero.webp',nv_ilk:'genis/intrafarma-ambalaj-1200.webp',kurumsal:'genis/intrafarma-lobi-1200.webp',iletisim:'genis/intrafarma-bina-1200.webp'};
+{const MG_IMG={nav_kurul:'assets/img/bp-kurul.webp',nv_yay:'assets/img/bp-kutuphane.webp',ft_sss:'assets/img/bp-sss.webp',nv_urg:'genis/intrafarma-depo-1200.webp',nv_urs:'genis/intrafarma-flakon-paket-1200.webp',nv_ozc:'genis/ozel-uretim-hero.webp',nv_ilk:'genis/intrafarma-ambalaj-1200.webp',kurumsal:'genis/intrafarma-lobi-1200.webp',iletisim:'genis/intrafarma-bina-1200.webp'};
 
  const B=()=>window.IF_BASE||'',mgO=()=>(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.menu)||{};
  const im=(s,u,fit)=>{s.classList.toggle('mg-ph',!u);s.classList.toggle('mg-fit',!!(u&&fit));s.innerHTML=u?'<img src="'+esc2(u)+'" alt="" loading="lazy" decoding="async">':'';
@@ -617,8 +650,8 @@ soonCards();
  const card=(href,txt,u,fit)=>{const a=document.createElement('a');a.className='mg-c';a.href=href;a.innerHTML='<span class="mg-im" aria-hidden="true"></span><span class="mg-tx"></span>';a.lastChild.textContent=txt;im(a.firstChild,u,fit);return a;};
  const ua=$('#nvUa'),hp=$('#nvHp');
  function megaBuild(){const D=window.IFD;if(!D)return;const L=IF.lang||'tr',O=mgO();
-  $$('.mg-c[data-mg]').forEach(a=>{const k=a.dataset.mg,u=O[k]||(MG_IMG[k]?B()+'media/'+MG_IMG[k]:''),s=a.querySelector('.mg-im');if(s&&s.dataset.u!==u){s.dataset.u=u;im(s,u);}});
-  $$('.mg-im[data-mgk]').forEach(s=>{const k=s.dataset.mgk,u=O[k]||(MG_IMG[k]?B()+'media/'+MG_IMG[k]:'');if(s.dataset.u!==u){s.dataset.u=u;im(s,u);}});
+  $$('.mg-c[data-mg]').forEach(a=>{const k=a.dataset.mg,u=O[k]||(MG_IMG[k]?B()+(/^assets\//.test(MG_IMG[k])?'':'media/')+MG_IMG[k]:''),s=a.querySelector('.mg-im');if(s&&s.dataset.u!==u){s.dataset.u=u;im(s,u);}});
+  $$('.mg-im[data-mgk]').forEach(s=>{const k=s.dataset.mgk,u=O[k]||(MG_IMG[k]?B()+(/^assets\//.test(MG_IMG[k])?'':'media/')+MG_IMG[k]:'');if(s.dataset.u!==u){s.dataset.u=u;im(s,u);}});
   /* Revize 15 · Klinik Alanlar: solda 01–09 liste, sağda öne çıkan 3 alan (WordPress: IF_CMS.orn.oneAlan = alan anahtarları) */
   if(ua){const CA=D.CA[L]||D.CA.en,C2=(D.CA2||{})[L]||(D.CA2||{}).en||[],AK=Array.isArray(O.alanKart)?O.alanKart:[];
    const lst=document.createElement('ul');lst.className='mg-gl';

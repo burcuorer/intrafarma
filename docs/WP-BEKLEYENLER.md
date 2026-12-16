@@ -229,3 +229,13 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Tanıtım Filmi kartı:** `acilis.mp4` + `acilis-poster.webp`; ≤600 px `acilis-dikey.mp4` + `acilis-dikey-poster.webp`, kart 9:16 (en çok ekranın %78'i). Başlık, metin ve "Filmi İzleyin" aynı.
 - **Oynatma:** kart ekrana girince sessiz önizleme yüklenir ve bir kez oynar (döngü yok; `preload="none"` + poster). Hareket azaltmada önizleme yok, poster + ▶. Görseldeki ▶ ya da "Filmi İzleyin" filmi aynı kartta baştan, sesli ve kontrollü oynatır. Panelde YouTube linki doluysa YouTube (mevcut kural). `aria-label`: "Intrafarma tanıtım filmi" (`k35_film`).
 - Panelde: Kurumsal tanıtım filmi alanı (yatay + dikey video, iki poster); büyük videolar kilitli alan.
+
+## Revize 36 (17.12.2026) — ürün şablonu, ikinci hekim, Bilimsel Platform görselleri
+- **Hekim listesi (`IF_HEKIM`):** ana sayfa hekim özeti ve Bilimsel Platform kurulu aynı listeden beslenir (fotoğraf, ad, unvan, uzmanlık). Yeni hekim = listeye bir kayıt. Boş unvan/uzmanlık satırı gizlenir. Eklenen: Prof. Dr. Italo Capparucci (`assets/img/hekim-capparucci.webp`; unvan/uzmanlık müşteriden bekleniyor).
+- **Ürün detay şablonu (tüm ürünler):** üst karşılama bandı yok. Sıra: breadcrumb → solda açık radyal kartta ürün görseli, sağda etiket (kategori · klinik alan), H1, slogan, kısa açıklama → faz şeridi → "Numune / bilgi talebi" (İletişim formuna, ürün adı not alanına önceden yazılır) + "Pro'da broşürü indir" (Pro girişi) → lacivert (#12365F) bant, 4 kart, turkuaz (#4CBDB4) ikon → kilit kutusu → Benzer Ürünler. Ürün bilgi tablosu (Ürün grubu / Klinik alanlar / Dil) kaldırıldı.
+- **Panel alanları (ürün başına):** slogan, kısa açıklama, fazlar (faz adı, gün, başlık, alt başlık), 4 kart (ikon seçimi, başlık, açıklama). Boş alan/blok sayfada gizlenir. Şu an dolu: ArthroPlus Kit.
+- **Kurumsal ürün sayfasında tıbbi iddia yok:** ArthroPlus "Klinik Değer" kartı nötr metinle ("Klinik kanıtlara dayalı, fonksiyon odaklı bütüncül yaklaşım."); ağrı/iyileşme iddiası içeren özgün cümle yalnız Pro alanında kullanılır. Ürün videosu bloğu yok.
+- **Kilit kutusu metni:** "Sağlık Profesyonellerine Özel İçerik" / "Uygulama protokolleri, bilimsel yayınlar ve teknik dokümanlara PRO alanından erişebilirsiniz." / "Pro alanına giriş".
+- **Bilimsel Platform mega menü görselleri:** Kurul `bp-kurul.webp`, Kütüphane `bp-kutuphane.webp`, SSS `bp-sss.webp` (`assets/img/`, cover).
+- **Broşür (madde 6):** sıkıştırılmış broşür gelince Pro alanına bağlanacak; şimdilik buton Pro girişini açar.
+- Metin anahtarları `k36_*` (7 dil; TR dolu, çeviriler en son). Arapçada faz oku ve yerleşim RTL.
