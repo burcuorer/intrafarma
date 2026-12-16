@@ -505,5 +505,6 @@ exec(io.open(os.path.join(HERE, 'revize31.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize32.py'), encoding='utf-8').read()); _h = revize32(_h)  # Revize 32 (15.12.2026): müşteri cevapları, üst menü P1+B
 exec(io.open(os.path.join(HERE, 'revize33.py'), encoding='utf-8').read()); _h = revize33(_h)  # Revize 33 (15.12.2026): ana sayfa açılış filmi
 exec(io.open(os.path.join(HERE, 'revize34.py'), encoding='utf-8').read()); _h = revize34(_h)  # Revize 34 (15.12.2026): tasarım düzeltmeleri
+exec(io.open(os.path.join(HERE, 'revize35.py'), encoding='utf-8').read()); _h = revize35(_h)  # Revize 35 (16.12.2026): açılış filmi ana sayfadan Kurumsal Biz Kimiz'e
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

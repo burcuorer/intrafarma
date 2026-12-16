@@ -5371,24 +5371,6 @@ html body #vHome .k32-qx small{font-size:14px;line-height:1.45;color:#CFE0F2}
 html body #krG .dr32 .mk-av img{display:block;width:100%;height:100%;object-fit:cover}
 html body #krG .kr32-s figcaption b{color:#8AA6C4!important;font-weight:600!important}
 
-/* Revize 33: açılış filmi (1. slayt) — HTML metni görünmez; yalnız oklar, noktalar, durdur */
-.k33-sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
-html body #vh .vh-copy.k33-copy{display:none!important}
-html body #vh[data-s="0"] .vh-copy{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-/* Revize 18'in slayt numarasına bağlı kuralları bir kaydı: metin blokları artık 1-2-3 */
-html body .vh[data-s="3"] .vh-copy.k18-c[data-s="3"]{display:block!important;animation:vkIn .7s ease both}
-html body .vh .vh-copy.k18-c[data-s="2"] .big{max-width:19ch;font-size:clamp(34px,4.4vw,60px);line-height:1.06}
-@media (max-width:760px){html body .vh .vh-copy.k18-c[data-s="2"] .big{font-size:32px}}
-html body #vh[data-veil="film"] .vh-veil{opacity:0!important;background:none!important}
-html body #vh .vh-media .k33-film{object-fit:cover;object-position:50% 50%;background:#071726}
-html body #vh .vh-media .k33-film.k33-fit{object-fit:contain!important}
-html body #vh .vh-media:has(.k33-film.on){background:#071726}
-/* masaüstü: video alanı 16:9'a yakın olsun diye hero = menü + genişliğin 9/16'sı (en fazla ekran yüksekliği); tüm slaytlarda aynı, sayfa zıplamaz */
-@media (min-width:768px){html body #vHome #vh.vh{aspect-ratio:auto!important;height:min(calc(var(--hdr) + 56.25vw),100svh)!important;min-height:540px!important}}
-/* telefon/tablet şeridi: film slaytında alan filmin oranına açılır (≤600 dikey, 601–767 yatay) */
-@media (max-width:767px){html body #vHome #vh[data-s="0"] .vh-media{aspect-ratio:16/9!important;max-height:none!important}}
-@media (max-width:600px){html body #vHome #vh[data-s="0"] .vh-media{aspect-ratio:auto!important;height:min(177.78vw,calc(100svh - var(--hdr) - 150px))!important}}
-
 /* Revize 34 madde 1: satır aralığı (Poppins aksanları üst satıra değmesin) */
 html:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre *):not(.k17-hd h2){line-height:1.18!important}
 html:not(.stage-full) body :is(h1,h2,.big,.k12-h2,.k13-h2):not(#hucre *) :is(span,em,b,i,strong,a){line-height:inherit!important}
@@ -5475,6 +5457,13 @@ html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:84px!importan
  html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:68px!important}
  html body #draftChip.draft-chip.dc-hide{transform:translateY(8px)!important}
 }
+
+/* Revize 35: telefonda "TEST" etiketi sağ üstte, menünün altında (hero okları ve alt menüyle çakışmaz) */
+@media (max-width:640px){
+ html body #draftChip.draft-chip{top:calc(var(--hdr,64px) + 8px)!important;bottom:auto!important;right:10px!important;left:auto!important}
+ html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:10px!important}
+ html body #draftChip.draft-chip.dc-hide{transform:translateY(-8px)!important}
+}
 </style>
 </head><body>
 
@@ -5511,15 +5500,14 @@ html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:84px!importan
     <div id="vHome">
     <section class="vh" id="vh" data-s="0" aria-roledescription="slayt gösterisi" aria-label="Intrafarma">
       <div class="vh-media" aria-hidden="true">
-        <video class="vh-v on k33-film" muted playsinline preload="metadata" poster="{{BASE}}media/video/acilis-poster.webp" data-po="{{BASE}}media/video/acilis-poster.webp" data-po-m="{{BASE}}media/video/acilis-dikey-poster.webp" data-cap="k33_film_h" data-lv="acilis" data-veil="film"><source src="{{BASE}}media/video/acilis.mp4" type="video/mp4" media="(min-width:601px)"><source src="{{BASE}}media/video/acilis-dikey.mp4" type="video/mp4"></video>
-        <video class="vh-v" muted playsinline preload="none" data-po="{{BASE}}media/video/hero-mikro-poster.webp" data-cap="v_cap3" data-lv="mikro" data-veil="koyu" data-src-m="{{BASE}}media/video/hero-mikro-dikey.mp4"><source src="{{BASE}}media/video/hero-mikro.mp4" type="video/mp4" media="(min-width:641px)"><source src="{{BASE}}media/video/hero-mikro-dikey.mp4" type="video/mp4"></video>
+        <video class="vh-v on" muted playsinline preload="none" data-po="{{BASE}}media/video/hero-mikro-poster.webp" data-cap="v_cap3" data-lv="mikro" data-veil="koyu" data-src-m="{{BASE}}media/video/hero-mikro-dikey.mp4"><source src="{{BASE}}media/video/hero-mikro.mp4" type="video/mp4" media="(min-width:641px)"><source src="{{BASE}}media/video/hero-mikro-dikey.mp4" type="video/mp4"></video>
         <video class="vh-v" muted playsinline preload="none" data-po="{{BASE}}media/video/lab-siringa-poster.webp" data-po-m="{{BASE}}media/video/lab-siringa-dikey-poster.webp" data-cap="v_cap2" data-lv="siringa" data-veil="acik"><source src="{{BASE}}media/video/lab-siringa.mp4" type="video/mp4" media="(min-width:601px)"><source src="{{BASE}}media/video/lab-siringa-dikey.mp4" type="video/mp4"></video>
         <video class="vh-v" muted playsinline preload="none" data-po="{{BASE}}media/video/premium-poster.webp" data-cap="v_cap5" data-lv="premium" data-copy="kit"><source src="{{BASE}}media/video/premium-loop.mp4" type="video/mp4"></video>
       </div>
       <div class="vh-veil" aria-hidden="true"></div>
-      <div class="vh-copy k18-c k33-copy" data-s="0"><h2 class="k33-sr" data-t="k33_film_h"></h2></div><div class="vh-copy k18-c" data-s="1" aria-hidden="true"><h1 class="big" data-t="k18_s1_h"></h1><p class="lede" data-t="k18_s1_p"></p><div class="btns"><a class="b-pri" href="#hucre" data-k18="hucre"><span data-t="k18_s1_cta"></span><span class="o"></span></a></div></div>
-      <div class="vh-copy k18-c" data-s="2" aria-hidden="true"><p class="big" data-t="k18_s2_h"></p><p class="lede" data-t="k18_s2_p"></p><div class="btns"><a class="b-pri" href="urunler.html" tabindex="-1"><span data-t="k18_s2_cta"></span><span class="o"></span></a></div></div>
-      <div class="vh-copy vh-kit k18-c" data-s="3" aria-hidden="true"><p class="eyebrow" data-t="vk_ey"></p><p class="big vk-h" data-t="kb_slogan"></p><p class="k18-alt" data-t="k18_s3_alt"></p><p class="k18-pr" data-t="k18_s3_pr"></p><p class="lede" data-t="k18_s3_p"></p><div class="btns"><a class="b-pri" href="urunler.html?eksen=hyaluronik-asitler&amp;alt=kas-iskelet-sistemi" tabindex="-1"><span data-t="vk_cta"></span><span class="o"></span></a></div></div>
+      <div class="vh-copy k18-c" data-s="0"><h1 class="big" data-t="k18_s1_h"></h1><p class="lede" data-t="k18_s1_p"></p><div class="btns"><a class="b-pri" href="#hucre" data-k18="hucre"><span data-t="k18_s1_cta"></span><span class="o"></span></a></div></div>
+      <div class="vh-copy k18-c" data-s="1" aria-hidden="true"><p class="big" data-t="k18_s2_h"></p><p class="lede" data-t="k18_s2_p"></p><div class="btns"><a class="b-pri" href="urunler.html" tabindex="-1"><span data-t="k18_s2_cta"></span><span class="o"></span></a></div></div>
+      <div class="vh-copy vh-kit k18-c" data-s="2" aria-hidden="true"><p class="eyebrow" data-t="vk_ey"></p><p class="big vk-h" data-t="kb_slogan"></p><p class="k18-alt" data-t="k18_s3_alt"></p><p class="k18-pr" data-t="k18_s3_pr"></p><p class="lede" data-t="k18_s3_p"></p><div class="btns"><a class="b-pri" href="urunler.html?eksen=hyaluronik-asitler&amp;alt=kas-iskelet-sistemi" tabindex="-1"><span data-t="vk_cta"></span><span class="o"></span></a></div></div>
       <p class="vh-cap" aria-live="polite"><b id="vhNum">01 / 03</b><span id="vhCap"></span></p>
       <div class="vh-ctl">
         <button type="button" class="vh-arr" id="vhPrev" data-tl="v_prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
@@ -6574,11 +6562,10 @@ $('#vhPrev').addEventListener('click',()=>go(cur-1,true));
 $('#vhNext').addEventListener('click',()=>go(cur+1,true));
 pp.addEventListener('click',()=>{playing=!playing;const v=vs[cur];if(playing){if(v.ended)go(cur+1);else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}else v.pause();labels();});
 new IntersectionObserver(es=>{inView=es[0].isIntersecting;const v=vs[cur];if(!inView)v.pause();else if(playing){const p=v.play();if(p&&p.catch)p.catch(()=>{});}},{threshold:.15}).observe($('#vh'));
-if(!window.IFU||IFU.page==='home')go(RM?1:0);
+if(!window.IFU||IFU.page==='home')go(0);
 /* Revize 34 madde 5: kalite bandı — görünür olunca bir kez oynar (sonsuz döngü yok; hareket azaltmada CSS kapalı) */
 {const G=[...document.querySelectorAll('#vHome #qlG,#vHakkimizda .k31-cert3')];if(G.length&&'IntersectionObserver' in window){G.forEach(g=>{[...g.children].forEach((c,i)=>c.style.setProperty('--q',i));g.classList.add('k34-q');});const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('k34-in');o.unobserve(e.target);}}),{threshold:.35});G.forEach(g=>o.observe(g));}}
 
-{const f=$('#vh .k33-film');if(f){const fit=()=>{const r=f.getBoundingClientRect();if(!r.width||!r.height)return;const va=f.videoWidth&&f.videoHeight?f.videoWidth/f.videoHeight:(matchMedia('(max-width:600px)').matches?9/16:16/9),ba=r.width/r.height;f.classList.toggle('k33-fit',Math.min(ba/va,va/ba)<.86);};f.addEventListener('loadedmetadata',fit);addEventListener('resize',fit,{passive:true});new MutationObserver(fit).observe($('#vh'),{attributes:true,attributeFilter:['data-s']});fit();}}
 
 /* keep the second language picker and aria labels in sync with applyLang */
 const sel2=$('#langSel2');
