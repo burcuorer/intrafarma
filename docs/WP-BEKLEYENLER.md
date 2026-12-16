@@ -199,6 +199,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 
 ## Revize 33 (15.12.2026) — ana sayfa açılış filmi
+> **Revize 35 güncellemesi (16.12.2026):** Tanıtım filmi Kurumsal / Biz Kimiz'de; ana sayfa açılış videosu yeniden yapılacak. Aşağıdaki ana sayfa maddeleri artık geçerli değil (hero 3 slayta döndü); dosyalar ve dikey/yatay kural Kurumsal filmde aynen kullanılıyor.
 - **Ana sayfa açılış filmi:** panelde 1. slayt videosu (yatay + dikey + posterler), "bir kez oynat" ayarı; büyük videolar kilitli alan.
 - Dosyalar: `media/video/acilis.mp4` (1280×720), `acilis-dikey.mp4` (720×1280), `acilis-poster.webp`, `acilis-dikey-poster.webp`. ≤600 px dikey dosya + dikey poster; masaüstü dikey dosyayı istemez (yatay kaynak `media="(min-width:601px)"` ile ilk sırada).
 - Film slaytında HTML başlık/metin/düğme gizli (filmde yazı ve logo var); yalnız oklar, noktalar, durdur. Ekran okuyucu başlığı `k33_film_h`. Loop yok; `ended` ile 2. slayta geçer. Hareket azaltmada film oynamaz, dizi 2. slayttan başlar.
@@ -213,3 +214,11 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Klinik Alanlar sayfası kartları:** gölge `0 10px 30px rgba(18,54,95,.10)` + 1 px açık kenar; hover'da 5 px yükselme ve daha belirgin gölge. Kartlar eşit yükseklikte, başlık en çok 3 satır.
 - **"Test sürümü" etiketi:** küçük (11 px), sağ altta yukarı ok düğmesinin solunda; RTL'de sol altta. Canlıya geçişte tamamen kaldırılır.
 - **Premium kitler videosu:** yeni `media/video/premium-loop.mp4` (1920×1080, 10 sn, kutular sırayla gelip diziliyor) + `premium-poster.webp`. Kutular videonun içinde; slaytta ayrı kutu katmanı yok. Panelde slayt videosu olarak değiştirilebilir, büyük videolar kilitli alan.
+
+## Revize 35 (16.12.2026) — film ana sayfadan Kurumsal'a
+- **Ana sayfa hero:** 3 slayt (mikro video · laboratuvar · premium kitler). Açılış filmi slaytı ve Revize 33'ün hero yüksekliği kuralı kaldırıldı; yeni açılış videosu gelene kadar yer tutucu yok.
+- **Kurumsal / Biz Kimiz:** başlık + metin + rakamlar + Regenyal "Üretim ortağımız" kartı solda, tanıtım filmi sağda (RTL'de ayna; ≤900 px metnin altında tam genişlik). Lobi/depo fotoğrafları bu bölümden çıktı. Bina videosu bölümü (`#tanitim`) değişmedi.
+- **Film kutusu:** 16:9, köşe 22 px (diğer Kurumsal kartlarıyla aynı), hafif gölge. ≤600 px'te dikey dosya + dikey poster, kutu 9:16 (en çok ekranın %78'i).
+- **Oynatma:** poster ve video yalnız kutu ekrana girince atanır (`preload="none"`, ilk yükleme ağırlığı artmaz). Yarısı görünür olunca sessiz ve bir kez oynar (loop yok). Altında "Tekrar oynat" ve "ses yok" simgesi; videoya tıklayınca durur/devam eder, durunca ortada oynat düğmesi. Hareket azaltmada otomatik oynamaz. `aria-label`: "Intrafarma tanıtım filmi" (`k35_film`).
+- Panelde: Kurumsal film alanı (yatay + dikey video, iki poster); büyük videolar kilitli alan. Metin anahtarları `k35_*` (7 dil).
+- Telefonda "TEST" etiketi sağ üstte, menünün altında (canlıda kaldırılır).

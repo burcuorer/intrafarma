@@ -49,3 +49,6 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 - Diğer konuşmacı/danışman hekimler (ad, unvan, fotoğraf).
 - Tanıtım filmi içeriği.
 - Hücre animasyonu revizesi (Revize 30 madde 10; plan onayı ve uygulama).
+
+## Revize 35 (16.12.2026)
+- Ana sayfa açılış videosu: yeni konsept hazırlanıyor (Burcu). Ana sayfada şimdilik yer tutucu yok; hero 3 slayt.

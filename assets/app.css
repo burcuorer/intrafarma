@@ -5461,3 +5461,25 @@ html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:84px!importan
  html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:10px!important}
  html body #draftChip.draft-chip.dc-hide{transform:translateY(-8px)!important}
 }
+
+/* Revize 35: Kurumsal "Biz Kimiz" — metin solda, tanıtım filmi sağda (RTL'de ayna); mobilde metnin altında tam genişlik */
+html body #vHakkimizda .k12-biz-in.k35-biz{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px!important;align-items:center}
+html body #vHakkimizda .k35-biz .k12-biz-t{max-width:none!important;width:auto!important;margin:0!important}
+html body #vHakkimizda .k35-biz .k12-biz-t>.k12-ort{position:static!important;display:inline-flex;margin:4px 0 20px!important;max-width:340px!important}
+html body #vHakkimizda .k35-biz .k12-biz-t>.k12-ort+.k12-b{display:flex;width:max-content}
+.k35-film{margin:0;min-width:0}
+.k35-box{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#071726;box-shadow:0 10px 30px rgba(18,54,95,.12);border:1px solid rgba(18,54,95,.08)}
+.k35-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.k35-pl{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#12365F;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(7,23,38,.25);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,transform .25s}
+.k35-pl svg{width:26px;height:26px;fill:currentColor;margin-left:3px}
+.k35-film.k35-dur .k35-pl{opacity:1;visibility:visible}
+.k35-pl:hover{transform:scale(1.06)}
+.k35-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:0 4px}
+.k35-re{display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:6px 2px;color:var(--k-t2,#4a6074);font:500 13px/1 var(--f-b);cursor:pointer}
+.k35-re:hover{color:#12365F}
+.k35-re svg,.k35-mu svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k35-mu{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--k-t2,#4a6074);background:rgba(18,54,95,.06)}
+.k35-mu svg path:first-child{fill:currentColor;stroke:none}
+[dir=rtl] .k35-re svg{transform:scaleX(-1)}
+@media (max-width:900px){html body #vHakkimizda .k12-biz-in.k35-biz{grid-template-columns:1fr;gap:28px!important}}
+@media (max-width:600px){.k35-box{aspect-ratio:9/16;max-height:78svh;margin-inline:auto}}
