@@ -239,3 +239,13 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Bilimsel Platform mega menü görselleri:** Kurul `bp-kurul.webp`, Kütüphane `bp-kutuphane.webp`, SSS `bp-sss.webp` (`assets/img/`, cover).
 - **Broşür (madde 6):** sıkıştırılmış broşür gelince Pro alanına bağlanacak; şimdilik buton Pro girişini açar.
 - Metin anahtarları `k36_*` (7 dil; TR dolu, çeviriler en son). Arapçada faz oku ve yerleşim RTL.
+
+## Revize 37 (17.12.2026) — mobil düzeltmeler (yalnız ≤767 px; masaüstü/tablet aynı)
+- **Ana sayfa hero:** tam ekran (100svh); video arkada (cover), yazı ve buton altta videonun üstünde; alttan lacivert degrade (#12365F %85 → 0). Başlık 34–38 px, paragraf en çok 4 satır (fazlası "…" ile kırpılır). Kontroller yazının altında. Premium kit slaytında video üst bölümde (kutular yazının üstünde görünür).
+- **Diğer sayfa başları:** görsel üstte, yazı altta; görselin alt kenarı zemine yumuşak geçer.
+- **Ürün kartları:** ok "Pro alanında / Herkese açık" ile aynı satırda sağda (RTL'de solda), arada boşluk; ürün grubu adı kesilmez (alt satıra iner); ad 15 px; adda " · " varsa sonrası (doz/hacim) alt satırda küçük gri — panelde ürün adı "Ad · doz" biçiminde girilir; kartlar satırda eşit yükseklik.
+- **Hakkımızda dört adım:** tek sütun, numara solda, aralarda ince çizgi.
+- **Kalite rozetleri:** genişlik içeriğe göre; Hakkımızda rozet yazısı 12 px.
+- **Çerez bandı:** tek satır düzen, 13 px metin, buton sağda, ≤120 px, alt güvenli alan payı.
+- **En küçük yazı 12 px:** footer başlıkları, filtre etiketleri, "Görsel yakında / Yakında".
+- **Kaydırmayla açılma:** mobilde gözlemci threshold 0 + alt %10 pay (uzun bloklar da açılır). Footer altındaki 17 px şerit (ekran okuyucu duyuru satırı) kaldırıldı.

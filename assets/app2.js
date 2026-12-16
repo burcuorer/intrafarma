@@ -55,7 +55,7 @@ sel2.value=document.documentElement.lang||'tr';
 /* outer buttons open things inside the cell stage: bring it into view first */
 
 /* reveal on scroll */
-const ioIn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+const ioIn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),(matchMedia('(max-width:767px)').matches?{threshold:0,rootMargin:'0px 0px -10% 0px'}:{threshold:.18,rootMargin:'0px 0px -6% 0px'}));
 /* once an element has left the screen completely it resets, so coming back to a section plays it again */
 const ioOut=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!RM&&e.target.classList.contains('in')){e.target.classList.remove('in');e.target.classList.add('seen');}}),{threshold:0});
 const io={observe(el){ioIn.observe(el);ioOut.observe(el);}};
@@ -187,7 +187,7 @@ function ucCard(p,i,L,AX){const AXC=IF.AXC||[],open=!!p.open;
  const art=p.img?'<span class="uc-art" aria-hidden="true"><img class="uc-ci" src="'+esc2(p.img)+'" alt="" loading="lazy" decoding="async"></span>'
   :'<span class="uc-art uc-soon" aria-hidden="true"><i></i><em>'+esc2(tr('img_soon'))+'</em></span>';
  const bd=(p.pr?'<em class="uc-bd pr">'+esc2(tr('bdg_pr'))+'</em>':'')+(p.nw?'<em class="uc-bd nw">'+esc2(tr('bdg_nw'))+'</em>':'');
- return '<a class="uc-c'+(p.img?' has-img':' no-img')+'" data-axis="'+p.a+'" href="'+ucHref({urun:i})+'" style="--tc:'+(AXC[p.a]||'#17707A')+'">'+art+(bd?'<span class="uc-bds">'+bd+'</span>':'')+'<span class="uc-t"><i>'+String(p.a+1).padStart(2,'0')+'</i>'+esc2(AX[p.a])+'</span><b>'+esc2(p.n)+'</b><span class="uc-acc'+(open?' open':'')+'"><span class="l">'+esc2(tr(open?'cat_pub':'cat_pro'))+'</span><span class="s">'+esc2(tr(open?'cat_pub_s':'cat_pro_s'))+'</span></span><span class="uc-go" aria-hidden="true">→</span></a>';}
+ return '<a class="uc-c'+(p.img?' has-img':' no-img')+'" data-axis="'+p.a+'" href="'+ucHref({urun:i})+'" style="--tc:'+(AXC[p.a]||'#17707A')+'">'+art+(bd?'<span class="uc-bds">'+bd+'</span>':'')+'<span class="uc-t"><i>'+String(p.a+1).padStart(2,'0')+'</i>'+esc2(AX[p.a])+'</span><b>'+k37Nm(p.n)+'</b><span class="uc-acc'+(open?' open':'')+'"><span class="l">'+esc2(tr(open?'cat_pub':'cat_pro'))+'</span><span class="s">'+esc2(tr(open?'cat_pub_s':'cat_pro_s'))+'</span></span><span class="uc-go" aria-hidden="true">→</span></a>';}
 
 function renderUC(){
  if(P!=='urunler')return;
@@ -805,7 +805,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',or
  const run=g=>{const k=[...g.children].filter(c=>c.matches('[data-rv]'));if(!k.length)return;
   k.forEach(c=>{try{ioIn.unobserve(c);ioOut.unobserve(c);}catch(e){}});
   const go=()=>{k.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*80));setTimeout(()=>k.forEach(c=>c.classList.add('in')),1500);};
-  const ob=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();go();}},{threshold:.12});ob.observe(g);g.classList.add('k15-grp');};
+  const ob=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();go();}},matchMedia('(max-width:767px)').matches?{threshold:0,rootMargin:'0px 0px -10% 0px'}:{threshold:.12});ob.observe(g);g.classList.add('k15-grp');};
  const scan=()=>$$(SEL).forEach(g=>{if(!g.dataset.k15){g.dataset.k15='1';run(g);}});
  scan();setTimeout(scan,600);}
 /* iş birlikleri logoları: çok açık (beyaz) logolar koyulaştırılır ki beyaz kutuda görünsün */
