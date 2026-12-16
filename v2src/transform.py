@@ -509,5 +509,6 @@ exec(io.open(os.path.join(HERE, 'revize35.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize35b.py'), encoding='utf-8').read()); _h = revize35b(_h)  # Revize 35b (16.12.2026): tanıtım filmi tek yerde (Kurumsal / Tanıtım Filmi)
 exec(io.open(os.path.join(HERE, 'revize36.py'), encoding='utf-8').read()); _h = revize36(_h)  # Revize 36 (17.12.2026): ikinci hekim, ürün şablonu, kilit kutusu, Bilimsel Platform görselleri, ArthroPlus
 exec(io.open(os.path.join(HERE, 'revize37.py'), encoding='utf-8').read()); _h = revize37(_h)  # Revize 37 (17.12.2026): mobil düzeltmeler
+exec(io.open(os.path.join(HERE, 'revize38.py'), encoding='utf-8').read()); _h = revize38(_h)  # Revize 38 (17.12.2026): hekim kartları mobilde yuvarlak
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

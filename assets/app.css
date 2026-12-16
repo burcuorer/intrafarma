@@ -5569,3 +5569,20 @@ html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:84px!importan
  /* madde 8 — footer altındaki şerit: ekran okuyucu duyuru satırı akışa girmesin */
  html body>p.vh-hid{position:fixed!important;margin:0!important;top:0!important;left:0!important}
 }
+
+/* ==== Revize 38 — hekim kartı: mobilde Bilim kurulu kartıyla aynı yuvarlak düzen ==== */
+@media (min-width:768px){html body .dr32 figcaption small{display:none!important}}
+@media (max-width:767px){
+ html body #vHome #kurul-ozet #krG.kr-g>figure:is(.dr32,.kr32-s){flex:0 0 46%!important;width:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;padding:8px 8px 16px!important;margin:0!important;border:1px solid #E1E8EB!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important;text-align:center!important;color:#12365F;overflow:visible!important;box-sizing:border-box!important;height:auto!important;align-self:stretch!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure:is(.dr32,.kr32-s)>.mk-av{position:relative!important;inset:auto!important;width:90px!important;height:90px!important;min-height:0!important;aspect-ratio:1/1!important;margin:10px auto 8px!important;border-radius:50%!important;filter:none!important;background:#E6EEF2!important;overflow:hidden!important;flex:none!important;padding:0!important;border:0!important;box-shadow:none!important;transform:none!important;display:block!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure:is(.dr32,.kr32-s)>.mk-av::before,html body #vHome #kurul-ozet #krG.kr-g>figure:is(.dr32,.kr32-s)>.mk-av::after{display:none!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure.dr32>.mk-av img{position:static!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important;transform:none!important;border-radius:0!important;opacity:1!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure.kr32-s>.mk-av svg{width:100%!important;height:100%!important;margin:0!important;fill:#C9D6DE!important;stroke:none!important;position:static!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure.kr32-s>.mk-av svg :is(circle,path){fill:#C9D6DE!important;stroke:none!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure.kr32-s>.mk-av svg .c{fill:none!important;stroke:#E6EEF2!important;stroke-width:3!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure:is(.dr32,.kr32-s) figcaption{position:static!important;display:flex!important;flex-direction:column!important;gap:4px!important;width:100%!important;padding:0 6px!important;margin:0!important;background:none!important;box-sizing:border-box!important;text-align:center!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure:is(.dr32,.kr32-s) figcaption b{display:block!important;font:700 14.5px/1.25 var(--f-d,inherit)!important;color:#12365F!important;margin:0!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure.dr32 figcaption span{display:block!important;font:500 12.5px/1.45 var(--f-b,inherit)!important;color:#1E5AA6!important;margin:0!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure.dr32 figcaption small{display:block!important;font:400 12.5px/1.5 var(--f-b,inherit)!important;color:#5B6B7A!important;margin:0!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure.kr32-s figcaption b{font-weight:600!important;font-size:12.5px!important;letter-spacing:.06em;text-transform:uppercase;color:#7A8C99!important}
+}

@@ -249,3 +249,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Çerez bandı:** tek satır düzen, 13 px metin, buton sağda, ≤120 px, alt güvenli alan payı.
 - **En küçük yazı 12 px:** footer başlıkları, filtre etiketleri, "Görsel yakında / Yakında".
 - **Kaydırmayla açılma:** mobilde gözlemci threshold 0 + alt %10 pay (uzun bloklar da açılır). Footer altındaki 17 px şerit (ekran okuyucu duyuru satırı) kaldırıldı.
+
+## Revize 38 (17.12.2026) — hekim kartları mobilde yuvarlak
+- ≤767 px: ana sayfa "Alanında Öncü Hekimlerle" kartları Bilim / Danışma Kurulu kartıyla aynı düzende: ortalı yuvarlak renkli foto (90 px, cover), ad (kalın), unvan (mavi), kısa açıklama (gri), açık zemin + ince kenar. Yatay kaydırma korunur; kartlar eşit yükseklikte. "Yakında" yer tutucuları da yuvarlak.
+- Veri tek kaynak (`IF_HEKIM`): kısa açıklama ana sayfa kartına da yazılır, masaüstünde gizli. Masaüstü düzeni değişmedi (onay gelirse ayrıca).
+- Pro alanında ve ürün sayfalarında hekim görseli yok.
