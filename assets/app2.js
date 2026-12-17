@@ -40,8 +40,8 @@ $('#vhNext').addEventListener('click',()=>go(cur+1,true));
 pp.addEventListener('click',()=>{playing=!playing;const v=vs[cur];if(playing){if(v.ended)go(cur+1);else{const p=v.play();if(p&&p.catch)p.catch(()=>{});}}else v.pause();labels();});
 new IntersectionObserver(es=>{inView=es[0].isIntersecting;const v=vs[cur];if(!inView)v.pause();else if(playing){const p=v.play();if(p&&p.catch)p.catch(()=>{});}},{threshold:.15}).observe($('#vh'));
 if(!window.IFU||IFU.page==='home')go(0);
-/* Revize 36: ürün sayfasından gelen numune / bilgi talebi — ürün adı forma */
-{const u=new URLSearchParams(location.search).get('urun'),t=document.querySelector('#form textarea[name=not]');if(u&&t&&!t.value){const T0=(window.IF&&IF.T&&IF.T[IF.lang||'tr'])||{};t.value=(T0.k36_num_pre||'Numune / bilgi talebi: {n}').replace('{n}',u.slice(0,120))+'\n';}}
+/* Revize 36: ürün sayfasından gelen bilgi talebi — ürün adı forma */
+{const u=new URLSearchParams(location.search).get('urun'),t=document.querySelector('#form textarea[name=not]');if(u&&t&&!t.value){const T0=(window.IF&&IF.T&&IF.T[IF.lang||'tr'])||{};t.value=(T0.k36_num_pre||'Bilgi talebi: {n}').replace('{n}',u.slice(0,120))+'\n';}}
 /* Revize 34 madde 5: kalite bandı — görünür olunca bir kez oynar (sonsuz döngü yok; hareket azaltmada CSS kapalı) */
 {const G=[...document.querySelectorAll('#vHome #qlG,#vHakkimizda .k31-cert3')];if(G.length&&'IntersectionObserver' in window){G.forEach(g=>{[...g.children].forEach((c,i)=>c.style.setProperty('--q',i));g.classList.add('k34-q');});const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('k34-in');o.unobserve(e.target);}}),{threshold:.35});G.forEach(g=>o.observe(g));}}
 

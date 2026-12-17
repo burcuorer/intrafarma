@@ -3239,8 +3239,8 @@ html body #lens>span.ct{position:absolute!important;left:50%!important;top:50%!i
 /* Ürünler: gizlenen liste/şeritler hiçbir genişlikte görünmesin (ürün odası açılınca liste kalıyordu) */
 html body #vUrunler #ucG[hidden],html body #vUrunler #ucD[hidden],html body #vUrunler #ucBar[hidden],html body #vUrunler #ucCa[hidden],html body #vUrunler #ucN[hidden]{display:none!important}
 
-/* ===== PRO PENCERELERİ: numune formu, Kapat, arama ===== */
-/* Numune formu: Kurum + Adet bir satır, e-posta ve onay tam genişlik */
+/* ===== PRO PENCERELERİ: bilgi talebi formu, Kapat, arama ===== */
+/* Bilgi talebi formu: Kurum + Adet bir satır, e-posta ve onay tam genişlik */
 html body #sForm.sform{grid-template-columns:minmax(0,1fr) 120px;gap:var(--s3) var(--s3);align-items:end}
 html body #sForm .full{grid-column:1/-1}
 html body #sForm .chk{display:flex;align-items:flex-start;gap:var(--s2);font-size:14px;line-height:1.45}

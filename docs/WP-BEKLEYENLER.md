@@ -271,3 +271,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Mega menüde "Öne çıkan alanlar" 2 kart: Ortopedi + Dermatoloji (panelden `oneAlan` listesiyle değişebilir, en fazla 2).
 - Klinik alan adı veride "Birinci branş / İkinci branş" biçiminde kalır; tema " / " ile böler: ilk branş kalın üst satır, ikinci branş aynı renk, normal ağırlık, bir boy küçük alt satır (`.ca2`). Mega menü, mobil menü, Klinik Alanlar kartları (ana sayfa + Klinik Alanlar sayfası). Filtre çiplerinde tek satır, " · " ile.
 - Masaüstü mega menüde liste iki bağımsız sütun (1–5, 6–9), sütun genişliği içeriğe göre; adlar satır kırmaz (1280 / 1440 ve 7 dilde kontrol edildi).
+
+## Revize 42 (18.12.2026)
+- **Madde 2:** Taşınabilir Ultrason Cihazı ürünü ve ürün grubu kaldırıldı (grup sayısı 8). WP ürün verisinde/kategori listesinde de silinmeli; eski adres (`tasinabilir-ultrason`) varsa 301 ile Ürünler sayfasına yönlendirilmeli. Biyo-dekontaminasyon grubu şimdilik duruyor.
+- **Madde 3:** "Numune talebi" her yerde "Bilgi talebi". Form verisinde tür `bilgi` (eski `numune` yok); WP e-posta konu satırı "Bilgi talebi – <ürün>" olmalı. KVKK metnindeki talep türleri: bilgi, belge, fiyat teklifi. WP tema paketi (`dist/`) ve WP kaynakları sonra güncellenecek.
