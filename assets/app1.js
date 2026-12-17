@@ -142,6 +142,9 @@ for(const [l,o] of Object.entries({"tr": {"k40_grp": "Ürün grubu"}, "en": {"k4
  const go=()=>['ucAx','ucCa','ucSub','catAx','catCa'].forEach(id=>{const r=document.getElementById(id);if(!r||r.dataset.k40)return;r.dataset.k40='1';
   new MutationObserver(()=>requestAnimationFrame(()=>fit(r))).observe(r,{childList:true});requestAnimationFrame(()=>fit(r));});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500);})();
+/* Revize 41: ikili klinik adı iki satır (ilk branş üstte, ikinci altta); çiplerde " · " */
+window.IF_CA2=(el,n)=>{const p=String(n==null?'':n).split(' / ');el.textContent=p[0];if(p.length>1){const s=document.createElement('span');s.className='ca2';s.textContent=p.slice(1).join(' / ');el.appendChild(s);}};
+window.IF_CAc=n=>String(n==null?'':n).split(' / ').join(' · ');
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;
@@ -264,7 +267,7 @@ function renderChips(){
  AX[L].forEach((n,i)=>ax.appendChild(chip(n,CS.ax===i,'',()=>{CS.ax=CS.ax===i?-1:i;CS.det=-1;renderCat();})));
  const lab=document.createElement('span');lab.className='lab';lab.textContent=IF.tr('cat_ca');ca.appendChild(lab);
  ca.appendChild(chip(IF.tr('cat_all'),CS.ca<0,'sm',()=>{CS.ca=-1;CS.det=-1;renderCat();}));
- CA[L].forEach((n,i)=>ca.appendChild(chip(n,CS.ca===i,'sm',()=>{CS.ca=CS.ca===i?-1:i;CS.det=-1;renderCat();})));
+ CA[L].forEach((n,i)=>ca.appendChild(chip(IF_CAc(n),CS.ca===i,'sm',()=>{CS.ca=CS.ca===i?-1:i;CS.det=-1;renderCat();})));
 }
 function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);}
 function renderCat(){

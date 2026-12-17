@@ -87,7 +87,7 @@ function homeData(){
  const D=window.IFD;if(!D)return;const L=(window.IF&&IF.lang)||'tr',CA=D.CA[L]||D.CA.en,AX=D.AX[L]||D.AX.en;
  const g=$('#uaG');if(g){const was=!!g.querySelector('.in');g.innerHTML='';CA.forEach((n,i)=>{const a=document.createElement('a');a.href=IFU.alan(i);a.className='ua-c'+(UA_IMG[i]?'':' noimg');a.setAttribute('data-rv',i%3===0?'left':i%3===2?'right':'up');a.style.setProperty('--i',i%3+Math.floor(i/3));if(was)a.classList.add('in');io.observe(a);
   a.innerHTML=(UA_IMG[i]?'<img src="'+(window.IF_BASE||'')+'media/brans/'+UA_IMG[i]+'-kart.webp'+'" alt="" loading="lazy" decoding="async" width="1200" height="1490">':'<svg class="ua-ic" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg>')+'<span class="ua-x"><svg class="ua-i" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg><span class="ua-tt"><b></b><small></small></span><i aria-hidden="true">→</i></span>';
-  a.querySelector('b').textContent=n;{const s2=((D.CA2||{})[L]||(D.CA2||{}).en||[])[i]||'',sm=a.querySelector('.ua-tt small');if(s2)sm.textContent=s2;else sm.remove();}g.appendChild(a);});}
+  IF_CA2(a.querySelector('b'),n);{const s2=((D.CA2||{})[L]||(D.CA2||{}).en||[])[i]||'',sm=a.querySelector('.ua-tt small');if(s2)sm.textContent=s2;else sm.remove();}g.appendChild(a);});}
  const l=$('#hpL');if(l){const was=!!l.querySelector('.in');l.innerHTML='';AX.forEach((n,i)=>{const c=D.PRODS.filter(p=>pIn(p,i)).length;const li=document.createElement('li');li.innerHTML='<a href="'+IFU.ax(i)+'"><b></b><span aria-hidden="true">→</span></a>';li.querySelector('b').textContent=n;li.dataset.rv='up';li.style.setProperty('--i',i+2);if(was)li.classList.add('in');io.observe(li);l.appendChild(li);});}
  const nu=$('#nvUa');if(nu){nu.innerHTML='';CA.forEach((n,i)=>{const a=document.createElement('a');a.href=IFU.alan(i);a.textContent=n;nu.appendChild(a);});const al=document.createElement('a');al.href=IFU.alan(-1);al.className='nv-all';al.textContent=tr('all_areas');nu.appendChild(al);}
  const nh=$('#nvHp');if(nh){nh.innerHTML='';AX.forEach((n,i)=>{const a=document.createElement('a');a.href=IFU.ax(i);a.textContent=n;nh.appendChild(a);});const al=document.createElement('a');al.href=IFU.ax(-1);al.className='nv-all';al.textContent=tr('all_prods');nh.appendChild(al);}
@@ -206,7 +206,7 @@ function renderUC(){
    if(ks.length>1){sb.appendChild(chip(tr('cat_all'),ucHref({ax:UC.ax,s:''}),!UC.s,'sm'));ks.forEach(k=>sb.appendChild(chip(tr(SUBS()[k][1]),ucHref({ax:UC.ax,s:k}),UC.s===k,'sm')));}}
   const ca=$('#ucCa');ca.innerHTML='<span class="lab">'+esc2(tr('cat_ca'))+'</span>';
   ca.appendChild(chip(tr('cat_all'),ucHref({ca:-1}),UC.ca<0,'sm'));
-  CA.forEach((n,i)=>ca.appendChild(chip(n,ucHref({ca:i}),UC.ca===i,'sm')));
+  CA.forEach((n,i)=>ca.appendChild(chip(IF_CAc(n),ucHref({ca:i}),UC.ca===i,'sm')));
   const q=UC.q.trim().toLocaleLowerCase(L);
   const list=PR.map((p,i)=>({p,i})).filter(({p})=>(UC.ax<0||pIn(p,UC.ax))&&(!UC.s||p.s===UC.s)&&(UC.ca<0||pCA(p).includes(UC.ca))&&(!q||p.n.toLocaleLowerCase(L).includes(q)));
   $('#ucN').textContent=tr('cat_n').replace('{n}',list.length);
@@ -655,12 +655,12 @@ soonCards();
   /* Revize 15 · Klinik Alanlar: solda 01–09 liste, sağda öne çıkan 3 alan (WordPress: IF_CMS.orn.oneAlan = alan anahtarları) */
   if(ua){const CA=D.CA[L]||D.CA.en,C2=(D.CA2||{})[L]||(D.CA2||{}).en||[],AK=Array.isArray(O.alanKart)?O.alanKart:[];
    const lst=document.createElement('ul');lst.className='mg-gl';
-   CA.forEach((n,i)=>{const li=document.createElement('li'),a=document.createElement('a');a.className='mg-gi';a.href=IFU.alan(i);a.innerHTML='<span></span>';a.querySelector('span').textContent=n;li.appendChild(a);lst.appendChild(li);});
-   const ONE=(Array.isArray(O.oneAlan)&&O.oneAlan.length?O.oneAlan:['ortopedi-fiziksel-tip','dermatoloji-medikal-estetik','oftalmoloji']).map(k=>IFU.AL.indexOf(k)).filter(i=>i>=0).slice(0,3);
+   CA.forEach((n,i)=>{const li=document.createElement('li'),a=document.createElement('a');a.className='mg-gi';a.href=IFU.alan(i);a.innerHTML='<span></span>';IF_CA2(a.querySelector('span'),n);li.appendChild(a);lst.appendChild(li);});
+   const ONE=(Array.isArray(O.oneAlan)&&O.oneAlan.length?O.oneAlan:['ortopedi-fiziksel-tip','dermatoloji-medikal-estetik']).map(k=>IFU.AL.indexOf(k)).filter(i=>i>=0).slice(0,2);
    const pw=document.createElement('div');pw.className='mg-pk';pw.innerHTML='<p class="mg-h"></p><div class="mg-pkg"></div>';pw.firstChild.textContent=tr('k15_one');
    ONE.forEach(i=>{const c=card(IFU.alan(i),'',AK[i]||(UA_IMG[i]?B()+'media/brans/'+UA_IMG[i]+'-kart.webp':''));const no=document.createElement('span');no.className='mg-no';
     const t=c.querySelector('.mg-tx');t.innerHTML='<b></b><small></small>';{const sk='k13_s'+i,sv=L==='tr'?tr(sk):'';t.firstChild.textContent=sv&&sv!==sk?sv:String(CA[i]).split(/\s[\/&]\s/)[0];}const k='k15_alt_'+IFU.AL[i],s=tr(k);t.lastChild.textContent=s&&s!==k?s:(C2[i]||'');pw.lastChild.appendChild(c);});
-   ua.replaceChildren(lst,pw);}
+   {const l2=document.createElement('ul');l2.className='mg-gl mg-gl2';[...lst.children].slice(5).forEach(li=>l2.appendChild(li));ua.replaceChildren(lst,l2,pw);}}
   /* Revize 7 · Ürünler: solda 9 grubun listesi (Hyaluronik Asitler'in üzerine gelince yanda alt kategoriler; telefonda dokununca alt alta),
      yanda premium kitler. WordPress: grup adları ve alt kategoriler Ürünler panelinden, premium işareti üründen. */
   if(hp){const AX=D.AX[L]||D.AX.en,SB=D.AXSUB||{},PR=(D.PRODS||[]).filter(p=>p.pr);

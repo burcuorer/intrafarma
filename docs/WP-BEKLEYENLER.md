@@ -266,3 +266,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Her grubun kendi "Tümü" çipi var; iki grup kesişimle filtreler (ör. Hyaluronik + Ortopedi).
 - **Kurumsal Ürünler sayfası** artık açılır liste (select) değil, çip satırları kullanıyor (masaüstü + mobil). Mobilde her grup ayrı yatay kaydırmalı satır; seçili çip görünür alana kaydırılır. Arapça RTL aynalı.
 - Yeni metin anahtarı: `k40_grp` ("Ürün grubu") — çeviriler en sonda.
+
+## Revize 41 (18.12.2026) — Klinik Alanlar menüsü sadeleşti
+- Mega menüde "Öne çıkan alanlar" 2 kart: Ortopedi + Dermatoloji (panelden `oneAlan` listesiyle değişebilir, en fazla 2).
+- Klinik alan adı veride "Birinci branş / İkinci branş" biçiminde kalır; tema " / " ile böler: ilk branş kalın üst satır, ikinci branş aynı renk, normal ağırlık, bir boy küçük alt satır (`.ca2`). Mega menü, mobil menü, Klinik Alanlar kartları (ana sayfa + Klinik Alanlar sayfası). Filtre çiplerinde tek satır, " · " ile.
+- Masaüstü mega menüde liste iki bağımsız sütun (1–5, 6–9), sütun genişliği içeriğe göre; adlar satır kırmaz (1280 / 1440 ve 7 dilde kontrol edildi).
