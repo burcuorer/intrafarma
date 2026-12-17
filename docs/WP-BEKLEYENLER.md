@@ -282,3 +282,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Görseller: `media/hucre/eksozom-dilim.webp`, `eksozom-tam.webp` (storyboard zip'inden), `alici-hucre.webp` (hücre posterinin pembe-mor tonlu kopyası).
 - Yeni anahtarlar 7 dilde şimdilik Türkçe: k42_play, k42_again, k42_e1–3, k42_h1–3, k42_rna, k42_exm, k42_src, k42_rcv (organel adları mevcut çevirilerden).
 - Eski 3 satırlık açıklama listesi, "Eksozom salgılat" düğmesi ve Revize 18 otomatik anlatımı devre dışı; uzun "Eksozom" penceresinin metni (x_title/x_size/x_text) silinmedi, Bilim sayfasında kullanılabilir.
+
+### Revize 42b
+- Klinik Alanlar kartları: başlığın iki satırı aynı kalınlık/boyut/renkte (mega menüde R41 düzeni sürer).
+- Capparucci kartı (k36_dr2_r / k36_dr2_d): TR ve EN girildi; ES, FR, IT, RU, AR şimdilik TR. Son düzenlemede **her dil kendi dilinde** açıklama almalı (Pinto kartındaki terminolojiyle).
+- Hekim kartı tek bileşen, her ekran boyutunda yuvarlak renkli foto (masaüstü 150 px, mobil 90 px), ince turkuaz halka; ana sayfa ve Bilim > Kurul aynı. WP'de hekim (foto, ad, unvan, açıklama, odak noktası) müşteri tarafından eklenebilir olmalı.
