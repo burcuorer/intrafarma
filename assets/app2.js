@@ -86,9 +86,9 @@ function homeData(){
 
  const D=window.IFD;if(!D)return;const L=(window.IF&&IF.lang)||'tr',CA=D.CA[L]||D.CA.en,AX=D.AX[L]||D.AX.en;
  const g=$('#uaG');if(g){const was=!!g.querySelector('.in');g.innerHTML='';CA.forEach((n,i)=>{const a=document.createElement('a');a.href=IFU.alan(i);a.className='ua-c'+(UA_IMG[i]?'':' noimg');a.setAttribute('data-rv',i%3===0?'left':i%3===2?'right':'up');a.style.setProperty('--i',i%3+Math.floor(i/3));if(was)a.classList.add('in');io.observe(a);
-  a.innerHTML=(UA_IMG[i]?'<img src="'+(window.IF_BASE||'')+'media/brans/'+UA_IMG[i]+'-kart.webp'+'" alt="" loading="lazy" decoding="async" width="1200" height="1490">':'<svg class="ua-ic" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg>')+'<span class="ua-n">'+String(i+1).padStart(2,'0')+'</span><span class="ua-x"><svg class="ua-i" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg><span class="ua-tt"><b></b><small></small></span><i aria-hidden="true">→</i></span>';
+  a.innerHTML=(UA_IMG[i]?'<img src="'+(window.IF_BASE||'')+'media/brans/'+UA_IMG[i]+'-kart.webp'+'" alt="" loading="lazy" decoding="async" width="1200" height="1490">':'<svg class="ua-ic" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg>')+'<span class="ua-x"><svg class="ua-i" viewBox="0 0 24 24" aria-hidden="true">'+UA_IC[i]+'</svg><span class="ua-tt"><b></b><small></small></span><i aria-hidden="true">→</i></span>';
   a.querySelector('b').textContent=n;{const s2=((D.CA2||{})[L]||(D.CA2||{}).en||[])[i]||'',sm=a.querySelector('.ua-tt small');if(s2)sm.textContent=s2;else sm.remove();}g.appendChild(a);});}
- const l=$('#hpL');if(l){const was=!!l.querySelector('.in');l.innerHTML='';AX.forEach((n,i)=>{const c=D.PRODS.filter(p=>pIn(p,i)).length;const li=document.createElement('li');li.innerHTML='<a href="'+IFU.ax(i)+'"><i>'+String(i+1).padStart(2,'0')+'</i><b></b><span aria-hidden="true">→</span></a>';li.querySelector('b').textContent=n;li.dataset.rv='up';li.style.setProperty('--i',i+2);if(was)li.classList.add('in');io.observe(li);l.appendChild(li);});}
+ const l=$('#hpL');if(l){const was=!!l.querySelector('.in');l.innerHTML='';AX.forEach((n,i)=>{const c=D.PRODS.filter(p=>pIn(p,i)).length;const li=document.createElement('li');li.innerHTML='<a href="'+IFU.ax(i)+'"><b></b><span aria-hidden="true">→</span></a>';li.querySelector('b').textContent=n;li.dataset.rv='up';li.style.setProperty('--i',i+2);if(was)li.classList.add('in');io.observe(li);l.appendChild(li);});}
  const nu=$('#nvUa');if(nu){nu.innerHTML='';CA.forEach((n,i)=>{const a=document.createElement('a');a.href=IFU.alan(i);a.textContent=n;nu.appendChild(a);});const al=document.createElement('a');al.href=IFU.alan(-1);al.className='nv-all';al.textContent=tr('all_areas');nu.appendChild(al);}
  const nh=$('#nvHp');if(nh){nh.innerHTML='';AX.forEach((n,i)=>{const a=document.createElement('a');a.href=IFU.ax(i);a.textContent=n;nh.appendChild(a);});const al=document.createElement('a');al.href=IFU.ax(-1);al.className='nv-all';al.textContent=tr('all_prods');nh.appendChild(al);}
  if(typeof renderAlan==='function')renderAlan();
@@ -115,9 +115,9 @@ const VIEWS={bilim:'vBilim',kurul:'vBilim',sss:'vBilim',guncel:'vGuncel',etkinli
 var alanI=-1;
 function renderAlan(){const D=window.IFD;if(!D||alanI<0)return;const L=IF.lang||'tr',CA=D.CA[L]||D.CA.en,AX=D.AX[L]||D.AX.en;
  {const s2=((D.CA2||{})[L]||(D.CA2||{}).en||[])[alanI]||'',hh=$('#alH');hh.textContent=CA[alanI];if(s2){const sp=document.createElement('span');sp.className='al-h2';sp.textContent=s2;hh.appendChild(sp);}}{const ap=$('#alH').nextElementSibling;if(ap&&ap.tagName==='P'){ap.removeAttribute('data-t');const t=tr('al_p'+alanI);ap.textContent=t&&t!=='al_p'+alanI?t:tr('ua_p');}}const g=$('#alG');g.innerHTML='';
- D.AXCA.forEach((areas,ax)=>{if(!D.PRODS.some(p=>pIn(p,ax)&&pCA(p).includes(alanI)))return;const h=document.createElement('h3');h.textContent=String(ax+1).padStart(2,'0')+' · '+AX[ax];g.appendChild(h);const gr=document.createElement('div');gr.className='uc-g al-cards';
+ D.AXCA.forEach((areas,ax)=>{if(!D.PRODS.some(p=>pIn(p,ax)&&pCA(p).includes(alanI)))return;const h=document.createElement('h3');h.textContent=AX[ax];g.appendChild(h);const gr=document.createElement('div');gr.className='uc-g al-cards';
   gr.innerHTML=D.PRODS.map((p,i)=>({p,i})).filter(o=>pIn(o.p,ax)&&pCA(o.p).includes(alanI)).map(o=>ucCard(o.p,o.i,L,AX)).join('');g.appendChild(gr);});
- const o=$('#alO');o.innerHTML='';CA.forEach((n,i)=>{if(i===alanI)return;const a=document.createElement('a');a.href=IFU.alan(i);a.innerHTML='<span></span><i>'+String(i+1).padStart(2,'0')+'</i>';a.firstChild.textContent=n;o.appendChild(a);});}
+ const o=$('#alO');o.innerHTML='';CA.forEach((n,i)=>{if(i===alanI)return;const a=document.createElement('a');a.href=IFU.alan(i);a.innerHTML='<span></span>';a.firstChild.textContent=n;o.appendChild(a);});}
 function closeNav(){siteEl.classList.remove('nav-open');document.documentElement.classList.remove('nav-lock');$('#nvBurger').setAttribute('aria-expanded','false');$$('.nv.open').forEach(n=>{n.classList.remove('open');n.firstElementChild.setAttribute('aria-expanded','false');});}
 function route(first){const h=decodeURIComponent(location.hash.slice(1));if(h==='pro')return;closeNav();
  const am=/^alan-(\d)$/.exec(h);let v=VIEWS[h]||'';if(am&&+am[1]<6){v='vAlan';alanI=+am[1];renderAlan();}
@@ -187,7 +187,7 @@ function ucCard(p,i,L,AX){const AXC=IF.AXC||[],open=!!p.open;
  const art=p.img?'<span class="uc-art" aria-hidden="true"><img class="uc-ci" src="'+esc2(p.img)+'" alt="" loading="lazy" decoding="async"></span>'
   :'<span class="uc-art uc-soon" aria-hidden="true"><i></i><em>'+esc2(tr('img_soon'))+'</em></span>';
  const bd=(p.pr?'<em class="uc-bd pr">'+esc2(tr('bdg_pr'))+'</em>':'')+(p.nw?'<em class="uc-bd nw">'+esc2(tr('bdg_nw'))+'</em>':'');
- return '<a class="uc-c'+(p.img?' has-img':' no-img')+'" data-axis="'+p.a+'" href="'+ucHref({urun:i})+'" style="--tc:'+(AXC[p.a]||'#17707A')+'">'+art+(bd?'<span class="uc-bds">'+bd+'</span>':'')+'<span class="uc-t"><i>'+String(p.a+1).padStart(2,'0')+'</i>'+esc2(AX[p.a])+'</span><b>'+k37Nm(p.n)+'</b><span class="uc-acc'+(open?' open':'')+'"><span class="l">'+esc2(tr(open?'cat_pub':'cat_pro'))+'</span><span class="s">'+esc2(tr(open?'cat_pub_s':'cat_pro_s'))+'</span></span><span class="uc-go" aria-hidden="true">→</span></a>';}
+ return '<a class="uc-c'+(p.img?' has-img':' no-img')+'" data-axis="'+p.a+'" href="'+ucHref({urun:i})+'" style="--tc:'+(AXC[p.a]||'#17707A')+'">'+art+(bd?'<span class="uc-bds">'+bd+'</span>':'')+'<span class="uc-t">'+esc2(AX[p.a])+'</span><b>'+k37Nm(p.n)+'</b><span class="uc-acc'+(open?' open':'')+'"><span class="l">'+esc2(tr(open?'cat_pub':'cat_pro'))+'</span><span class="s">'+esc2(tr(open?'cat_pub_s':'cat_pro_s'))+'</span></span><span class="uc-go" aria-hidden="true">→</span></a>';}
 
 function renderUC(){
  if(P!=='urunler')return;
@@ -200,7 +200,7 @@ function renderUC(){
  if(!det){
   const ax=$('#ucAx');ax.innerHTML='';
   const chip=(label,href,on,cls)=>{const a=document.createElement('a');a.href=href;a.className='chip'+(cls?' '+cls:'');a.textContent=label;if(on)a.setAttribute('aria-current','true');return a;};
-  ax.appendChild(chip(tr('cat_all'),ucHref({ax:-1}),UC.ax<0));
+  {const lb=document.createElement('span');lb.className='lab';lb.textContent=tr('k40_grp');ax.appendChild(lb);}ax.appendChild(chip(tr('cat_all'),ucHref({ax:-1}),UC.ax<0));
   AX.forEach((n,i)=>ax.appendChild(chip(n,ucHref({ax:i}),UC.ax===i)));
   {let sb=$('#ucSub');const ks=UC.ax>=0?subOf(UC.ax):[];if(!sb){sb=document.createElement('div');sb.id='ucSub';sb.className='uc-sub';$('#ucBar').after(sb);}sb.hidden=ks.length<2;sb.innerHTML='';
    if(ks.length>1){sb.appendChild(chip(tr('cat_all'),ucHref({ax:UC.ax,s:''}),!UC.s,'sm'));ks.forEach(k=>sb.appendChild(chip(tr(SUBS()[k][1]),ucHref({ax:UC.ax,s:k}),UC.s===k,'sm')));}}
@@ -221,8 +221,8 @@ function renderUC(){
   const pc=pCA(p),all=PR.map((x,i)=>({x,i})).filter(o=>o.i!==UC.urun),same=all.filter(o=>o.x.a===p.a),near=all.filter(o=>o.x.a!==p.a&&pCA(o.x).some(c=>pc.includes(c)));const more=same.concat(near).slice(0,4);
   $('#ucD').innerHTML=
    '<a class="uc-back" href="'+ucHref({ax:p.a,ca:-1})+'"><i aria-hidden="true">←</i><span>'+esc2(axn)+'</span></a>'+
-   '<div class="uc-dg"><div class="uc-vis'+(p.img?' has-img':'')+'" style="--tc:'+(AXC[p.a]||'#17707A')+(/^https?:/.test(p.img||'')?';--im:url(&quot;'+esc2(encodeURI(p.img))+'&quot;)':'')+'">'+(p.img?'<img src="'+esc2(p.img)+'" alt="'+esc2(p.n)+'" loading="lazy">':'')+'<small>'+String(p.a+1).padStart(2,'0')+' · '+esc2(axn)+'</small><span>'+esc2(p.n)+'</span></div>'+
-   '<div class="uc-info"><dl class="uc-meta"><div><dt>'+esc2(tr('d_ax'))+'</dt><dd><a href="'+ucHref({ax:p.a,ca:-1})+'">'+String(p.a+1).padStart(2,'0')+' '+esc2(axn)+'</a></dd></div>'+
+   '<div class="uc-dg"><div class="uc-vis'+(p.img?' has-img':'')+'" style="--tc:'+(AXC[p.a]||'#17707A')+(/^https?:/.test(p.img||'')?';--im:url(&quot;'+esc2(encodeURI(p.img))+'&quot;)':'')+'">'+(p.img?'<img src="'+esc2(p.img)+'" alt="'+esc2(p.n)+'" loading="lazy">':'')+'<small>'+esc2(axn)+'</small><span>'+esc2(p.n)+'</span></div>'+
+   '<div class="uc-info"><dl class="uc-meta"><div><dt>'+esc2(tr('d_ax'))+'</dt><dd><a href="'+ucHref({ax:p.a,ca:-1})+'">'+esc2(axn)+'</a></dd></div>'+
    '<div><dt>'+esc2(tr('d_ca'))+'</dt><dd class="uc-areas">'+areas+'</dd></div><div><dt>'+esc2(tr('d_lang'))+'</dt><dd>TR · EN</dd></div></dl>'+
    (open?'<div class="uc-box open"><h2>'+tr('op_t')+'</h2><p>'+tr('op_b')+'</p><button type="button" class="b-pri" data-gate><span>'+esc2(tr('pd_cta'))+'</span><span class="o"></span></button></div>'
         :'<div class="uc-box lock"><h2>'+esc2(tr('k36_lk_t'))+'</h2><p>'+esc2(tr('k36_lk_b'))+'</p><button type="button" class="b-pri" id="ucGate"><span>'+esc2(tr('k36_lk_go'))+'</span><span class="o"></span></button></div>')+
@@ -655,10 +655,10 @@ soonCards();
   /* Revize 15 · Klinik Alanlar: solda 01–09 liste, sağda öne çıkan 3 alan (WordPress: IF_CMS.orn.oneAlan = alan anahtarları) */
   if(ua){const CA=D.CA[L]||D.CA.en,C2=(D.CA2||{})[L]||(D.CA2||{}).en||[],AK=Array.isArray(O.alanKart)?O.alanKart:[];
    const lst=document.createElement('ul');lst.className='mg-gl';
-   CA.forEach((n,i)=>{const li=document.createElement('li'),a=document.createElement('a');a.className='mg-gi';a.href=IFU.alan(i);a.innerHTML='<i>'+String(i+1).padStart(2,'0')+'</i><span></span>';a.querySelector('span').textContent=n;li.appendChild(a);lst.appendChild(li);});
+   CA.forEach((n,i)=>{const li=document.createElement('li'),a=document.createElement('a');a.className='mg-gi';a.href=IFU.alan(i);a.innerHTML='<span></span>';a.querySelector('span').textContent=n;li.appendChild(a);lst.appendChild(li);});
    const ONE=(Array.isArray(O.oneAlan)&&O.oneAlan.length?O.oneAlan:['ortopedi-fiziksel-tip','dermatoloji-medikal-estetik','oftalmoloji']).map(k=>IFU.AL.indexOf(k)).filter(i=>i>=0).slice(0,3);
    const pw=document.createElement('div');pw.className='mg-pk';pw.innerHTML='<p class="mg-h"></p><div class="mg-pkg"></div>';pw.firstChild.textContent=tr('k15_one');
-   ONE.forEach(i=>{const c=card(IFU.alan(i),'',AK[i]||(UA_IMG[i]?B()+'media/brans/'+UA_IMG[i]+'-kart.webp':''));const no=document.createElement('span');no.className='mg-no';no.textContent=String(i+1).padStart(2,'0');c.querySelector('.mg-im').appendChild(no);
+   ONE.forEach(i=>{const c=card(IFU.alan(i),'',AK[i]||(UA_IMG[i]?B()+'media/brans/'+UA_IMG[i]+'-kart.webp':''));const no=document.createElement('span');no.className='mg-no';
     const t=c.querySelector('.mg-tx');t.innerHTML='<b></b><small></small>';{const sk='k13_s'+i,sv=L==='tr'?tr(sk):'';t.firstChild.textContent=sv&&sv!==sk?sv:String(CA[i]).split(/\s[\/&]\s/)[0];}const k='k15_alt_'+IFU.AL[i],s=tr(k);t.lastChild.textContent=s&&s!==k?s:(C2[i]||'');pw.lastChild.appendChild(c);});
    ua.replaceChildren(lst,pw);}
   /* Revize 7 · Ürünler: solda 9 grubun listesi (Hyaluronik Asitler'in üzerine gelince yanda alt kategoriler; telefonda dokununca alt alta),
@@ -666,7 +666,7 @@ soonCards();
   if(hp){const AX=D.AX[L]||D.AX.en,SB=D.AXSUB||{},PR=(D.PRODS||[]).filter(p=>p.pr);
    const lst=document.createElement('ul');lst.className='mg-gl';
    AX.forEach((n,i)=>{const ks=Object.keys(SB).filter(k=>SB[k][0]===i),li=document.createElement('li'),a=document.createElement('a');a.className='mg-gi';a.href=IFU.ax(i);
-    a.innerHTML='<i>'+String(i+1).padStart(2,'0')+'</i><span></span>';a.querySelector('span').textContent=n;li.appendChild(a);
+    a.innerHTML='<span></span>';a.querySelector('span').textContent=n;li.appendChild(a);
     if(ks.length>1){li.classList.add('has-sub');const b=document.createElement('button');b.type='button';b.className='mg-sbt';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',tr('mg_open')+': '+n);
      b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>';li.appendChild(b);
      const ul=document.createElement('ul');ul.className='mg-sub';ks.forEach(k=>{const l2=document.createElement('li'),s2=document.createElement('a');s2.href=IFU.q(IFU.U.urunler,{eksen:IFU.AXS[i],alt:k});s2.textContent=tr(SB[k][1]);l2.appendChild(s2);ul.appendChild(l2);});li.appendChild(ul);

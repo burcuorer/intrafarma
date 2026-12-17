@@ -48,8 +48,8 @@ Yeni bir sohbette kaldığımız yerden devam etmek için. Yeni sohbete "Intrafa
 - Vizyon, Misyon, Kalite metinleri.
 - YouTube bağlantıları (tanıtım filmi, basın, ürün videoları).
 - Katalog PDF'i (yalnız Pro'da).
-- Bina görseli onayı (yapay zekâyla yeniden üretildi).
-- Onay soruları: "lipit zar/membran", Pro meslek listesine Veteriner Hekim, mega menü numaraları, "Unvan", form dönüş süresi notu.
+- Onay soruları: form dönüş süresi notu.
+- **Cevaplandı (17.12.2026, Revize 40):** eksozom metni (son hâli geçerli, bir daha sorulmayacak); Pro meslek listesine Veteriner Hekim eklenmeyecek; "Unvan" yazımı kalır; bina görseli onaylandı (sitedeki kalır); mega menü ve tüm ürün numaraları kaldırıldı (Revize 40 madde 1).
 - Eksikler Google Doc'u: "Intrafarma Web Sitesi — Eksik Materyaller ve Onay Bekleyen Konular (05.12.2026)", Drive > Intrafarma klasörü.
 
 ## 6. Kalıcı kurallar ve kararlar

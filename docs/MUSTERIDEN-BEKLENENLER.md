@@ -16,14 +16,14 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 6. **Videolar (YouTube bağlantısı):**
    - şirket tanıtım filmi ve basın videoları (Hakkımızda, Basında Biz);
    - ürün uygulama videoları (ürün başına en fazla 6; şu an "yakında" yer tutucusu).
-7. **Bina görseli:** sitedeki bina, eski sitedeki düşük çözünürlüklü fotoğraftan yapay zekâyla yeniden üretildi. Onayları alınmalı ya da gerçek yüksek çözünürlüklü fotoğraf istenmeli.
+7. ~~**Bina görseli:**~~ **CEVAPLANDI (17.12.2026): onaylandı, sitedeki görsel kalır.** Sitedeki bina, eski sitedeki düşük çözünürlüklü fotoğraftan yapay zekâyla yeniden üretildi. Onayları alınmalı ya da gerçek yüksek çözünürlüklü fotoğraf istenmeli.
 8. **Ürün katalog PDF'i** (yalnız Pro alanında indirilecek).
 
 ## B. Onay/soru
-1. Eksozom metni: "lipit zar" mı, "lipit membran" mı?
-2. Pro giriş meslek listesine "Veteriner Hekim" eklensin mi?
-3. Ürünler mega menüsündeki numaralar da kalksın mı?
-4. "Ünvan" değil "Unvan" (TDK) yazdık; uygun mu?
+1. ~~Eksozom metni: "lipit zar" mı, "lipit membran" mı?~~ **CEVAPLANDI (17.12.2026):** son eksozom metni geçerli, sitedeki hâli kalır; bir daha sorulmayacak.
+2. ~~Pro giriş meslek listesine "Veteriner Hekim" eklensin mi?~~ **CEVAPLANDI (17.12.2026):** eklenmeyecek.
+3. ~~Ürünler mega menüsündeki numaralar da kalksın mı?~~ **CEVAPLANDI (17.12.2026):** kalkacak — Revize 40 madde 1 ile tüm ürün numaraları kaldırıldı.
+4. ~~"Ünvan" değil "Unvan" (TDK) yazdık; uygun mu?~~ **CEVAPLANDI (17.12.2026):** uygun, kalır.
 5. Formlara dönüş süresi notu ne yazsın (ör. "2 iş günü içinde")?
 
 ## C. Bizde açık (müşteriden bağımsız)

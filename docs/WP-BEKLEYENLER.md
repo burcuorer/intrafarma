@@ -259,3 +259,10 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Dosyalar: `media/urun/3d/<slug>.webp` (3/4), `3d/on/<slug>.webp` (karşıdan), `3d/glb/<slug>.glb`: hyalint, hyaluaura, hyaluzen, moveura, nemplus, synchro-forte, osblass-sase, lipocell-mini.
 - Ürün verisinde yalnız Synchro Forte var: listede, ürün sayfasında ve Pro penceresinde 3/4 görsel, galeride karşıdan görsel ve "3D" düğmesi. model-viewer ayarları Regenflex Kit ile aynı (ortak bileşen); uzun kutu kadraja sığıyor.
 - Diğer 7 ürün veriye eklenmedi; ürün kaydı açılınca aynı slug ile kendiliğinden bağlanır (temada `kutu3d`, `model3d` ve karşıdan görsel alanları).
+
+## Revize 40 (17.12.2026) — ürün numaraları kaldırıldı, filtreler renk gruplu
+- **Numaralar kaynaktan silindi** (CSS ile gizleme değil): mega menüler (ürün + klinik alan), mobil menü, Ürünler sayfası, ana sayfa, uzmanlık sayfası ve Pro (kütüphane çipleri, kart rozetleri, detay). Slayt sayaçları, süreç adımları ve hücre organel numaraları korundu. Temada ürün grubu/klinik alan için sıra numarası alanı gösterilmeyecek.
+- **Filtre renkleri:** Ürün grubu çipi boş: beyaz zemin, #12365F yazı, 1.5 px lacivert kenar; seçili: #12365F dolgu + beyaz yazı; hover lacivert %8. Klinik alan çipi boş: #E3F4F2 zemin, #1D5F5A yazı, kenarsız; seçili: **#1D7A73** dolgu + beyaz yazı (komuttaki #2E8F88 beyaz yazıyla 3.9:1 kalıyordu, 4.5:1 için koyulaştırıldı); hover bir ton koyu. Seçili çipte ✓ + kalın yazı. İki satır arası ince çizgi + 18 px boşluk.
+- Her grubun kendi "Tümü" çipi var; iki grup kesişimle filtreler (ör. Hyaluronik + Ortopedi).
+- **Kurumsal Ürünler sayfası** artık açılır liste (select) değil, çip satırları kullanıyor (masaüstü + mobil). Mobilde her grup ayrı yatay kaydırmalı satır; seçili çip görünür alana kaydırılır. Arapça RTL aynalı.
+- Yeni metin anahtarı: `k40_grp` ("Ürün grubu") — çeviriler en sonda.

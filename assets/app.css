@@ -5586,3 +5586,52 @@ html[dir=rtl] body #draftChip.draft-chip{right:auto!important;left:84px!importan
  html body #vHome #kurul-ozet #krG.kr-g>figure.dr32 figcaption small{display:block!important;font:400 12.5px/1.5 var(--f-b,inherit)!important;color:#5B6B7A!important;margin:0!important}
  html body #vHome #kurul-ozet #krG.kr-g>figure.kr32-s figcaption b{font-weight:600!important;font-size:12.5px!important;letter-spacing:.06em;text-transform:uppercase;color:#7A8C99!important}
 }
+
+/* ==== Revize 40 madde 1b — filtreler: ürün grubu (lacivert) / klinik alan (turkuaz) ==== */
+html body :is(#catAx,#ucAx) .chip,html body #vUrunler #ucAx .chip{background:#fff!important;color:#12365F!important;border:1.5px solid #12365F!important;box-shadow:none!important;font-weight:500!important;transition:background .2s,color .2s}
+html body :is(#catAx,#ucAx) .chip:is(:hover,:focus-visible):not([aria-pressed=true]):not([aria-current=true]){background:rgba(18,54,95,.08)!important}
+html body :is(#catAx,#ucAx) .chip:is([aria-pressed=true],[aria-current=true]){background:#12365F!important;color:#fff!important;border-color:#12365F!important;font-weight:700!important}
+html body :is(#catCa,#ucCa) .chip,html body #vUrunler #ucCa .chip{background:#E3F4F2!important;color:#1D5F5A!important;border:1.5px solid transparent!important;box-shadow:none!important;font-weight:500!important;transition:background .2s,color .2s}
+html body :is(#catCa,#ucCa) .chip:is(:hover,:focus-visible):not([aria-pressed=true]):not([aria-current=true]){background:#CDEBE7!important}
+html body :is(#catCa,#ucCa) .chip:is([aria-pressed=true],[aria-current=true]){background:#1D7A73!important;color:#fff!important;border-color:#1D7A73!important;font-weight:700!important}
+html body #vUrunler #ucAx .chip:is(:hover,:focus-visible):not([aria-current=true]){background:rgba(18,54,95,.08)!important}
+html body #vUrunler #ucAx .chip[aria-current=true]{background:#12365F!important;color:#fff!important;border-color:#12365F!important;font-weight:700!important}
+html body #vUrunler #ucCa .chip:is(:hover,:focus-visible):not([aria-current=true]){background:#CDEBE7!important}
+html body #vUrunler #ucCa .chip[aria-current=true]{background:#1D7A73!important;color:#fff!important;border-color:#1D7A73!important;font-weight:700!important}
+html body :is(#catAx,#ucAx,#catCa,#ucCa) .chip:is([aria-pressed=true],[aria-current=true])::before{content:"✓";margin-inline-end:6px;font-weight:700}
+html body :is(#catAx,#ucAx,#catCa,#ucCa) .chip:focus-visible{outline:2px solid #1E5AA6!important;outline-offset:2px}
+html body :is(#catAx,#ucAx,#catCa,#ucCa)>.lab{flex:none;font:500 12px/1.2 var(--f-m)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#4A6074!important;margin:0!important;margin-inline-end:6px!important;white-space:nowrap}
+html:lang(ar) body :is(#catAx,#ucAx,#catCa,#ucCa)>.lab{text-transform:none!important;letter-spacing:0!important}
+/* alt kategori satırı (ürün grubunun altı): ürün grubu dilinde, küçük */
+html body #vUrunler #ucSub{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html body #vUrunler #ucSub .chip{background:#fff!important;color:#12365F!important;border:1.5px solid rgba(18,54,95,.45)!important;box-shadow:none!important;height:30px!important;min-height:0!important;padding:0 12px!important;font-size:13px!important;font-weight:500!important;display:inline-flex!important;align-items:center!important;border-radius:999px!important;text-decoration:none!important;white-space:nowrap}
+html body #vUrunler #ucSub .chip:is(:hover,:focus-visible):not([aria-current=true]){background:rgba(18,54,95,.08)!important}
+html body #vUrunler #ucSub .chip[aria-current=true]{background:#12365F!important;color:#fff!important;border-color:#12365F!important;font-weight:700!important}
+html body #vUrunler #ucSub .chip[aria-current=true]::before{content:"✓";margin-inline-end:6px;font-weight:700}
+/* Pro: etiket turkuaz panel zemininde de okunur (lacivert) */
+html body :is(#catAx,#catCa)>.lab{color:#12365F!important}
+/* Pro kütüphanesi: iki satır arasında çizgi */
+html body #catAx{align-items:center}
+html body #catCa{border-top:1px solid rgba(18,54,95,.12);padding-top:18px!important;margin-top:18px!important}
+/* herkese açık Ürünler sayfası: açılır kutular yerine iki çip satırı */
+html body #vUrunler .uf-row{display:none!important}
+html body #vUrunler #ucBar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:14px!important;padding:16px 18px!important;border-radius:18px 18px 0 0!important;background:#F4F7F9!important;border:1px solid #E1E8EB!important;border-bottom:0!important;margin-bottom:0!important}
+html body #vUrunler #ucBar .uc-q{order:0;flex:0 1 360px!important;margin-inline-start:auto!important;width:auto!important}
+html body #vUrunler #ucBar #ucAx{order:1;display:flex!important;flex:1 1 100%!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;margin:0!important;width:100%!important;overflow:visible!important}
+html body #vUrunler #ucSub{background:#F4F7F9!important;border-inline:1px solid #E1E8EB!important;margin:0!important;padding:0 18px 14px!important}
+html body #vUrunler #ucCa{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;position:static!important;margin:0 0 24px!important;padding:16px 18px 18px!important;background:#F4F7F9!important;border:1px solid #E1E8EB!important;border-top:1px solid rgba(18,54,95,.12)!important;border-radius:0 0 18px 18px!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #vUrunler #ucCa>.lab{position:static!important;width:auto!important;display:inline-block!important}
+html body #vUrunler #ucCa[hidden],html body #vUrunler #ucBar[hidden]{display:none!important}
+html body #vUrunler #ucAx .chip,html body #vUrunler #ucCa .chip{height:34px!important;min-height:0!important;padding:0 13px!important;font-size:13.5px!important;display:inline-flex!important;align-items:center!important;white-space:nowrap;text-decoration:none!important;border-radius:999px!important}
+@media (max-width:767px){
+ html body #vUrunler #ucBar{padding:14px 14px!important;gap:12px!important}
+ html body #vUrunler #ucBar .uc-q{flex:1 1 100%!important;margin:0!important}
+ html body :is(#vUrunler #ucAx,#vUrunler #ucCa,#catAx,#catCa){flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:14px}
+ html body :is(#vUrunler #ucAx,#vUrunler #ucCa,#catAx,#catCa)::-webkit-scrollbar{display:none}
+ html body :is(#vUrunler #ucAx,#vUrunler #ucCa,#catAx,#catCa)>*{flex:none!important}
+ html body #vUrunler #ucBar #ucAx,html body #vUrunler #ucSub{flex-wrap:nowrap!important;overflow-x:auto!important;margin-inline:-14px!important;padding-inline:14px!important;width:calc(100% + 28px)!important;box-sizing:border-box!important}
+ html body #vUrunler #ucSub{margin-inline:0!important;width:auto!important;display:flex!important;gap:8px!important}
+ html body #vUrunler #ucSub[hidden]{display:none!important}
+ html body #vUrunler #ucCa{padding:14px!important}
+ html body #catCa{padding-top:14px!important;margin-top:14px!important}
+}
