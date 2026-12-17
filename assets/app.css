@@ -5742,3 +5742,6 @@ html body #hucre.k42-rmo .k42-lbs{display:none}
  .k42-rm figure{flex-direction:row;align-items:center;gap:12px}.k42-rf{flex:none;width:112px}
 }
 @media (prefers-reduced-motion:reduce){.k42-card,.k42-lb,.k42-zm,.k42-chips li{transition:none}}
+
+/* Revize 42b · Klinik Alanlar kartları: ikinci satır birinci satırla aynı */
+html body :is(#uaG,#uzG) .ua-c .ua-tt b .ca2{font:inherit!important;color:inherit!important;opacity:1!important;margin-top:0!important}
