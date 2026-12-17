@@ -62,7 +62,7 @@ const io={observe(el){ioIn.observe(el);ioOut.observe(el);}};
 $$('[data-rv]').forEach(el=>io.observe(el));
 
 /* count-up numbers */
-{const RK=window.IF_RAKAM=Object.assign({yil:'15',alan:'20+',urun:'38',ortak:'34+',kongre:'196+'},(window.IF_CMS&&IF_CMS.rakam)||{});$$('.st-g b[data-rk]').forEach(b=>{const m=String(RK[b.dataset.rk]==null?'':RK[b.dataset.rk]).match(/^(\d+)(.*)$/);if(m){b.dataset.n=m[1];b.dataset.suf=m[2];b.textContent=m[1]+m[2];}});}
+{const RK=window.IF_RAKAM=Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||38)});$$('.st-g b[data-rk]').forEach(b=>{const m=String(RK[b.dataset.rk]==null?'':RK[b.dataset.rk]).match(/^(\d+)(.*)$/);if(m){b.dataset.n=m[1];b.dataset.suf=m[2];b.textContent=m[1]+m[2];}});}
 const nums=$$('.st-g b[data-n]').map(b=>({b,to:+b.dataset.n,pad:+(b.dataset.pad||0),suf:b.dataset.suf||''}));
 const fmt=(n,v)=>String(v).padStart(n.pad,'0')+n.suf;
 if(!RM)nums.forEach(n=>{n.b.textContent=fmt(n,0);});
@@ -363,7 +363,7 @@ const PGI={urunler:['genis/hero-urun.webp','genis/portfolio-regenflex-studio.web
  guncel:['genis/hero-bilim.webp','genis/regenyal-laboratuvar.webp','genis/hero-laboratuvar.webp'],
  uzmanlik:['brans/ortopedi-banner.webp','brans/noroloji-banner.webp','brans/uroloji-banner.webp','brans/kadin-sagligi-banner.webp','brans/estetik-banner.webp','brans/gogus-banner.webp','brans/oftalmoloji-banner.webp','brans/veteriner-banner.webp','brans/diger-banner.webp'],
  hakkimizda:['genis/hero-laboratuvar.webp','genis/hero-uretim.webp','genis/regenyal-laboratuvar.webp'],
- iletisim:['genis/regenyal-laboratuvar.webp','genis/hero-laboratuvar.webp']};
+ iletisim:['genis/lab-eldiven.webp','genis/hero-laboratuvar.webp']};
 /* Revize 5: döngü videoları (media/video/<ad>-loop.mp4 + <ad>-poster.jpg). Otomatik, sessiz, döngülü, satır içi.
    Telefonda (≤760 px), "hareketi azalt" açıkken ve veri tasarrufunda video yüklenmez, yalnızca poster görünür; ekran dışındayken durur.
    WordPress: Bölüm görselleri → her bölüm için "Video (MP4)" ve "Poster" alanları → IF_CMS.orn.video = {uretim:{mp4,poster}, …} */
@@ -409,7 +409,7 @@ document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLI
  if(im.classList.contains('uc-ci')){const c=im.closest('.uc-c'),art=im.closest('.uc-art');if(c){c.classList.remove('has-img');c.classList.add('no-img');}if(art){art.className='uc-art uc-soon';art.innerHTML='<i></i><em>'+esc2(tr('img_soon'))+'</em>';}else im.remove();}
  else if(im.parentElement&&im.parentElement.classList.contains('uc-vis')){im.parentElement.classList.remove('has-img');im.remove();}},true);
 
-/* ---- mobil menü: açılınca bulunulan bölüm açık gelir; menüdeki sağlık çalışanı girişi menüyü kapatır ---- */
+/* ---- mobil menü: açılınca bulunulan bölüm açık gelir; menüdeki sağlık profesyoneli girişi menüyü kapatır ---- */
 {const bg=$('#nvBurger');if(bg)bg.addEventListener('click',()=>{if(!siteEl.classList.contains('nav-open'))return;const c=$('.site-top .nv.cur');if(c&&!$('.site-top .nv.open')){c.classList.add('open');const g=c.querySelector('.nv-tg');if(g)g.setAttribute('aria-expanded','true');}const n=$('#pubNav');if(n)n.scrollTop=0;});
  const nh=$('.nv-hcp');if(nh)nh.addEventListener('click',()=>closeNav(),true);}
 
@@ -788,7 +788,7 @@ urBuild();
 {const h=$('#kurul-ozet .pt-head');if(h&&!h.querySelector('.k13-pt-n')){const s=document.createElement('span');s.className='k13-pt-n';s.dataset.t='k13_pt_n';s.innerHTML=tr('k13_pt_n');h.appendChild(s);}}
 /* ===== Revize 15 ===== */
 /* rakamlar: tek kaynak (WordPress: IF_CMS.rakam) — [data-rk] öğeleri dil değişince de güncellenir */
-window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',urun:'38',ortak:'34+',kongre:'196+'},(window.IF_CMS&&IF_CMS.rakam)||{});
+window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||38)});
 {const fill=()=>$$('[data-rk]').forEach(e=>{if(e.closest('.st-g'))return;const v=IF_RAKAM[e.dataset.rk];if(v!=null)e.textContent=v;});fill();IF.onLang.push(()=>setTimeout(fill,0));}
 /* hero: telefonda dikey video; perde etkin slayta göre (koyu / açık) */
 {const vh=$('#vh');if(vh){if(matchMedia('(max-width:640px)').matches)vh.querySelectorAll('video[data-src-m]').forEach(v=>{const s=v.querySelector('source');if(s)s.src=v.dataset.srcM;});

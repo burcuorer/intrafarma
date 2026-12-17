@@ -449,7 +449,7 @@ function buildBox(){
   g.fillStyle='rgba(16,22,46,.2)';g.fillRect(56,730,488,2);
   g.fillStyle='#4A5372';g.font='500 24px '+FM;g.fillText('Temsili ambalaj',56,780);g.fillText('Representative pack',56,814);
   g.fillStyle=gradFill(g,0,0,w,0);g.fillRect(0,880,w,120);
-  g.fillStyle='#FFFFFF';g.font='500 22px '+FM;g.fillText('SAĞLIK ÇALIŞANLARI İÇİN',56,950);
+  g.fillStyle='#FFFFFF';g.font='500 22px '+FM;g.fillText('SAĞLIK PROFESYONELLERİ İÇİN',56,950);
  });
  const side=cvTex(300,1000,(g,w,h)=>{g.fillStyle=gradFill(g,0,0,0,h);g.fillRect(0,0,w,h);g.save();g.translate(150,500);g.rotate(-Math.PI/2);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='800 72px '+FD;g.fillText('REGENFLEX',0,-20);g.font='500 30px '+FM;g.fillText('32 mg',0,50);g.restore();if(imgOk(MARK_IMG)){g.globalAlpha=.9;g.drawImage(MARK_IMG,124,60,52,97.7);g.globalAlpha=1;}});
  const back=cvTex(600,1000,(g,w,h)=>{g.fillStyle='#F7F8FD';g.fillRect(0,0,w,h);g.fillStyle='rgba(16,22,46,.12)';for(let i=0;i<14;i++)g.fillRect(56,120+i*48,i%4===3?300:488,10);g.fillStyle=gradFill(g,0,0,w,0);g.fillRect(0,880,w,120);});

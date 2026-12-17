@@ -112,7 +112,36 @@ def _m3(h):
     return h
 
 
+def _m4(h):
+    # 4.1 eksozom paragrafı: lipit zar → lipit membran
+    h = _r42('çift katmanlı lipit zarla', 'çift katmanlı lipit membranla', h)
+    h = _r42('lipit zarlı bir kesecik', 'lipit membranlı bir kesecik', h)
+    # 4.5 "Sağlık çalışanı/çalışanları" → "Sağlık profesyoneli/profesyonelleri" (TR, tüm site)
+    ek = {'ı': 'i', 'ları': 'leri', 'larına': 'lerine', 'larının': 'lerinin', 'larını': 'lerini', 'lar': 'ler'}
+    h, n = _re42.subn(r'([Ss])ağlık ([Çç])alışan(larına|larının|larını|ları|lar|ı)\b',
+                      lambda m: m.group(1) + 'ağlık ' + ('P' if m.group(2) == 'Ç' else 'p') + 'rofesyonel' + ek[m.group(3)], h)
+    if n < 10:
+        raise SystemExit('REVİZE 42 madde 4.5: %d' % n)
+    h = _r42("'SAĞLIK ÇALIŞANLARI İÇİN'", "'SAĞLIK PROFESYONELLERİ İÇİN'", h)
+    if _re42.search(r'(?i)sağlık çalışan', h):
+        _k=_re42.search(r'(?i)sağlık çalışan', h); raise SystemExit('REVİZE 42 madde 4.5: kaldı: '+repr(h[_k.start()-30:_k.end()+30]))
+    # grup sayısı (eski metin)
+    h = _r42('"hc2b": "On ürün grubunda', '"hc2b": "Sekiz ürün grubunda', h)
+    # 4.9 sayaçlar: 35+ iş ortağı, 200+ kongre ve etkinlik, ürün sayısı ürün listesinden (otomatik)
+    h = _r42("{yil:'15',alan:'20+',urun:'38',ortak:'34+',kongre:'196+'},(window.IF_CMS&&IF_CMS.rakam)||{})",
+             "{yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||38)})", h, 2)
+    h = _r42('<b data-n="34" data-suf="+" data-rk="ortak">34+</b>', '<b data-n="35" data-suf="+" data-rk="ortak">35+</b>', h)
+    h = _r42('<b data-n="196" data-suf="+" data-rk="kongre">196+</b>', '<b data-n="200" data-suf="+" data-rk="kongre">200+</b>', h)
+    h = _r42('data-rk=\\"ortak\\">34+', 'data-rk=\\"ortak\\">35+', h, 2)
+    # 4.12 İletişim sayfası başlık görseli: Regenyal fotoğrafı yerine temsili laboratuvar görseli
+    h = _r42("iletisim:['genis/regenyal-laboratuvar.webp',", "iletisim:['genis/lab-eldiven.webp',", h)
+    # 4.10 premium kitlerin rozeti: ★ Premium
+    h = _css42(h, '\n/* Revize 42 madde 4.10: premium rozeti yıldızlı */\nhtml body .uc-bd.pr::before{content:"★";margin-inline-end:.35em;font-style:normal}\n')
+    return h
+
+
 def revize42(h):
     h = _m2(h)
     h = _m3(h)
+    h = _m4(h)
     return h
