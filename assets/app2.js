@@ -969,7 +969,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',
  scan();addEventListener('resize',()=>$$('img.b3-src').forEach(i=>i.__b3&&i.__b3()));}
 /* 5 · hücre: yönlendirme, 3 adım, otomatik anlatım (hücreden kopan eksozom → büyüteç ve bilgi kartı → alıcı hücre) */
 {const sec=$('#hucre'),st=$('#stage'),cw=sec&&sec.querySelector('.cw');
- if(sec&&st&&cw){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(false&&sec&&st&&cw){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const IC=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5v-2M4.6 6.1 3.2 4.7M3 10.5H1M13.4 6.1l1.4-1.4"/><path d="m9 9 11 4.2-4.6 1.6 3.8 3.8-1.8 1.8-3.8-3.8L12 21.2z"/></svg>',
    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>',
    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="3.5"/><circle cx="18.5" cy="12" r="3.5"/><path d="M9 12h6"/><circle cx="12" cy="12" r="1.2"/></svg>'];
@@ -1543,3 +1543,47 @@ if(complete())google();else banner();
  }}
 
 
+
+/* ===== Revize 42 · madde 1: hücre bölümü — "keşfedin" düğmesi akışı başlatır; başlık pencereleri; azaltılmış hareket ===== */
+{const sec=document.getElementById('hucre'),cw=sec&&sec.querySelector('.cw'),st=document.getElementById('stage'),bx=sec&&sec.querySelector('.k25-btns');
+ if(sec&&cw&&st&&bx){const tr=k=>IF.tr(k),B=window.IF_BASE||'',D=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  D.classList.remove('tip-on');sec.querySelectorAll('.cell-tip,.k18-steps').forEach(e=>e.remove());bx.querySelectorAll('.k25-em').forEach(e=>e.remove());
+  sec.classList.add('k42');
+  const go=document.createElement('button');go.type='button';go.className='k42-go';go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span>';
+  const ICO={idle:'<path d="m6 4 13 5.2-5.6 1.9 4.4 4.4-2.2 2.2-4.4-4.4L9.3 19z"/>',play:'<path d="M8 5.5v13l10-6.5z" class="f"/>',again:'<path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M4.6 4.2v4h4"/>'};
+  let gs='idle',cs=-1;
+  const lab=()=>{go.querySelector('svg').innerHTML=ICO[gs];go.lastChild.textContent=gs==='idle'?String(tr('k18_tip')||'').replace(/[.。]\s*$/,''):tr(gs==='play'?'k42_play':'k42_again');
+   go.classList.toggle('play',gs==='play');go.classList.toggle('again',gs==='again');go.setAttribute('aria-pressed',String(gs==='play'));};
+  lab();bx.prepend(go);
+  const mk=()=>{const c=document.createElement('div');c.className='k42-card';c.setAttribute('role','status');
+   c.innerHTML='<small></small><b></b><span class="k42-pg" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="k42-x"><span aria-hidden="true">×</span></button>';
+   c.querySelector('.k42-x').addEventListener('click',e=>{e.stopPropagation();c.classList.remove('on');c.dataset.x='1';});return c;};
+  const slot=document.createElement('div');slot.className='k42-slot';const cA=mk(),cB=mk();cB.classList.add('k42-cb');slot.appendChild(cA);cw.appendChild(cB);
+  const mq=matchMedia('(max-width:1023px)');const put=()=>{if(mq.matches)cw.before(slot);else bx.after(slot);};put();mq.addEventListener('change',put);
+  const fill=c=>{if(cs<0)return;c.querySelector('small').textContent=tr('k42_e'+(cs+1));c.querySelector('b').textContent=tr('k42_h'+(cs+1));
+   c.querySelectorAll('.k42-pg i').forEach((x,k)=>x.classList.toggle('on',k<=cs));c.querySelector('.k42-x').setAttribute('aria-label',tr('x_close'));};
+  const card=s=>{cs=s;slot.dataset.s=s;sec.classList.toggle('k42-on',s>=0);[cA,cB].forEach(c=>{c.classList.remove('on');c.dataset.x='';});
+   if(s<0)return;const c=(s===2&&!mq.matches)?cB:cA;fill(c);requestAnimationFrame(()=>c.classList.add('on'));};
+  IF.k42={go,slot,cA,cB,card,btn:s=>{gs=s;lab();}};
+  /* azaltılmış hareket / 3B yok: 3 sabit kare + başlıklar */
+  const rm=document.createElement('div');rm.className='k42-rm';rm.hidden=true;
+  const im=(f,c)=>'<img src="'+B+'media/'+f+'" alt="" loading="lazy" decoding="async"'+(c?' class="'+c+'"':'')+'>';
+  const FG=[im('cell-poster-seffaf.webp','c')+im('hucre/eksozom-tam.webp','e e1')+im('hucre/eksozom-tam.webp','e e2')+im('hucre/eksozom-tam.webp','e e3'),
+   im('hucre/eksozom-dilim.webp','z'),
+   im('cell-poster-seffaf.webp','c s')+'<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 30Q50 -6 92 26"/></svg>'+im('hucre/alici-hucre.webp','c r')];
+  rm.innerHTML='<button type="button" class="k42-rmx"><span aria-hidden="true">×</span></button>'+FG.map((g,i)=>'<figure><div class="k42-rf k42-rf'+(i+1)+'">'+g+'</div><figcaption><small data-k="k42_e'+(i+1)+'"></small><b data-k="k42_h'+(i+1)+'"></b>'+(i===1?'<ul>'+['x_l1','x_l3','k42_rna','x_l4','x_l5'].map(k=>'<li data-k="'+k+'"></li>').join('')+'</ul>':'')+'</figcaption></figure>').join('');
+  cw.appendChild(rm);
+  const rmT=()=>{rm.querySelectorAll('[data-k]').forEach(e=>{e.textContent=tr(e.dataset.k);});rm.querySelector('.k42-rmx').setAttribute('aria-label',tr('x_close'));};
+  const rmShow=v=>{rm.hidden=!v;sec.classList.toggle('k42-rmo',v);if(v){rmT();gs='again';}else gs='idle';lab();};
+  rm.querySelector('.k42-rmx').addEventListener('click',()=>rmShow(false));
+  IF.onLang.push(()=>{lab();if(cs>=0)[cA,cB].forEach(fill);if(!rm.hidden)rmT();});
+  const off=()=>st.classList.contains('gl-off')||D.classList.contains('cell-off');
+  let wt=0;
+  const start=()=>{if(IF.mode!=='public')return;if(RM||off()){rmShow(true);return;}
+   const c=IF.c3;if(c&&c.play){c.play();return;}
+   const po=sec.querySelector('.cell-poster');if(po)po.classList.add('busy');if(IF.loadCell)IF.loadCell();
+   gs='play';lab();clearInterval(wt);let k=0;wt=setInterval(()=>{const c=IF.c3;if(c&&c.play){clearInterval(wt);c.play();}else if(++k>60||off()){clearInterval(wt);gs='idle';lab();if(off())rmShow(true);}},200);};
+  go.addEventListener('click',e=>{e.preventDefault();if(gs==='play'&&!(RM||off()))return;start();});
+  addEventListener('k18-hucre',()=>setTimeout(start,250));
+  {const po=sec.querySelector('.cell-poster');if(po)po.addEventListener('click',e=>{if(e.target.closest('button'))return;po.classList.add('busy');if(IF.loadCell)IF.loadCell();});}
+ }}

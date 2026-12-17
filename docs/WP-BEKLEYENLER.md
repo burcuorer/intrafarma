@@ -276,3 +276,9 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - **Madde 2:** Taşınabilir Ultrason Cihazı ürünü ve ürün grubu kaldırıldı (grup sayısı 8). WP ürün verisinde/kategori listesinde de silinmeli; eski adres (`tasinabilir-ultrason`) varsa 301 ile Ürünler sayfasına yönlendirilmeli. Biyo-dekontaminasyon grubu şimdilik duruyor.
 - **Madde 3:** "Numune talebi" her yerde "Bilgi talebi". Form verisinde tür `bilgi` (eski `numune` yok); WP e-posta konu satırı "Bilgi talebi – <ürün>" olmalı. KVKK metnindeki talep türleri: bilgi, belge, fiyat teklifi. WP tema paketi (`dist/`) ve WP kaynakları sonra güncellenecek.
 - **Madde 4:** Sayaçlar: 15 yıl · 20+ klinik alan · ürün sayısı ürün listesinden otomatik (panelde elle girilen değer ürün için kullanılmaz) · 35+ iş ortağı · 200+ kongre ve etkinlik. "Sağlık çalışanı/çalışanları" ifadeleri "Sağlık profesyoneli/profesyonelleri" oldu. Premium rozeti "★ Premium". İletişim sayfası başlık döngüsünde Regenyal fotoğrafı yerine `lab-eldiven`.
+
+### Revize 42 – madde 1 (ana sayfa hücre animasyonu)
+- Akış hücre modülünde (`K42`, assets/cell.js) ve uygulama betiğinde (`IF.k42`: keşif düğmesi, başlık pencereleri, azaltılmış hareket kareleri). WordPress'te kilitli bileşen olarak taşınmalı; müşteri yalnız metinleri (k42_* anahtarları, k18_tip, x_l1/x_l3/x_l4/x_l5) düzenleyebilmeli.
+- Görseller: `media/hucre/eksozom-dilim.webp`, `eksozom-tam.webp` (storyboard zip'inden), `alici-hucre.webp` (hücre posterinin pembe-mor tonlu kopyası).
+- Yeni anahtarlar 7 dilde şimdilik Türkçe: k42_play, k42_again, k42_e1–3, k42_h1–3, k42_rna, k42_exm, k42_src, k42_rcv (organel adları mevcut çevirilerden).
+- Eski 3 satırlık açıklama listesi, "Eksozom salgılat" düğmesi ve Revize 18 otomatik anlatımı devre dışı; uzun "Eksozom" penceresinin metni (x_title/x_size/x_text) silinmedi, Bilim sayfasında kullanılabilir.
