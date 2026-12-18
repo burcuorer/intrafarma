@@ -1552,7 +1552,7 @@ if(complete())google();else banner();
   const go=document.createElement('button');go.type='button';go.className='k42-go';go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span>';
   const ICO={idle:'<path d="m6 4 13 5.2-5.6 1.9 4.4 4.4-2.2 2.2-4.4-4.4L9.3 19z"/>',play:'<path d="M8 5.5v13l10-6.5z" class="f"/>',again:'<path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M4.6 4.2v4h4"/>'};
   let gs='idle',cs=-1;
-  const lab=()=>{go.querySelector('svg').innerHTML=ICO[gs];go.lastChild.textContent=gs==='idle'?String(tr('k18_tip')||'').replace(/[.。]\s*$/,''):tr(gs==='play'?'k42_play':'k42_again');
+  const lab=()=>{go.querySelector('svg').innerHTML=ICO[gs];go.lastChild.textContent=gs==='again'?tr('k42_again'):String(tr('k18_tip')||'').replace(/[.。]\s*$/,'');
    go.classList.toggle('play',gs==='play');go.classList.toggle('again',gs==='again');go.setAttribute('aria-pressed',String(gs==='play'));};
   lab();bx.prepend(go);
   const mk=()=>{const c=document.createElement('div');c.className='k42-card';c.setAttribute('role','status');

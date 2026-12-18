@@ -5778,3 +5778,6 @@ html[data-page=home] body #hucre.cell-sec .k42-slot[data-s="3"] .k42-pg{display:
 html[data-page=home] body #hucre.cell-sec.k42-on .k42-slot[data-s="3"]{height:auto}
 @media (max-width:1023px){html[data-page=home] body #hucre.cell-sec .k42-slot[data-s="3"] .k42-card{margin:16px 0 4px;max-width:none}
  html[data-page=home] body #hucre.cell-sec .k42-slot[data-s="3"] .k42-card b{font-size:15.5px}}
+
+/* Revize 43b — düğme oynarken de aynı görünüm (yalnız ikon değişir) */
+html body #hucre .k42-go.play{background:rgba(76,189,180,.08);border-color:var(--k-aq,#4CBDB4);color:#fff}
