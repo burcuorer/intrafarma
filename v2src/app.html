@@ -5784,6 +5784,15 @@ html[data-page=home] body #hucre.cell-sec.k42-on .k42-slot[data-s="3"]{height:au
 
 /* Revize 43b — düğme oynarken de aynı görünüm (yalnız ikon değişir) */
 html body #hucre .k42-go.play{background:rgba(76,189,180,.08);border-color:var(--k-aq,#4CBDB4);color:#fff}
+
+/* ==== Revize 43c — Eksozom ürünlerini keşfet düğmesi (bölümün en altı, ortalı) ==== */
+html body #hucre .k43-cta{position:relative;z-index:4;display:flex;justify-content:center;margin:28px 0 0}
+html body #hucre .k43-cta .b-pri{display:inline-flex;align-items:center;gap:10px}
+html body #hucre .k43-cta svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[dir=rtl] body #hucre .k43-cta svg{transform:scaleX(-1)}
+@media (min-width:1024px){
+ html[data-page=home] body #hucre.cell-sec.k25{grid-template-rows:1fr auto auto auto auto 1fr auto;grid-template-areas:". s" "h s" "t s" "b s" "p s" ". s" "x x"}
+ html[data-page=home] body #hucre.cell-sec.k25>.k43-cta{grid-area:x;margin:20px 0 0}}
 </style>
 </head><body>
 
@@ -6405,6 +6414,7 @@ for(const [l,o] of Object.entries({"tr":{"k42_again": "Baştan izle", "k42_e1": 
 for(const l in T){const o=T[l];if(!o||typeof o!=='object')continue;if(l!=='tr'){[['k42_nuc','o_nuc'],['k42_mito','o_mito'],['k42_er','o_er'],['k42_golgi','o_golgi']].forEach(([a,b])=>{if(o[b])o[a]=o[b];});}if(typeof o.c_lede==='string'){const s=o.c_lede.match(/[^.!?。]+[.!?。]+/g);if(s&&s.length>2)o.c_lede=s.slice(0,2).join('').trim();o.c_lede_t=o.c_lede;}}
 for(const [l,o] of Object.entries({"tr": {"k36_dr2_r": "Ortopedi ve Travmatoloji Uzmanı · Spor Hekimliği", "k36_dr2_d": "Spor yaralanmaları ve artroskopik cerrahi · Rejeneratif tıp"}, "en": {"k36_dr2_r": "Orthopaedic and Trauma Specialist · Sports Medicine", "k36_dr2_d": "Sports injuries and arthroscopic surgery · Regenerative medicine"}, "es": {"k36_dr2_r": "Ortopedi ve Travmatoloji Uzmanı · Spor Hekimliği", "k36_dr2_d": "Spor yaralanmaları ve artroskopik cerrahi · Rejeneratif tıp"}, "fr": {"k36_dr2_r": "Ortopedi ve Travmatoloji Uzmanı · Spor Hekimliği", "k36_dr2_d": "Spor yaralanmaları ve artroskopik cerrahi · Rejeneratif tıp"}, "it": {"k36_dr2_r": "Ortopedi ve Travmatoloji Uzmanı · Spor Hekimliği", "k36_dr2_d": "Spor yaralanmaları ve artroskopik cerrahi · Rejeneratif tıp"}, "ru": {"k36_dr2_r": "Ortopedi ve Travmatoloji Uzmanı · Spor Hekimliği", "k36_dr2_d": "Spor yaralanmaları ve artroskopik cerrahi · Rejeneratif tıp"}, "ar": {"k36_dr2_r": "Ortopedi ve Travmatoloji Uzmanı · Spor Hekimliği", "k36_dr2_d": "Spor yaralanmaları ve artroskopik cerrahi · Rejeneratif tıp"}}))Object.assign(T[l]=T[l]||{},o);
 for(const l in T){const o=T[l];if(!o||typeof o!=='object')continue;if(l==='tr'){o.k42_golgi='Golgi Aygıtı';o.k42_exm='Eksozom';}else o.k42_exm=o.x_title||'Eksozom';o.k42_e4=l==='en'?'Conclusion':'Sonuç';o.k42_h4=l==='en'?"Exosomes carry proteins, RNAs, growth factors and cytokines, delivering biological messages between cells. This communication lies at the heart of tissue repair and regeneration.":"Eksozomlar; proteinler, RNA'lar, büyüme faktörleri ve sitokinler taşıyarak hücreler arasında biyolojik mesaj iletir. Bu iletişim, doku onarımı ve rejenerasyon süreçlerinin temelinde yer alır.";}
+for(const [l,v] of Object.entries({"tr": "Eksozom ürünlerini keşfet", "en": "Discover exosome products", "es": "Descubra los productos de exosomas", "fr": "Découvrez les produits à base d'exosomes", "it": "Scopri i prodotti a base di esosomi", "ru": "Узнайте о продуктах на основе экзосом", "ar": "اكتشف منتجات الإكسوسومات"}))(T[l]=T[l]||{}).k43_exo_cta=v;
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;
@@ -8463,6 +8473,12 @@ if(complete())google();else banner();
   d.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+P.map(q=>'<line x1="'+q[1]+'" y1="'+(q[2]+(q[2]<0?4:-4))+'" x2="'+q[3]+'" y2="'+q[4]+'"/>').join('')+'</svg>'
    +P.map(q=>'<span class="k42-lb" data-k="'+q[0]+'" style="left:'+q[1]+'%;top:'+q[2]+'%"><i></i><b></b></span>').join('');
   po.appendChild(d);const f=()=>{d.querySelectorAll('[data-k]').forEach(e=>{e.lastChild.textContent=IF.tr(e.dataset.k);});};f();(IF.onLang=IF.onLang||[]).push(f);}}
+
+/* ===== Revize 43c: hücre bölümünün altında "Eksozom ürünlerini keşfet" (katalog › Eksozom Formları) ===== */
+{const sec=document.getElementById('hucre');
+ if(sec&&!sec.querySelector('.k43-cta')){const d=document.createElement('div');d.className='k43-cta';
+  d.innerHTML='<a class="b-pri" href="urunler.html?eksen=hucresel-tedaviler&amp;alt=eksozom-formlari"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
+  sec.appendChild(d);const f=()=>{d.querySelector('span').textContent=IF.tr('k43_exo_cta');};f();(IF.onLang=IF.onLang||[]).push(f);}}
 </script>
 
 <script type="importmap">

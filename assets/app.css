@@ -5781,3 +5781,12 @@ html[data-page=home] body #hucre.cell-sec.k42-on .k42-slot[data-s="3"]{height:au
 
 /* Revize 43b — düğme oynarken de aynı görünüm (yalnız ikon değişir) */
 html body #hucre .k42-go.play{background:rgba(76,189,180,.08);border-color:var(--k-aq,#4CBDB4);color:#fff}
+
+/* ==== Revize 43c — Eksozom ürünlerini keşfet düğmesi (bölümün en altı, ortalı) ==== */
+html body #hucre .k43-cta{position:relative;z-index:4;display:flex;justify-content:center;margin:28px 0 0}
+html body #hucre .k43-cta .b-pri{display:inline-flex;align-items:center;gap:10px}
+html body #hucre .k43-cta svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[dir=rtl] body #hucre .k43-cta svg{transform:scaleX(-1)}
+@media (min-width:1024px){
+ html[data-page=home] body #hucre.cell-sec.k25{grid-template-rows:1fr auto auto auto auto 1fr auto;grid-template-areas:". s" "h s" "t s" "b s" "p s" ". s" "x x"}
+ html[data-page=home] body #hucre.cell-sec.k25>.k43-cta{grid-area:x;margin:20px 0 0}}

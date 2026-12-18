@@ -1595,3 +1595,9 @@ if(complete())google();else banner();
   d.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+P.map(q=>'<line x1="'+q[1]+'" y1="'+(q[2]+(q[2]<0?4:-4))+'" x2="'+q[3]+'" y2="'+q[4]+'"/>').join('')+'</svg>'
    +P.map(q=>'<span class="k42-lb" data-k="'+q[0]+'" style="left:'+q[1]+'%;top:'+q[2]+'%"><i></i><b></b></span>').join('');
   po.appendChild(d);const f=()=>{d.querySelectorAll('[data-k]').forEach(e=>{e.lastChild.textContent=IF.tr(e.dataset.k);});};f();(IF.onLang=IF.onLang||[]).push(f);}}
+
+/* ===== Revize 43c: hücre bölümünün altında "Eksozom ürünlerini keşfet" (katalog › Eksozom Formları) ===== */
+{const sec=document.getElementById('hucre');
+ if(sec&&!sec.querySelector('.k43-cta')){const d=document.createElement('div');d.className='k43-cta';
+  d.innerHTML='<a class="b-pri" href="urunler.html?eksen=hucresel-tedaviler&amp;alt=eksozom-formlari"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
+  sec.appendChild(d);const f=()=>{d.querySelector('span').textContent=IF.tr('k43_exo_cta');};f();(IF.onLang=IF.onLang||[]).push(f);}}

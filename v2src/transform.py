@@ -516,5 +516,6 @@ exec(io.open(os.path.join(HERE, 'revize42.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize42b.py'), encoding='utf-8').read()); _h = revize42b(_h)  # Revize 42b (18.12.2026): Klinik Alanlar kart başlığı, hekim kartları
 exec(io.open(os.path.join(HERE, 'revize43.py'), encoding='utf-8').read()); _h = revize43(_h)  # Revize 43 (18.12.2026): hücre boyut/keskinlik/etiketler/Sonuç kartı
 exec(io.open(os.path.join(HERE, 'revize43b.py'), encoding='utf-8').read()); _h = revize43b(_h)  # Revize 43b (18.12.2026): hücre düğmesi hep keşfedin cümlesi
+exec(io.open(os.path.join(HERE, 'revize43c.py'), encoding='utf-8').read()); _h = revize43c(_h)  # Revize 43c (18.12.2026): Eksozom ürünlerini keşfet düğmesi
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))
