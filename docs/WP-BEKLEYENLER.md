@@ -300,3 +300,11 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ### Revize 43c
 - Hücre bölümünün altında "Eksozom ürünlerini keşfet" (k43_exo_cta, 7 dil komuttan) → `urunler.html?eksen=hucresel-tedaviler&alt=eksozom-formlari`. Liste herkese açık, ürün detayı onay ister (mevcut kural). WP'de aynı ürün grubu/alt grup adresine bağlanmalı.
+
+### Revize 43d (Klinik Alanlar menüsü)
+- Mega menüde iki satırlı adların ikinci satırı birinci satırla aynı kalınlık/boyut/renkte (kartlarla aynı, IF_CA2 bileşeni).
+- Menü ve kartlarda Türkçe kalan metinler 6 dile çevrildi: "Veteriner Hekimlik" alan adı, "Köpek, Kedi ve At Ortopedisi", k13_s0–s8, k13_all, k15_one, k15_alt_* (öne çıkan alan alt yazıları).
+
+### WordPress teması için genel ilke (Burcu, 18.12.2026)
+- Tema müşteriye **en üst düzeyde özgürlük** vermeli: içerik alanları (ürün, klinik alan, hekim, haber, video, SSS, kart ve listeler) panelden **eklenip çıkarılabilir** ve yeniden sıralanabilir olmalı; sabit sayıda kutu yerine tekrarlanabilir alanlar (repeater) kullanılmalı. Her alan 7 dilde ayrı girilebilmeli.
+- Kilitli kalan yalnız ana iskelet, tasarım ve büyük videolar (CLAUDE.md).

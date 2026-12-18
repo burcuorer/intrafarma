@@ -5790,3 +5790,6 @@ html[dir=rtl] body #hucre .k43-cta svg{transform:scaleX(-1)}
 @media (min-width:1024px){
  html[data-page=home] body #hucre.cell-sec.k25{grid-template-rows:1fr auto auto auto auto 1fr auto;grid-template-areas:". s" "h s" "t s" "b s" "p s" ". s" "x x"}
  html[data-page=home] body #hucre.cell-sec.k25>.k43-cta{grid-area:x;margin:20px 0 0}}
+
+/* Revize 43d · mega menü (ve tüm IF_CA2 kullanımları): ikinci satır birinci satırla aynı */
+html body .mg-gi .ca2,html body .ca2{font:inherit!important;color:inherit!important;opacity:1!important}
