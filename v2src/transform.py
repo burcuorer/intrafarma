@@ -518,5 +518,6 @@ exec(io.open(os.path.join(HERE, 'revize43.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize43b.py'), encoding='utf-8').read()); _h = revize43b(_h)  # Revize 43b (18.12.2026): hücre düğmesi hep keşfedin cümlesi
 exec(io.open(os.path.join(HERE, 'revize43c.py'), encoding='utf-8').read()); _h = revize43c(_h)  # Revize 43c (18.12.2026): Eksozom ürünlerini keşfet düğmesi
 exec(io.open(os.path.join(HERE, 'revize43d.py'), encoding='utf-8').read()); _h = revize43d_dil(revize43d(_h))  # Revize 43d (18.12.2026): mega menüde ikinci satır aynı kalınlık/renk
+exec(io.open(os.path.join(HERE, 'revize44.py'), encoding='utf-8').read()); _h = revize44(_h)  # Revize 44 (18.12.2026): çeviri turu, yalnız Türkçe kalan metinler 6 dilde
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

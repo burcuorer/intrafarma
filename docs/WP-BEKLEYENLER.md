@@ -308,3 +308,10 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ### WordPress teması için genel ilke (Burcu, 18.12.2026)
 - Tema müşteriye **en üst düzeyde özgürlük** vermeli: içerik alanları (ürün, klinik alan, hekim, haber, video, SSS, kart ve listeler) panelden **eklenip çıkarılabilir** ve yeniden sıralanabilir olmalı; sabit sayıda kutu yerine tekrarlanabilir alanlar (repeater) kullanılmalı. Her alan 7 dilde ayrı girilebilmeli.
 - Kilitli kalan yalnız ana iskelet, tasarım ve büyük videolar (CLAUDE.md).
+
+## Revize 44 – çeviri turu (18.12.2026)
+- Yalnız Türkçe kalan ~185 metin anahtarı EN, ES, FR, IT, RU, AR'ye çevrildi (kurumsal sayfa, kalite, ana sayfa banner/hücre, formlar, video/medya, ArthroPlus Kit, hekim kartı).
+- Ürün adlarındaki Türkçe kısımlar (Mezenkimal Kök Hücre, Göz Damlası, Biyoaktif Kolajen Peptitleri, Kolajen Shot, "milyar") yalnız gösterimde dile göre değişiyor; adres/slug/form için Türkçe ad kalıyor. WP'de ürün adı alanı 7 dilli olmalı.
+- Bilerek aynı bırakılanlar: marka/ürün/kişi adları, adres-telefon-e-posta, Türkiye/Irak, "Video", "Premium", "EV · 30–150 nm", PRP.
+- Hâlâ Türkçe: KVKK/çerez metni (hukuki metin; çevirisi hukuk onayıyla yapılmalı) ve kurumsal film görselindeki gömülü Türkçe yazı (video/kapak dosyası).
+- Çeviriler makine kalitesinde değil ama tıbbi/hukuki son okuma için her dilde anadil kontrolü önerilir (WP aşamasında alanlar düzenlenebilir).
