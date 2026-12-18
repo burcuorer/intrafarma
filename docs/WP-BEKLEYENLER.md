@@ -287,3 +287,16 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Klinik Alanlar kartları: başlığın iki satırı aynı kalınlık/boyut/renkte (mega menüde R41 düzeni sürer).
 - Capparucci kartı (k36_dr2_r / k36_dr2_d): TR ve EN girildi; ES, FR, IT, RU, AR şimdilik TR. Son düzenlemede **her dil kendi dilinde** açıklama almalı (Pinto kartındaki terminolojiyle).
 - Hekim kartı tek bileşen, her ekran boyutunda yuvarlak renkli foto (masaüstü 150 px, mobil 90 px), ince turkuaz halka; ana sayfa ve Bilim > Kurul aynı. WP'de hekim (foto, ad, unvan, açıklama, odak noktası) müşteri tarafından eklenebilir olmalı.
+
+### Revize 43 (hücre animasyonu kalite)
+- Kaynak hücre transfer/sonda alıcıdan büyük (alıcı çapı = kaynağın %68'i, masaüstü ve telefon).
+- Keskinlik: DPR üst sınırı 2; performans düşürmesi en az 1.0'a, yalnız ≥3 sn yavaşlıkta ve akış dışında. Akışta toz ve yüzen eksozom sayısı azalır. Genel sitedeki gri karışım ve pürüzlülük artışı kapalı. Zar daha saydam, organeller daha doygun (yalnız genel site; Pro hücresi aynı).
+- Organel etiketleri boşta ve akış bitince görünür; "Keşfedin" ile 0.4 sn'de kaybolur. Telefonda 3B hücre dokunulana kadar yüklenmediği için poster görselinde 3 sabit etiket var (WP'de poster değişirse konumlar `k43-pl` içinde % olarak güncellenmeli).
+- Yeni anahtarlar: k42_e4 / k42_h4 (Sonuç kartı) TR + EN; ES, FR, IT, RU, AR şimdilik TR. k42_golgi TR "Golgi Aygıtı", k42_exm TR "Eksozom" (diğer dillerde mevcut çeviri).
+
+### Revize 43b
+- Hücre düğmesi boşta ve akışta hep k18_tip cümlesi, bitişte "Baştan izle". k42_play anahtarı silindi.
+- **Çeviri eksiği:** k18_tip ve k42_again yalnız TR tanımlı; son çeviri adımında 6 dile eklenmeli.
+
+### Revize 43c
+- Hücre bölümünün altında "Eksozom ürünlerini keşfet" (k43_exo_cta, 7 dil komuttan) → `urunler.html?eksen=hucresel-tedaviler&alt=eksozom-formlari`. Liste herkese açık, ürün detayı onay ister (mevcut kural). WP'de aynı ürün grubu/alt grup adresine bağlanmalı.

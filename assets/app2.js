@@ -1559,10 +1559,10 @@ if(complete())google();else banner();
    c.innerHTML='<small></small><b></b><span class="k42-pg" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="k42-x"><span aria-hidden="true">×</span></button>';
    c.querySelector('.k42-x').addEventListener('click',e=>{e.stopPropagation();c.classList.remove('on');c.dataset.x='1';});return c;};
   const slot=document.createElement('div');slot.className='k42-slot';const cA=mk(),cB=mk();cB.classList.add('k42-cb');slot.appendChild(cA);cw.appendChild(cB);
-  const mq=matchMedia('(max-width:1023px)');const put=()=>{if(mq.matches)cw.before(slot);else bx.after(slot);};put();mq.addEventListener('change',put);
+  const mq=matchMedia('(max-width:1023px)');const put=()=>{if(mq.matches){if(cs===3)cw.after(slot);else cw.before(slot);}else bx.after(slot);};put();mq.addEventListener('change',put);
   const fill=c=>{if(cs<0)return;c.querySelector('small').textContent=tr('k42_e'+(cs+1));c.querySelector('b').textContent=tr('k42_h'+(cs+1));
    c.querySelectorAll('.k42-pg i').forEach((x,k)=>x.classList.toggle('on',k<=cs));c.querySelector('.k42-x').setAttribute('aria-label',tr('x_close'));};
-  const card=s=>{cs=s;slot.dataset.s=s;sec.classList.toggle('k42-on',s>=0);[cA,cB].forEach(c=>{c.classList.remove('on');c.dataset.x='';});
+  const card=s=>{cs=s;put();slot.dataset.s=s;sec.classList.toggle('k42-on',s>=0);[cA,cB].forEach(c=>{c.classList.remove('on');c.dataset.x='';});
    if(s<0)return;const c=(s===2&&!mq.matches)?cB:cA;fill(c);requestAnimationFrame(()=>c.classList.add('on'));};
   IF.k42={go,slot,cA,cB,card,btn:s=>{gs=s;lab();}};
   /* azaltılmış hareket / 3B yok: 3 sabit kare + başlıklar */
@@ -1587,3 +1587,11 @@ if(complete())google();else banner();
   addEventListener('k18-hucre',()=>setTimeout(start,250));
   {const po=sec.querySelector('.cell-poster');if(po)po.addEventListener('click',e=>{if(e.target.closest('button'))return;po.classList.add('busy');if(IF.loadCell)IF.loadCell();});}
  }}
+
+/* ===== Revize 43 madde 4: telefon posterinde organel etiketleri (Çekirdek, Mitokondri, Eksozom) ===== */
+{const po=document.querySelector('#hucre .cell-poster');
+ if(po&&!po.querySelector('.k43-pl')){const P=[['k42_nuc',40,-9,52,38],['k42_mito',13,109,22,80],['k42_exm',88,-8,86,21]];
+  const d=document.createElement('div');d.className='k43-pl';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+P.map(q=>'<line x1="'+q[1]+'" y1="'+(q[2]+(q[2]<0?4:-4))+'" x2="'+q[3]+'" y2="'+q[4]+'"/>').join('')+'</svg>'
+   +P.map(q=>'<span class="k42-lb" data-k="'+q[0]+'" style="left:'+q[1]+'%;top:'+q[2]+'%"><i></i><b></b></span>').join('');
+  po.appendChild(d);const f=()=>{d.querySelectorAll('[data-k]').forEach(e=>{e.lastChild.textContent=IF.tr(e.dataset.k);});};f();(IF.onLang=IF.onLang||[]).push(f);}}

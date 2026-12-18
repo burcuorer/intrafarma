@@ -514,5 +514,6 @@ exec(io.open(os.path.join(HERE, 'revize40.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize41.py'), encoding='utf-8').read()); _h = revize41(_h)  # Revize 41 (18.12.2026): Klinik Alanlar menüsü sadeleşir, iki satırlı adlar
 exec(io.open(os.path.join(HERE, 'revize42.py'), encoding='utf-8').read()); _h = revize42(_h)  # Revize 42 (18.12.2026): hücre animasyonu, ultrason cihazı çıkar, Bilgi talebi, çalışma dosyası 2-3
 exec(io.open(os.path.join(HERE, 'revize42b.py'), encoding='utf-8').read()); _h = revize42b(_h)  # Revize 42b (18.12.2026): Klinik Alanlar kart başlığı, hekim kartları
+exec(io.open(os.path.join(HERE, 'revize43.py'), encoding='utf-8').read()); _h = revize43(_h)  # Revize 43 (18.12.2026): hücre boyut/keskinlik/etiketler/Sonuç kartı
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

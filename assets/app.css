@@ -5756,3 +5756,25 @@ html body #vHome #kurul-ozet #krG.kr-g>figure.dr32>.mk-av,html body .soon-kur .d
  html body #vHome #kurul-ozet #krG.kr-g>figure.dr32 figcaption small{font-size:13px!important}
  html body .soon-kur .dr31-ph{width:150px!important;max-width:150px!important;margin:16px auto 12px!important}
 }
+
+/* ==== Revize 43 madde 4 — organel etiketleri (opaklık betikle, 0.4 sn) ==== */
+html body #hucre .k42-lbs{transition:none}
+html body #hucre .k42-lbs .k42-lb{opacity:1;transition:none}
+html body #hucre .k42-lbs .k42-lb{direction:ltr}
+html body #hucre .k42-lbs .k42-lb b{unicode-bidi:plaintext}
+html body #hucre .k42-lbs .k42-lb.e{flex-direction:row-reverse}
+@media (max-width:1023px){html body #hucre .k42-lbs .k42-lb{font-size:13px;gap:6px}}
+
+html body #hucre .cell-poster .k43-pl{position:absolute;inset:0 0 16% 0;margin:auto;height:64%;aspect-ratio:1;pointer-events:none;transition:opacity .4s}
+html body #hucre .cell-poster.busy .k43-pl,html body #hucre .cell-poster.gone .k43-pl{opacity:0}
+html body #hucre .k43-pl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html body #hucre .k43-pl line{stroke:rgba(255,255,255,.75);stroke-width:1;vector-effect:non-scaling-stroke}
+html body #hucre .k43-pl .k42-lb{opacity:1;transform:translate(-50%,-50%);font-size:13px;gap:6px}
+
+/* ==== Revize 43 madde 5 — kapanış kartı (Sonuç) ==== */
+html[data-page=home] body #hucre.cell-sec .k42-slot[data-s="3"] .k42-card{width:100%;max-width:540px;margin:22px 0 0}
+html[data-page=home] body #hucre.cell-sec .k42-slot[data-s="3"] .k42-card b{font:500 16.5px/1.55 var(--f-b)}
+html[data-page=home] body #hucre.cell-sec .k42-slot[data-s="3"] .k42-pg{display:none}
+html[data-page=home] body #hucre.cell-sec.k42-on .k42-slot[data-s="3"]{height:auto}
+@media (max-width:1023px){html[data-page=home] body #hucre.cell-sec .k42-slot[data-s="3"] .k42-card{margin:16px 0 4px;max-width:none}
+ html[data-page=home] body #hucre.cell-sec .k42-slot[data-s="3"] .k42-card b{font-size:15.5px}}
