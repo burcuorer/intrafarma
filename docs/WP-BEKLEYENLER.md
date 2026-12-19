@@ -315,3 +315,9 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Bilerek aynı bırakılanlar: marka/ürün/kişi adları, adres-telefon-e-posta, Türkiye/Irak, "Video", "Premium", "EV · 30–150 nm", PRP.
 - Hâlâ Türkçe: KVKK/çerez metni (hukuki metin; çevirisi hukuk onayıyla yapılmalı) ve kurumsal film görselindeki gömülü Türkçe yazı (video/kapak dosyası).
 - Çeviriler makine kalitesinde değil ama tıbbi/hukuki son okuma için her dilde anadil kontrolü önerilir (WP aşamasında alanlar düzenlenebilir).
+
+## Revize 45 – hücre akışı (19.12.2026)
+- Akış ~24 sn; tüm zamanlar tek tabloda (`TT`, assets/cell.js · K42). WP'de bu tablo tema ayarı olarak sabit kalır (müşteri değiştirmez).
+- Kartlar: her biri sonraki açılana kadar ekranda; Sonuç kartı kendiliğinden kapanmaz. Kart başlığı 28/20 px.
+- Organel isimleri yalnız boşta; akış sonunda yok. Telefonda poster üzerindeki 3 sabit isim (Revize 43) sürer.
+- Alıcı hücre masaüstünde canlı 3B (kaynak hücrenin dokuları paylaşılır). Yedek görsel `media/hucre/alici-hucre.webp` temada KALMALI (telefon/tablet, ağır cihaz, azaltılmış hareket).

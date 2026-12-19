@@ -1562,8 +1562,10 @@ if(complete())google();else banner();
   const mq=matchMedia('(max-width:1023px)');const put=()=>{if(mq.matches){if(cs===3)cw.after(slot);else cw.before(slot);}else bx.after(slot);};put();mq.addEventListener('change',put);
   const fill=c=>{if(cs<0)return;c.querySelector('small').textContent=tr('k42_e'+(cs+1));c.querySelector('b').textContent=tr('k42_h'+(cs+1));
    c.querySelectorAll('.k42-pg i').forEach((x,k)=>x.classList.toggle('on',k<=cs));c.querySelector('.k42-x').setAttribute('aria-label',tr('x_close'));};
-  const card=s=>{cs=s;put();slot.dataset.s=s;sec.classList.toggle('k42-on',s>=0);[cA,cB].forEach(c=>{c.classList.remove('on');c.dataset.x='';});
-   if(s<0)return;const c=(s===2&&!mq.matches)?cB:cA;fill(c);requestAnimationFrame(()=>c.classList.add('on'));};
+  let k45t=0;const card=s=>{clearTimeout(k45t);const was=[cA,cB].find(c=>c.classList.contains('on')),c=s<0?null:((s===2&&!mq.matches)?cB:cA);
+   [cA,cB].forEach(x=>{x.classList.remove('on');x.dataset.x='';});sec.classList.toggle('k42-on',s>=0||!!was);
+   const show=()=>{cs=s;put();slot.dataset.s=s;sec.classList.toggle('k42-on',s>=0);if(!c)return;fill(c);requestAnimationFrame(()=>c.classList.add('on'));};
+   if(was&&was===c)k45t=setTimeout(show,230);else show();};
   IF.k42={go,slot,cA,cB,card,btn:s=>{gs=s;lab();}};
   /* azaltılmış hareket / 3B yok: 3 sabit kare + başlıklar */
   const rm=document.createElement('div');rm.className='k42-rm';rm.hidden=true;

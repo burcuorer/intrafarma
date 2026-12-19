@@ -5793,3 +5793,10 @@ html[dir=rtl] body #hucre .k43-cta svg{transform:scaleX(-1)}
 
 /* Revize 43d · mega menü (ve tüm IF_CA2 kullanımları): ikinci satır birinci satırla aynı */
 html body .mg-gi .ca2,html body .ca2{font:inherit!important;color:inherit!important;opacity:1!important}
+
+/* Revize 45 madde 2: kart başlıkları okunaklı (masaüstü 28 px, mobil 20 px); geçiş ~0.4 sn */
+.k42-card{transition:opacity .32s,transform .32s}
+.k42-card b{font-size:28px;line-height:1.18;letter-spacing:-.01em}
+.k42-card.k42-cb{width:380px}
+@media (max-width:1023px){html body #hucre .k42-card b{font-size:20px;line-height:1.25}
+ html body #hucre.k42-on .k42-slot{height:128px}}
