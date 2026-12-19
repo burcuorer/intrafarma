@@ -141,7 +141,6 @@ T44 = {
  'k18_p7': ('Other Healthcare Professional', 'Otro profesional sanitario', 'Autre professionnel de santé', 'Altro operatore sanitario', 'Другой специалист здравоохранения', 'متخصص رعاية صحية آخر'),
  'k18_unv': ('Enter your title', 'Indique su cargo', 'Indiquez votre fonction', 'Indicate la vostra qualifica', 'Укажите вашу должность', 'اكتب مسمّاك المهني'),
  'k18_e_unv': ('Please enter your title to continue.', 'Indique su cargo para continuar.', 'Veuillez indiquer votre fonction pour continuer.', 'Indicate la vostra qualifica per continuare.', 'Чтобы продолжить, укажите вашу должность.', 'يرجى كتابة مسمّاك المهني للمتابعة.'),
- 'k42_again': ('Watch again', 'Ver de nuevo', 'Revoir', 'Guarda di nuovo', 'Смотреть снова', 'شاهد من جديد'),
  'k42_e1': ('Secretion', 'Secreción', 'Sécrétion', 'Secrezione', 'Секреция', 'الإفراز'),
  'k42_h1': ('Every message begins in a cell.', 'Todo mensaje comienza en una célula.', 'Chaque message commence dans une cellule.', 'Ogni messaggio nasce in una cellula.', 'Каждое сообщение начинается в клетке.', 'كل رسالة تبدأ في خلية.'),
  'k42_e2': ('Exosome', 'Exosoma', 'Exosome', 'Esosoma', 'Экзосома', 'الإكسوسوم'),

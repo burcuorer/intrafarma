@@ -321,3 +321,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Kartlar: her biri sonraki açılana kadar ekranda; Sonuç kartı kendiliğinden kapanmaz. Kart başlığı 28/20 px.
 - Organel isimleri yalnız boşta; akış sonunda yok. Telefonda poster üzerindeki 3 sabit isim (Revize 43) sürer.
 - Alıcı hücre masaüstünde canlı 3B (kaynak hücrenin dokuları paylaşılır). Yedek görsel `media/hucre/alici-hucre.webp` temada KALMALI (telefon/tablet, ağır cihaz, azaltılmış hareket).
+
+## Revize 45b – hücre düğmesi (19.12.2026)
+- Düğme boşta / oynarken / bitişte hep aynı: `k18_tip` cümlesi + boştaki ikon. Bitişte basınca akış baştan başlar.
+- `k42_again` ("Baştan izle") kaldırıldı; WP çeviri alanlarına eklenmeyecek.
