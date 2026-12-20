@@ -521,5 +521,6 @@ exec(io.open(os.path.join(HERE, 'revize43d.py'), encoding='utf-8').read()); _h =
 exec(io.open(os.path.join(HERE, 'revize44.py'), encoding='utf-8').read()); _h = revize44(_h)  # Revize 44 (18.12.2026): çeviri turu, yalnız Türkçe kalan metinler 6 dilde
 exec(io.open(os.path.join(HERE, 'revize45.py'), encoding='utf-8').read()); _h = revize45(_h)  # Revize 45 (19.12.2026): hücre akışı tempo, kartlar, organel isimleri, canlı alıcı hücre
 exec(io.open(os.path.join(HERE, 'revize45b.py'), encoding='utf-8').read()); _h = revize45b(_h)  # Revize 45b (19.12.2026): hücre düğmesi bitişte de keşfedin cümlesi
+exec(io.open(os.path.join(HERE, 'revize46.py'), encoding='utf-8').read()); _h = revize46(_h)  # Revize 46 (20.12.2026): klinik alan mobil başlık görsel üzerinde, grup başlıkları, kart tekrarı
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

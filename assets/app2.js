@@ -1603,3 +1603,11 @@ if(complete())google();else banner();
  if(sec&&!sec.querySelector('.k43-cta')){const d=document.createElement('div');d.className='k43-cta';
   d.innerHTML='<a class="b-pri" href="urunler.html?eksen=hucresel-tedaviler&amp;alt=eksozom-formlari"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
   sec.appendChild(d);const f=()=>{d.querySelector('span').textContent=IF.tr('k43_exo_cta');};f();(IF.onLang=IF.onLang||[]).push(f);}}
+
+/* ===== Revize 46 madde 1: mobilde klinik alan başlığı en fazla 3 satır — kesmek yerine yazı boyu küçülür (en az 24 px) ===== */
+{const fit=()=>{const h=document.querySelector('#site .pg.al-ph.k19-hh>.pg-in>h1');if(!h)return;h.style.removeProperty('--h46');
+  if(!matchMedia('(max-width:1023px)').matches)return;let fs=parseFloat(getComputedStyle(h).fontSize);
+  for(let k=0;k<16;k++){const lh=parseFloat(getComputedStyle(h).lineHeight)||fs*1.1;if(h.scrollHeight<=lh*3+2||fs<=24)break;fs-=1;h.style.setProperty('--h46',fs+'px');}};
+ const go=()=>requestAnimationFrame(fit);addEventListener('resize',go);(window.IF&&IF.onLang||[]).push(go);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);setTimeout(go,60);setTimeout(go,800);
+ new MutationObserver(go).observe(document.getElementById('alH')||document.body,{childList:true,characterData:true,subtree:true});}

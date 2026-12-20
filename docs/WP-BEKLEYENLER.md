@@ -325,3 +325,9 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 45b – hücre düğmesi (19.12.2026)
 - Düğme boşta / oynarken / bitişte hep aynı: `k18_tip` cümlesi + boştaki ikon. Bitişte basınca akış baştan başlar.
 - `k42_again` ("Baştan izle") kaldırıldı; WP çeviri alanlarına eklenmeyecek.
+
+## Revize 46 – klinik alan sayfası (uzmanlik.html?alan=…)
+- Mobil (≤1023 px): başlık metni görselin üzerinde. Görsel ~82svh (en az 560 px), `object-fit:cover`, odak sağ-orta; alan bazında odak ayarı (Üroloji %100, Göğüs %58). Alttan lacivert degrade (kontrast ≥4,5). Breadcrumb ve geri linki mobilde gizli. Görsel yoksa lacivert→turkuaz degrade zemin. Başlık 3 satırı aşarsa yazı boyu küçülür (JS, en az 24 px).
+- WP: alan banner görseli değiştirilirse mobil odak noktası (object-position) alan başına ayarlanabilir alan olarak sunulmalı.
+- Ürün grup başlıkları: Poppins 600, cümle düzeni, 20 px / mobil 17 px, lacivert. Katalogdaki küçük alt grup etiketleri (eyebrow) değişmedi.
+- Grup başlığı altındaki kartlarda grup adı tekrar gösterilmiyor; gruplanmamış listelerde (katalog) görünmeye devam ediyor.
