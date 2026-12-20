@@ -5829,3 +5829,8 @@ html body .al-g>h3,html body .al-side>h3{font:600 20px/1.3 var(--f-d)!important;
 @media (max-width:1023px){html body .al-g>h3,html body .al-side>h3{font-size:17px!important}}
 /* ===== Revize 46 madde 3: grup başlığı altındaki kartlarda grup adı tekrar etmez ===== */
 html body .al-g .uc-c .uc-t,html body #site .al-g .uc-g .uc-c.uc-c .uc-t.uc-t,html body #site .al-g .uc-g .uc-c.uc-c.has-img .uc-t.uc-t,html body #site .al-g .uc-g .uc-c.uc-c.no-img .uc-t.uc-t{display:none!important}
+
+/* ===== Revize 47: organel isimleri — dirsekli çizgiler, nokta organel ucunda ===== */
+html body #hucre .k42-lbs .k42-lb>i{display:none}
+.k42-l47 path{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1;stroke-dasharray:1 2;stroke-linejoin:round}
+.k42-l47 circle{fill:#4CBDB4}

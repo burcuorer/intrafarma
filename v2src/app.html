@@ -5832,6 +5832,11 @@ html body .al-g>h3,html body .al-side>h3{font:600 20px/1.3 var(--f-d)!important;
 @media (max-width:1023px){html body .al-g>h3,html body .al-side>h3{font-size:17px!important}}
 /* ===== Revize 46 madde 3: grup başlığı altındaki kartlarda grup adı tekrar etmez ===== */
 html body .al-g .uc-c .uc-t,html body #site .al-g .uc-g .uc-c.uc-c .uc-t.uc-t,html body #site .al-g .uc-g .uc-c.uc-c.has-img .uc-t.uc-t,html body #site .al-g .uc-g .uc-c.uc-c.no-img .uc-t.uc-t{display:none!important}
+
+/* ===== Revize 47: organel isimleri — dirsekli çizgiler, nokta organel ucunda ===== */
+html body #hucre .k42-lbs .k42-lb>i{display:none}
+.k42-l47 path{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1;stroke-dasharray:1 2;stroke-linejoin:round}
+.k42-l47 circle{fill:#4CBDB4}
 </style>
 </head><body>
 
@@ -9174,10 +9179,10 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
   if(t>=TT.end){S.on=false;S.mode=2;S.idleT=0;S.nx=4;rx.classList.remove('glow');sec.classList.remove('k42-run');if(ui)ui.btn('again');}}
  /* kendiliğinden: akıştan önce zardaki işaretli noktada arada bir tomurcuk; akıştan sonra 6–8 sn'de bir eksozom */
  function auto(dt,t){if(!ok)return;
-  if(!S.first&&t>1.6){S.first=budAt(LD);return;}
+  if(!S.first&&t>1.6){S.first=budAt(S.LD||LD);return;}
   if(S.on)return;S.idleT+=dt;
   if(S.mode===2){if(S.idleT>S.nx&&liveN()<12){S.idleT=0;S.nx=6+Math.random()*2;emitFront();}}
-  else if(S.idleT>S.nx){S.idleT=0;S.nx=8+Math.random()*2;budAt(LD);}}
+  else if(S.idleT>S.nx){S.idleT=0;S.nx=8+Math.random()*2;budAt(S.LD||LD);}}
  const so={x:0,y:0};
  function offs(){const a=stage.getBoundingClientRect(),b=cw.getBoundingClientRect();so.x=a.left-b.left;so.y=a.top-b.top;return b;}
  const setL=(l,x1,y1,x2,y2,o)=>{if(![x1,y1,x2,y2].every(Number.isFinite)){l.style.opacity=0;return;}l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.style.opacity=o;};
@@ -9202,41 +9207,82 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
    rx.style.opacity=(rv>.002&&!(C&&C.g.visible))?Math.min(1,rv*2.5):0;rx.style.width=rx.style.height=sz.toFixed(1)+'px';
    rx.style.transform='translate('+(cx-sz/2).toFixed(1)+'px,'+(cy-sz/2).toFixed(1)+'px)';}
   stage.classList.toggle('k42-wide',S.on||S.mode===2);
-  /* Revize 45 madde 3: organel isimleri YALNIZ boşta (akış başlayınca 0.4 sn'de söner, akış bitince geri gelmez).
-     Hücre kenarının hemen dışında sabit halka; isim organelin yönünde; açısal sıra korunarak aralanır (çizgiler kesişmez); yumuşak takip */
-  const lOn=!S.on&&S.mode===0&&pub()&&!sec.classList.contains('k42-rmo');
-  const fresh=!((S.la||0)>.001),nw=performance.now(),lrd=Math.min(.1,(nw-(S.lt||nw))/1000);S.lt=nw;S.la=clamp((S.la||0)+(lOn?1:-1)*lrd/.4);LBS.style.opacity=S.la.toFixed(3);LBS.classList.toggle('on',S.la>.001);
-  if(S.la>.001){A.g.updateMatrixWorld(true);const r=SC.r,cx=SC.x,cy=SC.y,ux=-so.x+4,uX=cwR.width-so.x-4,LH=22,rr=r*1.1+12;
-   if((S.lwT=(S.lwT||0)+dt)>1){S.lwT=0;LB.forEach(e=>{e._w=0;});}
-   if((S.miT+=dt)>4){S.miT=0;/* önde ve zara yakın mitokondri (çizgi kısa kalır); mevcut olan yeterince iyiyse değişmez */
-    const sc=i=>{V1.copy(A.mpos[i]);A.org.localToWorld(V1);const[qx,qy]=w2p(V1);return Math.hypot(qx-SC.x,qy-SC.y)/SC.r+(V1.z>A.g.position.z?.6:-1);};
-    let bi=0,bs=-1e9;A.mpos.forEach((m,i)=>{const v=sc(i);if(v>bs){bs=v;bi=i;}});if(!(S.mi>=0&&S.mi<A.mpos.length)||sc(S.mi)<bs-.3)S.mi=bi;}
-   const an=[A.nuc.getWorldPosition(V1).clone().add(V2.set(0,NR*SC.aR*.55,0)),
-    A.org.localToWorld(V1.copy(A.anch.golgi)).clone(),
-    (()=>{A.mem.getWorldQuaternion(qTmp);return V1.copy(LD).applyQuaternion(qTmp).multiplyScalar(SC.aR*1.0).add(A.g.position).clone();})(),
-    A.org.localToWorld(V1.copy(A.mpos[S.mi]||A.anch.er)).clone(),
-    A.org.localToWorld(V1.copy(A.anch.er)).clone()];
-   const bx=[];
-   LB.forEach((el,i)=>{const hid=!dk&&(i===1||i===4);el.style.display=hid?'none':'';if(hid){LL[i].style.opacity=0;return;}
-    const[px,py]=w2p(an[i]),back=an[i].z<A.g.position.z-SC.aR*.25;
-    let dx=px-cx,dy=py-cy;if(Math.hypot(dx,dy)<r*.15){dx=sg*LOFF[i][0];dy=LOFF[i][1];}
-    bx.push({el,i,px,py,back,a:Math.atan2(dy,dx),w:el._w||(el._w=el.offsetWidth)});});
-   const place=b=>{const c=Math.cos(b.a),s=Math.sin(b.a);b.al=c>=0?'s':'e';const x=cx+c*rr;b.y=cy+s*rr+(Math.abs(c)<.5?Math.sign(s)*LH*.35:0);b.x0=b.al==='e'?x-b.w:x;};
-   const hit=(p,q)=>p.x0<q.x0+q.w+8&&q.x0<p.x0+p.w+8&&Math.abs(p.y-q.y)<LH+4;
-   bx.sort((p,q)=>p.a-q.a);bx.forEach(place);
-   const out=b=>b.al==='s'?b.x0+b.w-uX:ux-b.x0;
-   for(let k=0;k<60;k++){let mv=false;
-    bx.forEach(b=>{if(out(b)>0){const t=Math.sin(b.a)>=0?Math.PI/2:-Math.PI/2;b.a+=Math.sign(t-b.a)*.04;place(b);mv=true;}});
-    for(let a=0;a<bx.length;a++){const p=bx[a],q=bx[(a+1)%bx.length];if(p===q)break;if(hit(p,q)){const d=.035;p.a-=d;q.a+=d;place(p);place(q);mv=true;}}if(!mv)break;}
-   const kk=1-Math.exp(-lrd*4.5);
-   bx.forEach(b=>{const el=b.el,x0=Math.min(Math.max(b.x0,ux),uX-b.w),y=clamp(b.y,12,H-12),tO=b.back?.42:1;
-    if(el._x==null||fresh){el._x=x0;el._y=y;el._o=tO;}else{el._x+=(x0-el._x)*kk;el._y+=(y-el._y)*kk;el._o+=(tO-el._o)*kk;}
-    if(el._al!==b.al){el._al=b.al;el.classList.toggle('e',b.al==='e');}
-    el.style.opacity=el._o.toFixed(3);
-    el.style.transform='translate('+(so.x+el._x).toFixed(1)+'px,'+(so.y+el._y).toFixed(1)+'px) translate(0,-50%)';
-    const lx=b.al==='e'?el._x+b.w-3.5:el._x+3.5;
-    setL(LL[b.i],so.x+lx,so.y+el._y,so.x+b.px,so.y+b.py,.75*el._o*S.la);});}
-  else LL.forEach(l=>{l.style.opacity=0;});
+  /* Revize 47: organel isimleri — boşta sabit poz; iki sütunlu dengeli şema (sol: Eksozom, Mitokondri · sağ: Çekirdek, ER, Golgi);
+     dirsekli kısa çizgiler (organel ucunda turkuaz nokta); dalgalı giriş (120 ms) ve ters dalga çıkış (80 ms, toplam ≤0.8 sn) */
+  {const P=S.p47||(S.p47=(()=>{const NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'g');g.setAttribute('class','k42-l47');
+    const PA=[],DO=[];for(let i=0;i<5;i++){const p=document.createElementNS(NS,'path');p.setAttribute('pathLength','1');const c=document.createElementNS(NS,'circle');c.setAttribute('r','2.6');g.appendChild(p);g.appendChild(c);PA.push(p);DO.push(c);}
+    SVG.appendChild(g);
+    new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))S.v47=true;},{threshold:.3}).observe(sec);
+    IF.k47={q:null,idle:false,snap:false,rk:1};
+    const bz=(a,b,c,d)=>x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;for(let k=0;k<8;k++){const u=1-t,X=3*a*t*u*u+3*c*t*t*u+t*t*t-x,dX=3*a*u*u+6*(c-a)*t*u+3*(1-c)*t*t;if(Math.abs(dX)<1e-6)break;t=Math.min(1,Math.max(0,t-X/dX));}const u=1-t;return 3*b*t*u*u+3*d*t*t*u+t*t*t;};
+    const Q={PA,DO,st:'off',t0:0,li:[0,0,0,0,0],ti:[0,0,0,0,0],dy:[0,0,0,0,0],cL:[0,0,0,0,0],cT:[0,0,0,0,0],key:'',q:null,mi:0,box:[],
+     EO:bz(.22,1,.36,1),EI:bz(.4,0,1,1)};
+    /* sabit poz: hedef yönlere en iyi oturan dönüş bir kez aranır (çekirdek zaten merkezde; ER/Golgi/mitokondri/eksozom önde ve hedef yönde) */
+    Q.pose=(dk,sg)=>{const G=A.g,q0=G.quaternion.clone(),oy=A.org.rotation.y,DEG=Math.PI/180;A.org.rotation.y=0;
+     const TG=dk?{g:[.48,.55],m:[-.52,.42],x:[-.66,-.62]}:{m:[-.42,.5],x:[-.6,-.66]};
+     const E=new THREE.Euler(),q=new THREE.Quaternion(),V=new THREE.Vector3();let best=1e9,bq=null,bm=0;
+     const[c0x,c0y]=w2p(V.copy(G.position)),cR=Math.max(1,w2p(V.copy(G.position).add(V2.set(G.scale.x,0,0)))[0]-c0x),aRw=G.scale.x;
+     const pr=V=>{const back=V.z<G.position.z;const[x,y]=w2p(V);return[(x-c0x)/cR,(y-c0y)/cR,back];};
+     const d2=(p,t)=>(p[0]-sg*t[0])**2+(p[1]-t[1])**2+(p[2]?2:0);
+     for(let yw=-180;yw<180;yw+=10)for(let pt=-30;pt<=30;pt+=10)for(let rl=-20;rl<=20;rl+=10){
+      E.set(pt*DEG,yw*DEG,rl*DEG);q.setFromEuler(E);G.quaternion.copy(q);G.updateMatrixWorld(true);
+      let s=.002*(Math.abs(pt)+Math.abs(rl))+.0004*Math.abs(yw);
+      if(TG.e)s+=d2(pr(A.org.localToWorld(V.copy(A.anch.er))),TG.e);
+      if(TG.g)s+=d2(pr(A.org.localToWorld(V.copy(A.anch.golgi))),TG.g);
+            let mb=1e9,mi=0;for(let i=0;i<A.mpos.length;i++){const v=d2(pr(A.org.localToWorld(V.copy(A.mpos[i]))),TG.m);if(v<mb){mb=v;mi=i;}}s+=mb;
+      if(s<best){best=s;bq=q.clone();bm=mi;}}
+     if(!bq){G.quaternion.copy(q0);A.org.rotation.y=oy;G.updateMatrixWorld(true);return;}
+     /* eksozom ucu (ve zardaki tomurcuk noktası): seçilen pozda hedef yöne düşen zar noktası */
+     G.quaternion.copy(bq);G.updateMatrixWorld(true);A.mem.getWorldQuaternion(qTmp);const tx=sg*TG.x[0]*.95,ty=-TG.x[1]*.95;
+     S.LD=new THREE.Vector3(tx,ty,Math.sqrt(Math.max(.05,1-tx*tx-ty*ty))).normalize().applyQuaternion(qTmp.invert());
+     G.quaternion.copy(q0);A.org.rotation.y=oy;G.updateMatrixWorld(true);Q.q=bq;Q.mi=bm;};
+    /* boştayken yüzen eksozomlar isimlerin üstüne gelmez */
+    IF.k47r=(e,dt)=>{if(!Q.box.length)return;const px=SC.x+e.o.x*SC.r,py=SC.y-e.o.y*SC.r;
+     for(const b of Q.box){if(px>b[0]-26&&px<b[2]+26&&py>b[1]-26&&py<b[3]+26){e.v.x+=(px<(b[0]+b[2])/2?-1:1)*3.5*dt;e.v.y+=(py<(b[1]+b[3])/2?1:-1)*2.5*dt;}}};
+    return Q;})());
+   const rmo=sec.classList.contains('k42-rmo'),key=(dk?'d':'m')+sg;
+   if(P.key!==key){P.key=key;P.q=null;}
+   const idle=!S.on&&S.mode===0&&pub()&&!rmo;
+   if(idle&&!P.q&&SC.r>40){P.pose(dk,sg);IF.k47.snap=P.st==='off';}
+   IF.k47.q=P.q;IF.k47.idle=idle&&!!P.q;
+   const ang=P.q?A.g.quaternion.angleTo(P.q):9;IF.k47.ang=ang;const want=idle&&!!P.q&&!!S.v47&&ang<.05;
+   const now=performance.now(),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,ORD=dk?[0,4,1,3,2]:[0,3,2];
+   if(want&&P.st!=='in'){P.st='in';P.t0=now;}
+   if(!want&&P.st==='in'){P.st='out';P.t0=now;for(let i=0;i<5;i++){P.cL[i]=P.li[i];P.cT[i]=P.ti[i];}}
+   const el0=now-P.t0;IF.k47.st=P.st;IF.k47.t0=P.t0;
+   for(let i=0;i<5;i++){P.li[i]=0;P.ti[i]=0;P.dy[i]=0;}
+   ORD.forEach((i,k)=>{let li=0,ti=0,dy=0;
+    if(P.st==='in'){if(RM){li=ti=clamp(el0/200);}else{li=P.EO(clamp((el0-k*120)/450));ti=P.EO(clamp((el0-k*120-450)/400));dy=(1-ti)*7;}}
+    else if(P.st==='out'){const j=ORD.length-1-k;if(RM){const f=1-clamp(el0/200);li=P.cL[i]*f;ti=P.cT[i]*f;}
+     else{const a=P.EI(clamp((el0-j*80)/300));ti=P.cT[i]*(1-a);dy=-4*a;li=P.cL[i]*(1-P.EI(clamp((el0-j*80-300)/160)));}}
+    P.li[i]=li;P.ti[i]=ti;P.dy[i]=dy;});
+   const mx=Math.max(...P.li,...P.ti);S.la=Math.max(...P.ti);
+   LL.forEach(l=>{l.style.opacity=0;});LBS.style.opacity='1';LBS.classList.toggle('on',mx>.001);P.box=[];
+   if(mx>.001&&P.q){A.g.updateMatrixWorld(true);
+    const r=SC.r,cx=SC.x,cy=SC.y,ux=-so.x+4,uX=cwR.width-so.x-4;
+    /* yuva: [sütun (+1 hücrenin sağı, Arapçada aynalanır), dikey sıra] */
+    const SL=dk?[[1,-1],[1,1],[-1,-1],[-1,1],[1,0]]:[[1,-1],null,[-1,-1],[-1,1],null];
+    const gp=dk?34:12,d=Math.max(34,r*.5),D=r*.96,hw=dk?r:Math.sqrt(Math.max(0,r*r-(D-9)*(D-9)));
+    const an=i=>{if(i===0||i===4){const[nx,ny]=w2p(A.nuc.getWorldPosition(V1));return[nx,ny,i?r*.43:NR*r*.8];}
+     if(i===2){A.mem.getWorldQuaternion(qTmp);return w2p(V1.copy(S.LD||LD).applyQuaternion(qTmp).multiplyScalar(SC.aR).add(A.g.position));}
+     return w2p(A.org.localToWorld(V1.copy(i===1?A.anch.golgi:i===3?(A.mpos[P.mi]||A.anch.er):A.anch.er)));};
+    LB.forEach((el,i)=>{const sl=SL[i],pa=P.PA[i],dt_=P.DO[i];
+     if(!sl){el.style.display='none';pa.style.opacity=0;dt_.style.opacity=0;return;}el.style.display='';
+     const side=sl[0]*sg,y=cy+sl[1]*(dk?d:D),edge=cx+side*(hw+gp),av=Math.max(64,side>0?uX-edge:edge-ux);
+     if(!el._w){el.style.whiteSpace='';el.style.maxWidth='';el._w=el.offsetWidth;el._av=-1;}
+     if(Math.abs(av-el._av)>2){el._av=av;const wr=el._w>av;el.style.whiteSpace=wr?'normal':'';el.style.maxWidth=wr?av.toFixed(0)+'px':'';el.style.textAlign=side>0?'left':'right';el._w2=wr?el.offsetWidth:el._w;}
+     const w=el._w2;
+     let x0=side>0?edge:edge-w;x0=Math.min(Math.max(x0,ux),uX-w);
+     const lx=side>0?x0-6:x0+w+6,ex=lx-side*16;let[ax,ay,nr]=an(i);
+     if(i===0||i===4){const vx=ex-ax,vy=y-ay,vl=Math.hypot(vx,vy)||1;ax+=vx/vl*nr;ay+=vy/vl*nr;}
+     const li=P.li[i],ti=P.ti[i];
+     pa.setAttribute('d','M'+(so.x+ax).toFixed(1)+' '+(so.y+ay).toFixed(1)+'L'+(so.x+ex).toFixed(1)+' '+(so.y+y).toFixed(1)+'L'+(so.x+lx).toFixed(1)+' '+(so.y+y).toFixed(1));
+     pa.style.strokeDashoffset=(1-li).toFixed(4);pa.style.opacity=li>.001?1:0;
+     dt_.setAttribute('cx',(so.x+ax).toFixed(1));dt_.setAttribute('cy',(so.y+ay).toFixed(1));dt_.style.opacity=Math.min(1,li*4).toFixed(3);
+     el.style.opacity=ti.toFixed(3);
+     el.style.transform='translate('+(so.x+x0).toFixed(1)+'px,'+(so.y+y+P.dy[i]).toFixed(1)+'px) translate(0,-50%)';
+     if(ti>.01)P.box.push([x0,y-10,x0+w,y+10]);});}
+   else{LB.forEach(el=>{el.style.opacity=0;});P.PA.forEach(p=>{p.style.opacity=0;});P.DO.forEach(c=>{c.style.opacity=0;});}}
   /* büyütme paneli, çerçeve ve iki çizgi */
   const zOn=S.on&&S.t>=TT.zm[0]&&S.t<TT.zm[1]&&!!S.sel;ZM.classList.toggle('on',zOn);CHU.classList.toggle('on',zOn);
   cw.classList.toggle('k42-mz',!dk&&S.on&&S.t>=TT.mz[0]&&S.t<TT.mz[1]);
@@ -9277,7 +9323,7 @@ function updExos(dt,ax,ay,aR,cmp){
   if(e.dying){e.dying+=dt;const k=1-Math.min(1,e.dying/.6);e.g.scale.setScalar(EXR*aR*k);e.g.position.set(ax+o.x*aR,ay+o.y*aR,o.z*aR);if(k<=0){scene.remove(e.g);EXS.splice(i,1);}continue;}
   if(e.wt){e.g.position.copy(e.wt);e.g.scale.setScalar(EXR*aR*1.12);e.g.rotation.y+=dt*.35;e.g.rotation.x+=dt*.12;continue;}
   if(e.tgt){o.lerp(e.tgt,1-Math.exp(-dt*2.6));}else if(e.sel&&XLY.desk){tmpV.set(rtl?-1.22:1.22,.5,.3);o.lerp(tmpV,1-Math.exp(-dt*3));}
-  else if(!e.sel){e.v.multiplyScalar(Math.exp(-dt*.8));e.v.x+=Math.sin(T*.5+e.ph)*.03*dt;e.v.y+=Math.cos(T*.41+e.ph*1.3)*.03*dt;e.v.z+=Math.sin(T*.33+e.ph*.7)*.03*dt;
+  else if(!e.sel){if(IF.k47r&&IF.k47&&IF.k47.idle)IF.k47r(e,dt);e.v.multiplyScalar(Math.exp(-dt*.8));e.v.x+=Math.sin(T*.5+e.ph)*.03*dt;e.v.y+=Math.cos(T*.41+e.ph*1.3)*.03*dt;e.v.z+=Math.sin(T*.33+e.ph*.7)*.03*dt;
    const r=o.length();if(r<1.35)e.v.addScaledVector(o,(1.35-r)*1.2*dt/r);if(r>maxR)e.v.addScaledVector(o,-(r-maxR)*.7*dt/r);const yT=(H*.5-34)/SC.r,yB=-(H*.5-(pub?120:40))/SC.r,xL=(W*.5-30)/SC.r;if(o.y>yT)e.v.y-=(o.y-yT)*1.5*dt;if(o.y<yB)e.v.y+=(yB-o.y)*1.5*dt;if(Math.abs(o.x)>xL)e.v.x-=Math.sign(o.x)*(Math.abs(o.x)-xL)*1.5*dt;const f=o.z/r;if(f<.2)e.v.z+=(.2-f)*.3*dt;o.addScaledVector(e.v,dt);}
   e.hov+=((e===hovExo?1:0)-e.hov)*Math.min(1,dt*10);const grow=Math.min(1,(T-e.born)/.4);
   e.g.position.set(ax+o.x*aR,ay+o.y*aR,o.z*aR);e.g.scale.setScalar(EXR*aR*(.92+.08*grow)*(1+.18*e.hov+(e.sel?.1:0)));e.g.rotation.y+=dt*.35;e.g.rotation.x+=dt*.12;}
@@ -9309,7 +9355,7 @@ function frame(){
  const s=IF.mode==='transition'?IF.p:(IF.mode==='pro'?1:0);
  if(IF.mode!==lastMode){if(IF.mode!=='public'){closeX();stage.style.cursor='';U.uBud.value.forEach(b=>b.w=-99);pend.length=0;}lastMode=IF.mode;}
  const P=L.pub,Q=L.pro;
- const breath=(W<760&&IF.mode==='pro')?1.015+.015*Math.sin(t*Math.PI/2):1+.012*Math.sin(t*1.1);
+ const breath=(W<760&&IF.mode==='pro')?1.015+.015*Math.sin(t*Math.PI/2):1+.01*Math.sin(t*1.1);
  let ax,ay,aR,showB=false,bx=0,by=0,bR=0;
  const S1=.48,SNAP=.78,DR=.68;
  /* phase: 0 interphase · 1 dividing (one membrane) · 2 two daughters */
@@ -9347,9 +9393,11 @@ function frame(){
  {const fp=toPx(cx,P.y),k=renderer.getPixelRatio()*RTS;if(ph===1)bgMat.uniforms.uFC.value.set(fp.x*k,(H-fp.y)*k);}
  A.g.position.set(ax,ay,0);A.g.scale.setScalar(aR*breath);
  /* dönüş: genel sitede sürüklenir; geçişte ve Pro'da düz konuma döner (bölünme ekseni yatay kalsın) */
- if(IF.mode==='public'&&!cmp){if(!drag||drag.touch){if(Math.abs(rotVel.x)+Math.abs(rotVel.y)>.05){turn(rotVel.x,rotVel.y);rotVel.multiplyScalar(.93);}else{qTmp.setFromAxisAngle(UPV,dt*.05);qUser.premultiply(qTmp);}}}
+ if(IF.mode==='public'&&!cmp){if(!drag||drag.touch){{const k8=IF.k47;if(k8&&k8.idle&&k8.q&&!drag)rotVel.set(0,0);}if(Math.abs(rotVel.x)+Math.abs(rotVel.y)>.05){turn(rotVel.x,rotVel.y);rotVel.multiplyScalar(.93);}else{const k7=IF.k47;if(k7&&k7.idle&&k7.q){if(k7.snap){k7.snap=false;qUser.copy(k7.q);}else qUser.slerp(k7.q,1-Math.exp(-dt*3));}else{const s7=K42.S,f7=s7&&s7.on?Math.min(1,s7.t/.8):1;qTmp.setFromAxisAngle(UPV,dt*.05*f7*f7);qUser.premultiply(qTmp);}}}}
  else{qUser.slerp(qI,1-Math.exp(-dt*(IF.mode==='transition'?9:3)));rotVel.set(0,0);}
  A.g.quaternion.copy(qUser);
+ /* Revize 47: organel/çekirdek salınımı boşta durur, akışta ease-in ile geri gelir */
+ const rk47=(()=>{const k7=IF.k47,s7=K42.S;if(!k7)return 1;const tg=(IF.mode==='public'&&!cmp&&k7.idle)?0:(s7&&s7.on?Math.pow(Math.min(1,s7.t/.8),2):1);k7.rk=tg<k7.rk?k7.rk+(tg-k7.rk)*Math.min(1,dt*4):tg;return k7.rk;})();
  B.g.visible=showB;if(showB){B.g.position.set(bx,by,0);B.g.scale.setScalar(bR*breath);B.g.quaternion.identity();}
 
  const ct=cmp?.5:clamp((s-.3)/.7);
@@ -9372,7 +9420,7 @@ function frame(){
   updVes(A,t,1,tb,Dd,DR);
  }else{
   A.nuc2.visible=false;A.br.visible=false;
-  A.nuc.position.set(0,0,0);A.nuc.scale.setScalar(NR*pulse);A.nuc.rotation.y=Math.sin(t*.16)*.3;
+  A.nuc.position.set(0,0,0);A.nuc.scale.setScalar(NR*pulse);A.nuc.rotation.y=Math.sin(t*.16)*.3*rk47;
   if(ph===2){B.nuc.position.set(0,0,0);B.nuc.scale.setScalar(NR*pulse);updVes(A,t,2,0,0,1,0,grow);updVes(B,t,2,0,0,1,1,0);}else updVes(A,t);
  }
 
@@ -9390,7 +9438,7 @@ function frame(){
  bgMat.uniforms.uPro.value=IF.mode==='pro'?1:0;bgMat.uniforms.uPA.value=(IF.mode==='public'&&!document.documentElement.classList.contains('stage-full'))?0:1;
  bgMat.uniforms.uCmp.value=cmp?1:0;bgMat.uniforms.uSX.value=IF.cmpX*pr;
 
- {let os=1;if(ph===1)os=1-sst(0,.3,u);else if(ph===2)os=grow;A.org.visible=os>.01;A.org.scale.setScalar(Math.max(os,1e-3));A.org.rotation.y=Math.sin(t*.16)*.3;B.org.visible=false;}
+ {let os=1;if(ph===1)os=1-sst(0,.3,u);else if(ph===2)os=grow;A.org.visible=os>.01;A.org.scale.setScalar(Math.max(os,1e-3));A.org.rotation.y=Math.sin(t*.16)*.3*rk47;B.org.visible=false;}
 
  /* eksozomlar: genel sitede dokununca ve kendiliğinden; Pro'da arada bir kendiliğinden */
  for(let i=pend.length-1;i>=0;i--)if(T>=pend[i].at){if(IF.mode==='public'||IF.mode==='pro')release(pend[i].d);pend.splice(i,1);}

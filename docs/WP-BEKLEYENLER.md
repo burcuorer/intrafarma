@@ -331,3 +331,9 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - WP: alan banner görseli değiştirilirse mobil odak noktası (object-position) alan başına ayarlanabilir alan olarak sunulmalı.
 - Ürün grup başlıkları: Poppins 600, cümle düzeni, 20 px / mobil 17 px, lacivert. Katalogdaki küçük alt grup etiketleri (eyebrow) değişmedi.
 - Grup başlığı altındaki kartlarda grup adı tekrar gösterilmiyor; gruplanmamış listelerde (katalog) görünmeye devam ediyor.
+
+## Revize 47 – ana sayfa hücresi: organel isimleri
+- Boştayken hücre dönmüyor: organellerin önde göründüğü sabit poz sayfa açılışında bir kez hesaplanıyor (yalnız ±%1 nefes + yüzen eksozomlar). Akış başlayınca dönüş 0,8 sn ease-in ile geri geliyor.
+- İsimler iki sütunlu sabit şemada (sol: Eksozom, Mitokondri · sağ: Çekirdek, ER, Golgi); dirsekli 1 px beyaz %60 çizgiler, turkuaz nokta organel ucunda. Sığmayan uzun isim (ör. "Endoplazmik Retikulum") sütun hizası korunarak iki satıra iner. Mobil: 3 isim. Arapça: sütunlar aynalı.
+- Dalgalı giriş (120 ms aralık, bölüm ekrana girince bir kez) / ters dalga çıkış (≤0,8 sn). Azaltılmış harekette yalnız kısa opaklık geçişi.
+- WP: hücre modülü (assets/cell.js) kilitli şablon parçası olarak taşınmalı; organel isimleri çeviri tablosundan (k42_nuc, k42_er, k42_golgi, k42_mito, k42_exm) gelir.
