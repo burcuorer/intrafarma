@@ -1615,3 +1615,14 @@ if(complete())google();else banner();
  const go=()=>requestAnimationFrame(fit);addEventListener('resize',go);(window.IF&&IF.onLang||[]).push(go);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);setTimeout(go,60);setTimeout(go,800);
  new MutationObserver(go).observe(document.getElementById('alH')||document.body,{childList:true,characterData:true,subtree:true});}
+
+/* ===== Revize 48b: kart yuvası yüksekliği = en uzun Sonuç kartı (7 dil) + boşluk; sahneden sahneye bölüm yüksekliği değişmez ===== */
+{const sec=document.getElementById('hucre'),K=IF.k42;
+ if(sec&&K&&K.slot&&K.cA){const mq=matchMedia('(min-width:1024px)');
+  const fit=()=>{if(!mq.matches){sec.style.removeProperty('--k48h');return;}
+   const sl=K.slot,c=K.cA.cloneNode(true);c.classList.add('on');c.style.cssText='position:absolute;visibility:hidden;left:0;top:0;transition:none';
+   const s0=sl.dataset.s;sl.dataset.s='3';sl.appendChild(c);let mx=0,m0=0;
+   try{m0=parseFloat(getComputedStyle(c).marginTop)||0;Object.keys(T).forEach(l=>{const d=T[l]||{};c.querySelector('small').textContent=d.k42_e4||T.tr.k42_e4||'';c.querySelector('b').textContent=d.k42_h4||T.tr.k42_h4||'';mx=Math.max(mx,c.offsetHeight);});}catch(e){}
+   c.remove();if(s0==null)delete sl.dataset.s;else sl.dataset.s=s0;
+   if(mx>0)sec.style.setProperty('--k48h',Math.max(150,Math.ceil(mx+m0+4))+'px');};
+  fit();mq.addEventListener('change',fit);(IF.onLang||[]).push(()=>requestAnimationFrame(fit));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);}}

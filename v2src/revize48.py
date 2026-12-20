@@ -34,6 +34,8 @@ html body #hucre .k42-go.k42-go svg .p{fill:#1B7A76}
 html body #hucre .k42-go .k48-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* madde 1: Transfer kartı alıcı hücrenin altında, biraz daha dar */
 html body #hucre .k42-card.k42-cb{width:340px}
+/* Revize 48b: kart yuvası sabit yükseklik (en uzun Sonuç kartı, 7 dil) — "Eksozom ürünlerini keşfet" itilmez */
+@media (min-width:1024px){html[data-page=home] body #hucre.cell-sec.k25>.k42-slot.k42-slot,html[data-page=home] body #hucre.cell-sec.k42-on>.k42-slot.k42-slot[data-s="3"]{height:var(--k48h,190px);min-height:0}}
 """
 
 JS48 = r"""
@@ -101,6 +103,9 @@ def revize48(h):
     h = h[:k] + js_t + h[k:]
     # 48b: kart yuvası yüksekliği
     m = "</script>\n\n<script type=\"importmap\">"
+    if h.count(m) != 1:
+        raise SystemExit('revize48: importmap')
+    h = h.replace(m, JS48 + m)
     i = h.rindex('</style>')
     h = h[:i] + CSS48 + h[i:]
     return h

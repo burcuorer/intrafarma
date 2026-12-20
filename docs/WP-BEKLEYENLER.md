@@ -344,3 +344,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Düğme ikonu: beyaz daire içinde turkuaz ▶; oynarken ⏸ (duraklat), tekrar basınca kaldığı yerden devam; bitişte ▶ baştan başlatır. Metin hiç değişmez. aria-pressed + ekran okuyucu metni (k48_play / k48_pause, 7 dil). Arapçada ikon sağda, ▶ aynalanmaz.
 - Azaltılmış harekette zaman çizelgesi yok; yalnız ▶ ikonu, statik kareleri açar.
 - WP: k48_play / k48_pause çeviri alanlarına eklenmeli; düğme renkleri tema değişkeni olarak kilitli kalmalı.
+
+## Revize 48b – "Eksozom ürünlerini keşfet" düğmesi
+- Masaüstünde (≥1024 px) kart yuvası, 7 dildeki en uzun Sonuç kartına göre sabit yükseklikte (`--k48h`, JS ölçer). Bölüm yüksekliği sahneden sahneye değişmez; düğme hep tam görünür.
+- Mobilde kartlar akış içinde; düğme aşağı kayar ama bölüm içinde tam görünür kalır.
+- WP: Sonuç metni çok uzatılırsa yuva otomatik büyür; ek ayar gerekmez.
