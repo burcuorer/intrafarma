@@ -337,3 +337,10 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - İsimler iki sütunlu sabit şemada (sol: Eksozom, Mitokondri · sağ: Çekirdek, ER, Golgi); dirsekli 1 px beyaz %60 çizgiler, turkuaz nokta organel ucunda. Sığmayan uzun isim (ör. "Endoplazmik Retikulum") sütun hizası korunarak iki satıra iner. Mobil: 3 isim. Arapça: sütunlar aynalı.
 - Dalgalı giriş (120 ms aralık, bölüm ekrana girince bir kez) / ters dalga çıkış (≤0,8 sn). Azaltılmış harekette yalnız kısa opaklık geçişi.
 - WP: hücre modülü (assets/cell.js) kilitli şablon parçası olarak taşınmalı; organel isimleri çeviri tablosundan (k42_nuc, k42_er, k42_golgi, k42_mito, k42_exm) gelir.
+
+## Revize 48 – hücre sahneleri ve düğme (20.12.2026)
+- Transfer ve Sonuç sahnelerinde hücreler büyüdü (masaüstü ~%28, mobil ~%29; alıcı = kaynağın 0,68'i). Transfer kartı alıcı hücrenin altında, 340 px.
+- "…keşfedin" düğmesi dolu turkuaz `#1B7A76` + beyaz yazı (kontrast 5,13:1); hover/odak `#166B68` (6,29:1) + odak halkası.
+- Düğme ikonu: beyaz daire içinde turkuaz ▶; oynarken ⏸ (duraklat), tekrar basınca kaldığı yerden devam; bitişte ▶ baştan başlatır. Metin hiç değişmez. aria-pressed + ekran okuyucu metni (k48_play / k48_pause, 7 dil). Arapçada ikon sağda, ▶ aynalanmaz.
+- Azaltılmış harekette zaman çizelgesi yok; yalnız ▶ ikonu, statik kareleri açar.
+- WP: k48_play / k48_pause çeviri alanlarına eklenmeli; düğme renkleri tema değişkeni olarak kilitli kalmalı.

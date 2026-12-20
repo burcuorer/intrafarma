@@ -585,9 +585,9 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
  function lay(ax,ay,aR,dt){if(!ok)return[ax,ay,aR];const sg=sgn();
   S.zs+=((S.on&&S.t>=TT.zs[0]&&S.t<TT.zs[1]&&desk()?1:0)-S.zs)*Math.min(1,dt*1.7);
   S.pb+=(((S.on&&S.t>=TT.pb)||(!S.on&&S.mode===2)?1:0)-S.pb)*Math.min(1,dt*1.2);
-  const zs=ez(clamp(S.zs)),pb=ez(clamp(S.pb)),k=desk()?.74:.62;
-  const x1=ax-sg*vw*.2*zs,r1=aR*(1-.12*zs),x2=((sg>0?.25:.75)-.5)*vw;
-  const RS=aR*k,R2=RS*.68;S.rc.wx=((sg>0?.75:.25)-.5)*vw;S.rc.wy=ay;S.rc.wr=R2;S.sr=lerp(r1,RS,pb);
+  const zs=ez(clamp(S.zs)),pb=ez(clamp(S.pb)),k=desk()?.95:.8;
+  const x1=ax-sg*vw*.2*zs,r1=aR*(1-.12*zs),x2=((sg>0?.27:.73)-.5)*vw;
+  const RS=aR*k,R2=RS*.68;S.rc.wx=((sg>0?.76:.24)-.5)*vw;S.rc.wy=ay;S.rc.wr=R2;S.sr=lerp(r1,RS,pb);
   return[lerp(x1,x2,pb),ay,S.sr];}
  /* Revize 45 madde 4: alıcı hücre masaüstünde canlı 3B — kaynak hücrenin şekil/dokuları paylaşılır, organeller yarı yarıya, pembe zar.
     Telefon/tablet, azaltılmış hareket ya da 3 sn boyunca ağır kare süresi → eski görsel (alici-hucre.webp) yedek olarak sürer. */
@@ -613,10 +613,10 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
   RG.classList.remove('go');void RG.offsetWidth;RG.classList.add('go');}
  function clr(){if(S.sel){S.sel.sel=false;S.sel.tgt=null;S.sel.wt=null;S.sel=null;}}
  function play(){if(!ok||IF.mode!=='public')return false;userActed=true;idleT=0;closeX();clr();
-  Object.assign(S,{on:true,t:0,mode:1,step:-1,emit:0,rip:0,fx:false,p0:null,glow:false,path:null,cp:null});rx.classList.remove('glow');R3.gT=-99;if(r3ok())mkR();
+  Object.assign(S,{ps:false,on:true,t:0,mode:1,step:-1,emit:0,rip:0,fx:false,p0:null,glow:false,path:null,cp:null});rx.classList.remove('glow');R3.gT=-99;if(r3ok())mkR();
   const zi=ZM.querySelector('img');if(!zi.getAttribute('src'))zi.src=BASE+'media/hucre/eksozom-dilim.webp';if(!rx.getAttribute('src'))rx.src=BASE+'media/hucre/alici-hucre.webp';
   if(UI())UI().btn('play');sec.classList.add('k42-run');return true;}
- function stop(){clr();Object.assign(S,{on:false,mode:0,step:-1,zs:0,pb:0,rv:0});rx.classList.remove('glow');sec.classList.remove('k42-run');
+ function stop(){clr();Object.assign(S,{ps:false,on:false,mode:0,step:-1,zs:0,pb:0,rv:0});rx.classList.remove('glow');sec.classList.remove('k42-run');
   if(UI()){UI().card(-1);UI().btn('idle');}}
  function story(dt){const t=S.t,ui=UI(),sg=sgn();
   if(S.step<0){S.step=0;if(ui)ui.card(0);}
@@ -648,14 +648,14 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
   if(IF.mode!=='public'){if(S.on||S.mode||S.pb>.001){stop();S.pb=0;S.zs=0;}ov.style.display='none';rx.style.opacity=0;if(R3.C)R3.C.g.visible=false;return;}
   ov.style.display='';
   if(S.on&&!pub())stop();
-  {const now=performance.now(),rd=Math.min(.25,Math.max(0,(now-(S.last||now))/1000));S.last=now;if(S.on){S.t+=rd;story(rd);}}
+  {const now=performance.now(),rd=Math.min(.25,Math.max(0,(now-(S.last||now))/1000));S.last=now;if(S.on&&!S.ps){S.t+=rd;story(rd);}}
   const cwR=offs(),sg=sgn(),dk=desk();
   /* alıcı hücre: masaüstünde canlı 3B (Revize 45 madde 4); yedek: görsel (tuvalin altında) */
   S.rv+=(((S.on&&S.t>=TT.rv)||(!S.on&&S.mode===2)?1:0)-S.rv)*Math.min(1,dt*1.3);
   {const rv=ez(clamp(S.rv)),R=S.rc.wr/vh*H,cx0=(S.rc.wx/vw+.5)*W,cy=(.5-S.rc.wy/vh)*H,cx=cx0+sg*(1-rv)*(W*.5+R*1.3);
    S.rc.cx=cx;S.rc.cy=cy;S.rc.r=R;const sz=R*2*1.07;
    const want3=rv>.002&&r3ok(),C=want3?mkR():R3.C,on3=!!C&&want3&&R3.ok!==false;
-   if(C){C.g.visible=on3;if(on3){p2w(cx,cy,V3);const br=1+.018*Math.sin(T*.9);R3.ry+=dt*.14;
+   if(C){C.g.visible=on3;if(on3){p2w(cx,cy,V3);const br=1+.018*Math.sin(T*.9);R3.ry+=S.ps?0:dt*.14;
      C.g.position.set(V3.x,V3.y,0);C.g.scale.setScalar(S.rc.wr*br);C.g.rotation.set(.22+.06*Math.sin(T*.21),R3.ry,.1);
      C.nuc.scale.setScalar(NR*(1+.02*Math.sin(T*1.7)));C.nuc.rotation.y=Math.sin(T*.16)*.3;updVes(C,T);
      const mm=R3.mm;mm.iridescence=memMat.iridescence;mm.clearcoat=memMat.clearcoat;mm.specularIntensity=memMat.specularIntensity;mm.envMapIntensity=memMat.envMapIntensity;
@@ -762,20 +762,20 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
   TRP.style.opacity=pOn?.9:0;if(S.cp){RG.style.left=(so.x+S.cp[0])+'px';RG.style.top=(so.y+S.cp[1])+'px';}
   const cOn=(S.on&&S.t>=TT.cl)||(!S.on&&S.mode===2&&S.pb>.6);
   const ui=UI();let cr=null;
-  if(ui&&ui.cB&&dk&&ui.cB.classList.contains('on')){const cb=ui.cB,w=cb.offsetWidth,h=cb.offsetHeight,midx=(SC.x+S.rc.cx)/2,yb=Math.max(SC.y+SC.r*1.12,S.rc.cy+S.rc.r*1.12)+24+16;
-   const y=Math.max(6,Math.min(H-h-6,yb)),x=Math.min(Math.max(midx-w/2,-so.x+6),cwR.width-so.x-w-6);cr=[x,y,w,h];
+  if(ui&&ui.cB&&dk&&ui.cB.classList.contains('on')){const cb=ui.cB,w=cb.offsetWidth,h=cb.offsetHeight,yb=S.rc.cy+S.rc.r*1.12+24+12,xa=sg>0?S.rc.cx+S.rc.r*1.1-w:S.rc.cx-S.rc.r*1.1;
+   const y=Math.max(6,Math.min(H-h-6,yb)),x=Math.min(Math.max(xa,-so.x+6),cwR.width-so.x-w-6);cr=[x,y,w,h];
    cb.style.transform='translate('+(so.x+x).toFixed(1)+'px,'+(so.y+y).toFixed(1)+'px)';}
   [[SC.x,SC.y,SC.r],[S.rc.cx,S.rc.cy,S.rc.r]].forEach(([x,y,r],i)=>{const el=CL[i];el.style.opacity=cOn?1:0;const w=el._w||(el._w=el.offsetWidth)||90;
    let ly=Math.min(H-30,y+r*1.12);if(cr&&x+w/2>cr[0]-8&&x-w/2<cr[0]+cr[2]+8&&ly+26>cr[1]-8&&ly<cr[1]+cr[3]+8)ly=Math.max(4,y-r*1.12-30);
    el.style.transform='translate('+(so.x+x).toFixed(1)+'px,'+(so.y+ly).toFixed(1)+'px) translate(-50%,0)';});
  }
  return{lay,upd,auto,play,stop,glow,S,ok};})();
-IF.c3.play=()=>K42.play();IF.c3.story=()=>({on:K42.S.on,t:K42.S.t,mode:K42.S.mode});
+IF.c3.play=()=>K42.play();IF.c3.pause=v=>{K42.S.ps=!!v&&K42.S.on;};IF.c3.story=()=>({on:K42.S.on,t:K42.S.t,mode:K42.S.mode,ps:!!K42.S.ps,rc:[K42.S.rc.cx,K42.S.rc.cy,K42.S.rc.r]});
 
 
 function updExos(dt,ax,ay,aR,cmp){
  const pub=IF.mode==='public'&&!cmp,pro=IF.mode==='pro'&&!cmp,maxR=pro?1.7:2.25,rtl=isRTL();
- for(let i=EXS.length-1;i>=0;i--){const e=EXS[i],o=e.o;
+ for(let i=EXS.length-1;i>=0;i--){const e=EXS[i],o=e.o;if(K42.S.ps&&!e.dying)continue;
   if(!(pub||pro)&&!e.dying)e.dying=1e-4;
   if(e.dying){e.dying+=dt;const k=1-Math.min(1,e.dying/.6);e.g.scale.setScalar(EXR*aR*k);e.g.position.set(ax+o.x*aR,ay+o.y*aR,o.z*aR);if(k<=0){scene.remove(e.g);EXS.splice(i,1);}continue;}
   if(e.wt){e.g.position.copy(e.wt);e.g.scale.setScalar(EXR*aR*1.12);e.g.rotation.y+=dt*.35;e.g.rotation.x+=dt*.12;continue;}
@@ -850,11 +850,11 @@ function frame(){
  {const fp=toPx(cx,P.y),k=renderer.getPixelRatio()*RTS;if(ph===1)bgMat.uniforms.uFC.value.set(fp.x*k,(H-fp.y)*k);}
  A.g.position.set(ax,ay,0);A.g.scale.setScalar(aR*breath);
  /* dönüş: genel sitede sürüklenir; geçişte ve Pro'da düz konuma döner (bölünme ekseni yatay kalsın) */
- if(IF.mode==='public'&&!cmp){if(!drag||drag.touch){{const k8=IF.k47;if(k8&&k8.idle&&k8.q&&!drag)rotVel.set(0,0);}if(Math.abs(rotVel.x)+Math.abs(rotVel.y)>.05){turn(rotVel.x,rotVel.y);rotVel.multiplyScalar(.93);}else{const k7=IF.k47;if(k7&&k7.idle&&k7.q){if(k7.snap){k7.snap=false;qUser.copy(k7.q);}else qUser.slerp(k7.q,1-Math.exp(-dt*3));}else{const s7=K42.S,f7=s7&&s7.on?Math.min(1,s7.t/.8):1;qTmp.setFromAxisAngle(UPV,dt*.05*f7*f7);qUser.premultiply(qTmp);}}}}
+ if(IF.mode==='public'&&!cmp){if(!drag||drag.touch){{const k8=IF.k47;if(k8&&k8.idle&&k8.q&&!drag)rotVel.set(0,0);}if(Math.abs(rotVel.x)+Math.abs(rotVel.y)>.05){turn(rotVel.x,rotVel.y);rotVel.multiplyScalar(.93);}else{const k7=IF.k47;if(k7&&k7.idle&&k7.q){if(k7.snap){k7.snap=false;qUser.copy(k7.q);}else qUser.slerp(k7.q,1-Math.exp(-dt*3));}else{const k9=IF.k47,f7=k9?k9.rk:1;qTmp.setFromAxisAngle(UPV,dt*.05*f7);qUser.premultiply(qTmp);}}}}
  else{qUser.slerp(qI,1-Math.exp(-dt*(IF.mode==='transition'?9:3)));rotVel.set(0,0);}
  A.g.quaternion.copy(qUser);
  /* Revize 47: organel/çekirdek salınımı boşta durur, akışta ease-in ile geri gelir */
- const rk47=(()=>{const k7=IF.k47,s7=K42.S;if(!k7)return 1;const tg=(IF.mode==='public'&&!cmp&&k7.idle)?0:(s7&&s7.on?Math.pow(Math.min(1,s7.t/.8),2):1);k7.rk=tg<k7.rk?k7.rk+(tg-k7.rk)*Math.min(1,dt*4):tg;return k7.rk;})();
+ const rk47=(()=>{const k7=IF.k47,s7=K42.S;if(!k7)return 1;const tg=(IF.mode==='public'&&!cmp&&k7.idle)?0:(s7&&s7.on?(s7.ps?0:Math.pow(Math.min(1,s7.t/.8),2)):1);k7.rk=tg<k7.rk?k7.rk+(tg-k7.rk)*Math.min(1,dt*4):tg;return k7.rk;})();
  B.g.visible=showB;if(showB){B.g.position.set(bx,by,0);B.g.scale.setScalar(bR*breath);B.g.quaternion.identity();}
 
  const ct=cmp?.5:clamp((s-.3)/.7);

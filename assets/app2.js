@@ -1549,11 +1549,12 @@ if(complete())google();else banner();
  if(sec&&cw&&st&&bx){const tr=k=>IF.tr(k),B=window.IF_BASE||'',D=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   D.classList.remove('tip-on');sec.querySelectorAll('.cell-tip,.k18-steps').forEach(e=>e.remove());bx.querySelectorAll('.k25-em').forEach(e=>e.remove());
   sec.classList.add('k42');
-  const go=document.createElement('button');go.type='button';go.className='k42-go';go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span>';
-  const ICO={idle:'<path d="m6 4 13 5.2-5.6 1.9 4.4 4.4-2.2 2.2-4.4-4.4L9.3 19z"/>',play:'<path d="M8 5.5v13l10-6.5z" class="f"/>',again:'<path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M4.6 4.2v4h4"/>'};
+  const go=document.createElement('button');go.type='button';go.className='k42-go';go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"></svg><span class="k48-vh"></span><span></span>';
+  const ICO={p48:'<circle cx="12" cy="12" r="12" class="c"/><path d="M9.4 6.9v10.2l8.2-5.1z" class="p"/>',z48:'<circle cx="12" cy="12" r="12" class="c"/><path d="M8.3 7.2h2.6v9.6H8.3zM13.1 7.2h2.6v9.6h-2.6z" class="p"/>',idle:'<path d="m6 4 13 5.2-5.6 1.9 4.4 4.4-2.2 2.2-4.4-4.4L9.3 19z"/>',play:'<path d="M8 5.5v13l10-6.5z" class="f"/>',again:'<path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M4.6 4.2v4h4"/>'};
   let gs='idle',cs=-1;
-  const lab=()=>{go.querySelector('svg').innerHTML=ICO.idle;go.lastChild.textContent=String(tr('k18_tip')||'').replace(/[.。]\s*$/,'');
-   go.classList.toggle('play',gs==='play');go.classList.remove('again');go.setAttribute('aria-pressed',String(gs==='play'));};
+  const lab=()=>{const pl=gs==='play';go.querySelector('svg').innerHTML=pl?ICO.z48:ICO.p48;go.lastChild.textContent=String(tr('k18_tip')||'').replace(/[.。]\s*$/,'');
+   go.querySelector('.k48-vh').textContent=tr(pl?'k48_pause':'k48_play')+': ';
+   go.classList.toggle('play',pl);go.classList.toggle('paused',gs==='pause');go.classList.remove('again');go.setAttribute('aria-pressed',String(pl));};
   lab();bx.prepend(go);
   const mk=()=>{const c=document.createElement('div');c.className='k42-card';c.setAttribute('role','status');
    c.innerHTML='<small></small><b></b><span class="k42-pg" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="k42-x"><span aria-hidden="true">×</span></button>';
@@ -1585,7 +1586,10 @@ if(complete())google();else banner();
    const c=IF.c3;if(c&&c.play){c.play();return;}
    const po=sec.querySelector('.cell-poster');if(po)po.classList.add('busy');if(IF.loadCell)IF.loadCell();
    gs='play';lab();clearInterval(wt);let k=0;wt=setInterval(()=>{const c=IF.c3;if(c&&c.play){clearInterval(wt);c.play();}else if(++k>60||off()){clearInterval(wt);gs='idle';lab();if(off())rmShow(true);}},200);};
-  go.addEventListener('click',e=>{e.preventDefault();if(gs==='play'&&!(RM||off()))return;start();});
+  go.addEventListener('click',e=>{e.preventDefault();const c3=IF.c3,st3=c3&&c3.story&&c3.story();
+   /* Revize 48: oynarken duraklat, duraklatılmışken kaldığı yerden devam; bitince baştan */
+   if(!(RM||off())&&c3&&c3.pause&&st3&&st3.on){if(gs==='play'){c3.pause(true);gs='pause';lab();return;}if(gs==='pause'){c3.pause(false);gs='play';lab();return;}}
+   if(gs==='play'&&!(RM||off()))return;start();});
   addEventListener('k18-hucre',()=>setTimeout(start,250));
   {const po=sec.querySelector('.cell-poster');if(po)po.addEventListener('click',e=>{if(e.target.closest('button'))return;po.classList.add('busy');if(IF.loadCell)IF.loadCell();});}
  }}

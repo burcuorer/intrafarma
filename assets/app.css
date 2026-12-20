@@ -5834,3 +5834,15 @@ html body .al-g .uc-c .uc-t,html body #site .al-g .uc-g .uc-c.uc-c .uc-t.uc-t,ht
 html body #hucre .k42-lbs .k42-lb>i{display:none}
 .k42-l47 path{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1;stroke-dasharray:1 2;stroke-linejoin:round}
 .k42-l47 circle{fill:#4CBDB4}
+
+/* ===== Revize 48 madde 2–3: "keşfedin" düğmesi dolu turkuaz, beyaz yazı; beyaz daire içinde turkuaz ▶/⏸ ===== */
+html body #hucre .k42-go.k42-go,html body #hucre .k42-go.k42-go.play{background:#1B7A76;border-color:#1B7A76;color:#fff;cursor:pointer;gap:12px;padding:8px 24px 8px 10px;transition:background .2s,border-color .2s,box-shadow .2s}
+html body #hucre .k42-go.k42-go:hover{background:#166B68;border-color:#166B68}
+html body #hucre .k42-go.k42-go:focus-visible{background:#166B68;border-color:#166B68;outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px rgba(76,189,180,.6)}
+html[dir=rtl] body #hucre .k42-go.k42-go{padding:8px 10px 8px 24px}
+html body #hucre .k42-go.k42-go svg{width:1.65em;height:1.65em;min-width:26px;min-height:26px;stroke:none;transform:none}
+html body #hucre .k42-go.k42-go svg .c{fill:#fff}
+html body #hucre .k42-go.k42-go svg .p{fill:#1B7A76}
+html body #hucre .k42-go .k48-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* madde 1: Transfer kartı alıcı hücrenin altında, biraz daha dar */
+html body #hucre .k42-card.k42-cb{width:340px}
