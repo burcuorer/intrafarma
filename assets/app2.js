@@ -179,7 +179,7 @@ function v2route(){
 const UC={ax:-1,ca:-1,q:'',urun:-1,s:''};
 /* Revize 7: alt kategori (?alt=kas-iskelet-sistemi); eski "genital-estetik" grubu Hyaluronik Asitler › Genital Estetik'e gider */
 const SUBS=()=>(D2()&&D2().AXSUB)||{},subOf=ax=>Object.keys(SUBS()).filter(k=>SUBS()[k][0]===ax);
-function ucRead(){const q=new URLSearchParams(location.search),PR=D2().PRODS;let ek=q.get('eksen')||'',al=q.get('alt')||'';if(ek==='genital-estetik'){ek=IFU.AXS[2];al='genital-estetik';}UC.ax=IFU.AXS.indexOf(ek);UC.s=UC.ax>=0&&SUBS()[al]&&SUBS()[al][0]===UC.ax?al:'';UC.ca=IFU.AL.indexOf(q.get('alan')||'');const u=q.get('urun');UC.urun=u?PR.findIndex(p=>IFU.slug(p.n)===u):-1;}
+function ucRead(){const q=new URLSearchParams(location.search),PR=D2().PRODS;let ek=q.get('eksen')||'',al=q.get('alt')||'';if(ek==='genital-estetik'){ek=IFU.AXS[2];al='genital-estetik';}UC.ax=IFU.AXS.indexOf(ek);UC.s=UC.ax>=0&&SUBS()[al]&&SUBS()[al][0]===UC.ax?al:'';UC.ca=IFU.AL.indexOf(q.get('alan')||'');const u=q.get('urun');UC.urun=u?PR.findIndex(p=>IFU.slug(p.n)===((window.SLU51&&SLU51[u])||u)):-1;}
 function ucHref(o){o=o||{};const s=Object.assign({ax:UC.ax,ca:UC.ca,urun:-1,s:('ax' in o)?'':UC.s},o),q=new URLSearchParams();
  if(s.urun>=0)q.set('urun',IFU.slug(D2().PRODS[s.urun].n));else{if(s.ax>=0)q.set('eksen',IFU.AXS[s.ax]);if(s.ax>=0&&s.s)q.set('alt',s.s);if(s.ca>=0)q.set('alan',IFU.AL[s.ca]);}
  const qo={};q.forEach((v,k)=>{qo[k]=v;});return IFU.q(IFU.U.urunler,qo);}
@@ -228,7 +228,7 @@ function renderUC(){
         :'<div class="uc-box lock"><h2>'+esc2(tr('k36_lk_t'))+'</h2><p>'+esc2(tr('k36_lk_b'))+'</p><button type="button" class="b-pri" id="ucGate"><span>'+esc2(tr('k36_lk_go'))+'</span><span class="o"></span></button></div>')+
    '</div></div>'+
    (more.length?'<div class="uc-more"><h2>'+esc2(tr('uc_sim'))+'</h2><div class="uc-g">'+more.map(o=>ucCard(o.x,o.i,L,AX)).join('')+'</div></div>':'');
-  const g=$('#ucGate');if(g)g.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});ucExtra(p,L);if(window.k20Lock)k20Lock(p);k36Det(p,L,axn);
+  const g=$('#ucGate');if(g)g.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});ucExtra(p,L);if(window.k20Lock)k20Lock(p);k36Det(p,L,axn);if(window.k51Det)k51Det(p,L);
  }
 }
 
@@ -241,7 +241,7 @@ const IC36={seq:'<circle cx="6" cy="12" r="3.2"/><circle cx="18" cy="12" r="3.2"
  tgt:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.2"/>',
  doc:'<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 15.5h6M9.5 9.5h2.5"/>'};
 function k36Det(p,L,axn){const D=$('#ucD');if(!D)return;
- const x=Object.assign({},UD36[p.n]||{},p.k36||{}),tv=k=>{if(!k)return'';const v=tr(k);return v&&v!==k?v:'';},R=['I','II','III','IV'];
+ const x=Object.assign({},UD36[p.n]||{},(window.UD51&&UD51[p.n])||{},p.k36||{}),tv=k=>{if(!k)return'';const v=tr(k);return v&&v!==k?v:'';},R=['I','II','III','IV'];
  const sb=p.s&&SUBS()[p.s]?tr(SUBS()[p.s][1]):'',ey=[axn,sb].filter(Boolean).join(' · ');
  const ds=tv(x.d)||(p.d&&(p.d[L]||p.d.en||p.d.tr))||tr('d_lede').replace('{n}',p.n).replace('{a}',axn),slg=tv(x.slg);
  const faz=(x.faz||[]).map((f,i)=>({g:tv(f[0]),t:tv(f[1]),a:tv(f[2]),i})).filter(f=>f.g||f.t);
