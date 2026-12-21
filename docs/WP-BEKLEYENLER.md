@@ -349,3 +349,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Masaüstünde (≥1024 px) kart yuvası, 7 dildeki en uzun Sonuç kartına göre sabit yükseklikte (`--k48h`, JS ölçer). Bölüm yüksekliği sahneden sahneye değişmez; düğme hep tam görünür.
 - Mobilde kartlar akış içinde; düğme aşağı kayar ama bölüm içinde tam görünür kalır.
 - WP: Sonuç metni çok uzatılırsa yuva otomatik büyür; ek ayar gerekmez.
+
+## Revize 49 – yeni hekim: Prof. Dr. Utku Ateş (21.12.2026)
+- Fotoğraf `media/hekim/hekim-utku-ates.webp` (480×480); IF_HEKIM'de 3. kayıt; metinler k49_dr3_n / _r / _d (7 dil, ad her dilde aynı).
+- Ana sayfa özeti ve Bilim › Danışma Kurulu artık hekim sayısı kadar eşit sütun çizer; "Yakında" yer tutucusu yalnız hiç hekim yoksa görünür. Ana sayfa mobil yatay kaydırma; Bilim mobil tek sütun.
+- WP: hekimler tekrarlanan alan (foto, ad, unvan, uzmanlık; 7 dil) olmalı; "n_kurul" ayarı artık ana sayfada en fazla gösterilecek hekim sayısı.

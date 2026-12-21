@@ -5848,3 +5848,10 @@ html body #hucre .k42-go .k48-vh{position:absolute;width:1px;height:1px;margin:-
 html body #hucre .k42-card.k42-cb{width:340px}
 /* Revize 48b: kart yuvası sabit yükseklik (en uzun Sonuç kartı, 7 dil) — "Eksozom ürünlerini keşfet" itilmez */
 @media (min-width:1024px){html[data-page=home] body #hucre.cell-sec.k25>.k42-slot.k42-slot,html[data-page=home] body #hucre.cell-sec.k42-on>.k42-slot.k42-slot[data-s="3"]{height:var(--k48h,190px);min-height:0}}
+
+/* ===== Revize 49 madde 4: hekim sayısı kadar eşit sütun (ana sayfa özeti + Danışma Kurulu); Bilim mobil tek sütun ===== */
+@media (min-width:761px){html body #vHome #kurul-ozet #krG.kr-g{display:grid!important;grid-template-columns:repeat(var(--k49n,4),minmax(0,1fr))!important}
+ html body #vHome #kurul-ozet #krG.kr-g>figure:is(.dr32,.kr32-s){width:auto!important;flex:none!important}}
+html body .soon-kur .soon-g{grid-template-columns:repeat(var(--k49n,4),minmax(0,1fr))}
+@media (max-width:760px){html body .soon-kur .soon-g{grid-template-columns:1fr}
+ html body .soon-kur .dr31-ph{width:150px;max-width:150px}}
