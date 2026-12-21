@@ -5855,3 +5855,7 @@ html body #hucre .k42-card.k42-cb{width:340px}
 html body .soon-kur .soon-g{grid-template-columns:repeat(var(--k49n,4),minmax(0,1fr))}
 @media (max-width:760px){html body .soon-kur .soon-g{grid-template-columns:1fr}
  html body .soon-kur .dr31-ph{width:150px;max-width:150px}}
+
+/* ===== Revize 49b madde 2: 4 hekim — tablet 2×2 (masaüstü 4 eşit sütun Revize 49 değişkeniyle) ===== */
+@media (min-width:761px) and (max-width:1023px){html body #vHome #kurul-ozet #krG.kr-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .soon-kur .soon-g{grid-template-columns:repeat(2,minmax(0,1fr))}}

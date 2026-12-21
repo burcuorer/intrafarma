@@ -354,3 +354,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Fotoğraf `media/hekim/hekim-utku-ates.webp` (480×480); IF_HEKIM'de 3. kayıt; metinler k49_dr3_n / _r / _d (7 dil, ad her dilde aynı).
 - Ana sayfa özeti ve Bilim › Danışma Kurulu artık hekim sayısı kadar eşit sütun çizer; "Yakında" yer tutucusu yalnız hiç hekim yoksa görünür. Ana sayfa mobil yatay kaydırma; Bilim mobil tek sütun.
 - WP: hekimler tekrarlanan alan (foto, ad, unvan, uzmanlık; 7 dil) olmalı; "n_kurul" ayarı artık ana sayfada en fazla gösterilecek hekim sayısı.
+
+## Revize 49b – yeni hekim: Prof. Dr. Şevket Özkaya (21.12.2026)
+- Fotoğraf `media/hekim/sevket-ozkaya.webp`; IF_HEKIM'de 4. kayıt (`pos:'50% 22%'`); k49b_dr4_n / _r 7 dil, _d boş (boş alan kartta çizilmez).
+- 4 hekim: masaüstü tek satır 4 eşit sütun, tablet 2×2, mobil mevcut düzen (ana sayfa kaydırma, Bilim tek sütun).

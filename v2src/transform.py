@@ -525,5 +525,6 @@ exec(io.open(os.path.join(HERE, 'revize46.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize47.py'), encoding='utf-8').read()); _h = revize47(_h)  # Revize 47 (20.12.2026): organel isimleri sabit poz, dengeli yerleşim, dalgalı giriş/çıkış
 exec(io.open(os.path.join(HERE, 'revize48.py'), encoding='utf-8').read()); _h = revize48(_h)  # Revize 48 + 48b (20.12.2026): sahnelerde büyük hücreler, turkuaz oynat/duraklat düğmesi, Eksozom ürünleri düğmesi itilmez
 exec(io.open(os.path.join(HERE, 'revize49.py'), encoding='utf-8').read()); _h = revize49(_h)  # Revize 49 (21.12.2026): Prof. Dr. Utku Ateş hekim kartı
+exec(io.open(os.path.join(HERE, 'revize49b.py'), encoding='utf-8').read()); _h = revize49b(_h)  # Revize 49b (21.12.2026): Prof. Dr. Şevket Özkaya, 4 hekim yerleşimi
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))
