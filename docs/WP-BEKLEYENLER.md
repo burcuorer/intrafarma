@@ -358,3 +358,9 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 49b – yeni hekim: Prof. Dr. Şevket Özkaya (21.12.2026)
 - Fotoğraf `media/hekim/sevket-ozkaya.webp`; IF_HEKIM'de 4. kayıt (`pos:'50% 22%'`); k49b_dr4_n / _r 7 dil, _d boş (boş alan kartta çizilmez).
 - 4 hekim: masaüstü tek satır 4 eşit sütun, tablet 2×2, mobil mevcut düzen (ana sayfa kaydırma, Bilim tek sütun).
+
+## Revize 50 – iş ortakları güncel liste (21.12.2026)
+- 17 firma (sıra müşterinin listesindeki gibi). Varsayılan liste `window.IF_PT50`; WP'de `IF_CMS.partners` doluysa o kullanılır. `cms_defaults.json` → `partners` güncellendi.
+- Kaldırılan 10 firmanın logoları `media/ortaklar/_arsiv/` klasöründe (temaya taşınmayabilir).
+- Logo yoksa şeritte firma adı yazı olarak görünür (img `onerror` → ad). WP'de logo alanı boşsa da aynı davranış; logo yüklenince otomatik resme döner. Yeni 9 firmanın web adresi boş.
+- İş birlikleri başlığındaki sayaç listeden hesaplanır (`ptn`, şu an 17). Ana sayfa istatistik bandındaki "ülkeden üretici" rakamı (`ortak`) ayrı ve değişmedi.

@@ -6,13 +6,13 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tr=k=>window.IF&&IF.tr?IF.tr(k):k;
 
 /* partners: logos from the current intrafarma.com.tr partners page */
-const PT=(window.IF_CMS&&Array.isArray(window.IF_CMS.partners)&&window.IF_CMS.partners.length&&window.IF_CMS.partners)||[['regenyal','Regenyal Laboratories','https://www.regenyal.eu'],['dual-trend','Dual Trend','https://www.dualtrend.it'],['emotec','Emotec','https://www.emotec.it'],['meika','Meika Group','https://www.meikagroup.com'],['neftis','Neftis Laboratorios','https://neftislaboratorios.com'],['helite','Helite','https://www.helite.com'],['hyjawe','Hyjawe Trades','https://www.hyjawe.com'],['alfagen','Alfagen','https://www.alfagen.net'],['apharma','Apharma','https://www.apharma.com.tr/tr'],['artsante','Artsante','https://www.artsante.com.tr'],['bnl-medikal','BNL Medikal','https://www.bnlmedikal.com',1],['cell-medical','Cell Medical',''],['gelsam','Gelsam İlaç & Medikal','https://www.gelsam.com'],['endorfinmed','Endorfinmed',''],['konted','Konted','https://www.kontedturkiye.com'],['neotec','Neotec Biotechnology','https://www.neotec.com.tr'],['ss-ilac','SS İlaç ve Sağlık Hizmetleri','https://www.ssilac.com'],['vefa','Vefa İlaç','https://vefailac.com.tr']];
+const PT=(window.IF_CMS&&Array.isArray(window.IF_CMS.partners)&&window.IF_CMS.partners.length&&window.IF_CMS.partners)||window.IF_PT50;
 const track=$('#ptTrack');
 [0,1].forEach(copy=>PT.forEach(([f,n,u,dk])=>{
  const a=document.createElement(u?'a':'span');a.className='pt-l'+(dk?' dk':'');
  if(u){a.href=u;a.target='_blank';a.rel='noopener';}
  if(copy){a.setAttribute('aria-hidden','true');if(u)a.tabIndex=-1;}
- const im=new Image();im.src=/^(https?:)?\/\//.test(f)||f.charAt(0)==='/'?f:(window.IF_BASE||'')+'media/ortaklar/'+f+'.webp';im.alt=copy?'':n;im.loading='lazy';im.decoding='async';a.appendChild(im);track.appendChild(a);}));
+ const im=new Image();im.src=/^(https?:)?\/\//.test(f)||f.charAt(0)==='/'?f:(window.IF_BASE||'')+'media/ortaklar/'+f+'.webp';im.alt=copy?'':n;im.dataset.n=n;a.title=n;im.loading='lazy';im.decoding='async';a.appendChild(im);track.appendChild(a);}));
 
 /* video hero: sequential silent clips, arrows, dots, pause */
 const vs=$$('.vh-v'),dots=$('#vhDots'),pp=$('#vhPP');let cur=0,playing=!RM,inView=true;
@@ -62,7 +62,7 @@ const io={observe(el){ioIn.observe(el);ioOut.observe(el);}};
 $$('[data-rv]').forEach(el=>io.observe(el));
 
 /* count-up numbers */
-{const RK=window.IF_RAKAM=Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||38)});$$('.st-g b[data-rk]').forEach(b=>{const m=String(RK[b.dataset.rk]==null?'':RK[b.dataset.rk]).match(/^(\d+)(.*)$/);if(m){b.dataset.n=m[1];b.dataset.suf=m[2];b.textContent=m[1]+m[2];}});}
+{const RK=window.IF_RAKAM=Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||38),ptn:String(window.k50N?k50N():17)});$$('.st-g b[data-rk]').forEach(b=>{const m=String(RK[b.dataset.rk]==null?'':RK[b.dataset.rk]).match(/^(\d+)(.*)$/);if(m){b.dataset.n=m[1];b.dataset.suf=m[2];b.textContent=m[1]+m[2];}});}
 const nums=$$('.st-g b[data-n]').map(b=>({b,to:+b.dataset.n,pad:+(b.dataset.pad||0),suf:b.dataset.suf||''}));
 const fmt=(n,v)=>String(v).padStart(n.pad,'0')+n.suf;
 if(!RM)nums.forEach(n=>{n.b.textContent=fmt(n,0);});
@@ -788,7 +788,7 @@ urBuild();
 {const h=$('#kurul-ozet .pt-head');if(h&&!h.querySelector('.k13-pt-n')){const s=document.createElement('span');s.className='k13-pt-n';s.dataset.t='k13_pt_n';s.innerHTML=tr('k13_pt_n');h.appendChild(s);}}
 /* ===== Revize 15 ===== */
 /* rakamlar: tek kaynak (WordPress: IF_CMS.rakam) — [data-rk] öğeleri dil değişince de güncellenir */
-window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||38)});
+window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||38),ptn:String(window.k50N?k50N():17)});
 {const fill=()=>$$('[data-rk]').forEach(e=>{if(e.closest('.st-g'))return;const v=IF_RAKAM[e.dataset.rk];if(v!=null)e.textContent=v;});fill();IF.onLang.push(()=>setTimeout(fill,0));}
 /* hero: telefonda dikey video; perde etkin slayta göre (koyu / açık) */
 {const vh=$('#vh');if(vh){if(matchMedia('(max-width:640px)').matches)vh.querySelectorAll('video[data-src-m]').forEach(v=>{const s=v.querySelector('source');if(s)s.src=v.dataset.srcM;});

@@ -5859,3 +5859,10 @@ html body .soon-kur .soon-g{grid-template-columns:repeat(var(--k49n,4),minmax(0,
 /* ===== Revize 49b madde 2: 4 hekim — tablet 2×2 (masaüstü 4 eşit sütun Revize 49 değişkeniyle) ===== */
 @media (min-width:761px) and (max-width:1023px){html body #vHome #kurul-ozet #krG.kr-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html body .soon-kur .soon-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Revize 50: logosu olmayan iş ortağı — ad yazı olarak (Poppins, gri, tek satır) ===== */
+html body :is(.pt-l,.k12-lg).k50-on{display:flex!important;align-items:center;justify-content:center;text-decoration:none}
+html body :is(.pt-l,.k12-lg) .k50-tx{display:block;max-width:100%;font:600 14px/1.2 'Poppins',var(--f-d,sans-serif);color:#7E8E9B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em;padding:0 4px}
+html body :is(.pt-l,.k12-lg) .k50-tx.k50-2{white-space:normal;text-align:center;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html body :is(.pt-l,.k12-lg).k50-on:hover .k50-tx{color:#4A6074}
+@media (max-width:760px){html body :is(.pt-l,.k12-lg) .k50-tx{font-size:12px}}
