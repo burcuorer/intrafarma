@@ -364,3 +364,11 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Kaldırılan 10 firmanın logoları `media/ortaklar/_arsiv/` klasöründe (temaya taşınmayabilir).
 - Logo yoksa şeritte firma adı yazı olarak görünür (img `onerror` → ad). WP'de logo alanı boşsa da aynı davranış; logo yüklenince otomatik resme döner. Yeni 9 firmanın web adresi boş.
 - İş birlikleri başlığındaki sayaç listeden hesaplanır (`ptn`, şu an 17). Ana sayfa istatistik bandındaki "ülkeden üretici" rakamı (`ortak`) ayrı ve değişmedi.
+
+## Revize 51 – ürün açıklamaları (21.12.2026)
+- 16 ürünün metinleri `v2src/revize51.py` içindeki `UD51` (ürün adına göre) + `T51` (7 dil) verisinde. Aynı içerik kurumsal ürün sayfasında ve Pro ürün kartında görünür; HCP kapısı değişmedi.
+- Şablon sırası: başlık · alt satır (doz) · alt başlık · teknik satırlar · KLİNİK KULLANIM ALANI · özel kutu (FAN / faz / şema) · üretim notu (italik) · rozetler.
+- WP: ürün tipine şu alanlar eklenmeli — eyebrow, alt satır, teknik satırlar (tekrarlanan: etiket + değer/liste), klinik kullanım, özel kutu tipi, üretim notu, rozet seçimi (Made in Italy / Made in Korea / CE / CE İtalyan menşei / BIORIVOLUMETRIA). Kitlerde faz alanları + "gün sonra" etiketi.
+- Ad değişiklikleri: Regenflex BIOPLUS, SYNCRO FORTE, Collygen GCR. Eski adresler (regenflex-bio-plus, synchro-forte, collygen-membran) yeni sayfaya gider; WP'de 301 yönlendirme kurulmalı.
+- Rozet görselleri `media/urun/rozet/`; Made in Korea ve CE rozetleri SVG (kodda). "CE İtalyan menşei" görseli yalnız TR'de; diğer dillerde CE + çeviri metin.
+- Arapçada teknik değerler (sayı/birim) LTR yalıtımla gösterilir.
