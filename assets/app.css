@@ -5956,3 +5956,25 @@ html body :is(.pt-l,.k12-lg).k50-on:hover .k50-tx{color:#4A6074}
  .k36-faz.k51-gp li[data-gap]::after{inset-inline-start:calc(50% + 16px);top:-31px;width:auto;white-space:nowrap;text-align:start}
  .k51-poz{grid-template-columns:1fr}
 }
+
+/* Revize 53 · tanıtım filmi kartı: turkuaz oynat düğmesi (hücredeki gibi), her ekranda 16:9 */
+html body .k19-fc[data-k53]>button i{background:#1B7A76!important;box-shadow:0 14px 36px rgba(8,24,46,.35)!important}
+html body .k19-fc[data-k53]>button i::before{border-color:transparent transparent transparent #fff!important}
+html body .k19-fc[data-k53]>button:is(:hover,:focus-visible) i{background:#15625F!important}
+html body .k19-fc[data-k53]>video{object-fit:contain!important;background:#000}
+@media (max-width:600px){html body #vHakkimizda .k22-film .k19-fc{aspect-ratio:16/9!important;max-height:none!important}}
+#basinda-biz .k53-bw{max-width:960px}
+#basinda-biz .k19-fc{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#0B1B2E;box-shadow:0 30px 70px rgba(18,54,95,.18)}
+#basinda-biz .k19-fc>img,#basinda-biz .k19-fc>video,#basinda-biz .k19-fc>iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+#basinda-biz .k19-fc>button{position:absolute;inset:0;z-index:3;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;background:linear-gradient(0deg,rgba(14,42,74,.35),rgba(14,42,74,0) 60%)}
+#basinda-biz .k19-fc>button i{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s}
+#basinda-biz .k19-fc>button i::before{content:"";margin-inline-start:6px;border-style:solid;border-width:15px 0 15px 24px}
+#basinda-biz .k19-fc>button:is(:hover,:focus-visible) i{transform:scale(1.07)}
+#basinda-biz .k19-fc>button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+#basinda-biz .k19-fc.on>button,#basinda-biz .k19-fc.on>img{display:none}
+#basinda-biz .k53-cap{margin:14px 0 0;font:600 15px/1.4 var(--f-b);color:var(--k-d,#12365F)}
+@media (max-width:760px){#basinda-biz .k19-fc{border-radius:20px}#basinda-biz .k19-fc>button i{width:64px;height:64px}}
+/* Revize 53 · Hakkımızda açılış videosu ortalanmış kırpılır */
+/* RTL: açılış videosu sola alınır, yandan geçiş aynalanır (Arapça başlıkla çakışmaz) */
+@media (min-width:761px){html[dir=rtl] body #vHakkimizda>.pg.k17-hero.k17-hero .k17-m{left:0!important;right:auto!important;-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important;mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important}}
+html body #vHakkimizda .k17-m video.k19-bv{object-position:50% 50%!important}

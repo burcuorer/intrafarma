@@ -372,3 +372,10 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Ad değişiklikleri: Regenflex BIOPLUS, SYNCRO FORTE, Collygen GCR. Eski adresler (regenflex-bio-plus, synchro-forte, collygen-membran) yeni sayfaya gider; WP'de 301 yönlendirme kurulmalı.
 - Rozet görselleri `media/urun/rozet/`; Made in Korea ve CE rozetleri SVG (kodda). "CE İtalyan menşei" görseli yalnız TR'de; diğer dillerde CE + çeviri metin.
 - Arapçada teknik değerler (sayı/birim) LTR yalıtımla gösterilir.
+
+## Revize 53 – tanıtım filmi + Hakkımızda açılış videosu (22.12.2026)
+- Tanıtım filmi `media/video/intrafarma-tanitim-filmi.mp4` (58 sn, sesli, 17 MB). Hakkımızda › Tanıtım Filmi ve Medya Merkezi › Basında Biz kartları aynı dosyayı oynatır; otomatik oynatma yok, tıklanınca sesli ve kontrollü.
+- Kaynak tek sabitte: `window.IF_FILM_SRC`. Kalıcı sitede YouTube adresi yazılınca kartlar YouTube (nocookie) gömmeye geçer; panelde `orn.tanitim` doluysa o önceliklidir. WP: büyük dosyayı temaya koymak yerine YouTube'a geçilmeli (CLAUDE.md).
+- Hakkımızda açılışı: sağ yarıda `hakkimizda-acilis-loop.mp4` (sessiz döngü, telefonda da oynar; hareket azaltma / veri tasarrufunda poster). Açık tonlu düzen korundu (komuttaki koyu degradeli tam genişlik seçeneği uygulanmadı). Arapçada görsel sola alındı, geçiş aynalandı.
+- Eski bina videosu (`intrafarma-bina.mp4`) ve eski açılış önizlemesi (`acilis*.mp4`) artık Hakkımızda'da kullanılmıyor; temaya taşınmayabilir (başka yerde kullanımı kontrol edilmeli).
+- Biz Kimiz "global ortak" sayacı iş ortakları listesinden (17).

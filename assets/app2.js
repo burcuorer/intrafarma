@@ -1049,13 +1049,21 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',
   pg.classList.remove('k17-sade');pg.appendChild(f);pg.classList.add('k17-has');}
  /* Kurumsal: sağ yarıda bina videosu (10 sn; sonu başına bağlanmadığı için son 0,6 sn'de hafif solma ile başa döner). Telefonda yalnız poster. */
  const fm=key==='hakkimizda'&&pg&&pg.querySelector('.k17-m');
- if(fm&&!still&&!fm.querySelector('video')){const v=document.createElement('video');v.dataset.k19once=1;v.preload='metadata';v.poster=B+'media/video/intrafarma-bina-poster.webp';
-  v.src=B+'media/video/intrafarma-bina.mp4';v.style.setProperty('--fp','72% 40%');v.className='k19-bv';
-  v.addEventListener('timeupdate',()=>{if(v.duration&&v.duration-v.currentTime<.6)v.classList.add('k19-fd');});
-  v.addEventListener('ended',()=>{v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{});setTimeout(()=>v.classList.remove('k19-fd'),60);});
+ if(fm&&!(matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData))&&!fm.querySelector('video')){const v=document.createElement('video');v.preload='metadata';v.poster=B+'media/video/hakkimizda-acilis-poster.webp';
+  v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;['muted','loop','autoplay','playsinline'].forEach(x=>v.setAttribute(x,''));
+  v.src=B+'media/video/hakkimizda-acilis-loop.mp4';v.style.setProperty('--fp','50% 50%');v.className='k19-bv';
   v.addEventListener('playing',()=>{const im=fm.querySelector('img');if(im)im.remove();},{once:true});fm.appendChild(v);}
  /* Tanıtım Filmi kartı: tıklanınca aynı kartta sesli ve kontrollü oynar. Panelde YouTube linki doluysa YouTube (nocookie) */
- const fc=document.querySelector('#vHakkimizda .k19-fc');
+ /* Revize 53 · tanıtım filmi: kaynak tek sabitte (YouTube'a geçişte yalnız bu satır değişir) */
+ window.IF_FILM_SRC=window.IF_FILM_SRC||'media/video/intrafarma-tanitim-filmi.mp4';
+ document.querySelectorAll('.k19-fc[data-k53]').forEach(fc=>{const b=fc.querySelector(':scope>button');if(!b||fc.k53)return;fc.k53=1;
+  b.addEventListener('click',()=>{if(fc.classList.contains('on'))return;fc.classList.add('on');
+   const fs=String(window.IF_FILM_SRC||''),yt=String(((window.IF_CMS&&IF_CMS.orn)||{}).tanitim||'').trim()||fs,
+    id=(yt.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1]||(/^[\w-]{11}$/.test(yt)?yt:'');
+   if(id){fc.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="'+esc2(tr('k35_film'))+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>');return;}
+   const v=document.createElement('video');v.setAttribute('aria-label',tr('k35_film'));v.controls=true;v.preload='none';v.playsInline=true;v.setAttribute('playsinline','');v.muted=false;
+   v.poster=fc.dataset.po;v.src=/^(https?:)?\/\//.test(fs)?fs:B+fs;fc.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{});});});
+ const fc=null;
  if(fc){const yt=String(((window.IF_CMS&&IF_CMS.orn)||{}).tanitim||'').trim(),id=(yt.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1]||(/^[\w-]{11}$/.test(yt)?yt:'');
   fc.querySelector('button').addEventListener('click',()=>{if(fc.classList.contains('on'))return;fc.classList.add('on');
    if(id){fc.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" title="'+esc2(tr('k19_film_h'))+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>');return;}
