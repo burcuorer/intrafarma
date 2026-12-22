@@ -21,4 +21,9 @@ def revize57(h):
     # 3D render'ı olan ürünlerde 3D görsel önceliklidir (Easy PRP'nin eski canlı site görseli yerine)
     h = _r57("const u=IF_IMG[p.k||IFU.slug(p.n)]||IF_IMG[IFU.slug(p.n)];",
              "const s3=IFU.slug(p.n),u=(/\\/3d\\//.test(IF_IMG[s3]||'')&&IF_IMG[s3])||IF_IMG[p.k||s3]||IF_IMG[s3];", h)
+    # Madde 2: tanıtım filmi v5 + poster — dosya adları aynı, önbellek için ?v=5
+    for f in ('intrafarma-tanitim-filmi.mp4', 'intrafarma-tanitim-filmi-poster.webp'):
+        if h.count(f) < 1 or h.count(f + '?') > 0:
+            raise SystemExit('revize57: film adresi beklenmedik: ' + f)
+        h = h.replace(f, f + '?v=5')
     return h
