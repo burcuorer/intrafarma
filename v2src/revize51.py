@@ -387,7 +387,7 @@ T51 = {
                 '**Opción de SVF (fracción vascular estromal) disponible.**', '**Option SVF (fraction vasculaire stromale) disponible.**',
                 '**Disponibile l\'opzione SVF (frazione vascolare stromale).**', '**Доступен вариант с SVF (стромально-васкулярная фракция).**',
                 '**يتوفر خيار SVF (الجزء الوعائي اللحمي).**'),
-    'k51_mx_slg': ('Otolog Adipoz Doku Kaynaklı **Eksozom ve Kök Hücre Ayrıştırma** Sistemi',
+    'k51_mx_slg': ('Otolog Adipoz Doku Kaynaklı **Eksozom ve Kök Hücre Ayrıştırma** Kiti',
                    'Autologous adipose tissue-derived **exosome and stem cell isolation** system',
                    'Sistema de **separación de exosomas y células madre** autólogos derivados de tejido adiposo',
                    'Système d\'**isolement d\'exosomes et de cellules souches** autologues issus du tissu adipeux',

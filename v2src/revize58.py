@@ -10,7 +10,7 @@ Madde 1 biyolojik dekontaminasyon (Ürünler › grup 6 + Wellisair) · 2 Chrono
 import json as _json58
 import os as _os58
 
-R58 = _os58.environ.get('R58', '123')
+R58 = _os58.environ.get('R58', '123')  # madde 4 revize51.py'de (k51_mx_slg TR)
 L58 = ('tr', 'en', 'es', 'fr', 'it', 'ru', 'ar')
 
 
