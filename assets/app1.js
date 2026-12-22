@@ -143,8 +143,21 @@ for(const [l,o] of Object.entries({"tr": {"k40_grp": "Ürün grubu"}, "en": {"k4
   new MutationObserver(()=>requestAnimationFrame(()=>fit(r))).observe(r,{childList:true});requestAnimationFrame(()=>fit(r));});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500);})();
 /* Revize 41: ikili klinik adı iki satır (ilk branş üstte, ikinci altta); çiplerde " · " */
-window.IF_CA2=(el,n)=>{const p=String(n==null?'':n).split(' / ');el.textContent=p[0];if(p.length>1){const s=document.createElement('span');s.className='ca2';s.textContent=p.slice(1).join(' / ');el.appendChild(s);}};
+window.IF_CA2=(el,n)=>{const p=String(n==null?'':n).split(' / ');el.textContent=p[0];if(p.length>1){const s=document.createElement('span');s.className='ca2';s.textContent=p.slice(1).join(' · ');el.appendChild(s);}};
 window.IF_CAc=n=>String(n==null?'':n).split(' / ').join(' · ');
+
+/* Revize 52: klinik alan adı yardımcıları (tek ortak mantık: ' / ' ile böl) */
+window.IF_CA1=n=>String(n==null?'':n).split(' / ')[0];
+window.IF_CAs=n=>String(n==null?'':n).split(' / ').slice(1).join(' · ');
+window.IF_CAh=(n,esc)=>{const s=IF_CAs(n);return esc(IF_CA1(n))+(s?'<small class="ca2">'+esc(s)+'</small>':'');};
+window.IF_CAl=(ids,CA,href,esc)=>'<div class="k52-cal">'+ids.map(i=>(href?'<a href="'+href(i)+'">':'<div>')+IF_CAh(CA[i],esc)+(href?'</a>':'</div>')).join('')+'</div>';
+/* Revize 52 madde 4: "Ad · doz" — doz ve sayı–birim arası kırılmaz; kırılma yalnızca "·" öncesinde */
+(()=>{const rxU=/(\d)[ \t]+(?=(?:mg|ml|mL|ML|g|µg|mcg|cc|IU|mm|cm)(?![A-Za-z]))/g,SK=/^(SCRIPT|STYLE|TEXTAREA|OPTION|INPUT|SELECT|CODE|PRE|TITLE)$/;
+ const fix=t=>{let s=t.replace(rxU,'$1\u00a0');const i=s.lastIndexOf(' · ');if(i>=0){const d=s.slice(i+3);if(/^\d/.test(d)&&d.length<=28&&!/\n/.test(d))s=s.slice(0,i)+' ·\u00a0'+d.replace(/ /g,'\u00a0');}return s;};
+ const one=n=>{const p=n.parentElement;if(!p||SK.test(p.tagName)||p.isContentEditable)return;const v=n.nodeValue;if(!v||!/\d/.test(v))return;const f=fix(v);if(f!==v)n.nodeValue=f;};
+ const walk=r=>{if(r.nodeType===3){one(r);return;}if(r.nodeType!==1)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())one(n);};
+ const go=()=>{walk(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')one(m.target);else m.addedNodes.forEach(walk);}}).observe(document.body,{childList:true,subtree:true,characterData:true});};
+ if(document.body)go();else addEventListener('DOMContentLoaded',go);})();
 /* Revize 42 madde 3: talep adı "Bilgi talebi" (7 dil) */
 for(const [l,o] of Object.entries({"tr": {"k36_num": "Bilgi talebi", "k36_num_pre": "Bilgi talebi: {n}", "k3t": "Bilgi talebi", "k3m": "Bilgi · teklif", "tab4": "Bilgi talebi", "rq_t1": "Bilgi talebi", "s_ok": "Bilgi talebiniz alındı ({r}). En kısa sürede e-postayla dönüş yapacağız.", "fq3": "Bilgi ve eğitim talebi nasıl yapılır?", "fq_a3": "Sağlık profesyonelleri alanına girip “Bilgi talebi” formunu doldurmanız yeterlidir. Talebiniz bölge sorumlusuna iletilir ve en geç iki iş günü içinde sizinle iletişime geçilir. Klinik eğitimler ve atölye çalışmaları için aynı formu kullanabilirsiniz."}, "en": {"k36_num": "Information request", "k36_num_pre": "Information request: {n}", "k3t": "Information request", "k3m": "Information · quote", "tab4": "Request information", "rq_t1": "Information request", "s_ok": "Your information request has been received ({r}). We will reply by email shortly.", "fq3": "How do I request information or training?"}, "es": {"k36_num": "Solicitud de información", "k36_num_pre": "Solicitud de información: {n}", "k3t": "Solicitud de información", "k3m": "Información · presupuesto", "tab4": "Solicitar información", "rq_t1": "Solicitud de información", "s_ok": "Hemos recibido su solicitud de información ({r}). Le responderemos por correo en breve.", "fq3": "¿Cómo solicito información o formación?"}, "fr": {"k36_num": "Demande d'information", "k36_num_pre": "Demande d'information : {n}", "k3t": "Demande d'information", "k3m": "Information · devis", "tab4": "Demander des informations", "rq_t1": "Demande d'information", "s_ok": "Votre demande d'information a bien été reçue ({r}). Nous vous répondrons rapidement par e-mail.", "fq3": "Comment demander des informations ou une formation ?"}, "it": {"k36_num": "Richiesta di informazioni", "k36_num_pre": "Richiesta di informazioni: {n}", "k3t": "Richiesta di informazioni", "k3m": "Informazioni · preventivo", "tab4": "Richiedi informazioni", "rq_t1": "Richiesta di informazioni", "s_ok": "Richiesta di informazioni ricevuta ({r}). Ti risponderemo via email a breve.", "fq3": "Come si richiedono informazioni o formazione?"}, "ru": {"k36_num": "Запрос информации", "k36_num_pre": "Запрос информации: {n}", "k3t": "Запрос информации", "k3m": "Информация · предложение", "tab4": "Запросить информацию", "rq_t1": "Запрос информации", "s_ok": "Запрос информации получен ({r}). Мы скоро ответим по электронной почте.", "fq3": "Как запросить информацию или обучение?"}, "ar": {"k36_num": "طلب معلومات", "k36_num_pre": "طلب معلومات: {n}", "k3t": "طلب معلومات", "k3m": "معلومات · عرض سعر", "tab4": "طلب معلومات", "rq_t1": "طلب معلومات", "s_ok": "تم استلام طلب المعلومات ({r}). سنرد عبر البريد الإلكتروني قريبًا.", "fq3": "كيف أطلب معلومات أو تدريبًا؟"}}))Object.assign(T[l]=T[l]||{},o);
 for(const [l,r] of Object.entries({"en": ["“Sample request”", "“Information request”"], "es": ["«Solicitud de muestra»", "«Solicitud de información»"], "fr": ["« Demande d'échantillon »", "« Demande d'information »"], "it": ["“Richiesta campioni”", "“Richiesta di informazioni”"], "ru": ["«Запрос образца»", "«Запрос информации»"], "ar": ["«طلب عينة»", "«طلب معلومات»"]}))if(T[l]&&typeof T[l].fq_a3==="string")T[l].fq_a3=T[l].fq_a3.split(r[0]).join(r[1]);
@@ -388,7 +401,7 @@ function renderChips(){
  AX[L].forEach((n,i)=>ax.appendChild(chip(n,CS.ax===i,'',()=>{CS.ax=CS.ax===i?-1:i;CS.det=-1;renderCat();})));
  const lab=document.createElement('span');lab.className='lab';lab.textContent=IF.tr('cat_ca');ca.appendChild(lab);
  ca.appendChild(chip(IF.tr('cat_all'),CS.ca<0,'sm',()=>{CS.ca=-1;CS.det=-1;renderCat();}));
- CA[L].forEach((n,i)=>ca.appendChild(chip(IF_CAc(n),CS.ca===i,'sm',()=>{CS.ca=CS.ca===i?-1:i;CS.det=-1;renderCat();})));
+ CA[L].forEach((n,i)=>{const c=chip(IF_CA1(n),CS.ca===i,'sm',()=>{CS.ca=CS.ca===i?-1:i;CS.det=-1;renderCat();});if(IF_CAs(n))c.title=IF_CAs(n);ca.appendChild(c);});
 }
 function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);}
 function renderCat(){
@@ -417,7 +430,7 @@ function renderDet(p){
  catBody.innerHTML='<div class="pdet"><div class="pvis" style="--tc:'+AXC[p.a]+'"><small>'+esc(axn)+'</small><span>'+esc(p.n)+'</span></div>'+
  '<div class="pinfo"><button type="button" class="pback" id="pBack">'+IF.tr('cat_back')+'</button><p class="eyebrow">'+esc(axn)+'</p><h4>'+esc(p.n)+'</h4>'+
  '<p class="lede">'+esc(IF.tr('d_lede').replace('{n}',p.n).replace('{a}',axn))+'</p><span class="stag">'+IF.tr('d_sample')+'</span>'+
- '<dl class="pmeta"><div><dt>'+IF.tr('d_ax')+'</dt><dd>'+esc(axn)+'</dd></div><div><dt>'+IF.tr('d_ca')+'</dt><dd>'+esc(cas)+'</dd></div><div><dt>'+IF.tr('d_lang')+'</dt><dd>TR · EN</dd></div></dl>'+
+ '<dl class="pmeta"><div><dt>'+IF.tr('d_ax')+'</dt><dd>'+esc(axn)+'</dd></div><div><dt>'+IF.tr('d_ca')+'</dt><dd class="k52-dd">'+IF_CAl(pCA(p),CA[L],null,esc)+'</dd></div><div><dt>'+IF.tr('d_lang')+'</dt><dd>TR · EN</dd></div></dl>'+
  (p.open?'<div class="openbox"><h5>'+IF.tr('op_t')+'</h5><p>'+IF.tr('op_b')+'</p></div>':
  '<div class="lockbox"><h5><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'+IF.tr('lk_t')+'</h5><p>'+IF.tr('lk_b')+'</p><button type="button" class="b-white" id="pGate" data-magnet>'+IF.tr('lk_cta')+'</button></div>')+
  '</div></div>';

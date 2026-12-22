@@ -396,3 +396,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Revize 56 – Medya Merkezi: Kongre ve Etkinlikler + Duyurular (22.12.2026)
 - `IF_MEDYA_GIZLI=['basin','haber','video']`: Haberler gizlendi, Duyurular açıldı (Revize 54'ün yerine). Menü, Medya Merkezi sayfası ve İletişim › Medya bloğu: Kongre ve Etkinlikler + Duyurular (k56_dy_p 7 dil). Eski `#haberler` / `?sayfa=haberler` adresleri Medya Merkezi başına döner; WP'de 301.
+
+## Revize 57 (22.12.2026) – ürün görselleri, film v5, Revize 52
+- Madde 1: `media/urun/3d/` görselleri yenilendi (Easy PRP, PEXT yeni; beyazlar temiz). Ana görseli olmayan üründe 3D görsel kullanılır (build.py IF_IMG). 3D/ön/glb adreslerine `?v=57`. Görsel üstünde sis yapan CSS bulunmadı: `.uc-vis.has-img::after` degradesi görselin altında (z-index 0 < 1), `.uc-art.has-u3d::after` zaten kapalı. WP: ürün görseli panelden; önbellek için dosya sürümü.
+- Madde 2: tanıtım filmi v5 (40 sn) + poster, adreslerde `?v=5`.
+- Madde 3 = Revize 52: klinik alan adı ' / ' ile görünümde bölünür (IF_CA1 / IF_CAs / IF_CAh / IF_CAl + IF_CA2); ikinci satır küçük, 400, ikincil renk (koyu foto kartlarında açık renk). Liste yerleri (ürün penceresi, Pro kutusu, Pro katalog) alt alta. Çipler yalnız ana ad + title. <title> ve breadcrumb " · ". Dozlar: "Ad · doz" kırılmaz boşlukla, kırılma yalnızca "·" öncesi; kart doz satırı nowrap. Revize 43d'deki "ikinci satır aynı stil" kuralı bununla değişti.

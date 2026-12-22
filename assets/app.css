@@ -5990,3 +5990,17 @@ html[data-mgz~="basin"] [data-mk="basin"],html[data-mgz~="duyuru"] [data-mk="duy
 
 /* ===== Revize 56: Haberler bayrakla gizli ===== */
 html[data-mgz~="haber"] [data-mk="haber"]{display:none!important}
+
+/* ===== Revize 52: klinik alan adı ikinci satırı (tüm IF_CA2 / IF_CAh kullanımları) — küçük, normal, ikincil renk ===== */
+html :is(#k52,body) .ca2.ca2.ca2.ca2.ca2{display:block!important;font-size:max(12px,.62em)!important;font-weight:400!important;line-height:1.3!important;color:var(--ink-2,#5B6B7A)!important;margin-top:5px!important;opacity:1!important;letter-spacing:0!important;text-transform:none!important}
+html :is(#k52,body) #uaG .ca2.ca2.ca2.ca2.ca2{color:rgba(255,255,255,.86)!important}
+html body #vAlan #alH .ca2.ca2{font-size:.4em!important;margin-top:6px!important}
+/* liste: virgül yok, alt alta, 11 px aralık */
+html body .k52-cal{display:flex!important;flex-direction:column;align-items:flex-start;gap:11px;text-align:start}
+html body .k52-cal>*{display:block}
+html body .uc-areas{display:block!important}
+html body #zoom .tiles .k52-t .k52-cal{font-size:.9em;line-height:1.3}
+html body #zoom .tiles{align-items:start}
+html body .pmeta .k52-dd .k52-cal{gap:9px}
+/* doz satırı bölünmez */
+html body .k37-dz{white-space:nowrap}
