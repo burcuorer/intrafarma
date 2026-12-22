@@ -408,3 +408,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Madde 2: Chronohyal Time — ad CHRONOHYAL® TIME (sayfa/Pro başlığı; adres ve kart adı aynı), slogan, alt başlık, metin, Öne Çıkan Özellikler, KLİNİK VE ESTETİK KULLANIM ALANI; sahne görseli media/urun/sahne/chronohyal-time.webp. Kutu görseli bekleniyor (kartta "Görsel yakında"). Pro penceresi: uzun içerikte başlık kesilmesin diye z-body `align-content:safe center`.
 - Madde 3: Chronohyal Volume — aynı şablon; kutu görseli media/urun/3d/chronohyal-volume.webp, sahne media/urun/sahne/chronohyal-volume.webp. Ürünler › Hyaluronik Asitler grup başlığı: "Genital Estetik Hyaluronik Asit Uygulamaları" (k58_gen_h; filtre düğmesi kısa adıyla kalır).
 - Madde 4: Milliexo alt başlığı TR "… Ayrıştırma Kiti" (k51_mx_slg).
+
+## Revize 59 (22.12.2026)
+- Madde 1: tanıtım filmi v6 (47,6 sn, 12.682.043 bayt), adres `?v=6`; poster aynı (`?v=5`). WP: film YouTube embed olacaksa yalnız IF_FILM_SRC değişir.
