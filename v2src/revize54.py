@@ -51,5 +51,53 @@ def revize54(h):
     return h[:i] + css + h[i:]
 
 
+T54M = {
+    'k54_kon_p': ('Kongre ve etkinliklerimiz yakında burada.', 'Our congresses and events will be here soon.',
+                  'Nuestros congresos y eventos estarán aquí pronto.', 'Nos congrès et événements seront bientôt présentés ici.',
+                  'I nostri congressi ed eventi saranno presto qui.', 'Наши конгрессы и мероприятия скоро появятся здесь.',
+                  'ستتوفر مؤتمراتنا وفعالياتنا هنا قريباً.'),
+    'hk_med_h': ('Tanıtım Filmi', 'Company Film', 'Vídeo corporativo', 'Film institutionnel', 'Video istituzionale',
+                 'Имиджевый фильм', 'الفيلم التعريفي'),
+}
+
+JS54M = r"""/* Revize 54 madde 2: Medya Merkezi — gizlenen bölümler bu bayraktan. Veri gelince listeden çıkarmak yeterli
+   (basin = Basında Biz, duyuru = Duyurular, video = Videolar). Kod ve metinler yerinde durur. */
+window.IF_MEDYA_GIZLI=window.IF_MEDYA_GIZLI||['basin','duyuru','video'];
+(()=>{const M={basin:'basinda-biz',duyuru:'duyurular',video:'videolar'},G=(window.IF_MEDYA_GIZLI||[]).filter(k=>M[k]),R=document.documentElement;
+ R.dataset.mgz=G.join(' ');const ids=G.map(k=>M[k]);
+ /* eski adresler (?sayfa=basinda-biz, guncel.html#videolar …) → Medya Merkezi başı */
+ const sp=new URLSearchParams(location.search).get('sayfa'),hs=decodeURIComponent(location.hash.slice(1)),onG=(R.dataset.page||'').toLowerCase()==='guncel';
+ if(sp&&ids.includes(sp)){location.replace((window.IF_BASE||'')+'guncel.html');return;}
+ const fix=()=>{const x=decodeURIComponent(location.hash.slice(1));if(ids.includes(x)){try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}scrollTo(0,0);}};
+ if(onG&&ids.includes(hs))fix();if(onG)addEventListener('hashchange',fix);
+ /* Medya bloğu (İletişim): Basında Biz gizliyse başlık "Kongre ve Etkinlikler" */
+ const k=document.getElementById('k24H');if(k&&G.includes('basin'))k.dataset.t='nv_kon';})();
+"""
+
+CSS54M = r"""
+/* ===== Revize 54 madde 2: Medya Merkezi — IF_MEDYA_GIZLI bayrağındaki bölümler, menü bağlantıları ve kartlar gizli ===== */
+html[data-mgz~="basin"] [data-mk="basin"],html[data-mgz~="duyuru"] [data-mk="duyuru"],html[data-mgz~="video"] [data-mk="video"]{display:none!important}
+@media (min-width:761px){html[data-mgz~="basin"][data-mgz~="video"] .k24-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+"""
+
+
 def revize54_medya(h):
-    return h, ''
+    # menü: Kongre ve Etkinlikler eklenir; gizlenebilir bağlantılar işaretlenir
+    h = _r54('<a class="mg-l" href="guncel.html#basinda-biz" data-t="nv_bas"></a><a class="mg-l" href="guncel.html#haberler" data-t="nv_hab"></a><a class="mg-l" href="guncel.html#videolar" data-t="nv_vid"></a>',
+             '<a class="mg-l" href="guncel.html#etkinlikler" data-t="nv_kon"></a><a class="mg-l" href="guncel.html#basinda-biz" data-t="nv_bas" data-mk="basin"></a><a class="mg-l" href="guncel.html#haberler" data-t="nv_hab"></a><a class="mg-l" href="guncel.html#videolar" data-t="nv_vid" data-mk="video"></a>', h)
+    # Medya Merkezi sayfası: bölümler
+    h = _r54('<section class="hs bs" id="basinda-biz"', '<section class="hs bs" id="basinda-biz" data-mk="basin"', h)
+    h = _r54('<section class="hs vd" id="videolar"', '<section class="hs vd" id="videolar" data-mk="video"', h)
+    h = _r54('<section class="hs dy" id="duyurular"', '<section class="hs dy" id="duyurular" data-mk="duyuru"', h)
+    # Medya bloğu kartları: Basında Biz / Videolar işaretlenir, başa Kongre ve Etkinlikler kartı
+    ev = ('<a class="k24-c" href="guncel.html#etkinlikler" data-k24="etkinlikler"><span class="k24-im"><svg class="k24-ic" viewBox="0 0 40 40" aria-hidden="true">'
+          '<rect x="6" y="9" width="28" height="25" rx="3"/><path d="M6 16h28M13 5v7M27 5v7M12 22h4M18 22h4M24 22h4M12 28h4M18 28h4"/></svg></span>'
+          '<span class="k24-b"><small class="k24-lab" data-t="nv_kon"></small><b class="k24-t" data-t="nv_kon"></b><time class="k24-d"></time>'
+          '<span class="k24-p" data-t="k54_kon_p"></span><span class="k24-m"><span data-t="k24_more"></span> →</span></span></a>')
+    h = _r54('<div class="k24-g"><a class="k24-c" href="guncel.html#basinda-biz" data-k24="basinda-biz">',
+             '<div class="k24-g">' + ev + '<a class="k24-c" href="guncel.html#basinda-biz" data-k24="basinda-biz" data-mk="basin">', h)
+    h = _r54('<a class="k24-c" href="guncel.html#videolar" data-k24="videolar">', '<a class="k24-c" href="guncel.html#videolar" data-k24="videolar" data-mk="video">', h)
+    d = {l: {k: v[i] for k, v in T54M.items()} for i, l in enumerate(L54)}
+    k = h.index('const IF=window.IF=')
+    h = h[:k] + 'for(const [l,o] of Object.entries(' + _json54.dumps(d, ensure_ascii=False) + '))Object.assign(T[l]=T[l]||{},o);\n' + JS54M + h[k:]
+    return h, CSS54M

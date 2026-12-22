@@ -379,3 +379,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Hakkımızda açılışı: sağ yarıda `hakkimizda-acilis-loop.mp4` (sessiz döngü, telefonda da oynar; hareket azaltma / veri tasarrufunda poster). Açık tonlu düzen korundu (komuttaki koyu degradeli tam genişlik seçeneği uygulanmadı). Arapçada görsel sola alındı, geçiş aynalandı.
 - Eski bina videosu (`intrafarma-bina.mp4`) ve eski açılış önizlemesi (`acilis*.mp4`) artık Hakkımızda'da kullanılmıyor; temaya taşınmayabilir (başka yerde kullanımı kontrol edilmeli).
 - Biz Kimiz "global ortak" sayacı iş ortakları listesinden (17).
+
+## Revize 54 – Prof. Dr. Eray Copcu + Medya Merkezi sadeleştirme (22.12.2026)
+- 5. hekim: `media/hekim/eray-copcu.webp`; IF_HEKIM'de 5. kayıt (`pos:'50% 30%'`), k54_dr5_n / _r 7 dil, _d boş. Ana sayfa özetindeki üst sınır (n_kurul ≤ 4) hekim sayısına çıkarıldı.
+- 5 hekim yerleşimi: ≥1200 tek satır 5 kart; 761–1199 3+2 (ikinci satır ortalı); mobil mevcut düzen.
+- Medya Merkezi: `window.IF_MEDYA_GIZLI=['basin','duyuru','video']` → Basında Biz, Duyurular, Videolar bölümleri, menü bağlantıları ve İletişim'deki Medya kartları gizli (kod ve metinler duruyor; listeden çıkarınca geri gelir). WP: bölüm başına "yayında" anahtarı olmalı.
+- Menüye "Kongre ve Etkinlikler" (guncel.html#etkinlikler) eklendi. Eski adresler (`#basinda-biz`, `#videolar`, `#duyurular`, `?sayfa=…`) Medya Merkezi başına döner; WP'de 301 yönlendirme kurulmalı.
+- İletişim › Medya bloğu: Basında Biz gizliyken başlık "Kongre ve Etkinlikler", kartlar Kongre ve Etkinlikler + Haberler (k54_kon_p 7 dil).
+- hk_med_h metni 7 dilde "Tanıtım Filmi" (blok şu an sayfada görünmüyor; film başlığı k22_film_h).
+- CLAUDE.md'deki "Şirket videoları … Hakkımızda ve Basında Biz" satırı Burcu'nun onayı beklenerek değiştirilmedi.
