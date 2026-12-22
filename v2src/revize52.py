@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Revize 52 (22.12.2026; Revize 57 madde 3 ile uygulandı) — Komut: KOMUT-revize-52-klinik-alan-slash-v3.md.
 Veri (CA, cms_defaults) aynen kalır; ayırma görünüm katmanında, ortak IF_CA2 ailesiyle (' / ' ile böl).
-1) Tek alan: 1. parça ana satır, 2. parça altında küçük satır (.ca2: ~%62, 400, --ink-2, 5 px). H1, mega/mobil menü, ana sayfa kartları,
+1) Tek alan: 1. parça ana satır, 2. parça alt satırda, ana adla aynı stil (Burcu: aynı hiyerarşi; Revize 43d kuralı korunur; komuttaki küçük/gri satır uygulanmadı). H1, mega/mobil menü, ana sayfa kartları,
    alan sayfası yan listesi, görsel altyazısı. <title> ve breadcrumb tek satır: " · ".
 2) Liste: ürün penceresi / Pro "KLİNİK ALANLAR" virgülsüz, alt alta (.k52-cal), aralık 11 px; Pro kutusunda yazı 17 px, üstten hizalı.
    Tek satır gereken çipler: yalnız ana ad, ikinci ad title'da. Arama sonucu: iki satır.
@@ -33,10 +33,8 @@ window.IF_CAl=(ids,CA,href,esc)=>'<div class="k52-cal">'+ids.map(i=>(href?'<a hr
 """
 
 CSS52 = r"""
-/* ===== Revize 52: klinik alan adı ikinci satırı (tüm IF_CA2 / IF_CAh kullanımları) — küçük, normal, ikincil renk ===== */
-html :is(#k52,body) .ca2.ca2.ca2.ca2.ca2{display:block!important;font-size:max(12px,.62em)!important;font-weight:400!important;line-height:1.3!important;color:var(--ink-2,#5B6B7A)!important;margin-top:5px!important;opacity:1!important;letter-spacing:0!important;text-transform:none!important}
-html :is(#k52,body) #uaG .ca2.ca2.ca2.ca2.ca2{color:rgba(255,255,255,.86)!important}
-html body #vAlan #alH .ca2.ca2{font-size:.4em!important;margin-top:6px!important}
+/* ===== Revize 52 (Burcu düzeltmesi 22.12.2026): ikinci satır ana adla AYNI hiyerarşide (Revize 43d kuralı geçerli) — yalnız alt satıra iner, '/' yok ===== */
+html :is(#k52,body) .ca2.ca2.ca2.ca2.ca2{display:block!important;font:inherit!important;color:inherit!important;opacity:1!important;margin-top:0!important;letter-spacing:inherit!important;text-transform:inherit!important}
 /* liste: virgül yok, alt alta, 11 px aralık */
 html body .k52-cal{display:flex!important;flex-direction:column;align-items:flex-start;gap:11px;text-align:start}
 html body .k52-cal>*{display:block}
