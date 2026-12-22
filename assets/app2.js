@@ -1274,7 +1274,7 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
 
 /* ===== Revize 29 · ürün 3D: galeri (3/4 + karşıdan) ve döndürülebilir model (model-viewer, düğmeyle yüklenir) ===== */
 (function(){
- const ON=["hyalint", "hyaluaura", "hyaluzen", "lipocell-mini", "moveura", "nemplus", "osblass-sase", "regenflex-kit", "synchro-forte"],GLB=["hyalint", "hyaluaura", "hyaluzen", "lipocell-mini", "moveura", "nemplus", "osblass-sase", "regenflex-kit", "synchro-forte"],B=()=>window.IF_BASE||'';
+ const ON=["hyalint", "hyaluaura", "hyaluzen", "lipocell-mini", "moveura", "nemplus", "osblass-sase", "regenflex-kit", "synchro-forte", "wellisair"],GLB=["hyalint", "hyaluaura", "hyaluzen", "lipocell-mini", "moveura", "nemplus", "osblass-sase", "regenflex-kit", "synchro-forte", "wellisair"],B=()=>window.IF_BASE||'';
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const T=()=>{const l=(document.documentElement.lang||'tr').slice(0,2);return {
   on:{tr:'Karşıdan',en:'Front'}[l]||'Karşıdan',tq:{tr:'3/4 görünüm',en:'3/4 view'}[l]||'3/4 görünüm',
@@ -1301,7 +1301,7 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
     btn.classList.add('ld');load().then(()=>{btn.classList.remove('ld');
      mv=document.createElement('model-viewer');mv.className='u29-mv';
      const A={src:glb,alt:(p&&p.n?p.n:'Ürün')+' 3D model','camera-controls':'','touch-action':'pan-y','shadow-intensity':'0.6',exposure:'0.85','tone-mapping':'neutral','environment-image':'neutral',
-      'interaction-prompt':'none','camera-orbit':'35deg 72deg auto','min-camera-orbit':'auto 30deg auto','max-camera-orbit':'auto 88deg auto',
+      'interaction-prompt':'none','camera-orbit':(sl==='wellisair'?'-28deg 80deg auto':'35deg 72deg auto'),'min-camera-orbit':'auto 30deg auto','max-camera-orbit':'auto 88deg auto',
       'min-field-of-view':'27deg','max-field-of-view':'30deg','field-of-view':'30deg','disable-pan':'',loading:'eager'};
      if(!RM){A['auto-rotate']='';A['auto-rotate-delay']='0';A['rotation-per-second']='14deg';}
      Object.keys(A).forEach(k=>mv.setAttribute(k,A[k]));

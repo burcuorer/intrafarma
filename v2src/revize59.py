@@ -18,4 +18,5 @@ def revize59(h):
     if h.count(f) < 1:
         raise SystemExit('revize59: film adresi bulunamadı')
     h = h.replace(f, 'intrafarma-tanitim-filmi.mp4?v=6')
+    h = _r59("'camera-orbit':'35deg 72deg auto'", "'camera-orbit':(sl==='wellisair'?'-28deg 80deg auto':'35deg 72deg auto')", h)
     return h
