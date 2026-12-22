@@ -388,3 +388,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - İletişim › Medya bloğu: Basında Biz gizliyken başlık "Kongre ve Etkinlikler", kartlar Kongre ve Etkinlikler + Haberler (k54_kon_p 7 dil).
 - hk_med_h metni 7 dilde "Tanıtım Filmi" (blok şu an sayfada görünmüyor; film başlığı k22_film_h).
 - CLAUDE.md'deki "Şirket videoları … Hakkımızda ve Basında Biz" satırı Burcu'nun onayı beklenerek değiştirilmedi.
+
+## Revize 55 – Private Label görseli IMAG (22.12.2026)
+- Ana sayfa Private Label (#ozel-uretim) görseli: `media/genis/imag-private-label.webp` (2400×1600), alt "IMAG takviye edici gıda", width/height eklendi. object-fit:cover şişeleri kesmiyor (1440 ve 390 px kontrol edildi).
+- `premium-kitler.webp` silinmedi, artık kullanılmıyor. Şeffaf PNG repoya eklenmedi.
+- WP: görsel ve alt metin müşteri tarafından değiştirilebilir alan olmalı.
