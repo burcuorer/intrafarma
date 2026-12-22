@@ -5987,3 +5987,6 @@ html body #vHakkimizda .k17-m video.k19-bv{object-position:50% 50%!important}
 /* ===== Revize 54 madde 2: Medya Merkezi — IF_MEDYA_GIZLI bayrağındaki bölümler, menü bağlantıları ve kartlar gizli ===== */
 html[data-mgz~="basin"] [data-mk="basin"],html[data-mgz~="duyuru"] [data-mk="duyuru"],html[data-mgz~="video"] [data-mk="video"]{display:none!important}
 @media (min-width:761px){html[data-mgz~="basin"][data-mgz~="video"] .k24-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* ===== Revize 56: Haberler bayrakla gizli ===== */
+html[data-mgz~="haber"] [data-mk="haber"]{display:none!important}

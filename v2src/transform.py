@@ -531,5 +531,6 @@ exec(io.open(os.path.join(HERE, 'revize51.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize53.py'), encoding='utf-8').read()); _h = revize53(_h)  # Revize 53 (22.12.2026): tanıtım filmi + Hakkımızda açılış videosu
 exec(io.open(os.path.join(HERE, 'revize54.py'), encoding='utf-8').read()); _h = revize54(_h)  # Revize 54 (22.12.2026): Prof. Dr. Eray Copcu; Medya Merkezi yalnız Kongre ve Etkinlikler + Haberler (bayrakla)
 exec(io.open(os.path.join(HERE, 'revize55.py'), encoding='utf-8').read()); _h = revize55(_h)  # Revize 55 (22.12.2026): Private Label görseli IMAG kompozisyonu
+exec(io.open(os.path.join(HERE, 'revize56.py'), encoding='utf-8').read()); _h = revize56(_h)  # Revize 56 (22.12.2026): Medya Merkezi yalnız Kongre ve Etkinlikler + Duyurular
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

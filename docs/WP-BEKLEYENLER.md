@@ -393,3 +393,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Ana sayfa Private Label (#ozel-uretim) görseli: `media/genis/imag-private-label.webp` (2400×1600), alt "IMAG takviye edici gıda", width/height eklendi. object-fit:cover şişeleri kesmiyor (1440 ve 390 px kontrol edildi).
 - `premium-kitler.webp` silinmedi, artık kullanılmıyor. Şeffaf PNG repoya eklenmedi.
 - WP: görsel ve alt metin müşteri tarafından değiştirilebilir alan olmalı.
+
+## Revize 56 – Medya Merkezi: Kongre ve Etkinlikler + Duyurular (22.12.2026)
+- `IF_MEDYA_GIZLI=['basin','haber','video']`: Haberler gizlendi, Duyurular açıldı (Revize 54'ün yerine). Menü, Medya Merkezi sayfası ve İletişim › Medya bloğu: Kongre ve Etkinlikler + Duyurular (k56_dy_p 7 dil). Eski `#haberler` / `?sayfa=haberler` adresleri Medya Merkezi başına döner; WP'de 301.

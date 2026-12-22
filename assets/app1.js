@@ -255,8 +255,8 @@ for(const [l,o] of Object.entries({"tr": {"k54_dr5_n": "Prof. Dr. Eray Copcu", "
 for(const [l,o] of Object.entries({"tr": {"k54_kon_p": "Kongre ve etkinliklerimiz yakında burada.", "hk_med_h": "Tanıtım Filmi"}, "en": {"k54_kon_p": "Our congresses and events will be here soon.", "hk_med_h": "Company Film"}, "es": {"k54_kon_p": "Nuestros congresos y eventos estarán aquí pronto.", "hk_med_h": "Vídeo corporativo"}, "fr": {"k54_kon_p": "Nos congrès et événements seront bientôt présentés ici.", "hk_med_h": "Film institutionnel"}, "it": {"k54_kon_p": "I nostri congressi ed eventi saranno presto qui.", "hk_med_h": "Video istituzionale"}, "ru": {"k54_kon_p": "Наши конгрессы и мероприятия скоро появятся здесь.", "hk_med_h": "Имиджевый фильм"}, "ar": {"k54_kon_p": "ستتوفر مؤتمراتنا وفعالياتنا هنا قريباً.", "hk_med_h": "الفيلم التعريفي"}}))Object.assign(T[l]=T[l]||{},o);
 /* Revize 54 madde 2: Medya Merkezi — gizlenen bölümler bu bayraktan. Veri gelince listeden çıkarmak yeterli
    (basin = Basında Biz, duyuru = Duyurular, video = Videolar). Kod ve metinler yerinde durur. */
-window.IF_MEDYA_GIZLI=window.IF_MEDYA_GIZLI||['basin','duyuru','video'];
-(()=>{const M={basin:'basinda-biz',duyuru:'duyurular',video:'videolar'},G=(window.IF_MEDYA_GIZLI||[]).filter(k=>M[k]),R=document.documentElement;
+window.IF_MEDYA_GIZLI=window.IF_MEDYA_GIZLI||['basin','haber','video'];/* Revize 56: Haberler gizli, Duyurular açık */
+(()=>{const M={basin:'basinda-biz',duyuru:'duyurular',video:'videolar',haber:'haberler'},G=(window.IF_MEDYA_GIZLI||[]).filter(k=>M[k]),R=document.documentElement;
  R.dataset.mgz=G.join(' ');const ids=G.map(k=>M[k]);
  /* eski adresler (?sayfa=basinda-biz, guncel.html#videolar …) → Medya Merkezi başı */
  const sp=new URLSearchParams(location.search).get('sayfa'),hs=decodeURIComponent(location.hash.slice(1)),onG=(R.dataset.page||'').toLowerCase()==='guncel';
@@ -265,6 +265,7 @@ window.IF_MEDYA_GIZLI=window.IF_MEDYA_GIZLI||['basin','duyuru','video'];
  if(onG&&ids.includes(hs))fix();if(onG)addEventListener('hashchange',fix);
  /* Medya bloğu (İletişim): Basında Biz gizliyse başlık "Kongre ve Etkinlikler" */
  const k=document.getElementById('k24H');if(k&&G.includes('basin'))k.dataset.t='nv_kon';})();
+for(const [l,o] of Object.entries({"tr": {"k56_dy_p": "Duyurularımız yakında burada."}, "en": {"k56_dy_p": "Our announcements will be here soon."}, "es": {"k56_dy_p": "Nuestros anuncios estarán aquí pronto."}, "fr": {"k56_dy_p": "Nos annonces seront bientôt présentées ici."}, "it": {"k56_dy_p": "I nostri annunci saranno presto qui."}, "ru": {"k56_dy_p": "Наши объявления скоро появятся здесь."}, "ar": {"k56_dy_p": "ستتوفر إعلاناتنا هنا قريباً."}}))Object.assign(T[l]=T[l]||{},o);
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;
