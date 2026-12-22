@@ -554,7 +554,7 @@ if(matchMedia('(max-width:640px)').matches){addEventListener('scroll',()=>{const
  addEventListener('scroll',()=>{const y=scrollY,d=y-y0;if(Math.abs(d)<6)return;const u=d<0;if(u!==up){up=u;H.classList.toggle('rv-up',u);}y0=y;},{passive:true});}
 
 /* ana sayfa: bilimsel danışma kurulundan bir kesit (Bölüm görselleri → Danışma kurulu ile aynı veriler) */
-{const g=$('#krG');if(g){const O=(window.IF_CMS&&IF_CMS.orn)||{},ON=O.tag!==false,v=parseInt(O.n_kurul,10),N=isNaN(v)?4:Math.max(0,Math.min(4,v));
+{const g=$('#krG');if(g){const O=(window.IF_CMS&&IF_CMS.orn)||{},ON=O.tag!==false,v=parseInt(O.n_kurul,10),HN=Math.max(4,(window.IF_HEKIM||[]).length),N=isNaN(v)?HN:Math.max(0,Math.min(HN,v));
  const AV='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="45" r="20"/><path d="M17 121c2-27 19-41 43-41s41 14 43 41z"/><path class="c" d="M47 81l13 17 13-17"/></svg>';
  if(!N)$('#kurul-ozet').hidden=true;
  const K49=IF_HEKIM.length?Math.max(1,Math.min(N,IF_HEKIM.length)):Math.max(N,1);g.style.setProperty('--k49n',K49);g.innerHTML=Array.from({length:K49},(_,j)=>{const i=j+1;return j<IF_HEKIM.length?k36Dr(j,'ana',tr,esc2):'<figure class="kr32-s" data-rv="up" aria-hidden="true" style="--i:'+j+'"><div class="mk-av a'+i+'">'+AV+'</div><figcaption><b data-t="soon_t">'+esc2(tr('soon_t'))+'</b></figcaption></figure>';}).join('');

@@ -5978,3 +5978,8 @@ html body .k19-fc[data-k53]>video{object-fit:contain!important;background:#000}
 /* RTL: açılış videosu sola alınır, yandan geçiş aynalanır (Arapça başlıkla çakışmaz) */
 @media (min-width:761px){html[dir=rtl] body #vHakkimizda>.pg.k17-hero.k17-hero .k17-m{left:0!important;right:auto!important;-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important;mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important}}
 html body #vHakkimizda .k17-m video.k19-bv{object-position:50% 50%!important}
+
+/* ===== Revize 54 madde 1: 5 hekim — ≥1200 tek satır 5 eşit kart; 761–1199 3+2, ikinci satır ortalı ===== */
+@media (min-width:761px) and (max-width:1199px){
+ html body #vHome #kurul-ozet #krG.kr-g:has(>:nth-child(5):last-child),html body .soon-kur .soon-g:has(>:nth-child(5):last-child){display:flex!important;flex-wrap:wrap;justify-content:center;gap:24px!important}
+ html body #vHome #kurul-ozet #krG.kr-g:has(>:nth-child(5):last-child)>*,html body .soon-kur .soon-g:has(>:nth-child(5):last-child)>*{flex:0 0 calc((100% - 48px) / 3)!important;width:calc((100% - 48px) / 3)!important;max-width:calc((100% - 48px) / 3)!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}}
