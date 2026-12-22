@@ -961,7 +961,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',
  const scan=()=>{const M=pmap();
   $$('.uc-art>img.uc-ci,.uc-vis>img:not(.u29-x),.kb-c>img,.mg-im>img,.srch-r img,.pthumb>img,.pph>img:not(.u29-x),.u29-th>img').forEach(img=>{if(img.closest('.u29-th'))return;if(img.dataset.b3==='1'&&img.parentElement.querySelector(':scope>.box3d'))return;
    const p=M[base(img.getAttribute('src'))];if(!p)return;img.dataset.b3='1';
-   {const K3D=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "collpeak", "collygen-membran", "hyalint", "hyaluaura", "hyaluzen", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "milliexo", "moveura", "nemact", "nemplus", "osblass", "osblass-sase", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "synchro-forte"],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp':'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}
+   {const K3D=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "collpeak", "collygen-membran", "easy-prp", "hyalint", "hyaluaura", "hyaluzen", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "milliexo", "moveura", "nemact", "nemplus", "osblass", "osblass-sase", "pext", "pext-kutu", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "synchro-forte"],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp?v=57':'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}
    return; /* Revize 21: CSS 3D kutu kaldırıldı (gerçek render gelene kadar düz fotoğraf) */
    const go=()=>info(img.getAttribute('src')).then(I=>{if(I)make(img,I);});
    if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});});};
@@ -1286,7 +1286,7 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
  const mark=(img,p,sl)=>{const c=img.parentElement;if(!c||!c.matches('.uc-vis,.pph'))return;
   if(c.dataset.u29===sl)return;c.dataset.u29=sl;
   c.querySelectorAll(':scope>.u29-x,:scope>.u29-bar,:scope>model-viewer').forEach(e=>e.remove());c.classList.remove('u29-3d-on');img.hidden=false;
-  const on=ON.includes(sl)?B()+'media/urun/3d/on/'+sl+'.webp':'',glb=(p&&p.model3d)||(GLB.includes(sl)?B()+'media/urun/3d/glb/'+sl+'.glb':'');
+  const on=ON.includes(sl)?B()+'media/urun/3d/on/'+sl+'.webp?v=57':'',glb=(p&&p.model3d)||(GLB.includes(sl)?B()+'media/urun/3d/glb/'+sl+'.glb?v=57':'');
   if(!on&&!glb)return;
   const t=T(),bar=document.createElement('div');bar.className='u29-bar';
   const fr=[img];if(on){const i2=document.createElement('img');i2.className='u29-x u3d';i2.src=on;i2.alt=(img.alt||'')+' · '+t.on;i2.loading='lazy';i2.decoding='async';i2.hidden=true;img.after(i2);fr.push(i2);}

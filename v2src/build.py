@@ -13,6 +13,11 @@ _UDIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if os.path.isdir(_UDIR):
     for _f in sorted(os.listdir(_UDIR)):
         if _f.endswith('.webp'): _IMG0[_f[:-5]] = 'media/urun/' + _f
+# Revize 57: yalnızca 3D render'ı olan ürünler (ör. Easy PRP, PEXT) de görselli sayılır; ana adres yoksa 3D görsel kullanılır
+_U3D = os.path.join(_UDIR, '3d')
+if os.path.isdir(_U3D):
+    for _f in sorted(os.listdir(_U3D)):
+        if _f.endswith('.webp') and _f[:-5] not in _IMG0: _IMG0[_f[:-5]] = 'media/urun/3d/' + _f + '?v=57'
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 

@@ -694,7 +694,7 @@ function loop(t){
 })();
 
 /* GitHub önizlemesi: panel yokken ürün görselleri window.IF_IMG eşlemesinden */
-if(!window.IF_CMS&&window.IF_IMG&&window.IFU)PRODS.forEach(p=>{if(!p.img){const u=IF_IMG[p.k||IFU.slug(p.n)]||IF_IMG[IFU.slug(p.n)];if(u)p.img=u;}});
+if(!window.IF_CMS&&window.IF_IMG&&window.IFU)PRODS.forEach(p=>{if(!p.img){const s3=IFU.slug(p.n),u=(/\/3d\//.test(IF_IMG[s3]||'')&&IF_IMG[s3])||IF_IMG[p.k||s3]||IF_IMG[s3];if(u)p.img=u;}});
 
 /* ===== v2 (çekirdek): Pro işleyişi aynı; yalnızca çıkış yolları ve geri tuşu ===== */
 IF.openGate=openGate;IF.hideGate=hideGate;IF.goPublic=goPublic;IF.T=T;IF.AXC=AXC;IF.onLang=IF.onLang||[];
