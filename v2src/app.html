@@ -6005,6 +6005,39 @@ html body #zoom .tiles{align-items:start}
 html body .pmeta .k52-dd .k52-cal{gap:9px}
 /* doz satırı bölünmez */
 html body .k37-dz{white-space:nowrap}
+
+/* Revize 58: Biyolojik Dekontaminasyon tanıtımı + Chronohyal slogan/sahne */
+html body .k58-gi{margin:0 0 34px;padding:30px 32px 32px;border-radius:22px;background:linear-gradient(160deg,#F4F9FC 0%,#EAF3F8 100%);border:1px solid rgba(18,54,95,.08)}
+html body .k58-bdh{margin:0 0 22px}
+html body .k58-bdh :is(h2,h4){margin:0;font:700 clamp(22px,2.2vw,30px)/1.2 var(--f-d);color:#12365F;letter-spacing:-.01em}
+html body .k58-bdh h4{font-size:19px}
+html body .k58-slo{margin:8px 0 0;font:600 clamp(15px,1.3vw,18px)/1.4 var(--f-b);color:#17707A}
+html body .k58-bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+html body .k58-bdc{padding:20px 22px;border-radius:16px;background:#fff;border:1px solid rgba(18,54,95,.07)}
+html body .k58-bdc h3{margin:0 0 10px;font:700 16px/1.35 var(--f-d);color:#12365F}
+html body .k58-bdc p{margin:0;font:400 14.5px/1.65 var(--f-b);color:#43566A}
+html body .k58-ins ol{margin:0;padding:0;list-style:none;counter-reset:k58;display:grid;gap:9px}
+html body .k58-ins li{position:relative;padding-inline-start:30px;font:400 14.5px/1.55 var(--f-b);color:#43566A;counter-increment:k58}
+html body .k58-ins li::before{content:counter(k58);position:absolute;inset-inline-start:0;top:1px;width:21px;height:21px;border-radius:50%;background:#12365F;color:#fff;font:600 11.5px/21px var(--f-b);text-align:center}
+html body .k58-ins li b{color:#12365F;font-weight:600}
+html body .k58-ft{margin:30px 0 0;text-align:center;font:600 clamp(16px,1.5vw,20px)/1.4 var(--f-d);color:#17707A;letter-spacing:.005em}
+html body .k58-gf{margin:38px auto 0;max-width:780px}
+html body .k58-in{margin:22px 0 4px}
+html body .k58-in .k58-bdh h2{font-size:clamp(20px,1.7vw,23px)}
+html body .k58-in .k58-bdg{grid-template-columns:minmax(0,1fr);gap:12px}
+html body .k58-in .k58-bdc{padding:16px 18px}
+html body .k58-in .k58-ft{text-align:start;margin-top:18px;font-size:16px}
+html body .k58-sl{margin:6px 0 0;font:500 italic clamp(17px,1.5vw,21px)/1.35 var(--f-d);color:#17707A}
+html body .k58-ht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);gap:22px;align-items:center}
+html body .k58-htt>*:last-child{margin-bottom:0}
+html body .k58-sc{margin:0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#EEF3F6;border:1px solid rgba(18,54,95,.06)}
+html body .k58-sc img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+html body #zoom .k58-ht{gap:16px;margin:0 0 12px}
+html body #zoom .k58-bdh h4{font:700 19px/1.25 var(--f-d);color:#12365F;text-transform:none;letter-spacing:-.01em;margin:0}
+html body #zoom .k58-bdc h3{font:700 15px/1.35 var(--f-d);color:#12365F;text-transform:none;letter-spacing:0;margin:0 0 8px}
+html body #zoom .k58-sl{font-size:17px;margin-top:0}
+@media (max-width:1100px){.k58-bdg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k58-ins{grid-column:1/-1}}
+@media (max-width:760px){.k58-gi{padding:22px 18px 24px}.k58-bdg{grid-template-columns:minmax(0,1fr)}.k58-ht{grid-template-columns:minmax(0,1fr)}.k58-sc{max-width:520px}}
 </style>
 </head><body>
 
@@ -6699,7 +6732,7 @@ window.UD51={"Regenflex Starter": {"m": 1, "rows": [["k51_l_ha", "k51_c32"], ["k
  window.k51Html=function(x){let h='';
   if(x.tags)h+='<ul class="k51-tags">'+x.tags.map(k=>'<li>'+esc(tr(k))+'</li>').join('')+'</ul>';
   if(x.rows&&x.rows.length)h+='<dl class="k51-tk">'+x.rows.map(r=>'<div><dt>'+esc(tr(r[0]))+'</dt><dd>'+val(r[1])+'</dd></div>').join('')+'</dl>';
-  if(x.ca)h+='<div class="k51-ca"><h3>'+esc(tr('k51_l_ca'))+'</h3><p>'+rt(x.ca)+'</p></div>';
+  if(x.ca)h+='<div class="k51-ca"><h3>'+esc(tr(x.cal||'k51_l_ca'))+'</h3><p>'+rt(x.ca)+'</p></div>';
   if(x.box==='fan')h+='<div class="k51-box"><h3>'+rt('k51_fan_t').replace(' | ',' <span>|</span> ')+'</h3><ul class="k51-ok">'+['k51_fan_1','k51_fan_2','k51_fan_3'].map(k=>'<li>'+esc(tr(k))+'</li>').join('')+'</ul>'
    +FAN.replace('__IG__',esc(tr('k51_fan_ig'))).replace('__KN__',esc(tr('k51_fan_kn')))+'</div>';
   if(x.par)h+='<p class="k51-par">'+rt(x.par)+'</p>';
@@ -6753,6 +6786,44 @@ window.IF_MEDYA_GIZLI=window.IF_MEDYA_GIZLI||['basin','haber','video'];/* Revize
  /* Medya bloğu (İletişim): Basında Biz gizliyse başlık "Kongre ve Etkinlikler" */
  const k=document.getElementById('k24H');if(k&&G.includes('basin'))k.dataset.t='nv_kon';})();
 for(const [l,o] of Object.entries({"tr": {"k56_dy_p": "Duyurularımız yakında burada."}, "en": {"k56_dy_p": "Our announcements will be here soon."}, "es": {"k56_dy_p": "Nuestros anuncios estarán aquí pronto."}, "fr": {"k56_dy_p": "Nos annonces seront bientôt présentées ici."}, "it": {"k56_dy_p": "I nostri annunci saranno presto qui."}, "ru": {"k56_dy_p": "Наши объявления скоро появятся здесь."}, "ar": {"k56_dy_p": "ستتوفر إعلاناتنا هنا قريباً."}}))Object.assign(T[l]=T[l]||{},o);
+for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon Sistemleri", "k58_bd_slo": "Hava ve Yüzeylerde Biyolojik Kontaminasyon Kontrolü", "k58_bd_q": "“Bio-Decontamination” Nedir?", "k58_bd_qp": "Ortam havasında, yüzeylerde ve ekipmanlarda bulunan biyolojik kontaminasyonun giderilmesine veya kabul edilebilir düzeylere indirgenmesine yönelik uygulamadır.", "k58_bd_oh": "Hidroksil Radikali Teknolojisi", "k58_bd_ohp": "Hidroksil radikallerinin (•OH) oksidatif özelliklerinden yararlanan bu teknoloji, çevresel mikrobiyal yükün azaltılmasına yönelik geliştirilmiş bir biyolojik dekontaminasyon yaklaşımıdır. Geleneksel filtrasyon yöntemlerinden farklı olarak, oksidatif reaksiyon mekanizmasını temel alan bir çalışma prensibine sahiptir.", "k58_bd_lh": "Bir dezenfeksiyon & hava temizleme cihazı yerine;", "k58_bd_l1": "Ortam bakteri & virüslerini kendi **özel sistemi ile elimine eden,**", "k58_bd_l2": "Bu amaçla en yetkin **ajanları (Ozon ve Hidrojen Peroksit) kullanan,**", "k58_bd_l3": "Çevresel **mikrobiyal yük azalması sağlayan,**", "k58_bd_l4": "Ortam kalitesini artırdığını gösteren klinik datalara sahip, sistem & cihazdır.", "k58_bd_ft": "Doğanın Atmosferi Temizleme Mekanizmalarından İlham Alan Teknolojiler", "k58_wl_slg": "WADU-02"}, "en": {"k58_bd_h": "Biyolojik Dekontaminasyon Sistemleri", "k58_bd_slo": "Hava ve Yüzeylerde Biyolojik Kontaminasyon Kontrolü", "k58_bd_q": "“Bio-Decontamination” Nedir?", "k58_bd_qp": "Ortam havasında, yüzeylerde ve ekipmanlarda bulunan biyolojik kontaminasyonun giderilmesine veya kabul edilebilir düzeylere indirgenmesine yönelik uygulamadır.", "k58_bd_oh": "Hidroksil Radikali Teknolojisi", "k58_bd_ohp": "Hidroksil radikallerinin (•OH) oksidatif özelliklerinden yararlanan bu teknoloji, çevresel mikrobiyal yükün azaltılmasına yönelik geliştirilmiş bir biyolojik dekontaminasyon yaklaşımıdır. Geleneksel filtrasyon yöntemlerinden farklı olarak, oksidatif reaksiyon mekanizmasını temel alan bir çalışma prensibine sahiptir.", "k58_bd_lh": "Bir dezenfeksiyon & hava temizleme cihazı yerine;", "k58_bd_l1": "Ortam bakteri & virüslerini kendi **özel sistemi ile elimine eden,**", "k58_bd_l2": "Bu amaçla en yetkin **ajanları (Ozon ve Hidrojen Peroksit) kullanan,**", "k58_bd_l3": "Çevresel **mikrobiyal yük azalması sağlayan,**", "k58_bd_l4": "Ortam kalitesini artırdığını gösteren klinik datalara sahip, sistem & cihazdır.", "k58_bd_ft": "Doğanın Atmosferi Temizleme Mekanizmalarından İlham Alan Teknolojiler", "k58_wl_slg": "WADU-02"}, "es": {"k58_bd_h": "Biyolojik Dekontaminasyon Sistemleri", "k58_bd_slo": "Hava ve Yüzeylerde Biyolojik Kontaminasyon Kontrolü", "k58_bd_q": "“Bio-Decontamination” Nedir?", "k58_bd_qp": "Ortam havasında, yüzeylerde ve ekipmanlarda bulunan biyolojik kontaminasyonun giderilmesine veya kabul edilebilir düzeylere indirgenmesine yönelik uygulamadır.", "k58_bd_oh": "Hidroksil Radikali Teknolojisi", "k58_bd_ohp": "Hidroksil radikallerinin (•OH) oksidatif özelliklerinden yararlanan bu teknoloji, çevresel mikrobiyal yükün azaltılmasına yönelik geliştirilmiş bir biyolojik dekontaminasyon yaklaşımıdır. Geleneksel filtrasyon yöntemlerinden farklı olarak, oksidatif reaksiyon mekanizmasını temel alan bir çalışma prensibine sahiptir.", "k58_bd_lh": "Bir dezenfeksiyon & hava temizleme cihazı yerine;", "k58_bd_l1": "Ortam bakteri & virüslerini kendi **özel sistemi ile elimine eden,**", "k58_bd_l2": "Bu amaçla en yetkin **ajanları (Ozon ve Hidrojen Peroksit) kullanan,**", "k58_bd_l3": "Çevresel **mikrobiyal yük azalması sağlayan,**", "k58_bd_l4": "Ortam kalitesini artırdığını gösteren klinik datalara sahip, sistem & cihazdır.", "k58_bd_ft": "Doğanın Atmosferi Temizleme Mekanizmalarından İlham Alan Teknolojiler", "k58_wl_slg": "WADU-02"}, "fr": {"k58_bd_h": "Biyolojik Dekontaminasyon Sistemleri", "k58_bd_slo": "Hava ve Yüzeylerde Biyolojik Kontaminasyon Kontrolü", "k58_bd_q": "“Bio-Decontamination” Nedir?", "k58_bd_qp": "Ortam havasında, yüzeylerde ve ekipmanlarda bulunan biyolojik kontaminasyonun giderilmesine veya kabul edilebilir düzeylere indirgenmesine yönelik uygulamadır.", "k58_bd_oh": "Hidroksil Radikali Teknolojisi", "k58_bd_ohp": "Hidroksil radikallerinin (•OH) oksidatif özelliklerinden yararlanan bu teknoloji, çevresel mikrobiyal yükün azaltılmasına yönelik geliştirilmiş bir biyolojik dekontaminasyon yaklaşımıdır. Geleneksel filtrasyon yöntemlerinden farklı olarak, oksidatif reaksiyon mekanizmasını temel alan bir çalışma prensibine sahiptir.", "k58_bd_lh": "Bir dezenfeksiyon & hava temizleme cihazı yerine;", "k58_bd_l1": "Ortam bakteri & virüslerini kendi **özel sistemi ile elimine eden,**", "k58_bd_l2": "Bu amaçla en yetkin **ajanları (Ozon ve Hidrojen Peroksit) kullanan,**", "k58_bd_l3": "Çevresel **mikrobiyal yük azalması sağlayan,**", "k58_bd_l4": "Ortam kalitesini artırdığını gösteren klinik datalara sahip, sistem & cihazdır.", "k58_bd_ft": "Doğanın Atmosferi Temizleme Mekanizmalarından İlham Alan Teknolojiler", "k58_wl_slg": "WADU-02"}, "it": {"k58_bd_h": "Biyolojik Dekontaminasyon Sistemleri", "k58_bd_slo": "Hava ve Yüzeylerde Biyolojik Kontaminasyon Kontrolü", "k58_bd_q": "“Bio-Decontamination” Nedir?", "k58_bd_qp": "Ortam havasında, yüzeylerde ve ekipmanlarda bulunan biyolojik kontaminasyonun giderilmesine veya kabul edilebilir düzeylere indirgenmesine yönelik uygulamadır.", "k58_bd_oh": "Hidroksil Radikali Teknolojisi", "k58_bd_ohp": "Hidroksil radikallerinin (•OH) oksidatif özelliklerinden yararlanan bu teknoloji, çevresel mikrobiyal yükün azaltılmasına yönelik geliştirilmiş bir biyolojik dekontaminasyon yaklaşımıdır. Geleneksel filtrasyon yöntemlerinden farklı olarak, oksidatif reaksiyon mekanizmasını temel alan bir çalışma prensibine sahiptir.", "k58_bd_lh": "Bir dezenfeksiyon & hava temizleme cihazı yerine;", "k58_bd_l1": "Ortam bakteri & virüslerini kendi **özel sistemi ile elimine eden,**", "k58_bd_l2": "Bu amaçla en yetkin **ajanları (Ozon ve Hidrojen Peroksit) kullanan,**", "k58_bd_l3": "Çevresel **mikrobiyal yük azalması sağlayan,**", "k58_bd_l4": "Ortam kalitesini artırdığını gösteren klinik datalara sahip, sistem & cihazdır.", "k58_bd_ft": "Doğanın Atmosferi Temizleme Mekanizmalarından İlham Alan Teknolojiler", "k58_wl_slg": "WADU-02"}, "ru": {"k58_bd_h": "Biyolojik Dekontaminasyon Sistemleri", "k58_bd_slo": "Hava ve Yüzeylerde Biyolojik Kontaminasyon Kontrolü", "k58_bd_q": "“Bio-Decontamination” Nedir?", "k58_bd_qp": "Ortam havasında, yüzeylerde ve ekipmanlarda bulunan biyolojik kontaminasyonun giderilmesine veya kabul edilebilir düzeylere indirgenmesine yönelik uygulamadır.", "k58_bd_oh": "Hidroksil Radikali Teknolojisi", "k58_bd_ohp": "Hidroksil radikallerinin (•OH) oksidatif özelliklerinden yararlanan bu teknoloji, çevresel mikrobiyal yükün azaltılmasına yönelik geliştirilmiş bir biyolojik dekontaminasyon yaklaşımıdır. Geleneksel filtrasyon yöntemlerinden farklı olarak, oksidatif reaksiyon mekanizmasını temel alan bir çalışma prensibine sahiptir.", "k58_bd_lh": "Bir dezenfeksiyon & hava temizleme cihazı yerine;", "k58_bd_l1": "Ortam bakteri & virüslerini kendi **özel sistemi ile elimine eden,**", "k58_bd_l2": "Bu amaçla en yetkin **ajanları (Ozon ve Hidrojen Peroksit) kullanan,**", "k58_bd_l3": "Çevresel **mikrobiyal yük azalması sağlayan,**", "k58_bd_l4": "Ortam kalitesini artırdığını gösteren klinik datalara sahip, sistem & cihazdır.", "k58_bd_ft": "Doğanın Atmosferi Temizleme Mekanizmalarından İlham Alan Teknolojiler", "k58_wl_slg": "WADU-02"}, "ar": {"k58_bd_h": "Biyolojik Dekontaminasyon Sistemleri", "k58_bd_slo": "Hava ve Yüzeylerde Biyolojik Kontaminasyon Kontrolü", "k58_bd_q": "“Bio-Decontamination” Nedir?", "k58_bd_qp": "Ortam havasında, yüzeylerde ve ekipmanlarda bulunan biyolojik kontaminasyonun giderilmesine veya kabul edilebilir düzeylere indirgenmesine yönelik uygulamadır.", "k58_bd_oh": "Hidroksil Radikali Teknolojisi", "k58_bd_ohp": "Hidroksil radikallerinin (•OH) oksidatif özelliklerinden yararlanan bu teknoloji, çevresel mikrobiyal yükün azaltılmasına yönelik geliştirilmiş bir biyolojik dekontaminasyon yaklaşımıdır. Geleneksel filtrasyon yöntemlerinden farklı olarak, oksidatif reaksiyon mekanizmasını temel alan bir çalışma prensibine sahiptir.", "k58_bd_lh": "Bir dezenfeksiyon & hava temizleme cihazı yerine;", "k58_bd_l1": "Ortam bakteri & virüslerini kendi **özel sistemi ile elimine eden,**", "k58_bd_l2": "Bu amaçla en yetkin **ajanları (Ozon ve Hidrojen Peroksit) kullanan,**", "k58_bd_l3": "Çevresel **mikrobiyal yük azalması sağlayan,**", "k58_bd_l4": "Ortam kalitesini artırdığını gösteren klinik datalara sahip, sistem & cihazdır.", "k58_bd_ft": "Doğanın Atmosferi Temizleme Mekanizmalarından İlham Alan Teknolojiler", "k58_wl_slg": "WADU-02"}}))Object.assign(T[l]=T[l]||{},o);
+
+/* ===== Revize 58: yeni ürün açıklamaları (Biyolojik Dekontaminasyon · Chronohyal) — Revize 51 şablonuna ek alanlar ===== */
+(function(){if(!window.UD51)return;Object.assign(UD51,{"Wellisair": {"slg": "k58_wl_slg", "bd": 1}});
+ const tr=k=>{if(!k)return'';const v=window.IF&&IF.tr?IF.tr(k):k;return v&&v!==k?v:'';};
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const rt=k=>esc(tr(k)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+ /* Biyolojik Dekontaminasyon tanıtımı: Ürünler › grup 6 ve Wellisair penceresi aynı anahtarlar */
+ const BD=(hx,ft)=>'<div class="k58-bdh"><'+hx+'>'+esc(tr('k58_bd_h'))+'</'+hx+'><p class="k58-slo">'+esc(tr('k58_bd_slo'))+'</p></div>'
+  +'<div class="k58-bdg"><div class="k58-bdc"><h3>'+esc(tr('k58_bd_q'))+'</h3><p>'+esc(tr('k58_bd_qp'))+'</p></div>'
+  +'<div class="k58-bdc"><h3>'+esc(tr('k58_bd_oh'))+'</h3><p>'+esc(tr('k58_bd_ohp'))+'</p></div>'
+  +'<div class="k58-bdc k58-ins"><h3>'+esc(tr('k58_bd_lh'))+'</h3><ol>'+[1,2,3,4].map(i=>'<li>'+rt('k58_bd_l'+i)+'</li>').join('')+'</ol></div></div>'
+  +(ft?'<p class="k58-ft">'+esc(tr('k58_bd_ft'))+'</p>':'');
+ window.k58BD=BD;
+ window.k58Grp=function(on){const G=document.getElementById('ucG');if(!G)return;document.querySelectorAll('.k58-gi,.k58-gf').forEach(e=>e.remove());
+  if(!on||!tr('k58_bd_h'))return;
+  G.insertAdjacentHTML('beforebegin','<section class="k58-gi k58-bd" aria-label="'+esc(tr('k58_bd_h'))+'">'+BD('h2',0)+'</section>');
+  G.insertAdjacentHTML('afterend','<p class="k58-gf k58-ft">'+esc(tr('k58_bd_ft'))+'</p>');};
+ const SC=x=>'<figure class="k58-sc"><img src="'+esc((window.IF_BASE||'')+'media/urun/sahne/'+x.sahne+'.webp?v=58')+'" alt="" width="1672" height="941" loading="lazy" decoding="async"></figure>';
+ /* kurumsal ürün sayfası: k51Det'ten sonra */
+ const d51=window.k51Det;window.k51Det=function(p,L){d51&&d51(p,L);const x=UD51[p.n],D=document.getElementById('ucD');if(!x||!D)return;const hd=D.querySelector('.k36-hd');if(!hd)return;
+  hd.querySelectorAll('.k58').forEach(e=>e.remove());const h1=hd.querySelector('.k36-h'),slg=hd.querySelector('.k36-slg');
+  if(x.nm&&h1&&tr(x.nm))h1.textContent=tr(x.nm);
+  if(x.sl&&h1)h1.insertAdjacentHTML('afterend','<p class="k58 k58-sl">'+esc(tr(x.sl))+'</p>');
+  if(x.sahne&&h1){const w=document.createElement('div');w.className='k58 k58-ht';const t=document.createElement('div');t.className='k58-htt';
+   h1.before(w);w.appendChild(t);[hd.querySelector('.k36-ey'),h1,hd.querySelector('.k58-sl'),slg].forEach(e=>{if(e)t.appendChild(e);});w.insertAdjacentHTML('beforeend',SC(x));}
+  if(x.bd){const at=hd.querySelector('.k51')||slg||h1;if(at)at.insertAdjacentHTML('afterend','<div class="k58 k58-bd k58-in">'+BD('h2',1)+'</div>');}
+ };
+ /* Pro ürün görünümü: k51Pro'dan sonra (aynı metinler) */
+ const p51=window.k51Pro;window.k51Pro=function(p){p51&&p51(p);const z=document.getElementById('zoom');if(!z)return;z.querySelectorAll('.k58').forEach(e=>e.remove());
+  const x=p&&UD51[p.n];if(!x)return;const k=z.querySelector('.k51-pro');if(!k)return;const t=document.getElementById('zTitle');
+  if(x.nm&&t&&tr(x.nm))t.textContent=tr(x.nm);
+  if(x.sl)k.insertAdjacentHTML('afterbegin','<p class="k58 k58-sl">'+esc(tr(x.sl))+'</p>');
+  if(x.sahne){const w=document.createElement('div');w.className='k58 k58-ht';const tt=document.createElement('div');tt.className='k58-htt';k.prepend(w);w.appendChild(tt);
+   [k.querySelector('.k58-sl'),k.querySelector('.k51-pslg')].forEach(e=>{if(e)tt.appendChild(e);});w.insertAdjacentHTML('beforeend',SC(x));}
+  if(x.bd){const at=k.querySelector('.k51-pslg');const h='<div class="k58 k58-bd k58-in">'+BD('h4',1)+'</div>';if(at)at.insertAdjacentHTML('afterend',h);else k.insertAdjacentHTML('afterbegin',h);}
+ };
+})();
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;
@@ -7409,7 +7480,7 @@ function renderUC(){
  if(P!=='urunler')return;
  const L=IF.lang||'tr',D=D2(),AX=D.AX[L]||D.AX.en,CA=D.CA[L]||D.CA.en,PR=D.PRODS,AXC=IF.AXC||[];
  const det=UC.urun>=0;
- $('#ucBar').hidden=det;{const s=$('#ucSub');if(s&&det)s.hidden=true;}$('#ucCa').hidden=det;$('#ucN').hidden=det;$('#ucG').hidden=det;$('#ucD').hidden=!det;
+ $('#ucBar').hidden=det;{const s=$('#ucSub');if(s&&det)s.hidden=true;}$('#ucCa').hidden=det;$('#ucN').hidden=det;$('#ucG').hidden=det;$('#ucD').hidden=!det;if(window.k58Grp)k58Grp(!det&&IFU.AXS[UC.ax]==='biodekontaminant'&&!UC.q.trim());
  const h=$('#ucH'),ey=$('#ucEy'),pp=$('#ucP');
  if(det){const p=PR[UC.urun];h.textContent=p.n;ey.textContent='/ '+AX[p.a]+(p.s&&SUBS()[p.s]?' › '+tr(SUBS()[p.s][1]):'');const ds=p.d&&(p.d[L]||p.d.en||p.d.tr);pp.textContent=ds||tr('d_lede').replace('{n}',p.n).replace('{a}',AX[p.a]);}
  else{h.textContent=UC.ax>=0?AX[UC.ax]:tr('nav3');ey.textContent=tr('hp_ey');const axp=UC.ax>=0?tr('ax_p'+UC.ax):'';pp.textContent=axp&&axp!=='ax_p'+UC.ax?axp:tr('uc_p');}
@@ -8177,7 +8248,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',
  const scan=()=>{const M=pmap();
   $$('.uc-art>img.uc-ci,.uc-vis>img:not(.u29-x),.kb-c>img,.mg-im>img,.srch-r img,.pthumb>img,.pph>img:not(.u29-x),.u29-th>img').forEach(img=>{if(img.closest('.u29-th'))return;if(img.dataset.b3==='1'&&img.parentElement.querySelector(':scope>.box3d'))return;
    const p=M[base(img.getAttribute('src'))];if(!p)return;img.dataset.b3='1';
-   {const K3D=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "collpeak", "collygen-membran", "easy-prp", "hyalint", "hyaluaura", "hyaluzen", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "milliexo", "moveura", "nemact", "nemplus", "osblass", "osblass-sase", "pext", "pext-kutu", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "synchro-forte"],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp?v=57':'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}
+   {const K3D=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "collpeak", "collygen-membran", "easy-prp", "hyalint", "hyaluaura", "hyaluzen", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "milliexo", "moveura", "nemact", "nemplus", "osblass", "osblass-sase", "pext", "pext-kutu", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "synchro-forte", "wellisair"],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp?v=57':'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}
    return; /* Revize 21: CSS 3D kutu kaldırıldı (gerçek render gelene kadar düz fotoğraf) */
    const go=()=>info(img.getAttribute('src')).then(I=>{if(I)make(img,I);});
    if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});});};

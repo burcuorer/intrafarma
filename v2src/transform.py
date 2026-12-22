@@ -534,5 +534,6 @@ exec(io.open(os.path.join(HERE, 'revize55.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize56.py'), encoding='utf-8').read()); _h = revize56(_h)  # Revize 56 (22.12.2026): Medya Merkezi yalnız Kongre ve Etkinlikler + Duyurular
 exec(io.open(os.path.join(HERE, 'revize57.py'), encoding='utf-8').read()); _h = revize57(_h)  # Revize 57 (22.12.2026): ürün görselleri (Easy PRP, PEXT, temiz beyaz) + tanıtım filmi v5
 exec(io.open(os.path.join(HERE, 'revize52.py'), encoding='utf-8').read()); _h = revize52(_h)  # Revize 52 (Revize 57 madde 3, 22.12.2026): klinik alan adlarında / yok, iki satır; dozlar bölünmez
+exec(io.open(os.path.join(HERE, 'revize58.py'), encoding='utf-8').read()); _h = revize58(_h)  # Revize 58 (22.12.2026): yeni ürün açıklamaları — Biyolojik Dekontaminasyon (grup + Wellisair), Chronohyal Time/Volume
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

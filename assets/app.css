@@ -6002,3 +6002,36 @@ html body #zoom .tiles{align-items:start}
 html body .pmeta .k52-dd .k52-cal{gap:9px}
 /* doz satırı bölünmez */
 html body .k37-dz{white-space:nowrap}
+
+/* Revize 58: Biyolojik Dekontaminasyon tanıtımı + Chronohyal slogan/sahne */
+html body .k58-gi{margin:0 0 34px;padding:30px 32px 32px;border-radius:22px;background:linear-gradient(160deg,#F4F9FC 0%,#EAF3F8 100%);border:1px solid rgba(18,54,95,.08)}
+html body .k58-bdh{margin:0 0 22px}
+html body .k58-bdh :is(h2,h4){margin:0;font:700 clamp(22px,2.2vw,30px)/1.2 var(--f-d);color:#12365F;letter-spacing:-.01em}
+html body .k58-bdh h4{font-size:19px}
+html body .k58-slo{margin:8px 0 0;font:600 clamp(15px,1.3vw,18px)/1.4 var(--f-b);color:#17707A}
+html body .k58-bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+html body .k58-bdc{padding:20px 22px;border-radius:16px;background:#fff;border:1px solid rgba(18,54,95,.07)}
+html body .k58-bdc h3{margin:0 0 10px;font:700 16px/1.35 var(--f-d);color:#12365F}
+html body .k58-bdc p{margin:0;font:400 14.5px/1.65 var(--f-b);color:#43566A}
+html body .k58-ins ol{margin:0;padding:0;list-style:none;counter-reset:k58;display:grid;gap:9px}
+html body .k58-ins li{position:relative;padding-inline-start:30px;font:400 14.5px/1.55 var(--f-b);color:#43566A;counter-increment:k58}
+html body .k58-ins li::before{content:counter(k58);position:absolute;inset-inline-start:0;top:1px;width:21px;height:21px;border-radius:50%;background:#12365F;color:#fff;font:600 11.5px/21px var(--f-b);text-align:center}
+html body .k58-ins li b{color:#12365F;font-weight:600}
+html body .k58-ft{margin:30px 0 0;text-align:center;font:600 clamp(16px,1.5vw,20px)/1.4 var(--f-d);color:#17707A;letter-spacing:.005em}
+html body .k58-gf{margin:38px auto 0;max-width:780px}
+html body .k58-in{margin:22px 0 4px}
+html body .k58-in .k58-bdh h2{font-size:clamp(20px,1.7vw,23px)}
+html body .k58-in .k58-bdg{grid-template-columns:minmax(0,1fr);gap:12px}
+html body .k58-in .k58-bdc{padding:16px 18px}
+html body .k58-in .k58-ft{text-align:start;margin-top:18px;font-size:16px}
+html body .k58-sl{margin:6px 0 0;font:500 italic clamp(17px,1.5vw,21px)/1.35 var(--f-d);color:#17707A}
+html body .k58-ht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);gap:22px;align-items:center}
+html body .k58-htt>*:last-child{margin-bottom:0}
+html body .k58-sc{margin:0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#EEF3F6;border:1px solid rgba(18,54,95,.06)}
+html body .k58-sc img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+html body #zoom .k58-ht{gap:16px;margin:0 0 12px}
+html body #zoom .k58-bdh h4{font:700 19px/1.25 var(--f-d);color:#12365F;text-transform:none;letter-spacing:-.01em;margin:0}
+html body #zoom .k58-bdc h3{font:700 15px/1.35 var(--f-d);color:#12365F;text-transform:none;letter-spacing:0;margin:0 0 8px}
+html body #zoom .k58-sl{font-size:17px;margin-top:0}
+@media (max-width:1100px){.k58-bdg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k58-ins{grid-column:1/-1}}
+@media (max-width:760px){.k58-gi{padding:22px 18px 24px}.k58-bdg{grid-template-columns:minmax(0,1fr)}.k58-ht{grid-template-columns:minmax(0,1fr)}.k58-sc{max-width:520px}}
