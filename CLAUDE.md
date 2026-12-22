@@ -24,6 +24,13 @@ Benimle Türkçe konuş. Açıklamaları kısa ve net tut.
 3. Onaydan sonra uygula, commit mesajında hangi revize maddesi olduğunu belirt.
 4. Sonunda: ne değişti, GitHub Pages'te nereden kontrol edilir — kısa özet.
 
+## Dil çalışması
+- Ben "tüm dilleri güncelle" diyene kadar yalnızca Türkçe üzerinde çalış.
+- Yeni veya değişen metinleri diğer 6 dile çevirme; o dillerin mevcut metinlerini silme veya değiştirme. Yeni metnin çevirisi yoksa o dilde Türkçesi görünsün.
+- Çeviri bekleyen metin anahtarlarını `CEVIRI-BEKLEYENLER.md` dosyasında tek satırlık liste olarak tut.
+- Kontrolleri yalnızca Türkçe sayfalarda yap.
+- Bu kural, revize komutlarındaki "7 dil" ifadelerinin yerine geçer (Revize 57 ve Revize 52 dahil).
+
 ## Tasarım ilkeleri
 - Kurumsal, açık tonlu (fazla koyu değil), minimal ve klinik görünüm. Uçuk deneysel konseptler yok.
 - Ana sayfa gereksiz uzun olmasın, bilgi tekrarlanmasın.
