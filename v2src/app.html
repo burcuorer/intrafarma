@@ -6054,6 +6054,29 @@ html body #zoom#zoom#zoom#zoom .pph[data-u29="wellisair"]::before,
 html body #zoom#zoom#zoom#zoom .pph[data-u29="wellisair"]::after{display:none!important}
 html body #ucD .uc-vis[data-u29="wellisair"] model-viewer,html body #zoom .pph[data-u29="wellisair"] model-viewer{background:transparent!important}
 html body #ucD .uc-vis[data-u29="wellisair"]>:is(small,span),html body #zoom .pph[data-u29="wellisair"] :is(small,span,p,b){color:#12365F!important}
+
+/* Revize 61: Biyolojik Dekontaminasyon grubu — iki sütun */
+html body .k58-gi.k61-h{padding:0;background:none;border:0;border-radius:0;margin:0 0 28px}
+html body .k58-gi.k61-h .k58-bdh{margin:0}
+html body #vUrunler #ucG.k61{display:grid!important;grid-template-columns:minmax(0,45fr) minmax(0,55fr)!important;column-gap:36px!important;row-gap:28px;align-items:stretch}
+html body #ucG.k61>.k61-l{display:flex;flex-direction:column;gap:24px;min-width:0}
+html body #ucG.k61>.k61-l>a.uc-c{width:100%!important;max-width:none!important;margin:0!important;height:auto!important}
+html body #ucG.k61 .uc-c .uc-art{aspect-ratio:4/3!important;height:auto!important;width:100%!important;min-height:0!important;max-height:none!important}
+html body #vUrunler #ucG.k61 .uc-c .uc-art img.u3d{inset:0!important;width:100%!important;height:100%!important;padding:0!important;object-fit:contain!important;transform:scale(1.09)!important}
+html body #vUrunler#vUrunler #ucG#ucG.k61 a.uc-c>b{font-size:clamp(21px,1.75vw,25px)!important;line-height:1.2!important}
+html body #ucG.k61>.k61-r{min-width:0;display:flex;flex-direction:column}
+html body #ucG.k61 .k58-bdg{display:flex!important;flex-direction:column;justify-content:space-between;gap:24px;flex:1;margin:0!important}
+html body #ucG.k61 .k58-bdc{flex:0 0 auto;padding:38px 40px;border-radius:18px;background:linear-gradient(160deg,#F4F9FC 0%,#EAF3F8 100%);border:1px solid rgba(18,54,95,.08)}
+html body #ucG.k61 .k58-bdc h3{font-size:clamp(19px,1.6vw,23px);margin-bottom:16px}
+html body #ucG.k61 .k58-bdc p,html body #ucG.k61 .k58-ins li{font-size:clamp(15px,1.25vw,18px);line-height:1.85}
+html body #ucG.k61 .k58-ins ol{gap:18px}
+html body #ucG.k61 .k58-ins li::before{top:3px}
+html body .k58-gf{margin-top:44px}
+@media (max-width:1023px){
+ html body #vUrunler #ucG.k61{grid-template-columns:minmax(0,1fr)!important}
+ html body #ucG.k61 .k58-bdg{justify-content:flex-start}
+ html body #ucG.k61 .k58-bdc{padding:22px 20px}
+}
 </style>
 </head><body>
 
@@ -6840,6 +6863,18 @@ for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon
    [k.querySelector('.k58-sl'),k.querySelector('.k51-pslg')].forEach(e=>{if(e)tt.appendChild(e);});w.insertAdjacentHTML('beforeend',SC(x));}
   if(x.bd){const at=k.querySelector('.k51-pslg');const h='<div class="k58 k58-bd k58-in">'+BD('h4',1)+'</div>';if(at)at.insertAdjacentHTML('afterend',h);else k.insertAdjacentHTML('afterbegin',h);}
  };
+})();
+
+/* ===== Revize 61: Biyolojik Dekontaminasyon grubu — iki sütun (ürünler | açıklama) ===== */
+(function(){const g58=window.k58Grp;if(!g58)return;
+ window.k58Grp=function(on){g58(on);const G=document.getElementById('ucG');if(!G)return;G.classList.remove('k61');if(!on)return;
+  queueMicrotask(()=>{const gi=document.querySelector('.k58-gi'),bdg=gi&&gi.querySelector('.k58-bdg');if(!bdg||G.querySelector('.k61-l'))return;
+   const cards=[...G.querySelectorAll(':scope>a.uc-c')];if(!cards.length)return;
+   const rk=a=>/urun=wellisair/.test(a.getAttribute('href')||'')?0:/urun=nuvohla/.test(a.getAttribute('href')||'')?1:2;
+   cards.sort((a,b)=>rk(a)-rk(b));
+   const L=document.createElement('div');L.className='k61-l';cards.forEach(c=>L.appendChild(c));
+   const R=document.createElement('div');R.className='k61-r';R.appendChild(bdg);
+   G.append(L,R);G.classList.add('k61');gi.classList.add('k61-h');});};
 })();
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;

@@ -415,3 +415,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Revize 60 (23.12.2026)
 - Wellisair zemini: radial-gradient(circle at 50% 42%, #EDF9F8 0%, #8CD6D4 100%); renkler --wellis-bg-ic / --wellis-bg-dis (revize60.py). Kart, ürün sayfası görsel alanı, Pro penceresi, 3D görüntüleyici. WP: ürün bazında "zemin rengi" alanı olarak açılabilir.
+
+## Revize 61 (23.12.2026)
+- Biyolojik Dekontaminasyon grubu: üstte başlık+slogan, altta 2 sütun (ürünler %45 | açıklama blokları %55, 36 px boşluk), alt slogan tam genişlik; 1024 px altı tek sütun (revize61.py). Kart görseli 4:3, ürün ~%85 (CSS ölçek 1,09). WP: grup şablonu "ürünler + açıklama" iki sütunlu düzen olarak kurulmalı.

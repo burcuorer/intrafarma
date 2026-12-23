@@ -318,6 +318,18 @@ for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon
   if(x.bd){const at=k.querySelector('.k51-pslg');const h='<div class="k58 k58-bd k58-in">'+BD('h4',1)+'</div>';if(at)at.insertAdjacentHTML('afterend',h);else k.insertAdjacentHTML('afterbegin',h);}
  };
 })();
+
+/* ===== Revize 61: Biyolojik Dekontaminasyon grubu — iki sütun (ürünler | açıklama) ===== */
+(function(){const g58=window.k58Grp;if(!g58)return;
+ window.k58Grp=function(on){g58(on);const G=document.getElementById('ucG');if(!G)return;G.classList.remove('k61');if(!on)return;
+  queueMicrotask(()=>{const gi=document.querySelector('.k58-gi'),bdg=gi&&gi.querySelector('.k58-bdg');if(!bdg||G.querySelector('.k61-l'))return;
+   const cards=[...G.querySelectorAll(':scope>a.uc-c')];if(!cards.length)return;
+   const rk=a=>/urun=wellisair/.test(a.getAttribute('href')||'')?0:/urun=nuvohla/.test(a.getAttribute('href')||'')?1:2;
+   cards.sort((a,b)=>rk(a)-rk(b));
+   const L=document.createElement('div');L.className='k61-l';cards.forEach(c=>L.appendChild(c));
+   const R=document.createElement('div');R.className='k61-r';R.appendChild(bdg);
+   G.append(L,R);G.classList.add('k61');gi.classList.add('k61-h');});};
+})();
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;
