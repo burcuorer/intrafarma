@@ -541,5 +541,6 @@ exec(io.open(os.path.join(HERE, 'revize61.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize62.py'), encoding='utf-8').read()); _h = revize62(_h)  # Revize 62 (23.12.2026): biyo-dekontaminasyon bant videosu, bölünmez başlık
 exec(io.open(os.path.join(HERE, 'revize63.py'), encoding='utf-8').read()); _h = revize63(_h)  # Revize 63 (23.12.2026): kutusuz açıklamalar, ürün görseli üste hizalı + sticky
 exec(io.open(os.path.join(HERE, 'revize64.py'), encoding='utf-8').read()); _h = revize64(_h)  # Revize 64 v2 (23.12.2026): ana sayfa firma açılış slaydı
+exec(io.open(os.path.join(HERE, 'revize65.py'), encoding='utf-8').read()); _h = revize65(_h, os.environ.get('R65', '12'))  # Revize 65 (23.12.2026): Premium Kitler videosu, IMAG v2
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

@@ -6131,3 +6131,15 @@ html body #vh[data-s="0"] .vh-veil{background:linear-gradient(90deg,rgba(9,28,52
  html body .vh .vh-copy.k18-c[data-s="2"]:not(.vh-kit) .big{font-size:32px}
  html body #vh[data-s="0"] .vh-veil{background:linear-gradient(0deg,rgba(9,28,52,.9) 0%,rgba(9,28,52,.78) 40%,rgba(9,28,52,.3) 68%,rgba(9,28,52,0) 88%)!important}
 }
+
+/* Revize 65 madde 1: Premium Kitler slaydı — kutular karenin sağ %57'sinde, kırpılmaz; metin solda, kutulara binmez */
+@media (min-width:641px){
+ html body #vHome #vh .vh-media video.vh-v[data-lv=premium]{inset:0 auto 0 0!important;width:100vw!important;max-width:100%;object-position:100% 50%!important;--fp:100% 50%}
+ html body #vHome #vh[data-s="3"] .vh-media{background:#0B1C34}
+}
+@media (min-width:1101px){html body #vHome #vh .vh-copy.vh-kit{max-width:min(520px,36vw)!important}}
+@media (min-width:768px) and (max-width:1100px){
+ html body #vHome #vh .vh-media video.vh-v[data-lv=premium]{object-fit:contain!important}
+ html body #vHome #vh .vh-copy.vh-kit{max-width:min(40vw,40%)!important}
+}
+@media (max-width:640px){html body #vHome #vh .vh-media video.vh-v[data-lv=premium]{inset:0!important;height:100%!important;object-position:50% 50%!important;-webkit-mask-image:none!important;mask-image:none!important}}

@@ -429,3 +429,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Revize 64 v2 (23.12.2026)
 - Ana sayfa açılışına firma slaydı (hero-firma, mobil -dikey) 1. sıraya; 4 slayt. firma ve premium videoları 1x, ~9 sn sınırı yok (revize64.py JS). Yalnız ana sayfada ilk poster preload (build.py). WP: açılış slaytları panelden sıralanabilir olmalı; slayt başına "hız" ve "süre sınırı yok" seçeneği.
+
+## Revize 65 (23.12.2026)
+- Madde 1: Premium Kitler slaydı yeni video (10 sn, 1x, ~9 sn sınırı yok), mobil dikey video/poster, ?v=65; masaüstü 100% 50%, 768–1100 contain, metin kutulara binmez.
