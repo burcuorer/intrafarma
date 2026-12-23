@@ -412,3 +412,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 59 (22.12.2026)
 - Madde 1: tanıtım filmi v6 (47,6 sn, 12.682.043 bayt), adres `?v=6`; poster aynı (`?v=5`). WP: film YouTube embed olacaksa yalnız IF_FILM_SRC değişir.
 - Madde 2: Wellisair 3D — media/urun/3d/on/wellisair.webp ve glb/wellisair.glb (ON/GLB/K3D klasörden derlenir); başlangıç açısı -28deg 80deg, yatay 360°, dikey 30–88°. Açık ürün: 3D onaysız. WP: model dosyası ürün alanından (model3d) değiştirilebilir olmalı.
+
+## Revize 60 (23.12.2026)
+- Wellisair zemini: radial-gradient(circle at 50% 42%, #EDF9F8 0%, #8CD6D4 100%); renkler --wellis-bg-ic / --wellis-bg-dis (revize60.py). Kart, ürün sayfası görsel alanı, Pro penceresi, 3D görüntüleyici. WP: ürün bazında "zemin rengi" alanı olarak açılabilir.
