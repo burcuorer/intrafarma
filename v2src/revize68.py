@@ -52,7 +52,7 @@ html body .k68-clr{margin-top:14px}
 
 def revize68(h, madde='1234'):
     if '1' in madde:
-        h = _r68("'media/urun/3d/'+sl+'.webp'+(sl==='sw-abmc-bmac'?'?v=67':'?v=57'):''", "'media/urun/3d/'+sl+'.webp?v=68':''", h)
+        h = _r68("'media/urun/3d/'+sl+'.webp'+(sl==='sw-abmc-bmac'?'?v=67':'?v=57'):''", "'media/urun/3d/'+sl+'.webp'+(sl==='regenflex-t-m'?'?v=68b':'?v=68'):''", h)  # T&M: yeni dosya Drive'dan ayrıca geldi
         h = _r68("'media/urun/3d/on/'+sl+'.webp?v=57'", "'media/urun/3d/on/'+sl+'.webp?v=68'", h)
         h = _r68("'media/urun/3d/glb/'+sl+'.glb?v=57'", "'media/urun/3d/glb/'+sl+'.glb?v=68'", h)
     if '2' in madde:

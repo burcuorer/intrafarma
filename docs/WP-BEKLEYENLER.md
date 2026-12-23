@@ -445,7 +445,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Madde 3: SW-ABMC (BMAC) görseli media/urun/3d/sw-abmc-bmac.webp?v=67 (1200x900, şeffaf); eski uzak sw-900x600.jpg önizlemede kullanılmaz (wp_urun_gorselleri.json eşlemesi build.py içinde geçersiz kılındı; WP medya kütüphanesinde de yeni görsel seçilmeli).
 
 ## Revize 68 (23.12.2026)
-- Madde 1: 25 üründe yan (3d/) + karşıdan (3d/on/) görsel ve 3D model (3d/glb/), adres eki ?v=68; Imag ürün görseli 3d/imag.webp. Zipteki 3d/regenflex-t-m.webp 0 bayttı, önceki dosya korundu (yenisi gelince değiştirilecek). WPde her ürüne yan / karşıdan görsel ve GLB alanı.
+- Madde 1: 25 üründe yan (3d/) + karşıdan (3d/on/) görsel ve 3D model (3d/glb/), adres eki ?v=68; Imag ürün görseli 3d/imag.webp. Regenflex T&M yan görseli Drivedan ayrıca geldi (zipteki 0 bayttı), ?v=68b. WPde her ürüne yan / karşıdan görsel ve GLB alanı.
 - Madde 2: Ürün kütüphanesi (Pro + kurumsal Ürünler) "Tümü"de grup başlıkları; boş sonuç veren filtre seçenekleri soluk ve tıklanamaz; Pro boş sonuçta "Filtreleri temizle". WPde gruplama ve filtre durumu ürün verisinden (grup, alt grup, klinik alan) hesaplanmalı.
 - Madde 3: klinik alan eşleşmesi — Milliexo [0,1,2,3,4], Chronohyal Time/Volume [2,3,4] (v2src/cms_defaults.json değişmedi; WP ürün verisinde de güncellenmeli). Diğer ürünler firma listesini bekliyor.
 - Madde 4: Medya Merkezi giriş cümlesi (pgg_p) "Katıldığımız kongre ve fuarlar…" ile başlar.
