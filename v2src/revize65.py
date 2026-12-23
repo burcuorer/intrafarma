@@ -36,9 +36,9 @@ def _r65(a, b, h, n=1):
 def revize65(h, madde='12'):
     if '1' in madde:
         h = _r65('data-po="{{BASE}}media/video/premium-poster.webp" data-cap="v_cap5" data-lv="premium" data-copy="kit"><source src="{{BASE}}media/video/premium-loop.mp4" type="video/mp4"></video>',
-                 'data-po="{{BASE}}media/video/premium-poster.webp?v=65b" data-po-m="{{BASE}}media/video/premium-dikey-poster.webp?v=65b" data-cap="v_cap5" data-lv="premium" data-copy="kit" '
-                 'data-src-m="{{BASE}}media/video/premium-loop-dikey.mp4?v=65b"><source src="{{BASE}}media/video/premium-loop.mp4?v=65b" type="video/mp4" media="(min-width:641px)">'
-                 '<source src="{{BASE}}media/video/premium-loop-dikey.mp4?v=65b" type="video/mp4"></video>', h)
+                 'data-po="{{BASE}}media/video/premium-poster.webp?v=67" data-po-m="{{BASE}}media/video/premium-dikey-poster.webp?v=67" data-cap="v_cap5" data-lv="premium" data-copy="kit" '
+                 'data-src-m="{{BASE}}media/video/premium-loop-dikey.mp4?v=67"><source src="{{BASE}}media/video/premium-loop.mp4?v=67" type="video/mp4" media="(min-width:641px)">'
+                 '<source src="{{BASE}}media/video/premium-loop-dikey.mp4?v=67" type="video/mp4"></video>', h)
         i = h.rindex('</style>'); h = h[:i] + CSS65_1 + h[i:]
     if '2' in madde:
         h = _r65('media/genis/imag-private-label.webp" alt="IMAG takviye edici gıda" width="2400" height="1600"',
