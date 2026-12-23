@@ -6121,3 +6121,13 @@ html body #site #vUrunler #ucD .uc-dg>.uc-vis.uc-vis{align-self:start!important;
 @media (min-width:1024px){
  html body #site #vUrunler #ucD .uc-dg>.uc-vis.uc-vis{position:sticky!important;top:calc(var(--k63-hd,92px) + 24px)!important;z-index:1}
 }
+
+/* Revize 64: 4 slayt — metin blokları data-s 0..3 */
+html body .vh[data-s="3"] .vh-copy.k18-c[data-s="3"]{display:block!important;animation:vkIn .7s ease both}
+html body .vh .vh-copy.k18-c[data-s="2"]:not(.vh-kit) .big{max-width:19ch;font-size:clamp(34px,4.4vw,60px);line-height:1.06}
+html body .vh .vh-copy.k18-c[data-s="0"] .big{max-width:17ch}
+html body #vh[data-s="0"] .vh-veil{background:linear-gradient(90deg,rgba(9,28,52,.88) 0%,rgba(9,28,52,.74) 34%,rgba(9,28,52,.34) 60%,rgba(9,28,52,0) 82%)!important;opacity:1!important}
+@media (max-width:640px){
+ html body .vh .vh-copy.k18-c[data-s="2"]:not(.vh-kit) .big{font-size:32px}
+ html body #vh[data-s="0"] .vh-veil{background:linear-gradient(0deg,rgba(9,28,52,.9) 0%,rgba(9,28,52,.78) 40%,rgba(9,28,52,.3) 68%,rgba(9,28,52,0) 88%)!important}
+}

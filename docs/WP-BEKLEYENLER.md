@@ -426,3 +426,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 63 (23.12.2026)
 - Madde 1: Biyo-dekontaminasyon açıklamaları (grup sağ sütunu + Wellisair sayfası) kutusuz düz metin; başlık 23px, metin 16.5/1.65, bölüm arası 38px + 1px çizgi, turkuaz noktalı liste, satır ≤34em (~65–70 karakter).
 - Madde 2: tüm ürün sayfalarında görsel üste hizalı, ≥1024px sticky (menü altı +24px; menü yüksekliği canlı izlenir), 1024 altı tek sütun. WP: ürün şablonunda aynı düzen.
+
+## Revize 64 v2 (23.12.2026)
+- Ana sayfa açılışına firma slaydı (hero-firma, mobil -dikey) 1. sıraya; 4 slayt. firma ve premium videoları 1x, ~9 sn sınırı yok (revize64.py JS). Yalnız ana sayfada ilk poster preload (build.py). WP: açılış slaytları panelden sıralanabilir olmalı; slayt başına "hız" ve "süre sınırı yok" seçeneği.
