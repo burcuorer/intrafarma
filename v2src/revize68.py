@@ -83,4 +83,9 @@ def revize68(h, madde='1234'):
         h = _r68('{"n": "Milliexo", "a": 1}', '{"n": "Milliexo", "a": 1, "ca": [0, 1, 2, 3, 4]}', h)
         for n in ('Chronohyal Time', 'Chronohyal Volume'):
             h = _r68('"n": "%s", "a": 2, "s": "genital-estetik", "ca": [3, 4]' % n, '"n": "%s", "a": 2, "s": "genital-estetik", "ca": [2, 3, 4]' % n, h)
+    if '4' in madde:
+        # Medya Merkezi giriş cümlesi: "Haberler, " çıkar (Haberler bölümü Revize 56'da kalktı). Yalnız Türkçe.
+        a = '"pgg_p": "Haberler, katıldığımız kongre ve fuarlar, düzenlediğimiz toplantılar ve duyurular."'
+        h = _r68(a, '"pgg_p": "Katıldığımız kongre ve fuarlar, düzenlediğimiz toplantılar ve duyurular."', h, h.count(a) or 1)
+        h = h.replace('>Haberler, katıldığımız kongre ve fuarlar, düzenlediğimiz toplantılar ve duyurular.<', '>Katıldığımız kongre ve fuarlar, düzenlediğimiz toplantılar ve duyurular.<')
     return h

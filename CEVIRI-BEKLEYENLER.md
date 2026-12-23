@@ -7,3 +7,4 @@ Yalnız Türkçesi olan anahtarlar (diğer 6 dilde şimdilik Türkçesi görün�
 - Revize 58 madde 4: k51_mx_slg (TR "Sistemi" → "Kiti"; diğer dillerde eski çeviri duruyor, güncellenecek)
 - Revize 64: k64_s0_h, k64_s0_p, k64_s0_cta, v_cap6
 - Revize 68: k68_clr
+- Revize 68: pgg_p (Türkçesinden "Haberler, " çıktı; diğer dillerde "News…" karşılığı da çıkarılmalı)
