@@ -352,6 +352,10 @@ for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon
  function apply(on){watch();ttl(on);setTimeout(()=>ttl(on),0);if(!vid(on)){let n=0;const t=setInterval(()=>{if(vid(on)||++n>20)clearInterval(t);},150);}}
  window.k58Grp=function(on){g(on);apply(!!on);};
 })();
+
+/* ===== Revize 63: sticky görsel için üst menü yüksekliği ===== */
+(function(){const set=()=>{const h=document.querySelector('.site-top');if(h)document.documentElement.style.setProperty('--k63-hd',h.offsetHeight+'px');};
+ addEventListener('resize',set);addEventListener('load',set);const go=()=>{set();const h=document.querySelector('.site-top');if(h&&'ResizeObserver' in window)new ResizeObserver(set).observe(h);};document.readyState!=='loading'?go():addEventListener('DOMContentLoaded',go);})();
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;

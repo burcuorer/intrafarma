@@ -6102,6 +6102,28 @@ html body #site #vUrunler .k17-hero.k62 #ucH .k62-nw{display:block;white-space:n
 @media (min-width:601px) and (max-width:1100px){
  html body #site #vUrunler>.pg.k17-hero.k17-hero.k62>.k17-m.k17-m::after{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(11,31,41,.75) 0%,rgba(11,31,41,.6) 45%,rgba(11,31,41,0) 75%)}
 }
+
+/* Revize 63 · madde 1: Biyo-dekontaminasyon açıklamaları kutusuz */
+html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-bdg.k58-bdg{display:block!important;gap:0!important;flex:none!important;justify-content:flex-start!important;margin:0!important}
+html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-bdg .k58-bdc.k58-bdc{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;flex:none!important}
+html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-bdg .k58-bdc.k58-bdc+.k58-bdc{margin-top:38px!important;padding-top:38px!important;border-top:1px solid #E1E8EE!important}
+html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-bdc.k58-bdc h3{font:700 23px/1.25 var(--f-d)!important;color:#12365F!important;margin:0 0 9px!important;letter-spacing:-.01em!important;text-transform:none!important;max-width:34em}
+html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-bdc.k58-bdc p,html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-ins.k58-ins li{font:400 16.5px/1.65 var(--f-b)!important;color:#43566A!important;max-width:34em}
+html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-ins.k58-ins ol{display:grid!important;gap:8px!important;margin:0!important;padding:0!important;list-style:none!important}
+html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-ins.k58-ins li{padding-inline-start:20px!important}
+html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-ins.k58-ins li::before{content:""!important;width:7px!important;height:7px!important;border-radius:50%!important;background:#2AA9A6!important;top:10px!important;inset-inline-start:2px!important;font-size:0!important}
+html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-ins.k58-ins li b{color:#12365F!important;font-weight:600!important}
+/* grup sayfası: sağ sütun esnemez, ilk başlık Wellisair görseliyle (kart iç boşluğu 12 px) hizalı */
+html body #vUrunler #ucG.k61.k61{align-items:start!important}
+html body #ucG.k61>.k61-r.k61-r{display:block!important;padding-top:12px}
+@media (max-width:1023px){html body #ucG.k61>.k61-r.k61-r{padding-top:8px}}
+
+/* Revize 63 · madde 2: ürün sayfası görseli üste hizalı + sticky (tüm ürünler) */
+html body #site #vUrunler #ucD .uc-dg.uc-dg{align-items:start!important}
+html body #site #vUrunler #ucD .uc-dg>.uc-vis.uc-vis{align-self:start!important;margin-top:0!important}
+@media (min-width:1024px){
+ html body #site #vUrunler #ucD .uc-dg>.uc-vis.uc-vis{position:sticky!important;top:calc(var(--k63-hd,92px) + 24px)!important;z-index:1}
+}
 </style>
 </head><body>
 
@@ -6923,6 +6945,10 @@ for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon
  function apply(on){watch();ttl(on);setTimeout(()=>ttl(on),0);if(!vid(on)){let n=0;const t=setInterval(()=>{if(vid(on)||++n>20)clearInterval(t);},150);}}
  window.k58Grp=function(on){g(on);apply(!!on);};
 })();
+
+/* ===== Revize 63: sticky görsel için üst menü yüksekliği ===== */
+(function(){const set=()=>{const h=document.querySelector('.site-top');if(h)document.documentElement.style.setProperty('--k63-hd',h.offsetHeight+'px');};
+ addEventListener('resize',set);addEventListener('load',set);const go=()=>{set();const h=document.querySelector('.site-top');if(h&&'ResizeObserver' in window)new ResizeObserver(set).observe(h);};document.readyState!=='loading'?go():addEventListener('DOMContentLoaded',go);})();
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;

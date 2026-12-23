@@ -422,3 +422,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 62 (23.12.2026)
 - Madde 1: Biyo-dekontaminasyon grubu üst bandı: biyodekon-loop (mobil: -dikey) videosu, 1x, bandın tamamı, zemin #0B1F29, açık renk yazılar; tablet/mobilde yazı arkası koyu degrade (revize62.py). WP: grup bazında bant videosu/poster alanı.
 - Madde 2: başlıkta "Biyo-dekontaminasyon" bölünmez ayrı satır (span.k62-nw), clamp(26px,3.15vw,46px), mobil 28px.
+
+## Revize 63 (23.12.2026)
+- Madde 1: Biyo-dekontaminasyon açıklamaları (grup sağ sütunu + Wellisair sayfası) kutusuz düz metin; başlık 23px, metin 16.5/1.65, bölüm arası 38px + 1px çizgi, turkuaz noktalı liste, satır ≤34em (~65–70 karakter).
+- Madde 2: tüm ürün sayfalarında görsel üste hizalı, ≥1024px sticky (menü altı +24px; menü yüksekliği canlı izlenir), 1024 altı tek sütun. WP: ürün şablonunda aynı düzen.
