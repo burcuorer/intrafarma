@@ -25,6 +25,10 @@ if os.path.isfile(os.path.join(_U3D, 'sw-abmc-bmac.webp')):
 # Revize 68 madde 1: Imag ürün görseli 3B klasöründen (Private Label görseli ayrı, değişmez)
 if os.path.isfile(os.path.join(_U3D, 'imag.webp')):
     _IMG0['imag'] = 'media/urun/3d/imag.webp?v=70'  # Revize 70: imag yenilendi
+# Revize 70 madde 2: Mezenkimal Kök Hücre görseli 3B klasöründen (temsili); eski sitedeki MKH- fotoğrafı kullanılmaz
+for _k in [k for k, v in _IMG0.items() if '/MKH-' in v]: del _IMG0[_k]
+if os.path.isfile(os.path.join(_U3D, 'mezenkimal-kok-hucre.webp')):
+    _IMG0['mezenkimal-kok-hucre'] = 'media/urun/3d/mezenkimal-kok-hucre.webp?v=70'
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 

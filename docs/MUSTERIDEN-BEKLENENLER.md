@@ -61,3 +61,6 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 ## Revize 39 (17.12.2026)
 - **Fotoğrafı ve 3D'si hazır, listede olmayan ürünler:** Hyalint, Hyaluaura, Hyaluzen, Moveura, NemPlus, Osblass Saşe (altın yazılı kutu), Lipocell Mini. Dosyalar `media/urun/3d/` (3/4), `3d/on/` (karşıdan), `3d/glb/` (3D) altında; ürün listesi onaylanınca bağlanacak. Lipocell Mini ve Osblass Saşe, listedeki "Lipocell Mini + SVF" ve "Osblass" ürünlerinden ayrı kabul edildi (Burcu, 17.12.2026); kutu tasarımları farklı.
 - **Yan ve üst yüz fotoğrafları:** 8 ürünün 3D kutusunda yan/üst yüzler ön fotoğraftan düzleştirildi; gerçek yan/üst yüz fotoğrafları gelince modeller yeniden üretilecek.
+
+## Revize 70 (23.12.2026)
+- Mezenkimal Kök Hücre görseli temsili; firma güncel etiketi gönderince değişecek.

@@ -452,3 +452,4 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Revize 70 (23.12.2026)
 - Madde 1: pext, imag (yenilendi), regenflex-t-m, mezenkimal-kok-hucre görselleri ve modelleri revize-70.zip ile; bu ürünlerde adres eki ?v=70.
+- Madde 2: Mezenkimal Kök Hücre görseli temsili; firma güncel etiketi gönderince değişecek. (media/urun/3d/mezenkimal-kok-hucre.webp, on/ ve glb/; eski sitedeki MKH- fotoğrafı build.py eşlemesinde geçersiz kılındı.)
