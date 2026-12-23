@@ -437,3 +437,4 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 66 (23.12.2026)
 - Madde 1: ürün sayfası bilgi kutusu (.uc-box.k36-lk) zemin #E3F4F3, yazılar lacivert.
 - Madde 2: Biyo-dekontaminasyon grubunda görseli olmayan kart (Nuvohla) görsel alanı 160 px; görsel eklenince 4:3.
+- Madde 1 (v2 paket, 23.12.2026): premium videoları v2 ile değişti, ?v=65b; koyulaştırma yalnız solda metnin arkasında (kutular karartılmaz); tablette boşluk zemini videoya uygun degrade.
