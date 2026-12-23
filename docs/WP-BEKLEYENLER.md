@@ -433,3 +433,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 65 (23.12.2026)
 - Madde 1: Premium Kitler slaydı yeni video (10 sn, 1x, ~9 sn sınırı yok), mobil dikey video/poster, ?v=65; masaüstü 100% 50%, 768–1100 contain, metin kutulara binmez.
 - Madde 2: IMAG görseli imag-private-label-v2.webp (2400×1350), cover 50% 50%; eski v1 dosyası silindi.
+
+## Revize 66 (23.12.2026)
+- Madde 1: ürün sayfası bilgi kutusu (.uc-box.k36-lk) zemin #E3F4F3, yazılar lacivert.
+- Madde 2: Biyo-dekontaminasyon grubunda görseli olmayan kart (Nuvohla) görsel alanı 160 px; görsel eklenince 4:3.
