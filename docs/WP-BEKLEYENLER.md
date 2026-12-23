@@ -443,3 +443,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Madde 1: premium videoları revize-67.zip ile değişti (premium-loop.mp4 2.537.937 B, premium-loop-dikey.mp4 840.457 B), adres eki ?v=67.
 - Madde 2: "Bir dezenfeksiyon & hava temizleme cihazı yerine;" bloğu herkese açık sayfalarda çizilmez, yalnız Pro'da. İddialı blok, müşteri onayı gelince `IF_BD_IDDIA_ACIK` ile açılır; WP'de ürün bazında 'yalnız Pro'da göster' alanı.
 - Madde 3: SW-ABMC (BMAC) görseli media/urun/3d/sw-abmc-bmac.webp?v=67 (1200x900, şeffaf); eski uzak sw-900x600.jpg önizlemede kullanılmaz (wp_urun_gorselleri.json eşlemesi build.py içinde geçersiz kılındı; WP medya kütüphanesinde de yeni görsel seçilmeli).
+
+## Revize 68 (23.12.2026)
+- Madde 1: 25 üründe yan (3d/) + karşıdan (3d/on/) görsel ve 3D model (3d/glb/), adres eki ?v=68; Imag ürün görseli 3d/imag.webp. Zipteki 3d/regenflex-t-m.webp 0 bayttı, önceki dosya korundu (yenisi gelince değiştirilecek). WPde her ürüne yan / karşıdan görsel ve GLB alanı.
