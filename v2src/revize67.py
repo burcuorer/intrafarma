@@ -21,4 +21,9 @@ def revize67(h, madde='23'):
         h = h.replace(c, "const h='<div class=\"k58 k58-bd k58-in\">'+BD('h4',1,1)+'</div>'", 1)
         d = 'const IF=window.IF='
         h = h.replace(d, 'window.IF_BD_IDDIA_ACIK=%s; /* Revize 67: iddialı biyo-dekontaminasyon bloğu herkese açık sayfalarda (müşteri onayı gelince true) */\n' % ('true' if IF_BD_IDDIA_ACIK else 'false') + d, 1)
+    if '3' in madde:
+        # SW-ABMC görseli 3B sisteminden; yeni dosya olduğu için adresinde ?v=67 (diğer 3B kutular ?v=57 kalır)
+        a = "(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp?v=57':''"
+        assert h.count(a) == 1, 'K3D adresi bulunamadı'
+        h = h.replace(a, "(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp'+(sl==='sw-abmc-bmac'?'?v=67':'?v=57'):''", 1)
     return h

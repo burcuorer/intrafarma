@@ -18,6 +18,10 @@ _U3D = os.path.join(_UDIR, '3d')
 if os.path.isdir(_U3D):
     for _f in sorted(os.listdir(_U3D)):
         if _f.endswith('.webp') and _f[:-5] not in _IMG0: _IMG0[_f[:-5]] = 'media/urun/3d/' + _f + '?v=57'
+# Revize 67 madde 3: SW-ABMC (BMAC) görseli 3B klasöründen (sw-abmc-bmac.webp); eski uzak sw-900x600.jpg kullanılmaz
+for _k in [k for k, v in _IMG0.items() if 'sw-900x600' in v]: del _IMG0[_k]
+if os.path.isfile(os.path.join(_U3D, 'sw-abmc-bmac.webp')):
+    _IMG0['sw-abmc'] = _IMG0['sw-abmc-bmac'] = 'media/urun/3d/sw-abmc-bmac.webp?v=67'
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 
