@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Revize 20 (05.12.2026): ürün uygulama videoları (YouTube) — docs/revize-20-urun-uygulama-videolari.md
-1) veri: ürün.videolar = [{baslik, youtube, sure, alan, dil}] (0–6); yoksa prototipte 2 boş kayıt
+1) veri: ürün.videolar = [{baslik, youtube, sure, alan, dil}] (0–6); Revize 70: bağlantısı olmayan kayıt gösterilmez, alan yoksa bölüm yok
 2) gösterim: mevcut .yt kutusu (çerez onaylı, tıklayınca yüklenir); link boşsa yer tutucu kart
 3) Pro ürün penceresi: "Uygulama Videoları" bölümü (açıklamanın altında, sekmelerin üstünde); pencere kapanınca video durur
    Kurumsal ürün detayı: kilitli kart (dolu video yoksa hiç yok); klinik alan sayfası: eşleşen dolu video varsa kilitli şerit
@@ -19,7 +19,7 @@ _R20_JS = r"""
    Veri: ürün.videolar = [{baslik, youtube (tam link ya da kimlik), sure, alan (klinik alan anahtarı), dil}] — en fazla 6.
    Alan hiç yoksa prototipte 2 boş kayıt (yer tutucu). Kapak görseli (i.ytimg.com) yalnız medya çerezine izin verildiyse yüklenir. */
 {const ytId=u=>{u=String(u||'').trim();if(!u)return '';const m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'');};
- const VL=p=>{const v=Array.isArray(p&&p.videolar)?p.videolar:[{},{}];return v.slice(0,6).map((o,i)=>({t:String(o&&o.baslik||'').trim()||tr('k20_def')+' '+(i+1),id:ytId(o&&o.youtube),s:String(o&&o.sure||'').trim(),a:String(o&&o.alan||'').trim()}));};
+ const VL=p=>{const v=Array.isArray(p&&p.videolar)?p.videolar:[];return v.slice(0,6).map((o,i)=>({t:String(o&&o.baslik||'').trim()||tr('k20_def')+' '+(i+1),id:ytId(o&&o.youtube),s:String(o&&o.sure||'').trim(),a:String(o&&o.alan||'').trim()})).filter(x=>x.id);}; /* Revize 70 madde 3: bağlantı yoksa bölüm yok */
  const md=()=>{try{const c=IF.consent&&IF.consent();return !!(c&&(c.md||(window.IF_CK&&IF_CK.simple)));}catch(e){return false;}};
  const cov=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
  const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M10 8.2v7.6l6-3.8z"/></svg>';

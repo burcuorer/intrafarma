@@ -90,7 +90,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Revize 20 — ürün uygulama videoları (YouTube)
 - **Ürün alanı (tekrarlanabilir, en fazla 6):** `videolar` = [{baslik, youtube, sure, alan, dil}]. `youtube` tam link ya da kimlik; youtu.be, watch?v=, /shorts/, /embed/ biçimleri kabul edilir. Kaydederken kimliğe çevrilsin, geçersiz linkte uyarı verilsin. `alan` = Revize 14 klinik alan anahtarları.
-- **Boş liste:** prototipte alan hiç yoksa 2 boş yer tutucu gösterilir; WordPress'te de varsayılan 2 boş satır önerilir.
+- **Boş liste:** Bağlantı yoksa bölüm gizli; alan temada ve panelde durur (ürün başına en fazla 6 satır, varsayılan 0). Panel notu: YouTube bağlantısı girilince bölüm üründe açılır. (Revize 70)
 - **Gösterim:** Pro ürün penceresinde oynatılabilir kartlar (mevcut `.yt` çerez akışı, youtube-nocookie); kurumsal ürün detayında ve klinik alan sayfasında yalnız kilitli kart (Pro girişine yönlendirir). Kapak (i.ytimg.com) yalnız medya çerezi onayından sonra yüklenir.
 - **Büyük videolar siteye yüklenmez,** yalnız YouTube embed.
 - **Diller:** yeni metinler (k20_h, k20_soon, k20_def, k20_lock, k20_alan_h) yalnız TR.
@@ -453,3 +453,4 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 70 (23.12.2026)
 - Madde 1: pext, imag (yenilendi), regenflex-t-m, mezenkimal-kok-hucre görselleri ve modelleri revize-70.zip ile; bu ürünlerde adres eki ?v=70.
 - Madde 2: Mezenkimal Kök Hücre görseli temsili; firma güncel etiketi gönderince değişecek. (media/urun/3d/mezenkimal-kok-hucre.webp, on/ ve glb/; eski sitedeki MKH- fotoğrafı build.py eşlemesinde geçersiz kılındı.)
+- Madde 3: Uygulama videoları — geçerli YouTube bağlantısı yoksa bölüm (başlık ve kartlar) hiç görünmez; bağlantısız kayıtlar gösterilmez (revize20.py VL). Kod, stil ve veri alanı duruyor.

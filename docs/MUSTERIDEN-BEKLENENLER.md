@@ -15,7 +15,7 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 5. ~~**Vizyon, Misyon, Kalite Politikası metinleri**~~ **GELDİ (15.12.2026):** Vizyon ve Misyon metinleri geldi; Kalite Politikası sekmesi kaldırıldı.
 6. **Videolar (YouTube bağlantısı):**
    - şirket tanıtım filmi ve basın videoları (Hakkımızda, Basında Biz);
-   - ürün uygulama videoları (ürün başına en fazla 6; şu an "yakında" yer tutucusu).
+   - ürün uygulama videoları (ürün başına en fazla 6).
 7. ~~**Bina görseli:**~~ **CEVAPLANDI (17.12.2026): onaylandı, sitedeki görsel kalır.** Sitedeki bina, eski sitedeki düşük çözünürlüklü fotoğraftan yapay zekâyla yeniden üretildi. Onayları alınmalı ya da gerçek yüksek çözünürlüklü fotoğraf istenmeli.
 8. **Ürün katalog PDF'i** (yalnız Pro alanında indirilecek).
 
@@ -64,3 +64,4 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 
 ## Revize 70 (23.12.2026)
 - Mezenkimal Kök Hücre görseli temsili; firma güncel etiketi gönderince değişecek.
+- Uygulama videosu hangi ürünlere eklenecek + YouTube bağlantıları (bağlantı girilmeyen üründe bölüm görünmez).
