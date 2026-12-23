@@ -287,10 +287,10 @@ for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const rt=k=>esc(tr(k)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  /* Biyolojik Dekontaminasyon tanıtımı: Ürünler › grup 6 ve Wellisair penceresi aynı anahtarlar */
- const BD=(hx,ft)=>'<div class="k58-bdh"><'+hx+'>'+esc(tr('k58_bd_h'))+'</'+hx+'><p class="k58-slo">'+esc(tr('k58_bd_slo'))+'</p></div>'
+ const BD=(hx,ft,pro)=>'<div class="k58-bdh"><'+hx+'>'+esc(tr('k58_bd_h'))+'</'+hx+'><p class="k58-slo">'+esc(tr('k58_bd_slo'))+'</p></div>'
   +'<div class="k58-bdg"><div class="k58-bdc"><h3>'+esc(tr('k58_bd_q'))+'</h3><p>'+esc(tr('k58_bd_qp'))+'</p></div>'
   +'<div class="k58-bdc"><h3>'+esc(tr('k58_bd_oh'))+'</h3><p>'+esc(tr('k58_bd_ohp'))+'</p></div>'
-  +'<div class="k58-bdc k58-ins"><h3>'+esc(tr('k58_bd_lh'))+'</h3><ol>'+[1,2,3,4].map(i=>'<li>'+rt('k58_bd_l'+i)+'</li>').join('')+'</ol></div></div>'
+  +((window.IF_BD_IDDIA_ACIK||pro)?'<div class="k58-bdc k58-ins"><h3>'+esc(tr('k58_bd_lh'))+'</h3><ol>'+[1,2,3,4].map(i=>'<li>'+rt('k58_bd_l'+i)+'</li>').join('')+'</ol></div>':'')+'</div>'
   +(ft?'<p class="k58-ft">'+esc(tr('k58_bd_ft'))+'</p>':'');
  window.k58BD=BD;
  const NM=k=>esc(tr(k)).replace(/®/g,'<sup class="k58-r">®</sup>');
@@ -315,7 +315,7 @@ for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon
   if(x.sl)k.insertAdjacentHTML('afterbegin','<p class="k58 k58-sl">'+esc(tr(x.sl))+'</p>');
   if(x.sahne){const w=document.createElement('div');w.className='k58 k58-ht';const tt=document.createElement('div');tt.className='k58-htt';k.prepend(w);w.appendChild(tt);
    [k.querySelector('.k58-sl'),k.querySelector('.k51-pslg')].forEach(e=>{if(e)tt.appendChild(e);});w.insertAdjacentHTML('beforeend',SC(x));}
-  if(x.bd){const at=k.querySelector('.k51-pslg');const h='<div class="k58 k58-bd k58-in">'+BD('h4',1)+'</div>';if(at)at.insertAdjacentHTML('afterend',h);else k.insertAdjacentHTML('afterbegin',h);}
+  if(x.bd){const at=k.querySelector('.k51-pslg');const h='<div class="k58 k58-bd k58-in">'+BD('h4',1,1)+'</div>';if(at)at.insertAdjacentHTML('afterend',h);else k.insertAdjacentHTML('afterbegin',h);}
  };
 })();
 
@@ -365,6 +365,7 @@ for(const [l,o] of Object.entries({"tr": {"k64_s0_h": "2011'den bu yana insan sa
   /* genel slayt zamanlayıcısının yapay "ended" olayı: video gerçekten bitmediyse yut */
   v.addEventListener('ended',e=>{const d=v.duration;if(!v.ended&&isFinite(d)&&d>0&&v.currentTime<d-.35)e.stopImmediatePropagation();},true);});};
  document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();})();
+window.IF_BD_IDDIA_ACIK=false; /* Revize 67: iddialı biyo-dekontaminasyon bloğu herkese açık sayfalarda (müşteri onayı gelince true) */
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;
