@@ -545,5 +545,6 @@ exec(io.open(os.path.join(HERE, 'revize65.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize66.py'), encoding='utf-8').read()); _h = revize66(_h)  # Revize 66 (23.12.2026): bilgi kutusu açık turkuaz, Nuvohla alçak görsel alanı
 exec(io.open(os.path.join(HERE, 'revize67.py'), encoding='utf-8').read()); _h = revize67(_h, os.environ.get('R67', '23'))  # Revize 67 (23.12.2026): biyo-dekontaminasyon iddiaları yalnız Pro'da; SW-ABMC görseli
 exec(io.open(os.path.join(HERE, 'revize68.py'), encoding='utf-8').read()); _h = revize68(_h, os.environ.get('R68', '1234'))  # Revize 68 (23.12.2026): 25 üründe 3D + ikinci açı, ürün filtreleri, klinik alan eşleşmesi, Medya Merkezi cümlesi
+exec(io.open(os.path.join(HERE, 'revize70.py'), encoding='utf-8').read()); _h = revize70(_h, os.environ.get('R70', '123'))  # Revize 70 (23.12.2026): yeni ürün görselleri, Mezenkimal Kök Hücre, uygulama videoları bağlantı yoksa gizli
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

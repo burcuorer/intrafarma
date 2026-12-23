@@ -24,7 +24,7 @@ if os.path.isfile(os.path.join(_U3D, 'sw-abmc-bmac.webp')):
     _IMG0['sw-abmc'] = _IMG0['sw-abmc-bmac'] = 'media/urun/3d/sw-abmc-bmac.webp?v=68'
 # Revize 68 madde 1: Imag ürün görseli 3B klasöründen (Private Label görseli ayrı, değişmez)
 if os.path.isfile(os.path.join(_U3D, 'imag.webp')):
-    _IMG0['imag'] = 'media/urun/3d/imag.webp?v=68'
+    _IMG0['imag'] = 'media/urun/3d/imag.webp?v=70'  # Revize 70: imag yenilendi
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 

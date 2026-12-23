@@ -449,3 +449,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Madde 2: Ürün kütüphanesi (Pro + kurumsal Ürünler) "Tümü"de grup başlıkları; boş sonuç veren filtre seçenekleri soluk ve tıklanamaz; Pro boş sonuçta "Filtreleri temizle". WPde gruplama ve filtre durumu ürün verisinden (grup, alt grup, klinik alan) hesaplanmalı.
 - Madde 3: klinik alan eşleşmesi — Milliexo [0,1,2,3,4], Chronohyal Time/Volume [2,3,4] (v2src/cms_defaults.json değişmedi; WP ürün verisinde de güncellenmeli). Diğer ürünler firma listesini bekliyor.
 - Madde 4: Medya Merkezi giriş cümlesi (pgg_p) "Katıldığımız kongre ve fuarlar…" ile başlar.
+
+## Revize 70 (23.12.2026)
+- Madde 1: pext, imag (yenilendi), regenflex-t-m, mezenkimal-kok-hucre görselleri ve modelleri revize-70.zip ile; bu ürünlerde adres eki ?v=70.
