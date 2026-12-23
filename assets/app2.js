@@ -198,22 +198,23 @@ function renderUC(){
  if(det){const p=PR[UC.urun];h.textContent=p.n;ey.textContent='/ '+AX[p.a]+(p.s&&SUBS()[p.s]?' › '+tr(SUBS()[p.s][1]):'');const ds=p.d&&(p.d[L]||p.d.en||p.d.tr);pp.textContent=ds||tr('d_lede').replace('{n}',p.n).replace('{a}',AX[p.a]);}
  else{h.textContent=UC.ax>=0?AX[UC.ax]:tr('nav3');ey.textContent=tr('hp_ey');const axp=UC.ax>=0?tr('ax_p'+UC.ax):'';pp.textContent=axp&&axp!=='ax_p'+UC.ax?axp:tr('uc_p');}
  if(!det){
+  if(UC.ax>=0&&UC.ca>=0&&!PR.some(p=>k68.m(p,UC.ax,UC.ca,UC.s)))UC.ca=-1;
   const ax=$('#ucAx');ax.innerHTML='';
   const chip=(label,href,on,cls)=>{const a=document.createElement('a');a.href=href;a.className='chip'+(cls?' '+cls:'');a.textContent=label;if(on)a.setAttribute('aria-current','true');return a;};
   {const lb=document.createElement('span');lb.className='lab';lb.textContent=tr('k40_grp');ax.appendChild(lb);}ax.appendChild(chip(tr('cat_all'),ucHref({ax:-1}),UC.ax<0));
-  AX.forEach((n,i)=>ax.appendChild(chip(n,ucHref({ax:i}),UC.ax===i)));
+  {const O=k68.off(PR,UC.ax,UC.ca,'',AX.length,CA.length);AX.forEach((n,i)=>{const cf=UC.ca>=0&&!PR.some(p=>k68.m(p,i,UC.ca,''));const c=chip(n,ucHref(cf?{ax:i,ca:-1}:{ax:i}),UC.ax===i);if(O.a.has(i))k68.dis(c);ax.appendChild(c);});}
   {let sb=$('#ucSub');const ks=UC.ax>=0?subOf(UC.ax):[];if(!sb){sb=document.createElement('div');sb.id='ucSub';sb.className='uc-sub';$('#ucBar').after(sb);}sb.hidden=ks.length<2;sb.innerHTML='';
    if(ks.length>1){sb.appendChild(chip(tr('cat_all'),ucHref({ax:UC.ax,s:''}),!UC.s,'sm'));ks.forEach(k=>sb.appendChild(chip(tr(SUBS()[k][1]),ucHref({ax:UC.ax,s:k}),UC.s===k,'sm')));}}
   const ca=$('#ucCa');ca.innerHTML='<span class="lab">'+esc2(tr('cat_ca'))+'</span>';
   ca.appendChild(chip(tr('cat_all'),ucHref({ca:-1}),UC.ca<0,'sm'));
-  CA.forEach((n,i)=>{const c=chip(IF_CA1(n),ucHref({ca:i}),UC.ca===i,'sm');if(IF_CAs(n))c.title=IF_CAs(n);ca.appendChild(c);});
+  const O68=k68.off(PR,UC.ax,UC.ca,UC.s,AX.length,CA.length);CA.forEach((n,i)=>{const cf=UC.ax>=0&&!PR.some(p=>k68.m(p,UC.ax,i,UC.s));const c=chip(IF_CA1(n),ucHref(cf?{ca:i,ax:-1}:{ca:i}),UC.ca===i,'sm');if(O68.c.has(i))k68.dis(c);if(IF_CAs(n))c.title=IF_CAs(n);ca.appendChild(c);});
   const q=UC.q.trim().toLocaleLowerCase(L);
   const list=PR.map((p,i)=>({p,i})).filter(({p})=>(UC.ax<0||pIn(p,UC.ax))&&(!UC.s||p.s===UC.s)&&(UC.ca<0||pCA(p).includes(UC.ca))&&(!q||p.n.toLocaleLowerCase(L).includes(q)));
   $('#ucN').textContent=tr('cat_n').replace('{n}',list.length);
   /* grup seçiliyse alt kategoriler başlıkla: önce alt kategorisi olmayanlar, sonra her alt kategori */
   const ks=UC.ax>=0&&!q?subOf(UC.ax):[],grp=ks.length&&list.some(o=>o.p.s);
-  $('#ucG').classList.toggle('uc-grp',!!grp);
-  $('#ucG').innerHTML=!list.length?'':grp?[''].concat(ks).map(k=>{const L2=list.filter(o=>(o.p.s||'')===k&&(!k||o.p.a===UC.ax));if(!k&&UC.ax>=0)L2.push(...list.filter(o=>o.p.a!==UC.ax&&!L2.includes(o)));return L2.length?(k?'<h2 class="uc-sh">'+esc2(tr(k==='genital-estetik'&&tr('k58_gen_h')!=='k58_gen_h'?'k58_gen_h':SUBS()[k][1]))+'</h2>':'')+'<div class="uc-gg">'+L2.map(({p,i})=>ucCard(p,i,L,AX)).join('')+'</div>':'';}).join(''):list.map(({p,i})=>ucCard(p,i,L,AX)).join('');
+  $('#ucG').classList.toggle('uc-grp',!!grp||(UC.ax<0&&list.length>0));
+  $('#ucG').innerHTML=!list.length?'':grp?[''].concat(ks).map(k=>{const L2=list.filter(o=>(o.p.s||'')===k&&(!k||o.p.a===UC.ax));if(!k&&UC.ax>=0)L2.push(...list.filter(o=>o.p.a!==UC.ax&&!L2.includes(o)));return L2.length?(k?'<h2 class="uc-sh">'+esc2(tr(k==='genital-estetik'&&tr('k58_gen_h')!=='k58_gen_h'?'k58_gen_h':SUBS()[k][1]))+'</h2>':'')+'<div class="uc-gg">'+L2.map(({p,i})=>ucCard(p,i,L,AX)).join('')+'</div>':'';}).join(''):(UC.ax<0?k68.uc(list,o=>ucCard(o.p,o.i,L,AX)):list.map(({p,i})=>ucCard(p,i,L,AX)).join(''));
   if(!list.length)$('#ucG').innerHTML='<div class="uc-empty"><p>'+esc2(tr('cat_empty'))+'</p><a class="b-sec" href="'+IFU.U.urunler+'">'+esc2(tr('all_prods'))+'</a></div>';
  }else{
   const p=PR[UC.urun],axn=AX[p.a],open=!!p.open;

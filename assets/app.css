@@ -6157,3 +6157,18 @@ html body #site #vUrunler #ucD .uc-box.k36-lk.k36-lk :is(h2,h3,b,strong){color:#
 html body #site #vUrunler #ucD .uc-box.k36-lk.k36-lk p{color:#1F3F63!important}
 /* Revize 66 madde 2: görseli henüz olmayan kart alçak (görsel gelince 4:3) */
 html body #vUrunler #ucG.k61 .k61-l>a.uc-c.no-img .uc-art.uc-art{aspect-ratio:auto!important;height:160px!important;min-height:0!important;display:flex!important;align-items:center;justify-content:center}
+
+/* Revize 68 madde 2: soluk (boş sonuç veren) filtre seçenekleri + grup başlıkları */
+html body .chip.k68-off,html body .chip.k68-off:hover{opacity:.38;cursor:not-allowed;pointer-events:none;box-shadow:none}
+html body #site #ucG .uc-sh.uc-sh{font-size:12px!important;line-height:1.2!important}
+html body #site #ucG .uc-sh.k68-hs.k68-hs{margin:14px 0 12px;font-size:11px!important;letter-spacing:.07em;color:#5B6B7C}
+/* gruplu ızgara düz listeyle aynı sütunlarda (4 / 3 / 2) */
+html body #site #ucG .uc-gg{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+@media (max-width:1100px){html body #site #ucG .uc-gg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){html body #site #ucG .uc-gg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+html body #ucG .uc-sh.k68-hg+.uc-sh.k68-hs{margin-top:2px}
+html body .pgrid>.k68-h{grid-column:1/-1;margin:16px 2px 0;font:600 var(--t1)/1.2 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:#A8E0DD}
+html body .pgrid>.k68-h:first-child{margin-top:0}
+html body .pgrid>.k68-h.k68-hs{margin-top:2px;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.74)}
+html body .pgrid>.k68-h+.pcard,html body .pgrid>.k68-h+.k68-h{margin-top:0}
+html body .k68-clr{margin-top:14px}

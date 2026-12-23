@@ -446,3 +446,4 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Revize 68 (23.12.2026)
 - Madde 1: 25 üründe yan (3d/) + karşıdan (3d/on/) görsel ve 3D model (3d/glb/), adres eki ?v=68; Imag ürün görseli 3d/imag.webp. Zipteki 3d/regenflex-t-m.webp 0 bayttı, önceki dosya korundu (yenisi gelince değiştirilecek). WPde her ürüne yan / karşıdan görsel ve GLB alanı.
+- Madde 2: Ürün kütüphanesi (Pro + kurumsal Ürünler) "Tümü"de grup başlıkları; boş sonuç veren filtre seçenekleri soluk ve tıklanamaz; Pro boş sonuçta "Filtreleri temizle". WPde gruplama ve filtre durumu ürün verisinden (grup, alt grup, klinik alan) hesaplanmalı.
