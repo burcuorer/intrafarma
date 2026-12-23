@@ -6143,3 +6143,6 @@ html body #vh[data-s="0"] .vh-veil{background:linear-gradient(90deg,rgba(9,28,52
  html body #vHome #vh .vh-copy.vh-kit{max-width:min(40vw,40%)!important}
 }
 @media (max-width:640px){html body #vHome #vh .vh-media video.vh-v[data-lv=premium]{inset:0!important;height:100%!important;object-position:50% 50%!important;-webkit-mask-image:none!important;mask-image:none!important}}
+
+/* Revize 65 madde 2: IMAG görseli v2 */
+html body .k16-pl-f img[src*="imag-private-label-v2"]{width:100%;height:100%;object-fit:cover!important;object-position:50% 50%!important}
