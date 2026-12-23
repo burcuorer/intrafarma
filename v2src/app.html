@@ -6091,7 +6091,10 @@ html body #site #vUrunler .k17-hero.k62 #ucP{color:#E1EEF2!important}
 html body #site #vUrunler .k17-hero.k62 #ucEy{color:#7FD6D3!important}
 html body #site #vUrunler .k17-hero.k62 .bc,html body #site #vUrunler .k17-hero.k62 .bc :is(ol,li,a,span){color:#CDE1E8!important}
 html body #site #vUrunler .k17-hero.k62 .bc li::before,html body #site #vUrunler .k17-hero.k62 .bc li::after{color:#CDE1E8!important;border-color:#CDE1E8!important}
+html body #site #vUrunler .k17-hero.k62 #ucH{font-size:clamp(26px,3.15vw,46px)!important;line-height:1.12!important}
+html body #site #vUrunler .k17-hero.k62 #ucH .k62-nw{display:block;white-space:nowrap}
 @media (max-width:600px){
+ html body #site #vUrunler .k17-hero.k62 #ucH{font-size:28px!important}
  html body #site #vUrunler .k17-hero.k62>.k17-m.k17-m.k17-m{position:absolute!important;top:72px!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;order:0}
  html body #site #vUrunler .k17-hero.k62>.pg-in.pg-in{padding-top:clamp(200px,58vw,260px)!important}
  html body #site #vUrunler>.pg.k17-hero.k17-hero.k62>.k17-m.k17-m::after{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(11,31,41,0) 0%,rgba(11,31,41,0) 30%,rgba(11,31,41,.75) 62%,rgba(11,31,41,.75) 100%)}
@@ -6917,7 +6920,7 @@ for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon
   if(on&&!sp){const t=h.textContent.trim(),m=t.match(/^(\S+-\S+)\s+(.+)$/);if(m){h.textContent='';const s=document.createElement('span');s.className='k62-nw';s.textContent=m[1];h.append(s,' '+m[2]);}}
   else if(!on&&sp)h.textContent=h.textContent;}
  let mo=null;function watch(){const h=document.getElementById('ucH');if(!h||mo)return;mo=new MutationObserver(()=>{const on=!!document.querySelector('#vUrunler .k17-hero.k62');if(on&&!h.querySelector('.k62-nw'))ttl(true);});mo.observe(h,{childList:true,characterData:true,subtree:true});}
- function apply(on){if(!vid(on)){let n=0;const t=setInterval(()=>{if(vid(on)||++n>20)clearInterval(t);},150);}}
+ function apply(on){watch();ttl(on);setTimeout(()=>ttl(on),0);if(!vid(on)){let n=0;const t=setInterval(()=>{if(vid(on)||++n>20)clearInterval(t);},150);}}
  window.k58Grp=function(on){g(on);apply(!!on);};
 })();
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};

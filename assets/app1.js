@@ -349,7 +349,7 @@ for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon
   if(on&&!sp){const t=h.textContent.trim(),m=t.match(/^(\S+-\S+)\s+(.+)$/);if(m){h.textContent='';const s=document.createElement('span');s.className='k62-nw';s.textContent=m[1];h.append(s,' '+m[2]);}}
   else if(!on&&sp)h.textContent=h.textContent;}
  let mo=null;function watch(){const h=document.getElementById('ucH');if(!h||mo)return;mo=new MutationObserver(()=>{const on=!!document.querySelector('#vUrunler .k17-hero.k62');if(on&&!h.querySelector('.k62-nw'))ttl(true);});mo.observe(h,{childList:true,characterData:true,subtree:true});}
- function apply(on){if(!vid(on)){let n=0;const t=setInterval(()=>{if(vid(on)||++n>20)clearInterval(t);},150);}}
+ function apply(on){watch();ttl(on);setTimeout(()=>ttl(on),0);if(!vid(on)){let n=0;const t=setInterval(()=>{if(vid(on)||++n>20)clearInterval(t);},150);}}
  window.k58Grp=function(on){g(on);apply(!!on);};
 })();
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
