@@ -78,4 +78,9 @@ def revize68(h, madde='1234'):
         h = _r68('const IF=window.IF=', js + 'const IF=window.IF=', h)
         i = h.rindex('</style>')
         h = h[:i] + CSS68_2 + h[i:]
+    if '3' in madde:
+        # PRODS klinik alan eşleşmesi (0 Ortopedi, 1 Nöroloji, 2 Üroloji, 3 Kadın Doğum, 4 Dermatoloji) — yalnız bu üç ürün
+        h = _r68('{"n": "Milliexo", "a": 1}', '{"n": "Milliexo", "a": 1, "ca": [0, 1, 2, 3, 4]}', h)
+        for n in ('Chronohyal Time', 'Chronohyal Volume'):
+            h = _r68('"n": "%s", "a": 2, "s": "genital-estetik", "ca": [3, 4]' % n, '"n": "%s", "a": 2, "s": "genital-estetik", "ca": [2, 3, 4]' % n, h)
     return h
