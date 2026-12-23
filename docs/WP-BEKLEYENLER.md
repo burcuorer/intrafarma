@@ -418,3 +418,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Revize 61 (23.12.2026)
 - Biyolojik Dekontaminasyon grubu: üstte başlık+slogan, altta 2 sütun (ürünler %45 | açıklama blokları %55, 36 px boşluk), alt slogan tam genişlik; 1024 px altı tek sütun (revize61.py). Kart görseli 4:3, ürün ~%85 (CSS ölçek 1,09). WP: grup şablonu "ürünler + açıklama" iki sütunlu düzen olarak kurulmalı.
+
+## Revize 62 (23.12.2026)
+- Madde 1: Biyo-dekontaminasyon grubu üst bandı: biyodekon-loop (mobil: -dikey) videosu, 1x, bandın tamamı, zemin #0B1F29, açık renk yazılar; tablet/mobilde yazı arkası koyu degrade (revize62.py). WP: grup bazında bant videosu/poster alanı.

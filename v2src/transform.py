@@ -538,5 +538,6 @@ exec(io.open(os.path.join(HERE, 'revize58.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize59.py'), encoding='utf-8').read()); _h = revize59(_h)  # Revize 59 (22.12.2026): tanıtım filmi v6; Wellisair 3D model
 exec(io.open(os.path.join(HERE, 'revize60.py'), encoding='utf-8').read()); _h = revize60(_h)  # Revize 60 (23.12.2026): Wellisair zemini turkuaz-yeşil
 exec(io.open(os.path.join(HERE, 'revize61.py'), encoding='utf-8').read()); _h = revize61(_h)  # Revize 61 (23.12.2026): Biyolojik Dekontaminasyon grubu iki sütun
+exec(io.open(os.path.join(HERE, 'revize62.py'), encoding='utf-8').read()); _h = revize62(_h)  # Revize 62 (23.12.2026): biyo-dekontaminasyon bant videosu, bölünmez başlık
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

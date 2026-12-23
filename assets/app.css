@@ -6074,3 +6074,25 @@ html body .k58-gf{margin-top:44px}
  html body #ucG.k61 .k58-bdg{justify-content:flex-start}
  html body #ucG.k61 .k58-bdc{padding:22px 20px}
 }
+
+/* Revize 62: Biyo-dekontaminasyon üst bandı */
+html body #site #vUrunler .k17-hero.k62{background:#0B1F29!important}
+html body #site #vUrunler .k17-hero.k62::before{display:none!important}
+html body #site #vUrunler .k17-hero.k62>.k17-m.k17-m.k17-m{left:0!important;right:0!important;width:auto!important;-webkit-mask-image:none!important;mask-image:none!important;background:#0B1F29}
+html body #site #vUrunler .k17-hero.k62>.k17-m>:is(video,img){object-fit:cover!important;object-position:var(--fp,100% 50%)!important;width:100%!important;height:100%!important;left:0!important;right:0!important}
+html body #site #vUrunler .k17-hero.k62>.k17-m.k62-rm>video{display:none}
+html body #site #vUrunler .k17-hero.k62>.k17-m.k62-rm{background:#0B1F29 center/cover no-repeat}
+html body #site #vUrunler .k17-hero.k62>.pg-in{z-index:2}
+html body #site #vUrunler .k17-hero.k62 #ucH{color:#FFFFFF!important}
+html body #site #vUrunler .k17-hero.k62 #ucP{color:#E1EEF2!important}
+html body #site #vUrunler .k17-hero.k62 #ucEy{color:#7FD6D3!important}
+html body #site #vUrunler .k17-hero.k62 .bc,html body #site #vUrunler .k17-hero.k62 .bc :is(ol,li,a,span){color:#CDE1E8!important}
+html body #site #vUrunler .k17-hero.k62 .bc li::before,html body #site #vUrunler .k17-hero.k62 .bc li::after{color:#CDE1E8!important;border-color:#CDE1E8!important}
+@media (max-width:600px){
+ html body #site #vUrunler .k17-hero.k62>.k17-m.k17-m.k17-m{position:absolute!important;top:72px!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;order:0}
+ html body #site #vUrunler .k17-hero.k62>.pg-in.pg-in{padding-top:clamp(200px,58vw,260px)!important}
+ html body #site #vUrunler>.pg.k17-hero.k17-hero.k62>.k17-m.k17-m::after{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(11,31,41,0) 0%,rgba(11,31,41,0) 30%,rgba(11,31,41,.75) 62%,rgba(11,31,41,.75) 100%)}
+}
+@media (min-width:601px) and (max-width:1100px){
+ html body #site #vUrunler>.pg.k17-hero.k17-hero.k62>.k17-m.k17-m::after{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(11,31,41,.75) 0%,rgba(11,31,41,.6) 45%,rgba(11,31,41,0) 75%)}
+}

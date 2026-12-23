@@ -330,6 +330,28 @@ for(const [l,o] of Object.entries({"tr": {"k58_bd_h": "Biyolojik Dekontaminasyon
    const R=document.createElement('div');R.className='k61-r';R.appendChild(bdg);
    G.append(L,R);G.classList.add('k61');gi.classList.add('k61-h');});};
 })();
+
+/* ===== Revize 62: Biyo-dekontaminasyon bant videosu + bölünmez başlık ===== */
+(function(){const g=window.k58Grp;if(!g)return;const B=window.IF_BASE||'';
+ const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
+ const NEW={v:'biyodekon-loop',vm:'biyodekon-loop-dikey',fp:'100% 50%'};
+ function vid(on){const hero=document.querySelector('#vUrunler .k17-hero');if(!hero)return false;hero.classList.toggle('k62',on);
+  const f=hero.querySelector('.k17-m');if(!f||!f.firstElementChild)return false;const el=f.firstElementChild;
+  if(!f.dataset.k62o)f.dataset.k62o=JSON.stringify({src:el.getAttribute('src'),po:el.getAttribute('poster')||'',fp:el.style.getPropertyValue('--fp')});
+  const O=JSON.parse(f.dataset.k62o),mob=matchMedia('(max-width:600px)').matches;
+  let src,po,fp;if(on){const n=mob?NEW.vm:NEW.v;po=B+'media/video/'+n+'-poster.webp';src=el.tagName==='VIDEO'?B+'media/video/'+n+'.mp4':po;fp=mob?'50% 50%':NEW.fp;}
+  else{src=O.src;po=O.po;fp=O.fp;}
+  if(el.tagName==='VIDEO'&&on&&RM()){el.pause();}
+  if(el.getAttribute('src')!==src){el.setAttribute('src',src);if(el.tagName==='VIDEO'){el.poster=po;el.load();if(!(on&&RM())){const p=el.play();if(p&&p.catch)p.catch(()=>{});}}}
+  if(el.tagName==='VIDEO'){if(on){el.defaultPlaybackRate=1;el.playbackRate=1;if(!el.k62){el.k62=1;['loadedmetadata','play','ratechange'].forEach(e=>el.addEventListener(e,()=>{if(hero.classList.contains('k62')&&el.playbackRate!==1)el.playbackRate=1;}));}}}
+  el.style.setProperty('--fp',fp);f.classList.toggle('k62-rm',on&&el.tagName==='VIDEO'&&RM());return true;}
+ function ttl(on){const h=document.getElementById('ucH');if(!h)return;const sp=h.querySelector('.k62-nw');
+  if(on&&!sp){const t=h.textContent.trim(),m=t.match(/^(\S+-\S+)\s+(.+)$/);if(m){h.textContent='';const s=document.createElement('span');s.className='k62-nw';s.textContent=m[1];h.append(s,' '+m[2]);}}
+  else if(!on&&sp)h.textContent=h.textContent;}
+ let mo=null;function watch(){const h=document.getElementById('ucH');if(!h||mo)return;mo=new MutationObserver(()=>{const on=!!document.querySelector('#vUrunler .k17-hero.k62');if(on&&!h.querySelector('.k62-nw'))ttl(true);});mo.observe(h,{childList:true,characterData:true,subtree:true});}
+ function apply(on){if(!vid(on)){let n=0;const t=setInterval(()=>{if(vid(on)||++n>20)clearInterval(t);},150);}}
+ window.k58Grp=function(on){g(on);apply(!!on);};
+})();
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;
