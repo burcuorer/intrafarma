@@ -6257,3 +6257,6 @@ html[data-page=home] body #hucre.cell-sec.k25>.hs-h{max-width:506px}
 }
 /* dar masaüstü (1024–1279): sütun 506'dan dar; düğme yazısı iki satıra iner, yükseklik 52 px kalır */
 @media (min-width:1024px) and (max-width:1279px){html[data-page=home] body #hucre .k25-btns :is(.k42-go,.b-pri){white-space:normal;line-height:1.2;text-align:start}}
+
+/* Revize 73 madde 1: "17 ortak" yazısı yok; .pt-head::after çizgisi (flex:1) satır sonuna uzar */
+html body #kurul-ozet .k13-pt-n{display:none!important}

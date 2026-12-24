@@ -786,7 +786,7 @@ urBuild();
  G.querySelectorAll('.k13-ql-c').forEach(c=>{const b=B[+c.dataset.i]||{};if(b.img){const r=c.querySelector('.k13-ql-r');r.classList.add('has-img');r.innerHTML='<img src="'+esc2(b.img)+'" alt="'+esc2(b.ad||r.querySelector('b').textContent)+'">';}
   else if(b.var){const s=c.querySelector('small');s.dataset.t='ql_d'+(+c.dataset.i+1);s.textContent=tr(s.dataset.t);}});}}
 /* İş birlikleri başlık satırı: "35+ ortak" */
-{const h=$('#kurul-ozet .pt-head');if(h&&!h.querySelector('.k13-pt-n')){const s=document.createElement('span');s.className='k13-pt-n';s.dataset.t='k13_pt_n';s.innerHTML=tr('k13_pt_n');h.appendChild(s);}}
+/* Revize 73 madde 1: .k13-pt-n (17 ortak) eklenmez */
 /* ===== Revize 15 ===== */
 /* rakamlar: tek kaynak (WordPress: IF_CMS.rakam) — [data-rk] öğeleri dil değişince de güncellenir */
 window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||38),ptn:String(window.k50N?k50N():17)});

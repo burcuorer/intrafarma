@@ -548,5 +548,6 @@ exec(io.open(os.path.join(HERE, 'revize68.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize70.py'), encoding='utf-8').read()); _h = revize70(_h, os.environ.get('R70', '123'))  # Revize 70 (23.12.2026): yeni ürün görselleri, Mezenkimal Kök Hücre, uygulama videoları bağlantı yoksa gizli
 exec(io.open(os.path.join(HERE, 'revize71.py'), encoding='utf-8').read()); _h = revize71(_h, os.environ.get('R71', '12345'))  # Revize 71 (24.12.2026): firmanın sunum dönüşü
 exec(io.open(os.path.join(HERE, 'revize72.py'), encoding='utf-8').read()); _h = revize72(_h, os.environ.get('R72', '1234'))  # Revize 72 (24.12.2026): ana sayfa hücre bölümü (masaüstü)
+exec(io.open(os.path.join(HERE, 'revize73.py'), encoding='utf-8').read()); _h = revize73(_h, os.environ.get('R73', '123'))  # Revize 73 (24.12.2026): kontrol sonrası üç düzeltme
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))
