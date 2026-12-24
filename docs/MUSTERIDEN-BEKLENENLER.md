@@ -65,3 +65,15 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 ## Revize 70 (23.12.2026)
 - Mezenkimal Kök Hücre görseli temsili; firma güncel etiketi gönderince değişecek.
 - Uygulama videosu hangi ürünlere eklenecek + YouTube bağlantıları (bağlantı girilmeyen üründe bölüm görünmez).
+
+## Revize 71 (24.12.2026)
+**Onaylanan görseller:** SW-ABMC (BMAC), Chronohyal Time, Mezenkimal Kök Hücre (temsili görsel onaylandı), Nuvohla Room.
+**Reddedilen:** IF PRP Kit görseli — ürün "Görsel yakında" ile kalır.
+**Hâlâ bekleniyor:**
+- 19 ürünün metinleri (slogan, kısa açıklama, kartlar); Nuvohla Room ve Nuvohla Lift dahil — sitede bu iki ürün için metin yazılmadı.
+- Ürünlerin orijinal etiketleri / güncel ambalaj görselleri.
+- İş ortağı logoları.
+- Etkinlikler (kongre, fuar, eğitim).
+- Klinik alan eşleştirme listesi (ürün başına).
+- Uygulama videoları (YouTube bağlantıları).
+

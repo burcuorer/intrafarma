@@ -8,3 +8,5 @@ Yalnız Türkçesi olan anahtarlar (diğer 6 dilde şimdilik Türkçesi görün�
 - Revize 64: k64_s0_h, k64_s0_p, k64_s0_cta, v_cap6
 - Revize 68: k68_clr
 - Revize 68: pgg_p (Türkçesinden "Haberler, " çıktı; diğer dillerde "News…" karşılığı da çıkarılmalı)
+- Revize 71 madde 1: k31_dr_r, k36_dr2_r, k49_dr3_d, k71_dr6_n, k71_dr6_r, k71_dr7_n, k71_dr7_r, k71_dr8_n, k71_dr8_r, bk_h, pgb_p (TR değişti/yeni; diğer dillerde eski hâli duruyor)
+- Revize 71 madde 2: fq_a3 (TR "en kısa sürede"; diğer dillerde "iki iş günü" geçiyor, güncellenecek), k71_svf

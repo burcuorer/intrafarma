@@ -461,3 +461,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Madde 3: alt kartlar yerine üç adımlı şerit (.k72; 0–6,5 / 6,5–14,5 / 14,5–24 sn) ve kelime kelime cümle; telefon/tablette eski kartlar. Yeni metin yok (k42_e1..3, k42_h1..4).
 - Madde 4: düğmeler 506 px ızgara (1024–1279 arasında sütun kadar), üçü 52 px, aralık 12 px; .k43-cta masaüstünde .k25-btns içine taşınır.
 - Temada hücre modülü (cell.js) ve bu CSS/JS birlikte taşınmalı; önbellek eki derlemede içerik özetiyle otomatik değişir.
+
+## Revize 71 (24.12.2026)
+- Madde 1: Danışman Hekimlerimiz 8 kişi (3 yeni: Gülis Kavadar, Buğra Çetin, Gökhan Meriç; fotoğraflar media/hekim/). 6+ kartta ≥1100 4+4, 761–1099 3+3+2 (son satır ortalı), satır yükseklikleri eşit; telefonda yatay kaydırma aynı. Pinto ve Capparucci'nin gri alt satırı kalktı. Başlık "Danışman Hekimlerimiz".
+- Madde 2: "SYNCHRO FORTE" (adres synchro-forte; eski syncro-forte yönlenir). "Lipocell Mini" + küçük etiket "SVF seçeneği ile" (kart, ürün sayfası, Pro kartı ve penceresi; IF_ETK71 eşlemesi). Adres ve görseller lipocell-mini-svf olarak kalır, lipocell-mini de açılır. WP: ürün kaydında "ad yanı etiket" alanı. SSS fq_a3 "en kısa sürede". Biz Kimiz sayacı 35+ global ortak (ana sayfa sayacıyla aynı kaynak IF_RAKAM.ortak); "17 üretici ve iş ortağı" yazısı kalktı, logo listesi duruyor.
+- Madde 3: Nuvohla → "Nuvohla Room" (eski nuvohla adresi çalışır, görsel nuvohla.webp) + yeni "Nuvohla Lift" (grup a=6, klinik alanları Room ile aynı). Tek görsel (küçük resim ve 3D yok), zemin Wellisair ile aynı açık turkuaz (--wellis-bg). Metin yok.
+- Madde 4: 3B görseller (yan, on/, glb/) revize-71-1..3.zip ile; Chronohyal Time yeni. Bu ürünlerde adres eki ?v=73 (V73 listesi revize71.py ve build.py).
+- Bilgi talepleri "Pazarlama" birimine düşer (e-posta adresi repoda yok; canlıya geçişte WP'de girilir).
+- Genel ilke: her kayıt türünde "Sitede göster / gizle" anahtarı. Gizli kayıt saklanır ama sitenin hiçbir yerinde görünmez. Ürün metninin her bloğu ayrı ayrı gizlenebilir ve "herkese açık / yalnız Pro" seçilebilir. Boş ya da gizli alan boşluk bırakmaz.
+
