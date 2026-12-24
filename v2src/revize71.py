@@ -53,6 +53,25 @@ CSS71_1 = r"""
 """
 
 
+TR71_2 = {
+    'fq_a3': 'Sağlık profesyonelleri alanına girip “Bilgi talebi” formunu doldurmanız yeterlidir. Talebiniz bölge sorumlusuna iletilir ve en kısa sürede sizinle iletişime geçilir. Klinik eğitimler ve atölye çalışmaları için aynı formu kullanabilirsiniz.',
+    'k71_svf': 'SVF seçeneği ile',
+}
+
+JS71_2 = r"""
+/* ===== Revize 71 madde 2: ad yanındaki küçük etiket (ürün kartı, ürün sayfası, Pro kartı ve penceresi) ===== */
+window.IF_ETK71=window.IF_ETK71||{"Lipocell Mini":"k71_svf"};
+window.k71E=n=>{const k=(window.IF_ETK71||{})[n];if(!k)return '';const v=IF.tr(k);return ' <small class="k71-etk">'+String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])+'</small>';};
+"""
+
+CSS71_2 = r"""
+/* Revize 71 madde 2: "SVF seçeneği ile" etiketi */
+html body .k71-etk{display:inline-block;vertical-align:middle;margin-inline-start:.45em;padding:3px 9px;border-radius:99px;background:#E3F4F3;color:#1F6E6A;font:600 11px/1.3 var(--f-b);letter-spacing:.01em;white-space:nowrap;text-transform:none}
+html body h1.k36-h .k71-etk{font-size:13px;padding:4px 11px;transform:translateY(-.15em)}
+html body #zTitle .k71-etk{font-size:12px}
+"""
+
+
 def revize71(h, madde='12345'):
     if '1' in madde:
         h = _r71("window.IF_HEKIM=window.IF_HEKIM||[{img:'media/hekim/benedetto-pinto.webp',n:'k31_dr_n',r:'k31_dr_r',d:'k31_dr_d'},{img:'assets/img/hekim-capparucci.webp',n:'k36_dr2_n',r:'k36_dr2_r',d:'k36_dr2_d',pos:'50% 18%'},",
@@ -64,4 +83,21 @@ def revize71(h, madde='12345'):
                  "{img:'media/hekim/gokhan-meric.webp',n:'k71_dr8_n',r:'k71_dr8_r',pos:'50% 22%'}];", h)
         h = _tr71(h, TR71_1)
         h = _css71(h, CSS71_1)
+    if '2' in madde:
+        # SYNCHRO FORTE (adres synchro-forte aynı; eski syncro-forte SLU51 ile çalışır)
+        h = _r71('"SYNCRO FORTE"', '"SYNCHRO FORTE"', h, 3)
+        # Lipocell Mini: adres ve görseller eski kalır (SLA51 ad → lipocell-mini-svf); yeni ad biçimindeki adres de açılır
+        h = _r71('"Lipocell Mini + SVF"', '"Lipocell Mini"', h, 2)
+        h = _r71('window.SLA51={"Regenflex BIOPLUS": "regenflex-bio-plus",', 'window.SLA51={"Lipocell Mini": "lipocell-mini-svf","Regenflex BIOPLUS": "regenflex-bio-plus",', h)
+        h = _r71('window.SLU51={"regenflex-bioplus": "regenflex-bio-plus",', 'window.SLU51={"lipocell-mini": "lipocell-mini-svf","regenflex-bioplus": "regenflex-bio-plus",', h)
+        h = _r71("<b>'+esc(k44N(p.n))+'</b>", "<b>'+esc(k44N(p.n))+k71E(p.n)+'</b>", h)
+        h = _r71("<b>'+k37Nm(k44N(p.n))+'</b>", "<b>'+k37Nm(k44N(p.n))+k71E(p.n)+'</b>", h)
+        h = _r71('<h1 class="k36-h">\'+esc2(p.n)+\'</h1>', '<h1 class="k36-h">\'+esc2(p.n)+k71E(p.n)+\'</h1>', h)
+        h = _r71("$('#zTitle').textContent=n", "$('#zTitle').textContent=n;if(window.k71E&&k71E(n))$('#zTitle').insertAdjacentHTML('beforeend',k71E(n))", h)
+        # Biz Kimiz sayacı: 35+ global ortak (ana sayfadaki sayaçla aynı kaynak, IF_RAKAM.ortak); "17 üretici ve iş ortağı" yazısı kalkar
+        h = _r71('<b class="k12-n" data-rk="ptn">17</b><small data-t="k12_s3"></small>', '<b class="k12-n" data-rk="ortak">35+</b><small data-t="k12_s3"></small>', h)
+        h = _r71('<span class="k12-hn" data-t="k12_pt_n"></span>', '', h)
+        h = _r71('const IF=window.IF=', JS71_2 + 'const IF=window.IF=', h)
+        h = _tr71(h, TR71_2)
+        h = _css71(h, CSS71_2)
     return h

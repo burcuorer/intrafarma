@@ -187,7 +187,7 @@ function ucCard(p,i,L,AX){const AXC=IF.AXC||[],open=!!p.open;
  const art=p.img?'<span class="uc-art" aria-hidden="true"><img class="uc-ci" src="'+esc2(p.img)+'" alt="" loading="lazy" decoding="async"></span>'
   :'<span class="uc-art uc-soon" aria-hidden="true"><i></i><em>'+esc2(tr('img_soon'))+'</em></span>';
  const bd=(p.pr?'<em class="uc-bd pr">'+esc2(tr('bdg_pr'))+'</em>':'')+(p.nw?'<em class="uc-bd nw">'+esc2(tr('bdg_nw'))+'</em>':'');
- return '<a class="uc-c'+(p.img?' has-img':' no-img')+'" data-axis="'+p.a+'" href="'+ucHref({urun:i})+'" style="--tc:'+(AXC[p.a]||'#17707A')+'">'+art+(bd?'<span class="uc-bds">'+bd+'</span>':'')+'<span class="uc-t">'+esc2(AX[p.a])+'</span><b>'+k37Nm(k44N(p.n))+'</b><span class="uc-acc'+(open?' open':'')+'"><span class="l">'+esc2(tr(open?'cat_pub':'cat_pro'))+'</span><span class="s">'+esc2(tr(open?'cat_pub_s':'cat_pro_s'))+'</span></span><span class="uc-go" aria-hidden="true">→</span></a>';}
+ return '<a class="uc-c'+(p.img?' has-img':' no-img')+'" data-axis="'+p.a+'" href="'+ucHref({urun:i})+'" style="--tc:'+(AXC[p.a]||'#17707A')+'">'+art+(bd?'<span class="uc-bds">'+bd+'</span>':'')+'<span class="uc-t">'+esc2(AX[p.a])+'</span><b>'+k37Nm(k44N(p.n))+k71E(p.n)+'</b><span class="uc-acc'+(open?' open':'')+'"><span class="l">'+esc2(tr(open?'cat_pub':'cat_pro'))+'</span><span class="s">'+esc2(tr(open?'cat_pub_s':'cat_pro_s'))+'</span></span><span class="uc-go" aria-hidden="true">→</span></a>';}
 
 function renderUC(){
  if(P!=='urunler')return;
@@ -250,7 +250,7 @@ function k36Det(p,L,axn){const D=$('#ucD');if(!D)return;
  const info=D.querySelector('.uc-info'),dg=D.querySelector('.uc-dg'),box=D.querySelector('.uc-box');if(!info||!dg)return;
  D.insertAdjacentHTML('afterbegin','<nav class="k36-bc" aria-label="'+esc2(tr('bc_l')!=='bc_l'?tr('bc_l'):'Sayfa yolu')+'"><ol></ol></nav>');
  setTimeout(()=>{const s=document.querySelector('#vUrunler .pg-det .bc ol'),t=D.querySelector('.k36-bc ol');if(s&&t)t.innerHTML=s.innerHTML;},0);
- info.insertAdjacentHTML('afterbegin','<div class="k36-hd"><p class="k36-ey">'+esc2(ey)+'</p><h1 class="k36-h">'+esc2(p.n)+'</h1>'
+ info.insertAdjacentHTML('afterbegin','<div class="k36-hd"><p class="k36-ey">'+esc2(ey)+'</p><h1 class="k36-h">'+esc2(p.n)+k71E(p.n)+'</h1>'
   +(slg?'<p class="k36-slg">'+esc2(slg)+'</p>':'')+'<p class="k36-p">'+esc2(ds)+'</p></div>'
   +(faz.length?'<ol class="k36-faz">'+faz.map(f=>'<li><span class="k36-fn">'+esc2(tr('k36_faz')+' '+R[f.i])+'</span>'+(f.g?'<b>'+esc2(f.g)+'</b>':'')
      +(f.t?'<strong>'+esc2(f.t)+'</strong>':'')+(f.a?'<small>'+esc2(f.a)+'</small>':'')+'</li>').join('')+'</ol>':'')

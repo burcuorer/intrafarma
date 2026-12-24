@@ -6186,6 +6186,11 @@ html body .k68-clr{margin-top:14px}
  html body #vHome #kurul-ozet #krG.kr-g:has(>:nth-child(6))>:nth-child(3n+1):nth-last-child(2),html body .soon-kur .soon-g:has(>:nth-child(6))>:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2!important}
  html body #vHome #kurul-ozet #krG.kr-g:has(>:nth-child(6))>:nth-child(3n+1):last-child,html body .soon-kur .soon-g:has(>:nth-child(6))>:nth-child(3n+1):last-child{grid-column:3/span 2!important}}
 
+/* Revize 71 madde 2: "SVF seçeneği ile" etiketi */
+html body .k71-etk{display:inline-block;vertical-align:middle;margin-inline-start:.45em;padding:3px 9px;border-radius:99px;background:#E3F4F3;color:#1F6E6A;font:600 11px/1.3 var(--f-b);letter-spacing:.01em;white-space:nowrap;text-transform:none}
+html body h1.k36-h .k71-etk{font-size:13px;padding:4px 11px;transform:translateY(-.15em)}
+html body #zTitle .k71-etk{font-size:12px}
+
 /* Revize 72 madde 2: sahne bölümün sağ %57'sini üstten alta kaplar; tuval kenarlarında yumuşak geçiş (sol %5, üst/alt %9) */
 @media (min-width:1024px){
 html[data-page=home]:not(.stage-full) body #hucre.cell-sec.k25{position:relative;overflow:hidden}
