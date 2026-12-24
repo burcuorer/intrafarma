@@ -6280,3 +6280,10 @@ html[dir=rtl] body :is(.uc-g .uc-c,#cat .pcard)>b .k37-dz{direction:ltr;unicode-
 
 /* Mobil 1 madde 1: alt çubuk (64 px + 10 px alt boşluk) footer'ı örtmez; koyu footer zemini çubuğun arkasında sürer */
 @media (max-width:760px){html:not(.stage-full) body #site-foot.site-foot{padding-bottom:calc(12px + 80px + env(safe-area-inset-bottom,0px))!important}}
+
+/* Mobil 1 madde 2: e-posta kutusu ızgarası içerik genişliğine göre büyümez; alan ve onay satırları kutuya sığar */
+html body .mailbox{grid-template-columns:minmax(0,1fr);overflow:hidden;overflow:clip}  /* clip: süs ::before yatay kaydırma yaratmaz, odaklanınca içerik sola kaymaz */
+html body .mailbox>*{min-width:0;max-width:100%}
+html body .mailbox .mrow input{width:auto;min-width:0;max-width:100%}
+html body .mailbox .chk{min-width:0;white-space:normal}
+html body .mailbox .chk>:not(input){min-width:0;overflow-wrap:anywhere;white-space:normal}

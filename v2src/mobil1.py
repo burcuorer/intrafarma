@@ -25,7 +25,7 @@ CSSM1_1 = r"""
 
 CSSM1_2 = r"""
 /* Mobil 1 madde 2: e-posta kutusu ızgarası içerik genişliğine göre büyümez; alan ve onay satırları kutuya sığar */
-html body .mailbox{grid-template-columns:minmax(0,1fr)}
+html body .mailbox{grid-template-columns:minmax(0,1fr);overflow:hidden;overflow:clip}  /* clip: süs ::before yatay kaydırma yaratmaz, odaklanınca içerik sola kaymaz */
 html body .mailbox>*{min-width:0;max-width:100%}
 html body .mailbox .mrow input{width:auto;min-width:0;max-width:100%}
 html body .mailbox .chk{min-width:0;white-space:normal}
