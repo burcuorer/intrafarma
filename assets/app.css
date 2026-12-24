@@ -6217,3 +6217,14 @@ html[dir=rtl] #hucre .k72 b>span{background-position:100% 100%}
 @media (prefers-reduced-motion:reduce){#hucre .k72 *,#hucre .k72 *::before,#hucre .k72 *::after{transition:none!important}}
 /* hareketsiz (3B'siz) yedek görünüm açıkken şerit ilerlemez; yer korunur, görünmez */
 #hucre:has(.k42-rm:not([hidden])) .k72{visibility:hidden}
+
+/* Revize 72 madde 4: düğmeler tek ızgara (506 px): yeşil üstte tam genişlik, altında eşit iki mavi; üçü 52 px, aralık 12 px */
+@media (min-width:1024px){
+html[data-page=home] body #hucre.cell-sec.k25>.k25-btns.k25-btns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(506px,100%);max-width:100%}
+html[data-page=home] body #hucre .k25-btns>.k42-go.k42-go{grid-column:1/-1;width:100%;box-sizing:border-box;height:52px;min-height:0;margin:0}
+html[data-page=home] body #hucre .k25-btns .b-pri{width:100%;box-sizing:border-box;height:52px;min-height:0;justify-content:space-between;padding-block:0;white-space:nowrap;margin:0}
+html[data-page=home] body #hucre.cell-sec .k25-btns .k43-cta{display:block;margin:0!important;grid-area:auto}
+html[data-page=home] body #hucre.cell-sec.k25>.hs-h{max-width:506px}
+}
+/* dar masaüstü (1024–1279): sütun 506'dan dar; düğme yazısı iki satıra iner, yükseklik 52 px kalır */
+@media (min-width:1024px) and (max-width:1279px){html[data-page=home] body #hucre .k25-btns :is(.k42-go,.b-pri){white-space:normal;line-height:1.2;text-align:start}}

@@ -1650,7 +1650,7 @@ if(complete())google();else banner();
   fit();mq.addEventListener('change',fit);IF.onLang.push(()=>requestAnimationFrame(fit));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',()=>requestAnimationFrame(fit));
   /* madde 4: "Eksozom ürünlerini keşfet" sarmalayıcısı masaüstünde düğme ızgarasına taşınır; altında eski yerine döner */
   const c=sec.querySelector('.k43-cta'),bx=sec.querySelector('.k25-btns');
-  if(c&&bx&&0){const yer=document.createComment('k43-cta');c.before(yer);
+  if(c&&bx&&1){const yer=document.createComment('k43-cta');c.before(yer);
    const tas=()=>{if(mq.matches){if(c.parentNode!==bx)bx.append(c);}else if(c.parentNode===bx)yer.after(c);};tas();mq.addEventListener('change',tas);}}}
 {const sec=document.getElementById('hucre'),K=IF.k42;
  if(sec&&K&&K.slot&&K.cA){const mq=matchMedia('(min-width:1024px)');
