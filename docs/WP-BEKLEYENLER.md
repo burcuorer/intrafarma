@@ -454,3 +454,10 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Madde 1: pext, imag (yenilendi), regenflex-t-m, mezenkimal-kok-hucre görselleri ve modelleri revize-70.zip ile; bu ürünlerde adres eki ?v=70.
 - Madde 2: Mezenkimal Kök Hücre görseli temsili; firma güncel etiketi gönderince değişecek. (media/urun/3d/mezenkimal-kok-hucre.webp, on/ ve glb/; eski sitedeki MKH- fotoğrafı build.py eşlemesinde geçersiz kılındı.)
 - Madde 3: Uygulama videoları — geçerli YouTube bağlantısı yoksa bölüm (başlık ve kartlar) hiç görünmez; bağlantısız kayıtlar gösterilmez (revize20.py VL). Kod, stil ve veri alanı duruyor.
+
+## Revize 72 (24.12.2026) — ana sayfa hücre bölümü (yalnız masaüstü ≥1024)
+- Madde 1: alıcı hücre eksozom kaynaşınca ~1,8 kat büyür (K42 lay(), S.gw); yarıçap en çok sahne genişliğinin %20si.
+- Madde 2: sahne (.cw) bölümün sağ %57si, tuvalde sol %5 / üst-alt %9 yumuşak maske (RTL aynalı); tam ekranda (stage-full) eski düzen.
+- Madde 3: alt kartlar yerine üç adımlı şerit (.k72; 0–6,5 / 6,5–14,5 / 14,5–24 sn) ve kelime kelime cümle; telefon/tablette eski kartlar. Yeni metin yok (k42_e1..3, k42_h1..4).
+- Madde 4: düğmeler 506 px ızgara (1024–1279 arasında sütun kadar), üçü 52 px, aralık 12 px; .k43-cta masaüstünde .k25-btns içine taşınır.
+- Temada hücre modülü (cell.js) ve bu CSS/JS birlikte taşınmalı; önbellek eki derlemede içerik özetiyle otomatik değişir.
