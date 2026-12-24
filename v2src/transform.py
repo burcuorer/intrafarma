@@ -551,5 +551,6 @@ exec(io.open(os.path.join(HERE, 'revize72.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize73.py'), encoding='utf-8').read()); _h = revize73(_h, os.environ.get('R73', '123'))  # Revize 73 (24.12.2026): kontrol sonrası üç düzeltme
 exec(io.open(os.path.join(HERE, 'mobil1.py'), encoding='utf-8').read()); _h = mobil1(_h, os.environ.get('M1', '123'))  # Mobil analiz düzeltmeleri (24.12.2026)
 exec(io.open(os.path.join(HERE, 'revize74.py'), encoding='utf-8').read()); _h = revize74(_h)  # Revize 74 (24.12.2026): ana sayfada 4 hekim
+exec(io.open(os.path.join(HERE, 'revize76.py'), encoding='utf-8').read()); _h = revize76(_h)  # Revize 76 (24.12.2026): tüm diller güncellendi
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

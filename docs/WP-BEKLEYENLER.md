@@ -485,3 +485,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Ana sayfa hekim bölümünde gösterilecek hekimler ve sırası panelden seçilebilir; en fazla 4 (n_kurul, varsayılan 4).
 - Yeni hekim eklenince ana sayfa uzamaz; hekim yalnızca Bilimsel Platform › Kurul sayfasında görünür (orada tüm hekimler, 4 + 4).
 - Düzen: ≥1100 px tek sıra 4 kart, 761–1099 px 2 + 2, telefonda yatay kaydırma. "Kurulun tamamı" bağlantısı her genişlikte görünür → bilim.html#kurul.
+
+## Revize 76 (24.12.2026, v2src/revize76.py) — tüm diller güncellendi
+- CEVIRI-BEKLEYENLER'deki ve sitede Türkçesi görünen bütün anahtarlar EN/ES/FR/IT/RU/AR'ye çevrildi; Arapçada dozlar yalıtıldı (LRI/PDI).
+- KVKK aydınlatma ve çerez politikası metinleri hukuki onay beklediği için yalnız Türkçe kaldı; onaylı çevirileri gelince panele girilir.
+- Türkçe dışındaki dillerde hücre bölümü düğmeleri uzun metinde iki satıra iner (Türkçe görünüm aynı).
