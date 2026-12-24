@@ -26,8 +26,8 @@ CSS73_2 = r"""
 /* Revize 73 madde 2: 1024–1279 px düğme yazıları tek satır. 14 px yazı, dar iç boşluk; 1024'te 14 px'lik yazı 422 px sütuna
    sığmadığından düğme ızgarası sola hizalı kalarak en çok 48 px genişler (sahnenin yumuşak maskeli kenarına, hücrelere değmez). */
 @media (min-width:1024px) and (max-width:1279px){
-html[data-page=home] body #hucre.cell-sec.k25>.k25-btns.k25-btns{width:min(506px,calc(100% + 48px))}
-html[data-page=home] body #hucre .k25-btns :is(.k42-go,.b-pri).k42-go,html[data-page=home] body #hucre .k25-btns .b-pri.b-pri{white-space:nowrap;font-size:14px;line-height:1.2}
+html[data-page=home] body #hucre.cell-sec.k25>.k25-btns.k25-btns{width:min(506px,calc(100% + 48px));max-width:none!important}
+html[data-page=home] body #hucre .k25-btns>.k42-go.k42-go,html[data-page=home] body #hucre .k25-btns .b-pri.b-pri{white-space:nowrap;font-size:14px;line-height:1.2}
 html[data-page=home] body #hucre .k25-btns>.k42-go.k42-go{padding-inline:10px 12px;gap:10px}
 html[data-page=home] body #hucre .k25-btns .b-pri.b-pri{padding-inline:14px 6px;gap:6px}
 html[data-page=home] body #hucre .k25-btns :is(.k42-go,.b-pri) span{font-size:14px;white-space:nowrap}
