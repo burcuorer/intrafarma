@@ -589,7 +589,7 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
   const x1=ax-sg*vw*.23*zs,r1=aR*(1-.27*zs),x2=((sg>0?.29:.71)-.5)*vw;
   /* Revize 72 madde 1: alıcı hücre başta küçük; eksozom kaynaşınca ~1,8 kat büyür, kaynak hafif küçülür; kapanışta büyük kalır */
   S.gw=(S.gw||0)+(((S.on&&S.t>=TT.fuse+.3)||(!S.on&&S.mode===2)?1:0)-(S.gw||0))*Math.min(1,dt*1.3);
-  const gw=ez(clamp(S.gw)),RS=aR*k*(1-.13*gw),R2=aR*k*lerp(.54,desk()?.96:.82,gw);S.rc.wx=((sg>0?.76:.24)-.5)*vw;S.rc.wy=ay;S.rc.wr=R2;S.sr=lerp(r1,RS,pb);
+  const gw=ez(clamp(S.gw)),RS=aR*k*(1-.13*gw),R2=Math.min(aR*k*lerp(.54,desk()?.96:.82,gw),vw*.2);S.rc.wx=((sg>0?.76:.24)-.5)*vw;S.rc.wy=ay;S.rc.wr=R2;S.sr=lerp(r1,RS,pb);
   return[lerp(x1,x2,pb),ay,S.sr];}
  /* Revize 45 madde 4: alıcı hücre masaüstünde canlı 3B — kaynak hücrenin şekil/dokuları paylaşılır, organeller yarı yarıya, pembe zar.
     Telefon/tablet, azaltılmış hareket ya da 3 sn boyunca ağır kare süresi → eski görsel (alici-hucre.webp) yedek olarak sürer. */

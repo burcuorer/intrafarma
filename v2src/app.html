@@ -6178,12 +6178,12 @@ html body .k68-clr{margin-top:14px}
 
 /* Revize 72 madde 2: sahne bölümün sağ %57'sini üstten alta kaplar; tuval kenarlarında yumuşak geçiş (sol %5, üst/alt %9) */
 @media (min-width:1024px){
-html[data-page=home] body #hucre.cell-sec.k25{position:relative;overflow:hidden}
-html[data-page=home] body #hucre.cell-sec.k25>.cw.cw{z-index:2!important;position:absolute!important;top:0;bottom:0;inset-inline-end:0;inset-inline-start:43%;grid-area:auto!important;align-self:stretch!important;justify-self:stretch!important;width:auto!important;height:auto;max-width:none!important;margin:0!important}
+html[data-page=home]:not(.stage-full) body #hucre.cell-sec.k25{position:relative;overflow:hidden}
+html[data-page=home]:not(.stage-full) body #hucre.cell-sec.k25>.cw.cw{z-index:2!important;position:absolute!important;top:0;bottom:0;inset-inline-end:0;inset-inline-start:43%;grid-area:auto!important;align-self:stretch!important;justify-self:stretch!important;width:auto!important;height:auto;max-width:none!important;margin:0!important}
 html[data-page=home]:not(.stage-full) body #hucre.cell-sec .cw #stage.stage{height:100%!important;min-height:0;aspect-ratio:auto}
 html[data-page=home]:not(.stage-full) body #hucre.cell-sec.k25 .cw .stage.stage>canvas#gl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 html[data-page=home][dir=rtl]:not(.stage-full) body #hucre.cell-sec.k25 .cw .stage.stage>canvas#gl{-webkit-mask-image:linear-gradient(270deg,transparent,#000 5%),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(270deg,transparent,#000 5%),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent)}
-html[data-page=home] body #hucre.cell-sec.k25>:is(.k25-btns,.k42-slot,.hs-h,.k43-cta){z-index:3}
+html[data-page=home]:not(.stage-full) body #hucre.cell-sec.k25>:is(.k25-btns,.k42-slot,.hs-h,.k43-cta){z-index:3}
 html[data-page=home] body #hucre.cell-sec.k25>:is(.k15-hv,.k16-hv-lab,.k27-vin){z-index:-1}
 }
 </style>
@@ -9738,7 +9738,7 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
   const x1=ax-sg*vw*.23*zs,r1=aR*(1-.27*zs),x2=((sg>0?.29:.71)-.5)*vw;
   /* Revize 72 madde 1: alıcı hücre başta küçük; eksozom kaynaşınca ~1,8 kat büyür, kaynak hafif küçülür; kapanışta büyük kalır */
   S.gw=(S.gw||0)+(((S.on&&S.t>=TT.fuse+.3)||(!S.on&&S.mode===2)?1:0)-(S.gw||0))*Math.min(1,dt*1.3);
-  const gw=ez(clamp(S.gw)),RS=aR*k*(1-.13*gw),R2=aR*k*lerp(.54,desk()?.96:.82,gw);S.rc.wx=((sg>0?.76:.24)-.5)*vw;S.rc.wy=ay;S.rc.wr=R2;S.sr=lerp(r1,RS,pb);
+  const gw=ez(clamp(S.gw)),RS=aR*k*(1-.13*gw),R2=Math.min(aR*k*lerp(.54,desk()?.96:.82,gw),vw*.2);S.rc.wx=((sg>0?.76:.24)-.5)*vw;S.rc.wy=ay;S.rc.wr=R2;S.sr=lerp(r1,RS,pb);
   return[lerp(x1,x2,pb),ay,S.sr];}
  /* Revize 45 madde 4: alıcı hücre masaüstünde canlı 3B — kaynak hücrenin şekil/dokuları paylaşılır, organeller yarı yarıya, pembe zar.
     Telefon/tablet, azaltılmış hareket ya da 3 sn boyunca ağır kare süresi → eski görsel (alici-hucre.webp) yedek olarak sürer. */
