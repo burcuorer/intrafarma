@@ -470,3 +470,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Bilgi talepleri "Pazarlama" birimine düşer (e-posta adresi repoda yok; canlıya geçişte WP'de girilir).
 - Genel ilke: her kayıt türünde "Sitede göster / gizle" anahtarı. Gizli kayıt saklanır ama sitenin hiçbir yerinde görünmez. Ürün metninin her bloğu ayrı ayrı gizlenebilir ve "herkese açık / yalnız Pro" seçilebilir. Boş ya da gizli alan boşluk bırakmaz.
 
+
+## Revize 73 (24.12.2026)
+- Madde 1: ana sayfa "Global İş Birliklerimiz" satırında sayı yok (k13_pt_n ve k12_pt_n artık kullanılmıyor); ortak sayısı yalnız sayaçlarda (35+, IF_RAKAM.ortak).
+- Madde 2: hücre bölümü 1024–1279 px düğmeler tek satır, 14 px; 1024–1199 arasında düğme ızgarası sütundan en çok 48 px geniş (en çok 506 px). ≥1280 değişmedi.
+- Madde 3: ürün adında " · " sonrası doz; kurumsal ve Pro kartlarda ad ilk satırda bütün, doz alt satırda (k37Nm, .k73-ad / .k37-dz). WP: üründe "ad" ve "doz/varyant" ayrı alan.
