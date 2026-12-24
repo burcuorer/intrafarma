@@ -6191,6 +6191,17 @@ html body .k71-etk{display:inline-block;vertical-align:middle;margin-inline-star
 html body h1.k36-h .k71-etk{font-size:13px;padding:4px 11px;transform:translateY(-.15em)}
 html body #zTitle .k71-etk{font-size:12px}
 
+/* Revize 71 madde 3: Nuvohla Room / Lift — tek görsel, zemin Wellisair ile aynı açık turkuaz (--wellis-bg) */
+html body #vUrunler#vUrunler#vUrunler a.uc-c:is([href*="urun=nuvohla&"],[href$="urun=nuvohla"],[href*="urun=nuvohla-lift"]) .uc-art,
+html body #vUrunler #ucD#ucD#ucD#ucD .uc-vis:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"]),
+html body #zoom#zoom#zoom#zoom .pph:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"]){background:var(--wellis-bg)!important;background-color:var(--wellis-bg-dis)!important}
+html body #vUrunler#vUrunler#vUrunler a.uc-c:is([href*="urun=nuvohla&"],[href$="urun=nuvohla"],[href*="urun=nuvohla-lift"]) .uc-art::after,
+html body #vUrunler #ucD#ucD#ucD#ucD .uc-vis:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])::before,
+html body #vUrunler #ucD#ucD#ucD#ucD .uc-vis:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])::after,
+html body #zoom#zoom#zoom#zoom .pph:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])::before,
+html body #zoom#zoom#zoom#zoom .pph:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])::after{display:none!important}
+html body #ucD .uc-vis:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])>:is(small,span),html body #zoom .pph:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"]) :is(small,span,p,b){color:#12365F!important}
+
 /* Revize 72 madde 2: sahne bölümün sağ %57'sini üstten alta kaplar; tuval kenarlarında yumuşak geçiş (sol %5, üst/alt %9) */
 @media (min-width:1024px){
 html[data-page=home]:not(.stage-full) body #hucre.cell-sec.k25{position:relative;overflow:hidden}

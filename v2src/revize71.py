@@ -72,6 +72,20 @@ html body #zTitle .k71-etk{font-size:12px}
 """
 
 
+CSS71_3 = r"""
+/* Revize 71 madde 3: Nuvohla Room / Lift — tek görsel, zemin Wellisair ile aynı açık turkuaz (--wellis-bg) */
+html body #vUrunler#vUrunler#vUrunler a.uc-c:is([href*="urun=nuvohla&"],[href$="urun=nuvohla"],[href*="urun=nuvohla-lift"]) .uc-art,
+html body #vUrunler #ucD#ucD#ucD#ucD .uc-vis:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"]),
+html body #zoom#zoom#zoom#zoom .pph:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"]){background:var(--wellis-bg)!important;background-color:var(--wellis-bg-dis)!important}
+html body #vUrunler#vUrunler#vUrunler a.uc-c:is([href*="urun=nuvohla&"],[href$="urun=nuvohla"],[href*="urun=nuvohla-lift"]) .uc-art::after,
+html body #vUrunler #ucD#ucD#ucD#ucD .uc-vis:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])::before,
+html body #vUrunler #ucD#ucD#ucD#ucD .uc-vis:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])::after,
+html body #zoom#zoom#zoom#zoom .pph:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])::before,
+html body #zoom#zoom#zoom#zoom .pph:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])::after{display:none!important}
+html body #ucD .uc-vis:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])>:is(small,span),html body #zoom .pph:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"]) :is(small,span,p,b){color:#12365F!important}
+"""
+
+
 def revize71(h, madde='12345'):
     if '1' in madde:
         h = _r71("window.IF_HEKIM=window.IF_HEKIM||[{img:'media/hekim/benedetto-pinto.webp',n:'k31_dr_n',r:'k31_dr_r',d:'k31_dr_d'},{img:'assets/img/hekim-capparucci.webp',n:'k36_dr2_n',r:'k36_dr2_r',d:'k36_dr2_d',pos:'50% 18%'},",
@@ -100,4 +114,10 @@ def revize71(h, madde='12345'):
         h = _r71('const IF=window.IF=', JS71_2 + 'const IF=window.IF=', h)
         h = _tr71(h, TR71_2)
         h = _css71(h, CSS71_2)
+    if '3' in madde:
+        # Nuvohla → Nuvohla Room (eski nuvohla adresi ve görsel adı aynı) + yeni Nuvohla Lift (aynı grup, klinik alan eşlemesi aynı: grup varsayılanı)
+        h = _r71('{"n": "Nuvohla", "a": 6}', '{"n": "Nuvohla Room", "a": 6}, {"n": "Nuvohla Lift", "a": 6}', h)
+        h = _r71('window.SLA51={', 'window.SLA51={"Nuvohla Room": "nuvohla",', h)
+        h = _r71('window.SLU51={', 'window.SLU51={"nuvohla-room": "nuvohla",', h)
+        h = _css71(h, CSS71_3)
     return h
