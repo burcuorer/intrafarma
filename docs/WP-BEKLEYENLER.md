@@ -480,3 +480,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Madde 1: telefonda (≤760) footer alt boşluğu sabit alt çubuk kadar (12 + 80 px + güvenli alan); © satırı ve sosyal düğmeler çubuğun üstünde kalır.
 - Madde 2: Pro ürün penceresi e-posta kutusu (.mailbox) tek sütun minmax(0,1fr), overflow:clip; alan ve onay satırları kutuya sığar.
 - Madde 3: telefonda Pro penceresi (#cat: kütüphane, belgeler, talepler) bütün olarak kayar; "Kapat" yapışkan, belge gönderim çubuğu alta yapışık; içerik değişince liste başına dönülür. Tablet ve masaüstü değişmedi.
+
+## Revize 74 (24.12.2026, v2src/revize74.py) — ana sayfada 4 hekim
+- Ana sayfa hekim bölümünde gösterilecek hekimler ve sırası panelden seçilebilir; en fazla 4 (n_kurul, varsayılan 4).
+- Yeni hekim eklenince ana sayfa uzamaz; hekim yalnızca Bilimsel Platform › Kurul sayfasında görünür (orada tüm hekimler, 4 + 4).
+- Düzen: ≥1100 px tek sıra 4 kart, 761–1099 px 2 + 2, telefonda yatay kaydırma. "Kurulun tamamı" bağlantısı her genişlikte görünür → bilim.html#kurul.

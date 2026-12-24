@@ -6296,3 +6296,7 @@ html body #cat.cat>#catBody{overflow:visible;min-height:0}
 html body #cat.cat>#catBody .dbar{bottom:0}  /* belge gönderim çubuğu artık #cat kaydırma alanına yapışır */
 html body #cat.cat>#catClose{position:sticky;inset:8px auto auto auto;flex:none;align-self:flex-end;margin:8px 8px -48px 0;z-index:6}
 }
+
+/* Revize 74: ana sayfa hekimleri 761–1099 px 2 + 2 (≥1100 tek sıra 4, telefonda yatay kaydırma aynı) */
+@media (min-width:761px) and (max-width:1099px){html body #vHome #kurul-ozet #krG.kr-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (min-width:1100px){html body #vHome #kurul-ozet #krG.kr-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
