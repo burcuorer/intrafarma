@@ -1626,6 +1626,32 @@ if(complete())google();else banner();
  new MutationObserver(go).observe(document.getElementById('alH')||document.body,{childList:true,characterData:true,subtree:true});}
 
 /* ===== Revize 48b: kart yuvası yüksekliği = en uzun Sonuç kartı (7 dil) + boşluk; sahneden sahneye bölüm yüksekliği değişmez ===== */
+
+/* ===== Revize 72 madde 3–4: hücre anlatım şeridi (masaüstü >=1024) — Salgılanma / Eksozom / Transfer; cümle kelime kelime.
+   Telefon/tablette eski kartlar sürer (CSS ile gizlenir/gösterilir). ===== */
+{const sec=document.getElementById('hucre'),U=IF.k42;
+ if(sec&&U&&U.slot&&U.card){const mq=matchMedia('(min-width:1024px)'),tr=k=>IF.tr(k),d=document.createElement('div');d.className='k72';
+  d.innerHTML='<ol aria-hidden="true"></ol><p class="k72-s" role="status"><span class="k72-vh"></span><b aria-hidden="true"></b></p>';
+  U.slot.appendChild(d);const ol=d.querySelector('ol'),b=d.querySelector('b'),vh=d.querySelector('.k72-vh');let li=[],w=0,cur=0;
+  const adim=()=>{ol.innerHTML=[1,2,3].map(i=>'<li><i></i><span></span></li>').join('');li=[...ol.children];li.forEach((e,i)=>{e.lastChild.textContent=tr('k42_e'+(i+1));});};
+  const yaz=s=>{cur=s;const t=String(tr('k42_h'+(s+1))||''),sp=document.createElement('span');vh.textContent=t;
+   t.split(/\s+/).filter(Boolean).forEach((k,n)=>{const e=document.createElement('em');e.textContent=k;e.style.setProperty('--n',n);sp.append(e,' ');});
+   b.classList.remove('go','x');b.classList.toggle('uz',s===3);b.replaceChildren(sp);void b.offsetWidth;b.classList.add('go');};
+  adim();yaz(0);
+  const oc=U.card;U.card=s=>{oc(s);if(s<0||s===cur)return;clearTimeout(w);b.classList.add('x');w=setTimeout(()=>yaz(s),300);};
+  (IF.onLang=IF.onLang||[]).push(()=>{adim();clearTimeout(w);yaz(cur);});
+  const T=[[0,6.5],[6.5,14.5],[14.5,24]];
+  (function f(){requestAnimationFrame(f);if(!mq.matches)return;const s=IF.c3&&IF.c3.story&&IF.c3.story();if(!s)return;
+   li.forEach((e,i)=>{const p=s.on?Math.max(0,Math.min(1,(s.t-T[i][0])/(T[i][1]-T[i][0]))):s.mode===2?1:0,on=s.on&&s.t>=T[i][0]&&s.t<T[i][1];
+    e.firstChild.style.setProperty('--p',p.toFixed(4));e.classList.toggle('on',on||(!s.on&&s.mode===2));e.classList.toggle('run',on);});})();
+  /* kapanış metni en uzun hâliyle ölçülür; şerit yüksekliği sabit kalır (bölüm zıplamaz) */
+  const fit=()=>{if(!mq.matches){sec.style.removeProperty('--k72h');return;}const c=d.cloneNode(true);c.style.cssText='position:absolute;visibility:hidden;left:0;top:0;width:'+d.offsetWidth+'px';
+   const bb=c.querySelector('b');bb.className='uz go';bb.textContent=tr('k42_h4');U.slot.appendChild(c);const hh=c.offsetHeight;c.remove();if(hh>0)sec.style.setProperty('--k72h',Math.ceil(hh)+'px');};
+  fit();mq.addEventListener('change',fit);IF.onLang.push(()=>requestAnimationFrame(fit));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',()=>requestAnimationFrame(fit));
+  /* madde 4: "Eksozom ürünlerini keşfet" sarmalayıcısı masaüstünde düğme ızgarasına taşınır; altında eski yerine döner */
+  const c=sec.querySelector('.k43-cta'),bx=sec.querySelector('.k25-btns');
+  if(c&&bx&&0){const yer=document.createComment('k43-cta');c.before(yer);
+   const tas=()=>{if(mq.matches){if(c.parentNode!==bx)bx.append(c);}else if(c.parentNode===bx)yer.after(c);};tas();mq.addEventListener('change',tas);}}}
 {const sec=document.getElementById('hucre'),K=IF.k42;
  if(sec&&K&&K.slot&&K.cA){const mq=matchMedia('(min-width:1024px)');
   const fit=()=>{if(!mq.matches){sec.style.removeProperty('--k48h');return;}
