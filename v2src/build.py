@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """app.html'den depo köküne (sabit adres) sayfaları ve ortak dosyaları üretir. Kullanım: python3 build.py"""
+V73_71 = ['arthroplus-kit', 'arthrys-2-mg', 'arthrys-5-mg', 'arthrys-regain', 'atrofit', 'chronohyal-time', 'chronohyal-volume', 'collpeak', 'collygen-membran', 'easy-prp', 'inartro', 'intra-type-ii', 'lipocell-mini-svf', 'milliexo', 'nuvohla', 'nuvohla-lift', 'osblass', 'plusflex-kit', 'regenflex-bio-plus', 'regenflex-kit', 'regenflex-starter', 'regenflex-t-m', 'sw-abmc-bmac', 'synchro-forte']  # Revize 71 madde 4
 import io, os, re, sys, shutil, hashlib, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..')
@@ -29,6 +30,10 @@ if os.path.isfile(os.path.join(_U3D, 'imag.webp')):
 for _k in [k for k, v in _IMG0.items() if '/MKH-' in v]: del _IMG0[_k]
 if os.path.isfile(os.path.join(_U3D, 'mezenkimal-kok-hucre.webp')):
     _IMG0['mezenkimal-kok-hucre'] = 'media/urun/3d/mezenkimal-kok-hucre.webp?v=70'
+# Revize 71 madde 4: kenarı temizlenen 3B görseller ?v=73
+for _k, _v in list(_IMG0.items()):
+    if _v.startswith('media/urun/3d/') and _v.split('/')[-1].split('.webp')[0] in V73_71:
+        _IMG0[_k] = _v.split('?')[0] + '?v=73'
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 

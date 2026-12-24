@@ -86,6 +86,12 @@ html body #ucD .uc-vis:is([data-u29="nuvohla"],[data-u29="nuvohla-lift"])>:is(sm
 """
 
 
+# Madde 4: revize-71-1..3.zip media/urun/3d/{,on/,glb/} — kenar temizliği; adres eki ?v=73 (Revize 72 önce yayınlandı)
+V73 = ['arthroplus-kit', 'arthrys-2-mg', 'arthrys-5-mg', 'arthrys-regain', 'atrofit', 'chronohyal-time', 'chronohyal-volume', 'collpeak',
+       'collygen-membran', 'easy-prp', 'inartro', 'intra-type-ii', 'lipocell-mini-svf', 'milliexo', 'nuvohla', 'nuvohla-lift', 'osblass',
+       'plusflex-kit', 'regenflex-bio-plus', 'regenflex-kit', 'regenflex-starter', 'regenflex-t-m', 'sw-abmc-bmac', 'synchro-forte']
+
+
 def revize71(h, madde='12345'):
     if '1' in madde:
         h = _r71("window.IF_HEKIM=window.IF_HEKIM||[{img:'media/hekim/benedetto-pinto.webp',n:'k31_dr_n',r:'k31_dr_r',d:'k31_dr_d'},{img:'assets/img/hekim-capparucci.webp',n:'k36_dr2_n',r:'k36_dr2_r',d:'k36_dr2_d',pos:'50% 18%'},",
@@ -120,4 +126,8 @@ def revize71(h, madde='12345'):
         h = _r71('window.SLA51={', 'window.SLA51={"Nuvohla Room": "nuvohla",', h)
         h = _r71('window.SLU51={', 'window.SLU51={"nuvohla-room": "nuvohla",', h)
         h = _css71(h, CSS71_3)
+    if '4' in madde:
+        V = "['" + "','".join(V73) + "']"
+        h = _r71("(['pext','imag','regenflex-t-m','mezenkimal-kok-hucre'].includes(sl)?'?v=70':'?v=68')",
+                 "(" + V + ".includes(sl)?'?v=73':['pext','imag','mezenkimal-kok-hucre'].includes(sl)?'?v=70':'?v=68')", h, 3)
     return h
