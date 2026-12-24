@@ -12,6 +12,7 @@ const track=$('#ptTrack');
  const a=document.createElement(u?'a':'span');a.className='pt-l'+(dk?' dk':'');
  if(u){a.href=u;a.target='_blank';a.rel='noopener';}
  if(copy){a.setAttribute('aria-hidden','true');if(u)a.tabIndex=-1;}
+ if(!f){a.classList.add('pt-tx');a.textContent=n;track.appendChild(a);return;}
  const im=new Image();im.src=/^(https?:)?\/\//.test(f)||f.charAt(0)==='/'?f:(window.IF_BASE||'')+'media/ortaklar/'+f+'.webp';im.alt=copy?'':n;im.dataset.n=n;a.title=n;im.loading='lazy';im.decoding='async';a.appendChild(im);track.appendChild(a);}));
 
 /* video hero: sequential silent clips, arrows, dots, pause */
@@ -558,7 +559,7 @@ if(matchMedia('(max-width:640px)').matches){addEventListener('scroll',()=>{const
 {const g=$('#krG');if(g){const O=(window.IF_CMS&&IF_CMS.orn)||{},ON=O.tag!==false,v=parseInt(O.n_kurul,10),HN=Math.max(4,(window.IF_HEKIM||[]).length),N=Math.min(4,isNaN(v)?4:Math.max(0,v));/* Revize 74: ana sayfada en fazla 4 hekim (n_kurul) */
  const AV='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="45" r="20"/><path d="M17 121c2-27 19-41 43-41s41 14 43 41z"/><path class="c" d="M47 81l13 17 13-17"/></svg>';
  if(!N)$('#kurul-ozet').hidden=true;
- const K49=IF_HEKIM.length?Math.max(1,Math.min(N,IF_HEKIM.length)):Math.max(N,1);g.style.setProperty('--k49n',K49);g.innerHTML=Array.from({length:K49},(_,j)=>{const i=j+1;return j<IF_HEKIM.length?k36Dr(j,'ana',tr,esc2):'<figure class="kr32-s" data-rv="up" aria-hidden="true" style="--i:'+j+'"><div class="mk-av a'+i+'">'+AV+'</div><figcaption><b data-t="soon_t">'+esc2(tr('soon_t'))+'</b></figcaption></figure>';}).join('');
+ const HA=Array.isArray(window.IF_HEKIM_ANA)?IF_HEKIM_ANA.filter(i=>IF_HEKIM[i]):null,HL=HA?HA.length:IF_HEKIM.length;const K49=HL?Math.max(1,Math.min(N,HL)):Math.max(N,1);g.style.setProperty('--k49n',K49);g.innerHTML=Array.from({length:K49},(_,j)=>{const i=j+1;return j<HL?k36Dr(HA?HA[j]:j,'ana',tr,esc2):'<figure class="kr32-s" data-rv="up" aria-hidden="true" style="--i:'+j+'"><div class="mk-av a'+i+'">'+AV+'</div><figcaption><b data-t="soon_t">'+esc2(tr('soon_t'))+'</b></figcaption></figure>';}).join('');
  g.querySelectorAll('[data-rv]').forEach(e=>io.observe(e));}}
 
 /* Pro: ürün kataloğu yalnızca Pro alanında indirilir (WordPress → İletişim ve sosyal medya → Ürün kataloğu) */

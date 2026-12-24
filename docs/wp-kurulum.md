@@ -1,47 +1,49 @@
-# WordPress test teması: kurulum notu (0.6.0, ön deneme)
+# WordPress teması 0.7.0: kurulum notu
 
-Hedef: **test.intrafarma.com.tr**. Canlı alan adına (intrafarma.com.tr) kurulmaz.
+Hedef: **test.intrafarma.com.tr**. Canlı alan adına kurulmaz. Test adresinde site arama motorlarına kapalıdır (`noindex`, kendiliğinden).
 
-## 1. Paket
-- Üretme: `python3 v2src/build_wp.py 0.6.0 dist` → `dist/intrafarma-2026-0.6.0.zip` (≈ 33 MB).
-- Zip repoya eklenmez (`.gitignore`: `dist/`).
-- Ürün görselleri pakette yok (madde 4b). Ürün görselleri panelden yüklenir; görsel yoksa nötr bir yer tutucu görünür. Eski siteye (`intrafarma.com.tr/wp-content`) bağlantı da yok; derleme bunu denetler.
+İki dosya var:
+- `intrafarma-2026-0.7.0.zip` (≈ 2,5 MB): tema.
+- `intrafarma-medya-0.7.0.zip` (≈ 74 MB): videolar, ürün görselleri ve 3D dosyaları. Tema güncellemelerinde yeniden kurulmaz.
 
-## 2. Yükleme
-1. **Görünüm → Temalar → Yeni ekle → Tema yükle** → zip → **Etkinleştir**.
-2. Sunucu 33 MB'lık dosyayı kabul etmezse temayı FTP ile `wp-content/themes/intrafarma-2026/` altına açın.
-3. **Ayarlar → Kalıcı bağlantılar → "Yazı adı"** → Kaydet.
-4. Tema etkinleşince şunlar kendiliğinden oluşur:
-   - sabit sayfalar;
-   - 7 yazı kategorisi: Bilimsel Platform, Güncel, Hekim Röportajı, Makale Özeti, Basında Biz, Haberler, Videolar;
-   - **Intrafarma Editör** rolü.
+## Kurulum (10 adım)
+1. WordPress paneline yönetici olarak girin.
+2. **Görünüm → Temalar → Yeni ekle → Tema yükle** → `intrafarma-2026-0.7.0.zip` → **Şimdi kur** → **Etkinleştir**.
+3. **Ayarlar → Kalıcı bağlantılar → "Yazı adı"** → **Kaydet**.
+4. Medya paketini yükleyin: **Ortam → Yeni ekle** → `intrafarma-medya-0.7.0.zip`. Sunucu bu büyüklükte dosya kabul etmezse hosting panelindeki **Dosya Yöneticisi** ile zip'i `wp-content/uploads/` klasörüne koyun (açmayın).
+5. **Intrafarma → Medya paketi** → **Paketi aç**. "Durum: kurulu" yazmalı. Dosyalar `wp-content/uploads/intrafarma-medya/` altına açılır.
+6. Siteyi açın: ana sayfa, ürünler, görseller ve videolar görünmeli. Bütün içerik (39 ürün, 8 hekim, 17 firma, 7 dilde metinler) hazır gelir.
+7. **Intrafarma → Talepler** → talep e-posta adreslerini girin (genel adres ve "Pazarlama birimi" adresi). Formlar bu adreslere düşer; otomatik yanıt gönderilmez.
+8. **Intrafarma → İletişim ve sosyal medya**: adres, telefon, e-posta ve katalog PDF'i (yalnız canlıya geçişte).
+9. İçerik ekibi için **Kullanıcılar → Yeni ekle** → rol: **Intrafarma Editör** (içerik serbest, tasarım ve tema ayarları kapalı).
+10. Aşağıdaki iki satır bloğunu hosting'deki `.htaccess` dosyasına ekletin (sıkıştırma ve uzun tarayıcı önbelleği; sunucuyu siz değiştirmezseniz hosting desteği ekler).
 
-## 3. Eklentiler (yalnız gerekenler)
-- **Zorunlu eklenti yok.** Tema tek başına çalışır.
-- **E-posta:** formların e-postaya ulaşması için bir SMTP eklentisi önerilir (ör. WP Mail SMTP). Sunucu e-postası çoğu zaman spam'e düşer.
-  - Alıcı adresi: **Intrafarma → İletişim ve sosyal medya**.
-  - Talep kayıtları her durumda **Intrafarma → Talepler**'de durur.
-- **Önbellek (isteğe bağlı):** WP Super Cache ya da LiteSpeed Cache.
-  - JS birleştirme ve erteleme kapalı olmalı.
-  - Tema dosyaları bu işlemlerden zaten hariç tutuluyor.
-
-## 4. wp-config.php önerileri (dosyaya Burcu ekler)
-```php
-define('DISALLOW_FILE_EDIT', true);   // tema/eklenti dosya düzenleyicisi kapalı
-define('WP_POST_REVISIONS', 10);
+```apache
+# Intrafarma: sıkıştırma
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+# Intrafarma: uzun tarayıcı önbelleği (tema dosyalarının adresinde sürüm eki var, güncellemede yenilenir)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
 ```
 
-## 5. Editör kullanıcısı
-1. **Kullanıcılar → Yeni ekle**.
-2. Rol: **Intrafarma Editör**.
-3. Şifreyi kullanıcıya doğrudan iletin; hiçbir dosyaya yazmayın.
+## Tema güncellemesi
+- Yeni tema zip'i 2. adımdaki gibi yüklenir; WordPress "mevcut temayı değiştir" diye sorar → **Değiştir**.
+- Panelde girilen her şey (ürünler, hekimler, listeler, metinler, talepler) veritabanında durur, güncellemede silinmez.
+- Medya paketi `uploads` klasöründe olduğu için güncellemede silinmez. Yeni medya paketi geldiğinde 4–5. adımlar tekrarlanır.
+- Yeni çeviriler tema güncellemesiyle gelir; panelde değiştirilmiş bir metin varsa panelinki geçerli kalır.
 
-Editör şu menüleri görür: Intrafarma, Yazılar, Ortam, Profil. Talepler, Intrafarma menüsünün altındadır.
-
-## 6. Test sitesi ayarı
-- **Ayarlar → Okuma → "Arama motorlarının siteyi dizine eklemesini engelle"** işaretli olsun.
-- Tema `test.` ile başlayan adreste ayrıca `noindex, nofollow` ekler.
-- Google Analytics, takip kodları ve gerçek iletişim bilgileri **eklenmez**; bunlar canlıya geçişte eklenir.
-
-## 7. Güncelleme
-Yeni zip'i aynı yolla yükleyin ve **"Yüklenenle değiştir"**i seçin. Panelde girilen içerik veritabanında durur, kaybolmaz.
+## Bilinmesi gerekenler
+- Eski siteden gelen adresler yeni sayfalara yönlenir (Görünüm → Özelleştir → **Intrafarma · Yönlendirme**). Testte geçici (302); "Kalıcı yönlendirme (301)" kutusu canlıya geçiş günü işaretlenir. Adı değişen ürünlerin eski adresleri (ör. `?urun=syncro-forte`) her zaman 301 ile yeni adrese gider.
+- Google Analytics ve takip kodları bu pakette yok; canlıya geçişten sonra eklenir.
+- Şifre, e-posta, telefon veya API anahtarı pakette ve repoda yok.
+- Paket üretimi (yazılımcı için): `python3 v2src/build_wp.py 0.7.0 dist` (CSS/JS küçültmesi için `esbuild` gerekir; `ESBUILD=` ile yolu verilir). Zip'ler repoya eklenmez.

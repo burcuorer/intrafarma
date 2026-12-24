@@ -14,7 +14,7 @@ function intrafarma_medya_list() {
 function intrafarma_medya_get() { $o = get_option('intrafarma_medya'); return is_array($o) ? $o : array(); }
 function intrafarma_ek_get() { $o = get_option('intrafarma_ek'); return is_array($o) ? $o : array(); }
 define('INTRAFARMA_VEIL', array('mikro' => '1. slayt', 'siringa' => '2. slayt', 'premium' => '3. slayt'));
-define('INTRAFARMA_RAKAM', array('yil' => 'Yıllık deneyim', 'alan' => 'Klinik alan', 'urun' => 'Ürün', 'ortak' => 'İş ortağı', 'kongre' => 'Kongre / etkinlik'));
+define('INTRAFARMA_RAKAM', array('yil' => 'Yıllık deneyim', 'alan' => 'Klinik alan', 'ortak' => 'İş ortağı', 'kongre' => 'Kongre / etkinlik'));
 
 /** Sayfa gövdesine uygulanır: değiştirilen dosyalar ve slayt perdeleri */
 function intrafarma_medya_apply($body) {
@@ -46,7 +46,8 @@ function intrafarma_medya_payload(&$out) {
     }
     if ($od) { $out['odak'] = $od; }
     $e = intrafarma_ek_get();
-    if (!empty($e['rakam']) && is_array($e['rakam'])) { $r = array_filter($e['rakam'], 'strlen'); if ($r) { $out['rakam'] = $r; } }
+    if (!empty($e['rakam']) && is_array($e['rakam'])) { $r = array_filter(array_diff_key($e['rakam'], array('urun' => 1)), 'strlen');   // ürün sayısı sitede ürün listesinden otomatik
+    if ($r) { $out['rakam'] = $r; } }
     $orn = isset($out['orn']) && is_array($out['orn']) ? $out['orn'] : array();
     if (!empty($e['tanitim'])) { $orn['tanitim'] = $e['tanitim']; }
     if (!empty($e['ortakUrl'])) { $orn['ortakUrl'] = $e['ortakUrl']; }

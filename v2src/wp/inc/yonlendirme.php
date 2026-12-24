@@ -84,6 +84,15 @@ add_action('template_redirect', function () {
     if (!get_theme_mod('intrafarma_rd_on', 1)) { return; }
     if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST) || is_feed() || is_robots() || is_preview() || is_customize_preview()) { return; }
     if (function_exists('is_favicon') && is_favicon()) { return; }
+    // 0.7.0: adı değişen / kaldırılan ürünlerin eski adresleri (Revize 28 sonrası) kalıcı olarak yeni adrese
+    if (intrafarma_view() === 'urunler' && isset($_GET['urun'])) {
+        $o = sanitize_title(wp_unslash($_GET['urun']));
+        $map = array('regenflex-bioplus' => 'regenflex-bio-plus', 'syncro-forte' => 'synchro-forte', 'collygen-gcr' => 'collygen-membran', 'nuvohla-room' => 'nuvohla', 'lipocell-mini' => 'lipocell-mini-svf', 'tasinabilir-ultrason' => '');
+        if (array_key_exists($o, $map)) {
+            $to = $map[$o] === '' ? remove_query_arg('urun') : add_query_arg('urun', $map[$o]);
+            wp_safe_redirect($to, 301, 'Intrafarma'); exit;
+        }
+    }
     if (intrafarma_view() !== '') { return; }           // yeni tasarım sayfası: dokunma
     if (isset($_GET['eski']) && current_user_can('edit_pages')) { return; }
     $path = (string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);

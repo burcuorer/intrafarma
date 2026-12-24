@@ -490,3 +490,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - CEVIRI-BEKLEYENLER'deki ve sitede Türkçesi görünen bütün anahtarlar EN/ES/FR/IT/RU/AR'ye çevrildi; Arapçada dozlar yalıtıldı (LRI/PDI).
 - KVKK aydınlatma ve çerez politikası metinleri hukuki onay beklediği için yalnız Türkçe kaldı; onaylı çevirileri gelince panele girilir.
 - Türkçe dışındaki dillerde hücre bölümü düğmeleri uzun metinde iki satıra iner (Türkçe görünüm aynı).
+
+## WordPress teması 0.7.0 (24.12.2026, KOMUT-77)
+- Panelde yeni liste ekranları (`inc/listeler.php`): Hekimler, Kongre ve etkinlikler, Duyurular, Videolar, Soru-cevap (Bilimsel Platform / Kurumsal), Belgeler (Pro), Açılış slaytları, Klinik alanlar. Her kayıtta "Sitede göster"; gizli kayıt siteye hiç gönderilmez. Metinler 7 dilli, boş dil Türkçeye düşer.
+- Ürünlerde: "Sitede göster", ad yanı etiket (7 dil), bölümlerin görünürlüğü (herkese açık / yalnız Pro / gizle), Pro açıklaması. Wellisair'in 4 iddiası varsayılan yalnız Pro; Ürünler ekranındaki kutuyla herkese açılır.
+- İş ortağında logo isteğe bağlı (yoksa ad yazı olarak). Rakamlar ekranında ürün sayısı yok (otomatik).
+- Bilgi talepleri "Pazarlama" birimi adresine (Talepler ekranı; boşsa genel adres).
+- Ön yüz kancaları `v2src/wp77.py` (panel verisi yoksa GitHub sürümünde etkisiz).
+- Basitleştirilenler: açılış slaytı ve klinik alan yeni eklenemez (sırası/görünürlüğü/metni değişir); ürünün ana metin blokları Metinler ekranından düzenlenir; KVKK ve çerez metinleri Türkçe (hukuk onayı bekliyor); Hipsafe görseli eski siteden geldiği için pakette yok (panelden yüklenmeli).
+- Medya 60 MB üstü olduğu için ayrı pakette (`intrafarma-medya-0.7.0.zip` → `wp-content/uploads/intrafarma-medya/`). Kurulum: `docs/wp-kurulum.md`.

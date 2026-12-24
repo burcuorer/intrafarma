@@ -41,12 +41,33 @@ need('<?' not in body, 'gövdede <?')
 W('parts/body.html', body)
 fav = re.search(r'<link rel="icon" type="image/png" href="(data:image/png;base64,[^"]+)">', s); need(fav, 'favicon')
 
-# fontlar, three.js, medya (prototip ürün görselleri ve "-orijinal" kaynak klasörleri pakete girmez: docs/wp-test-temasi.md 4b)
-shutil.rmtree(os.path.join(OUT, 'assets/fonts')); shutil.copytree(os.path.join(ASSETS, 'fonts'), os.path.join(OUT, 'assets/fonts'))
-shutil.copy(os.path.join(ASSETS, 'fonts.css'), os.path.join(OUT, 'assets/fonts.css'))
+# fontlar: 7 dilde gerekmeyen alt kümeler (Yunanca, Vietnamca) pakete girmez; hepsi font-display: swap
+shutil.rmtree(os.path.join(OUT, 'assets/fonts')); os.makedirs(os.path.join(OUT, 'assets/fonts'))
+_fc = io.open(os.path.join(ASSETS, 'fonts.css'), encoding='utf-8').read()
+_ff = [b for b in re.findall(r'@font-face\s*\{.*?\}', _fc, re.S) if not re.search(r'-(greek|vietnamese)-', b)]
+need(all('font-display: swap' in b for b in _ff), 'font-display')
+for b in _ff:
+    _f = re.search(r'url\(fonts/([\w.-]+)\)', b).group(1); shutil.copy(os.path.join(ASSETS, 'fonts', _f), os.path.join(OUT, 'assets/fonts', _f))
+W('assets/fonts.css', '\n'.join(re.sub(r'\s*\n\s*', '', b) for b in _ff) + '\n')
+shutil.copytree(os.path.join(ASSETS, 'img'), os.path.join(OUT, 'assets/img'))   # sitede kullanılan küçük görseller (hekim, Bilimsel Platform kartları)
 shutil.rmtree(os.path.join(OUT, 'assets/vendor')); shutil.copytree(os.path.join(ASSETS, 'vendor'), os.path.join(OUT, 'assets/vendor'))
-SKIP_MEDIA = {'urun', 'urun-orijinal', 'banner-orijinal'}
-shutil.copytree(os.path.join(ROOT, 'media'), os.path.join(OUT, 'media'), ignore=lambda d, fs: [f for f in fs if os.path.abspath(d) == os.path.join(ROOT, 'media') and f in SKIP_MEDIA])
+# medya (0.7.0): ürün görselleri ve 3D dosyaları dahil; "-orijinal" kaynak klasörleri, eski logo arşivi ve sitede hiç geçmeyen büyük dosyalar girmez
+_ref = s + io.open(os.path.join(HERE, 'cms_defaults.json'), encoding='utf-8').read()
+_DYN = ('brans', 'genis', 'urun', 'alan')        # adı betikte parçalardan kurulan klasörler: hepsi alınır
+def _skip(d, fs):
+    rel = os.path.relpath(d, os.path.join(ROOT, 'media')).replace(os.sep, '/')
+    out = []
+    for f in fs:
+        fp = os.path.join(d, f)
+        if os.path.isdir(fp):
+            if f in ('urun-orijinal', 'banner-orijinal', '_arsiv'): out.append(f)
+            continue
+        stem = os.path.splitext(f)[0]
+        if os.path.getsize(fp) > 150e3 and rel.split('/')[0] not in _DYN and not re.search(r'[/\'"]' + re.escape(stem) + r'[.\'"]', _ref): out.append(f)
+    return out
+MEDIA_OUT = os.path.join(DEST, 'intrafarma-medya', 'media')
+if os.path.isdir(os.path.dirname(MEDIA_OUT)): shutil.rmtree(os.path.dirname(MEDIA_OUT))
+shutil.copytree(os.path.join(ROOT, 'media'), os.path.join(OUT, 'media'), ignore=_skip)
 import base64
 open(os.path.join(OUT, 'assets', 'favicon.png'), 'wb').write(base64.b64decode(fav.group(1).split(',', 1)[1]))
 
@@ -66,9 +87,11 @@ CD = os.path.join(HERE, 'cms_defaults.json')
 need(os.path.exists(CD) and os.path.getmtime(CD) >= os.path.getmtime(os.path.join(HERE, 'app.html')), 'cms_defaults.json eski: önce dump_cms.js çalıştır')
 os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
 _d = json.load(io.open(CD, encoding='utf-8'))
-# 4b: ürün görselleri yalnız panelden; prototipteki geçici görseller (eski site bağlantıları, media/urun) temaya taşınmaz
-for _p in _d['prods']:
-    for _k in ('img', 'kutu3d'): _p.pop(_k, None)
+# 0.7.0: ürün görselleri ve 3D dosyaları pakette (sitedeki IF_IMG eşlemesiyle aynı); eski site bağlantısı girmez
+# ürün görseli eşlemesi (sitedeki window.IF_IMG): yalnız paketteki yerel dosyalar; eski siteye bağlantı girmez
+_ix = re.search(r'window\.IF_IMG=(\{.*?\});', io.open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()); need(_ix, 'IF_IMG')
+_d['ifimg'] = {k: v for k, v in json.loads(_ix.group(1)).items() if v.startswith('media/')}
+need(len(_d['ifimg']) > 25, 'IF_IMG yerel görsel sayısı')
 io.open(os.path.join(OUT, 'data', 'varsayilan.json'), 'w', encoding='utf-8').write(json.dumps(_d, ensure_ascii=False))
 # bölüm medyası listesi: sayfa gövdesindeki her görsel ve video, sayfa ve bölüm adıyla
 VIEWS = {'vHome': 'Ana sayfa', 'vHakkimizda': 'Kurumsal', 'vUzmanlik': 'Klinik alanlar', 'vAlan': 'Klinik alanlar', 'vUrunler': 'Ürünler', 'vUretim': 'Özel üretim',
@@ -97,9 +120,23 @@ _order = list(VIEWS.values()) + ['Sayfa girişleri ve menü']
 _ml = sorted(_med.values(), key=lambda x: (_order.index(x['s']) if x['s'] in _order else 99, x['b']))
 io.open(os.path.join(OUT, 'data', 'medya.json'), 'w', encoding='utf-8').write(json.dumps(_ml, ensure_ascii=False))
 need(len(_ml) > 20, 'medya listesi')
-for f in ['functions.php', 'sayfa.php', 'index.php', 'style.css', 'inc/icerik.php', 'inc/cerez.php', 'inc/yonlendirme.php', 'inc/talep.php', 'inc/editor.php', 'inc/medya.php', 'inc/yazilar.php', 'inc/yazilar.js', 'data/medya.json', 'inc/admin.js', 'inc/admin.css']:
+for f in ['functions.php', 'sayfa.php', 'index.php', 'style.css', 'inc/icerik.php', 'inc/cerez.php', 'inc/yonlendirme.php', 'inc/talep.php', 'inc/editor.php', 'inc/medya.php', 'inc/yazilar.php', 'inc/yazilar.js', 'data/medya.json', 'inc/admin.js', 'inc/admin.css', 'inc/listeler.php', 'inc/listeler.js']:
     need(os.path.exists(os.path.join(OUT, f)), 'eksik ' + f)
-tot = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(OUT) for f in fs)
 need(not re.search(r'intrafarma\.com\.tr/wp-content', open(os.path.join(OUT, 'parts/body.html'), encoding='utf-8').read() + open(os.path.join(OUT, 'data/varsayilan.json'), encoding='utf-8').read()), 'eski site bağlantısı')
+# CSS/JS küçültme (yalnız boşluk ve sözdizimi; adlar korunur, betikler birbirinin adlarını kullanır). Adreslerde ?ver=SÜRÜM (functions.php)
+ESB = os.environ.get('ESBUILD', 'esbuild')
+for f, ld in (('assets/app.css', 'css'), ('assets/app1.js', 'js'), ('assets/app2.js', 'js'), ('assets/fonts.css', 'css')):
+    fp = os.path.join(OUT, f); import subprocess
+    r_ = subprocess.run([ESB, '--minify-whitespace', '--minify-syntax', '--loader=' + ld, '--charset=utf8', '--log-level=warning'] + (['--target=es2020'] if ld == 'js' else []), input=open(fp, 'rb').read(), capture_output=True)
+    need(r_.returncode == 0 and len(r_.stdout) > 1000, 'küçültme ' + f + ' ' + r_.stderr.decode()[:300])
+    open(fp, 'wb').write(r_.stdout)
+tot = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(OUT) for f in fs)
+# 60 MB üstü: medya ayrı pakete (wp-content/uploads/intrafarma-medya/ altına açılır; tema güncellemesinde silinmez)
+LIM = 60e6; split = tot > LIM
+if split:
+    os.makedirs(os.path.dirname(MEDIA_OUT)); shutil.move(os.path.join(OUT, 'media'), MEDIA_OUT)
+    io.open(os.path.join(os.path.dirname(MEDIA_OUT), 'SURUM.txt'), 'w').write(VER + '\n')
+    mz = shutil.make_archive(os.path.join(DEST, 'intrafarma-medya-%s' % VER), 'zip', DEST, 'intrafarma-medya')
 zp = shutil.make_archive(os.path.join(DEST, '%s-%s' % (SLUG, VER)), 'zip', DEST, SLUG)
-print('tema %s hazır: %.1f MB, %d sayfa bağlantısı, %d medya, %s (%.1f MB)' % (VER, tot / 1e6, n, len(_ml), os.path.basename(zp), os.path.getsize(zp) / 1e6))
+print('tema %s hazır: %.1f MB açık, %d sayfa bağlantısı, %d medya, %s (%.1f MB)' % (VER, tot / 1e6, n, len(_ml), os.path.basename(zp), os.path.getsize(zp) / 1e6))
+if split: print('medya ayrı: %s (%.1f MB)' % (os.path.basename(mz), os.path.getsize(mz) / 1e6))

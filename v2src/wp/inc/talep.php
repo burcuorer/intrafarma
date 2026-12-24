@@ -16,10 +16,13 @@ add_action('init', function () {
     ));
 });
 
-function intrafarma_talep_alicilar() {
+/** Talebin gideceği birim: bilgi talepleri Pazarlama birimine (0.7.0) */
+define('INTRAFARMA_TALEP_BIRIM', array('bilgi' => 'Pazarlama'));
+function intrafarma_talep_alicilar($tur = '') {
     // adres ayrı bir ayarda durur; siteye (window.IF_CMS) hiç gönderilmez
     $s = get_option('intrafarma_set'); $s = is_array($s) ? $s : array();
     $own = trim((string) get_option('intrafarma_talep_eposta', ''));
+    if (isset(INTRAFARMA_TALEP_BIRIM[$tur])) { $pz = trim((string) get_option('intrafarma_talep_pazarlama', '')); if ($pz !== '') { $own = $pz; } }
     $raw = $own !== '' ? $own : (isset($s['eposta']) && $s['eposta'] !== '' ? (string) $s['eposta'] : get_option('admin_email'));
     $out = array();
     foreach (preg_split('/[\s,;]+/', $raw) as $e) { $e = sanitize_email($e); if ($e && is_email($e)) { $out[] = $e; } }
@@ -62,8 +65,10 @@ add_action('rest_api_init', function () {
             if ($v !== '' && $v !== null) { $body .= $lab . ': ' . $v . "\n"; }
         }
         $body .= "\nYanıtlamak için bu e-postayı doğrudan yanıtlayabilirsiniz; yanıt talep sahibine gider.\nTüm talepler: " . admin_url('admin.php?page=intrafarma-talepler') . "\n";
-        $to = intrafarma_talep_alicilar();
-        $sent = $to ? wp_mail($to, '[Intrafarma] ' . $title . ' · ' . $ref, $body, array('Reply-To: ' . ($f['ad'] !== '' ? $f['ad'] : $mail) . ' <' . $mail . '>')) : false;
+        $to = intrafarma_talep_alicilar($tur);
+        $birim = isset(INTRAFARMA_TALEP_BIRIM[$tur]) ? INTRAFARMA_TALEP_BIRIM[$tur] . ' · ' : '';
+        update_post_meta($id, '_if_birim', $birim !== '' ? INTRAFARMA_TALEP_BIRIM[$tur] : '');
+        $sent = $to ? wp_mail($to, '[Intrafarma] ' . $birim . $title . ' · ' . $ref, $body, array('Reply-To: ' . ($f['ad'] !== '' ? $f['ad'] : $mail) . ' <' . $mail . '>')) : false;
         update_post_meta($id, '_if_eposta_gitti', $sent ? 1 : 0);
         return array('ok' => true, 'ref' => $ref);
     }));
@@ -79,7 +84,7 @@ function intrafarma_admin_talep() {
     intrafarma_admin_head('Talepler', 'Sitedeki belge ve bilgi talepleri ile iş ortaklığı ve iş birliği başvuruları. Her talep aşağıdaki adreslere e-postayla da gelir; yanıtı siz elle gönderirsiniz. Yanıtladığınız talebi “Yanıtlandı” olarak işaretleyin.');
     echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="if-form">';
     wp_nonce_field('intrafarma_save_talep_set');
-    echo '<input type="hidden" name="action" value="intrafarma_save_talep_set"><table class="form-table"><tbody><tr><th><label for="if_te">Taleplerin gideceği e-posta</label></th><td><input id="if_te" type="text" class="large-text" name="talep_eposta" value="' . esc_attr((string) get_option('intrafarma_talep_eposta', '')) . '" placeholder="' . esc_attr(implode(', ', intrafarma_talep_alicilar())) . '"><p class="description">Birden çok adres için virgülle ayırın. Boşsa İletişim ekranındaki e-posta kullanılır. Şu an: <b>' . esc_html(implode(', ', intrafarma_talep_alicilar())) . '</b></p></td></tr></tbody></table><p><button class="button button-primary">Adresi kaydet</button></p></form>';
+    echo '<input type="hidden" name="action" value="intrafarma_save_talep_set"><table class="form-table"><tbody><tr><th><label for="if_te">Taleplerin gideceği e-posta</label></th><td><input id="if_te" type="text" class="large-text" name="talep_eposta" value="' . esc_attr((string) get_option('intrafarma_talep_eposta', '')) . '" placeholder="' . esc_attr(implode(', ', intrafarma_talep_alicilar())) . '"><p class="description">Birden çok adres için virgülle ayırın. Boşsa İletişim ekranındaki e-posta kullanılır. Şu an: <b>' . esc_html(implode(', ', intrafarma_talep_alicilar())) . '</b></p></td></tr><tr><th><label for="if_tp">Pazarlama birimi (bilgi talepleri)</label></th><td><input id="if_tp" type="text" class="large-text" name="talep_pazarlama" value="' . esc_attr((string) get_option('intrafarma_talep_pazarlama', '')) . '" placeholder="Boşsa yukarıdaki adres"><p class="description">Sitedeki bilgi talepleri bu adrese gider. Otomatik yanıt gönderilmez.</p></td></tr></tbody></table><p><button class="button button-primary">Adresleri kaydet</button></p></form>';
 
     $q = new WP_Query(array('post_type' => 'if_talep', 'post_status' => 'private', 'posts_per_page' => 200, 'orderby' => 'date', 'order' => 'DESC'));
     echo '<h2>Son talepler <span class="if-sub">(' . (int) $q->found_posts . ')</span></h2>';
@@ -103,6 +108,7 @@ function intrafarma_admin_talep() {
 add_action('admin_post_intrafarma_save_talep_set', function () {
     intrafarma_admin_guard('intrafarma_save_talep_set');
     update_option('intrafarma_talep_eposta', sanitize_text_field(wp_unslash(isset($_POST['talep_eposta']) ? $_POST['talep_eposta'] : '')), false);
+    update_option('intrafarma_talep_pazarlama', sanitize_text_field(wp_unslash(isset($_POST['talep_pazarlama']) ? $_POST['talep_pazarlama'] : '')), false);
     intrafarma_admin_back('intrafarma-talepler', array('kayit' => 1));
 });
 add_action('admin_post_intrafarma_talep_durum', function () {

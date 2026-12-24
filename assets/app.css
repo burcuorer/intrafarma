@@ -6304,3 +6304,19 @@ html body #cat.cat>#catClose{position:sticky;inset:8px auto auto auto;flex:none;
 /* Revize 76: çeviri uzunluğu — hücre bölümü düğmeleri */
 html:not([lang=tr]) body #hucre.cell-sec.k25>.k25-btns.k25-btns .b-pri{white-space:normal!important;height:auto!important;min-height:52px!important;line-height:1.22;padding-block:7px;text-align:start}
 html:not([lang=tr]) body #hucre.cell-sec.k25>.k25-btns.k25-btns .b-pri>span:not(.o){white-space:normal!important;min-width:0}
+
+/* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
+.l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
+.l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}
+.l77-c img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#eef3f8}
+.l77-b{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px}
+.l77-m{font:600 12px/1.3 var(--f-m,monospace);letter-spacing:.04em;text-transform:uppercase;color:var(--k-t2,#217380)}
+.l77-c h3{margin:0;font:700 17px/1.3 var(--f-b);color:var(--deep,#12365f)}
+.l77-c p{margin:0;font:400 14px/1.5 var(--f-b);color:var(--k-tx2,#5b6b7a)}
+.l77-go{margin-top:auto;padding-top:6px;font:600 14px/1.2 var(--f-b);color:var(--k-d,#1c4f8a)}
+.l77-v{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(145deg,var(--k-tx,#12365f),var(--k-d,#1c4f8a))}
+.l77-v i{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.l77-v i::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--k-d,#1c4f8a);margin-left:4px}
+html[dir=rtl] .l77-go{direction:rtl}
+/* logosu olmayan iş ortağı: adı yazı olarak */
+.pt-l.pt-tx{display:inline-flex;align-items:center;justify-content:center;padding:0 18px;font:700 16px/1.2 var(--f-b);color:var(--k-tx2,#5b6b7a);white-space:nowrap}

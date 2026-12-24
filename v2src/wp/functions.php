@@ -101,6 +101,7 @@ add_action('wp_enqueue_scripts', function () {
     $cms = intrafarma_cms_payload();
     $sg = intrafarma_segments();
     if ($sg['lang'] !== '') { $js .= 'window.IF_DIL=' . wp_json_encode($sg['lang']) . ';'; }   // /en/... gibi dil önekli adres
+    if (isset($cms['_g'])) { foreach ($cms['_g'] as $gk => $gv) { $js .= 'window.' . $gk . '=' . wp_json_encode($gv, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ';'; } unset($cms['_g']); }   // listeler (0.7.0): sitenin varsayılanlarından önce
     if ($cms) { $js .= 'window.IF_CMS=' . wp_json_encode($cms, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ';'; }
     wp_add_inline_script('intrafarma-app1', $js, 'before');
 }, 20);
@@ -189,6 +190,7 @@ function intrafarma_purge_cache() {
 
 require get_template_directory() . '/inc/cerez.php';
 require get_template_directory() . '/inc/icerik.php';
+require get_template_directory() . '/inc/listeler.php';
 require get_template_directory() . '/inc/yonlendirme.php';
 require get_template_directory() . '/inc/talep.php';
 require get_template_directory() . '/inc/editor.php';
@@ -212,13 +214,82 @@ function intrafarma_kvkk_html() {
     return do_shortcode($c);
 }
 
+/* ===================== Medya paketi (0.7.0) =====================
+ * Videolar ve görseller 60 MB'ı aştığı için ayrı pakettedir: wp-content/uploads/intrafarma-medya/media/...
+ * Tema güncellemesi bu klasöre dokunmaz. Tema klasöründe media/ varsa (tek paket) o kullanılır.
+ */
+function intrafarma_media_dir() { $u = wp_upload_dir(null, false); return trailingslashit($u['basedir']) . 'intrafarma-medya'; }
+function intrafarma_media_base() {
+    static $b = null; if ($b !== null) { return $b; }
+    if (is_dir(get_template_directory() . '/media/video')) { return $b = intrafarma_uri(); }
+    $u = wp_upload_dir(null, false);
+    return $b = untrailingslashit(set_url_scheme(trailingslashit($u['baseurl']) . 'intrafarma-medya'));
+}
+/* betiklerin tema adresinden istediği medya dosyası (…/themes/intrafarma-2026/media/…) temada yoksa paketteki adrese gönderilir */
+add_action('init', function () {
+    $path = (string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH);
+    $tp = (string) parse_url(intrafarma_uri(), PHP_URL_PATH) . '/media/';
+    if (strpos($path, $tp) !== 0) { return; }
+    $rel = substr($path, strlen($tp));
+    if (!preg_match('#^[\w./-]+$#', $rel) || strpos($rel, '..') !== false || !is_file(intrafarma_media_dir() . '/media/' . $rel)) { return; }
+    $q = isset($_SERVER['QUERY_STRING']) && $_SERVER['QUERY_STRING'] !== '' ? '?' . $_SERVER['QUERY_STRING'] : '';
+    header('Cache-Control: public, max-age=31536000');
+    wp_redirect(intrafarma_media_base() . '/media/' . $rel . $q, 301); exit;
+}, 0);
+/* panel: medya paketini açma (zip dosyası Ortam Kütüphanesi'ne ya da wp-content/uploads/ klasörüne yüklenmiş olmalı) */
+function intrafarma_media_zip() {
+    $u = wp_upload_dir(null, false); $c = glob(trailingslashit($u['basedir']) . 'intrafarma-medya-*.zip') ?: array();
+    foreach (get_posts(array('post_type' => 'attachment', 'post_mime_type' => 'application/zip', 'posts_per_page' => 20, 's' => 'intrafarma-medya')) as $a) { $f = get_attached_file($a->ID); if ($f && is_file($f)) { $c[] = $f; } }
+    rsort($c); return $c ? $c[0] : '';
+}
+function intrafarma_media_ok() { return is_dir(get_template_directory() . '/media/video') || is_dir(intrafarma_media_dir() . '/media/video'); }
+add_action('admin_notices', function () {
+    if (intrafarma_media_ok() || !current_user_can('manage_options')) { return; }
+    echo '<div class="notice notice-warning"><p><b>Intrafarma: medya paketi kurulu değil.</b> Sitedeki videolar ve görseller görünmez. <a href="' . esc_url(admin_url('admin.php?page=intrafarma-medya-paketi')) . '">Medya paketini kur</a></p></div>';
+});
+add_action('admin_menu', function () {
+    add_submenu_page('intrafarma', 'Medya paketi', 'Medya paketi', 'manage_options', 'intrafarma-medya-paketi', function () {
+        $z = intrafarma_media_zip(); $ver = is_file(intrafarma_media_dir() . '/SURUM.txt') ? trim((string) file_get_contents(intrafarma_media_dir() . '/SURUM.txt')) : '';
+        echo '<div class="wrap if-wrap"><h1>Medya paketi</h1><p class="if-lede">Sitenin videoları, ürün görselleri ve 3D dosyaları <code>intrafarma-medya-SÜRÜM.zip</code> paketindedir. Paket <code>wp-content/uploads/intrafarma-medya/</code> klasörüne açılır; tema güncellemesi bu klasöre dokunmaz.</p>';
+        if (isset($_GET['kayit'])) { echo '<div class="notice notice-' . ($_GET['kayit'] === '1' ? 'success' : 'error') . '"><p>' . ($_GET['kayit'] === '1' ? 'Medya paketi açıldı.' : 'Paket açılamadı: ' . esc_html(sanitize_text_field(wp_unslash($_GET['kayit'])))) . '</p></div>'; }
+        echo '<p>Durum: <b>' . (intrafarma_media_ok() ? 'kurulu' . ($ver ? ' (' . esc_html($ver) . ')' : '') : 'kurulu değil') . '</b></p>';
+        echo '<p>Bulunan paket: <b>' . ($z ? esc_html(basename($z)) : 'yok') . '</b>. Paketi <b>Ortam → Yeni ekle</b> ile yükleyin (yükleme sınırı yetmezse hosting dosya yöneticisiyle <code>wp-content/uploads/</code> içine koyun), sonra aşağıdaki düğmeye basın.</p>';
+        if ($z) { echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">'; wp_nonce_field('intrafarma_media_unzip'); echo '<input type="hidden" name="action" value="intrafarma_media_unzip"><button class="button button-primary">Paketi aç</button></form>'; }
+        echo '</div>';
+    });
+}, 30);
+add_action('admin_post_intrafarma_media_unzip', function () {
+    if (!current_user_can('manage_options')) { wp_die('Yetki yok'); }
+    check_admin_referer('intrafarma_media_unzip');
+    require_once ABSPATH . 'wp-admin/includes/file.php'; WP_Filesystem();
+    $z = intrafarma_media_zip(); $u = wp_upload_dir(null, false);
+    $r = $z ? unzip_file($z, $u['basedir']) : new WP_Error('yok', 'paket bulunamadı');
+    wp_safe_redirect(admin_url('admin.php?page=intrafarma-medya-paketi&kayit=' . rawurlencode(is_wp_error($r) ? $r->get_error_message() : '1'))); exit;
+});
+
+/** Gövdede tüm sayfaların görünümleri vardır; açılan sayfanın dışındakilerde görsel "lazy" olur (gizli olduğu için hiç inmez). Tasarım değişmez. */
+function intrafarma_lazy_other_views($body, $page) {
+    $V = array('home' => 'vHome', 'urunler' => 'vUrunler', 'hakkimizda' => 'vHakkimizda', 'uzmanlik' => 'vUzmanlik', 'uretim' => 'vUretim', 'bilim' => 'vBilim', 'guncel' => 'vGuncel', 'iletisim' => 'vIletisim', 'kvkk' => 'vYasal');
+    $cur = isset($V[$page]) ? $V[$page] : 'vHome';
+    if (!preg_match_all('/<div (?:class="view" )?id="(v[A-Z]\w+)"/', $body, $m, PREG_OFFSET_CAPTURE)) { return $body; }
+    $marks = array(); foreach ($m[1] as $x) { $marks[] = array($x[1], $x[0]); }
+    return preg_replace_callback('/<img\b[^>]*>/', function ($im) use ($marks, $cur) {
+        $v = ''; foreach ($marks as $mk) { if ($mk[0] < $im[0][1]) { $v = $mk[1]; } }
+        if ($v === '' || $v === $cur || ($cur === 'vUzmanlik' && $v === 'vAlan')) { return $im[0][0]; }
+        $t = preg_replace('/\s(loading|fetchpriority)="[^"]*"/', '', $im[0][0]);
+        return substr($t, 0, 4) . ' loading="lazy"' . substr($t, 4);
+    }, $body, -1, $cnt, PREG_OFFSET_CAPTURE);
+}
+
 /** Tasarım sayfasını basar */
 function intrafarma_render($page) {
     $body = file_get_contents(get_template_directory() . '/parts/body.html');
     $u = intrafarma_urls();
     $body = intrafarma_medya_apply($body);   // panelde değiştirilen görsel/video dosyaları ve slayt perdeleri
     $body = str_replace('{{KVKK}}', intrafarma_kvkk_html(), $body);   // önce: varsayılan metindeki {{U:...}} bağlantıları da çözülsün
+    $body = str_replace('{{THEME}}/media/', esc_url(intrafarma_media_base()) . '/media/', $body);   // medya ayrı paketteyse uploads/intrafarma-medya
     $body = str_replace('{{THEME}}', esc_url(intrafarma_uri()), $body);
+    $body = intrafarma_lazy_other_views($body, $page);   // 0.7.0 açılış hızı: başka sayfa görünümlerindeki görseller ilk yüklemede inmez
     $body = preg_replace_callback('/\{\{U:([a-z]+)\}\}/', function ($m) use ($u) { return esc_url(isset($u[$m[1]]) ? $u[$m[1]] : home_url('/')); }, $body);
     ?><!doctype html>
 <html lang="tr" data-page="<?php echo esc_attr($page); ?>">
