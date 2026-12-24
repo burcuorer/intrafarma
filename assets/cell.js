@@ -585,9 +585,11 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
  function lay(ax,ay,aR,dt){if(!ok)return[ax,ay,aR];const sg=sgn();
   S.zs+=((S.on&&S.t>=TT.zs[0]&&S.t<TT.zs[1]&&desk()?1:0)-S.zs)*Math.min(1,dt*1.7);
   S.pb+=(((S.on&&S.t>=TT.pb)||(!S.on&&S.mode===2)?1:0)-S.pb)*Math.min(1,dt*1.2);
-  const zs=ez(clamp(S.zs)),pb=ez(clamp(S.pb)),k=desk()?.95:.8;
-  const x1=ax-sg*vw*.2*zs,r1=aR*(1-.12*zs),x2=((sg>0?.27:.73)-.5)*vw;
-  const RS=aR*k,R2=RS*.68;S.rc.wx=((sg>0?.76:.24)-.5)*vw;S.rc.wy=ay;S.rc.wr=R2;S.sr=lerp(r1,RS,pb);
+  const zs=ez(clamp(S.zs)),pb=ez(clamp(S.pb)),k=desk()?.86:.8;
+  const x1=ax-sg*vw*.23*zs,r1=aR*(1-.27*zs),x2=((sg>0?.29:.71)-.5)*vw;
+  /* Revize 72 madde 1: alıcı hücre başta küçük; eksozom kaynaşınca ~1,8 kat büyür, kaynak hafif küçülür; kapanışta büyük kalır */
+  S.gw=(S.gw||0)+(((S.on&&S.t>=TT.fuse+.3)||(!S.on&&S.mode===2)?1:0)-(S.gw||0))*Math.min(1,dt*1.3);
+  const gw=ez(clamp(S.gw)),RS=aR*k*(1-.13*gw),R2=aR*k*lerp(.54,desk()?.96:.82,gw);S.rc.wx=((sg>0?.76:.24)-.5)*vw;S.rc.wy=ay;S.rc.wr=R2;S.sr=lerp(r1,RS,pb);
   return[lerp(x1,x2,pb),ay,S.sr];}
  /* Revize 45 madde 4: alıcı hücre masaüstünde canlı 3B — kaynak hücrenin şekil/dokuları paylaşılır, organeller yarı yarıya, pembe zar.
     Telefon/tablet, azaltılmış hareket ya da 3 sn boyunca ağır kare süresi → eski görsel (alici-hucre.webp) yedek olarak sürer. */
@@ -613,10 +615,10 @@ const K42=(()=>{const D=document.documentElement,sec=document.getElementById('hu
   RG.classList.remove('go');void RG.offsetWidth;RG.classList.add('go');}
  function clr(){if(S.sel){S.sel.sel=false;S.sel.tgt=null;S.sel.wt=null;S.sel=null;}}
  function play(){if(!ok||IF.mode!=='public')return false;userActed=true;idleT=0;closeX();clr();
-  Object.assign(S,{ps:false,on:true,t:0,mode:1,step:-1,emit:0,rip:0,fx:false,p0:null,glow:false,path:null,cp:null});rx.classList.remove('glow');R3.gT=-99;if(r3ok())mkR();
+  Object.assign(S,{ps:false,on:true,t:0,gw:0,mode:1,step:-1,emit:0,rip:0,fx:false,p0:null,glow:false,path:null,cp:null});rx.classList.remove('glow');R3.gT=-99;if(r3ok())mkR();
   const zi=ZM.querySelector('img');if(!zi.getAttribute('src'))zi.src=BASE+'media/hucre/eksozom-dilim.webp';if(!rx.getAttribute('src'))rx.src=BASE+'media/hucre/alici-hucre.webp';
   if(UI())UI().btn('play');sec.classList.add('k42-run');return true;}
- function stop(){clr();Object.assign(S,{ps:false,on:false,mode:0,step:-1,zs:0,pb:0,rv:0});rx.classList.remove('glow');sec.classList.remove('k42-run');
+ function stop(){clr();Object.assign(S,{ps:false,on:false,mode:0,step:-1,zs:0,pb:0,rv:0,gw:0});rx.classList.remove('glow');sec.classList.remove('k42-run');
   if(UI()){UI().card(-1);UI().btn('idle');}}
  function story(dt){const t=S.t,ui=UI(),sg=sgn();
   if(S.step<0){S.step=0;if(ui)ui.card(0);}
