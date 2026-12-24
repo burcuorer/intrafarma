@@ -392,6 +392,12 @@ for(const [l,o] of Object.entries({"tr": {"k31_dr_r": "Ortopedi ve Travmatoloji 
 window.IF_ETK71=window.IF_ETK71||{"Lipocell Mini":"k71_svf"};
 window.k71E=n=>{const k=(window.IF_ETK71||{})[n];if(!k)return '';const v=IF.tr(k);return ' <small class="k71-etk">'+String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])+'</small>';};
 for(const [l,o] of Object.entries({"tr": {"fq_a3": "Sağlık profesyonelleri alanına girip “Bilgi talebi” formunu doldurmanız yeterlidir. Talebiniz bölge sorumlusuna iletilir ve en kısa sürede sizinle iletişime geçilir. Klinik eğitimler ve atölye çalışmaları için aynı formu kullanabilirsiniz.", "k71_svf": "SVF seçeneği ile"}}))Object.assign(T[l]=T[l]||{},o);
+
+/* Mobil 1 madde 3: telefonda liste içeriği değişince (filtre, arama, görünüm) #cat liste başına kayar (catBody.scrollTop yerine) */
+(function(){const mq=matchMedia('(max-width:760px)');const go=()=>{const c=document.getElementById('cat'),b=document.getElementById('catBody'),hd=document.getElementById('catHead');if(!c||!b||!hd)return;
+ new MutationObserver(()=>{if(!mq.matches||c.hidden)return;const y=hd.offsetHeight;if(c.scrollTop>y)c.scrollTop=y;}).observe(b,{childList:true});
+ new MutationObserver(()=>{if(!c.hidden)c.scrollTop=0;}).observe(c,{attributes:true,attributeFilter:['hidden']});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 const IF=window.IF={mode:'public',p:0,ptr:{x:-999,y:-999,in:false,touch:false},W:0,H:0,near:0,cell:null,revealC:{x:0,y:0},revealR:0,ripples:[],reduce,cmpX:0,lang:(()=>{const _sp=new URLSearchParams(location.search),q=_sp.get('dil')||_sp.get('lang')||window.IF_DIL;if(q&&T[q]&&q!=='ro')return q;try{const s=localStorage.getItem('if_lang');if(s&&T[s]&&s!=='ro')return s;}catch(e){}return 'tr';})(),lens:null};
 IF.tr=k=>T[IF.lang][k]??T.en[k]??T.tr[k]??k;
 let tStart=0,magnet=null,zoomFrom=null,curX=-100,curY=-100,lensL=56,lensZ=1.7,lensPub=null,lensPro=null;

@@ -475,3 +475,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Madde 1: ana sayfa "Global İş Birliklerimiz" satırında sayı yok (k13_pt_n ve k12_pt_n artık kullanılmıyor); ortak sayısı yalnız sayaçlarda (35+, IF_RAKAM.ortak).
 - Madde 2: hücre bölümü 1024–1279 px düğmeler tek satır, 14 px; 1024–1199 arasında düğme ızgarası sütundan en çok 48 px geniş (en çok 506 px). ≥1280 değişmedi.
 - Madde 3: ürün adında " · " sonrası doz; kurumsal ve Pro kartlarda ad ilk satırda bütün, doz alt satırda (k37Nm, .k73-ad / .k37-dz). WP: üründe "ad" ve "doz/varyant" ayrı alan.
+
+## Mobil analiz düzeltmeleri (24.12.2026, v2src/mobil1.py)
+- Madde 1: telefonda (≤760) footer alt boşluğu sabit alt çubuk kadar (12 + 80 px + güvenli alan); © satırı ve sosyal düğmeler çubuğun üstünde kalır.
+- Madde 2: Pro ürün penceresi e-posta kutusu (.mailbox) tek sütun minmax(0,1fr), overflow:clip; alan ve onay satırları kutuya sığar.
+- Madde 3: telefonda Pro penceresi (#cat: kütüphane, belgeler, talepler) bütün olarak kayar; "Kapat" yapışkan, belge gönderim çubuğu alta yapışık; içerik değişince liste başına dönülür. Tablet ve masaüstü değişmedi.

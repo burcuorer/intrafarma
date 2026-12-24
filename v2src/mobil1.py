@@ -38,7 +38,8 @@ CSSM1_3 = r"""
 html body #cat.cat{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html body #cat.cat>#catHead,html body #cat.cat>#catBody{flex:none}
 html body #cat.cat>#catBody{overflow:visible;min-height:0}
-html body #cat.cat>#catClose{position:sticky;top:8px;align-self:flex-end;margin:8px 8px -48px 0;z-index:6;inset:auto}
+html body #cat.cat>#catBody .dbar{bottom:0}  /* belge gönderim çubuğu artık #cat kaydırma alanına yapışır */
+html body #cat.cat>#catClose{position:sticky;inset:8px auto auto auto;flex:none;align-self:flex-end;margin:8px 8px -48px 0;z-index:6}
 }
 """
 
