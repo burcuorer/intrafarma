@@ -24,6 +24,7 @@ T79 = {
     'k79_karsi': {'tr': 'Karşıdan', 'en': 'Front', 'es': 'De frente', 'fr': 'De face', 'ar': 'من الأمام', 'it': 'Frontale', 'ru': 'Спереди'},
     'k79_izle': {'tr': 'Açılışını izle', 'en': 'Watch it open', 'es': 'Ver cómo se abre', 'fr': 'Voir l’ouverture', 'ar': 'شاهد طريقة الانفتاح', 'it': 'Guarda l’apertura', 'ru': 'Смотреть раскрытие'},
     'k79_geri': {'tr': 'Görsele dön', 'en': 'Back to image', 'es': 'Volver a la imagen', 'fr': 'Retour à l’image', 'ar': 'العودة إلى الصورة', 'it': 'Torna all’immagine', 'ru': 'Вернуться к изображению'},
+    'k79_hs_alt': {'tr': 'Düşmelere karşı hava yastıklı akıllı kemer.', 'en': 'Smart airbag belt against falls.', 'es': 'Cinturón inteligente con airbag frente a las caídas.', 'fr': 'Ceinture intelligente à airbag contre les chutes.', 'ar': 'حزام ذكي بوسائد هوائية للحماية من السقوط.', 'it': 'Cintura intelligente con airbag contro le cadute.', 'ru': 'Умный пояс с подушками безопасности при падениях.'},
     'k79_valt': {'tr': 'Hipsafe hava yastıklarının açılışı', 'en': 'Hipsafe airbags deploying', 'es': 'Apertura de los airbags de Hipsafe', 'fr': 'Déploiement des airbags Hipsafe', 'ar': 'انفتاح الوسائد الهوائية في Hipsafe', 'it': 'Apertura degli airbag di Hipsafe', 'ru': 'Раскрытие подушек безопасности Hipsafe'},
 }
 
@@ -72,6 +73,34 @@ html body #site .uc-vis.u79-on::after,html body #site .uc-vis.u79-on::before,htm
 """
 
 
+JS79_2 = r"""
+/* ===== Revize 79 madde 2 · Hipsafe grubu açılış alanı videosu (grup değişince genel video geri gelir) ===== */
+window.k79Grp=function(on){const B=window.IF_BASE||'';
+ const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const go=()=>{const hero=document.querySelector('#vUrunler .k17-hero');if(!hero)return false;const f=hero.querySelector('.k17-m');if(!f||!f.firstElementChild)return false;const el=f.firstElementChild;
+  const was=hero.classList.contains('k79');if(!on&&!was)return true;
+  if(!f.dataset.k79o)f.dataset.k79o=JSON.stringify({src:el.getAttribute('src'),po:el.getAttribute('poster')||'',fp:el.style.getPropertyValue('--fp'),ah:f.getAttribute('aria-hidden')});
+  const O=JSON.parse(f.dataset.k79o),mob=matchMedia('(max-width:600px)').matches,vd=el.tagName==='VIDEO';
+  hero.classList.toggle('k79',on);
+  if(on){const n=mob?'hipsafe-hayat-dikey':'hipsafe-hayat',po=B+'media/video/'+n+'-poster.webp?v=79';
+   const l=(document.documentElement.lang||'tr').slice(0,2),alt=(T[l]&&T[l].k79_hs_alt)||T.tr.k79_hs_alt;
+   f.removeAttribute('aria-hidden');f.setAttribute('role','img');f.setAttribute('aria-label',alt);
+   el.style.setProperty('--fp',mob?'50% 50%':'60% 50%');
+   if(!vd||RM()){/* hareketi azalt: yalnız poster */if(vd){el.pause();el.autoplay=false;el.preload='none';if(el.getAttribute('poster')!==po){el.poster=po;el.setAttribute('src',B+'media/video/'+n+'.mp4?v=79');el.load();}}else if(el.getAttribute('src')!==po)el.setAttribute('src',po);}
+   else{const src=B+'media/video/'+n+'.mp4?v=79';if(el.getAttribute('src')!==src){el.poster=po;el.setAttribute('src',src);el.load();}el.autoplay=true;const p=el.play();if(p&&p.catch)p.catch(()=>{});}}
+  else{f.removeAttribute('role');f.removeAttribute('aria-label');if(O.ah!==null)f.setAttribute('aria-hidden',O.ah);
+   el.style.setProperty('--fp',O.fp);if(vd){el.autoplay=true;el.preload='metadata';}
+   if(el.getAttribute('src')!==O.src){el.setAttribute('src',O.src);if(vd){el.poster=O.po;el.load();if(!RM()){const p=el.play();if(p&&p.catch)p.catch(()=>{});}}}}
+  return true;};
+ if(!go()){let n=0;const t=setInterval(()=>{if(go()||++n>20)clearInterval(t);},150);}};
+"""
+
+CSS79_2 = r"""
+/* Revize 79 madde 2: Hipsafe açılış videosu konumu (masaüstü 60% 50%) */
+html body #site #vUrunler .k17-hero.k79>.k17-m>:is(video,img){object-position:var(--fp,60% 50%)!important}
+"""
+
+
 def revize79(h):
     act = {int(c) for c in R79 if c in '1234'}
     if not act:
@@ -84,4 +113,11 @@ def revize79(h):
         h = h[:k] + JS79_1 + h[k:]
         i = h.rindex('</style>')
         h = h[:i] + CSS79_1 + h[i:]
+    if 2 in act:
+        a = "if(window.k58Grp)k58Grp(!det&&IFU.AXS[UC.ax]==='biodekontaminant'&&!UC.q.trim());"
+        h = _r79(a, a + "if(window.k79Grp)k79Grp(!det&&IFU.AXS[UC.ax]==='hipsafe'&&!UC.q.trim());", h)
+        k = h.index('const IF=window.IF=')
+        h = h[:k] + JS79_2 + h[k:]
+        i = h.rindex('</style>')
+        h = h[:i] + CSS79_2 + h[i:]
     return h

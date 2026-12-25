@@ -194,7 +194,7 @@ function renderUC(){
  if(P!=='urunler')return;
  const L=IF.lang||'tr',D=D2(),AX=D.AX[L]||D.AX.en,CA=D.CA[L]||D.CA.en,PR=D.PRODS,AXC=IF.AXC||[];
  const det=UC.urun>=0;
- $('#ucBar').hidden=det;{const s=$('#ucSub');if(s&&det)s.hidden=true;}$('#ucCa').hidden=det;$('#ucN').hidden=det;$('#ucG').hidden=det;$('#ucD').hidden=!det;if(window.k58Grp)k58Grp(!det&&IFU.AXS[UC.ax]==='biodekontaminant'&&!UC.q.trim());
+ $('#ucBar').hidden=det;{const s=$('#ucSub');if(s&&det)s.hidden=true;}$('#ucCa').hidden=det;$('#ucN').hidden=det;$('#ucG').hidden=det;$('#ucD').hidden=!det;if(window.k58Grp)k58Grp(!det&&IFU.AXS[UC.ax]==='biodekontaminant'&&!UC.q.trim());if(window.k79Grp)k79Grp(!det&&IFU.AXS[UC.ax]==='hipsafe'&&!UC.q.trim());
  const h=$('#ucH'),ey=$('#ucEy'),pp=$('#ucP');
  if(det){const p=PR[UC.urun];h.textContent=p.n;ey.textContent='/ '+AX[p.a]+(p.s&&SUBS()[p.s]?' › '+tr(SUBS()[p.s][1]):'');const ds=p.d&&(p.d[L]||p.d.en||p.d.tr);pp.textContent=ds||tr('d_lede').replace('{n}',p.n).replace('{a}',AX[p.a]);}
  else{h.textContent=UC.ax>=0?AX[UC.ax]:tr('nav3');ey.textContent=tr('hp_ey');const axp=UC.ax>=0?tr('ax_p'+UC.ax):'';pp.textContent=axp&&axp!=='ax_p'+UC.ax?axp:tr('uc_p');}

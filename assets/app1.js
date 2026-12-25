@@ -435,7 +435,7 @@ for(const [l,o] of Object.entries({"tr": {"k78_ct_d0": "**CHRONOHYAL® TIME**, h
   else if(x.dx)pd.insertAdjacentHTML('afterend',para(x.dx,'k51-pd k78-p'));};
  const k44=window.k44N;if(k44)window.k44N=function(n){return nmOf(n)||k44(n);};
 })();
-for(const [l,o] of Object.entries({"tr": {"k79_acik": "Açık", "k79_kapali": "Kapalı", "k79_karsi": "Karşıdan", "k79_izle": "Açılışını izle", "k79_geri": "Görsele dön", "k79_valt": "Hipsafe hava yastıklarının açılışı"}, "en": {"k79_acik": "Open", "k79_kapali": "Closed", "k79_karsi": "Front", "k79_izle": "Watch it open", "k79_geri": "Back to image", "k79_valt": "Hipsafe airbags deploying"}, "es": {"k79_acik": "Abierto", "k79_kapali": "Cerrado", "k79_karsi": "De frente", "k79_izle": "Ver cómo se abre", "k79_geri": "Volver a la imagen", "k79_valt": "Apertura de los airbags de Hipsafe"}, "fr": {"k79_acik": "Ouvert", "k79_kapali": "Fermé", "k79_karsi": "De face", "k79_izle": "Voir l’ouverture", "k79_geri": "Retour à l’image", "k79_valt": "Déploiement des airbags Hipsafe"}, "ar": {"k79_acik": "مفتوح", "k79_kapali": "مغلق", "k79_karsi": "من الأمام", "k79_izle": "شاهد طريقة الانفتاح", "k79_geri": "العودة إلى الصورة", "k79_valt": "انفتاح الوسائد الهوائية في Hipsafe"}, "it": {"k79_acik": "Aperto", "k79_kapali": "Chiuso", "k79_karsi": "Frontale", "k79_izle": "Guarda l’apertura", "k79_geri": "Torna all’immagine", "k79_valt": "Apertura degli airbag di Hipsafe"}, "ru": {"k79_acik": "В раскрытом виде", "k79_kapali": "В сложенном виде", "k79_karsi": "Спереди", "k79_izle": "Смотреть раскрытие", "k79_geri": "Вернуться к изображению", "k79_valt": "Раскрытие подушек безопасности Hipsafe"}}))Object.assign(T[l]=T[l]||{},o);
+for(const [l,o] of Object.entries({"tr": {"k79_acik": "Açık", "k79_kapali": "Kapalı", "k79_karsi": "Karşıdan", "k79_izle": "Açılışını izle", "k79_geri": "Görsele dön", "k79_hs_alt": "Düşmelere karşı hava yastıklı akıllı kemer.", "k79_valt": "Hipsafe hava yastıklarının açılışı"}, "en": {"k79_acik": "Open", "k79_kapali": "Closed", "k79_karsi": "Front", "k79_izle": "Watch it open", "k79_geri": "Back to image", "k79_hs_alt": "Smart airbag belt against falls.", "k79_valt": "Hipsafe airbags deploying"}, "es": {"k79_acik": "Abierto", "k79_kapali": "Cerrado", "k79_karsi": "De frente", "k79_izle": "Ver cómo se abre", "k79_geri": "Volver a la imagen", "k79_hs_alt": "Cinturón inteligente con airbag frente a las caídas.", "k79_valt": "Apertura de los airbags de Hipsafe"}, "fr": {"k79_acik": "Ouvert", "k79_kapali": "Fermé", "k79_karsi": "De face", "k79_izle": "Voir l’ouverture", "k79_geri": "Retour à l’image", "k79_hs_alt": "Ceinture intelligente à airbag contre les chutes.", "k79_valt": "Déploiement des airbags Hipsafe"}, "ar": {"k79_acik": "مفتوح", "k79_kapali": "مغلق", "k79_karsi": "من الأمام", "k79_izle": "شاهد طريقة الانفتاح", "k79_geri": "العودة إلى الصورة", "k79_hs_alt": "حزام ذكي بوسائد هوائية للحماية من السقوط.", "k79_valt": "انفتاح الوسائد الهوائية في Hipsafe"}, "it": {"k79_acik": "Aperto", "k79_kapali": "Chiuso", "k79_karsi": "Frontale", "k79_izle": "Guarda l’apertura", "k79_geri": "Torna all’immagine", "k79_hs_alt": "Cintura intelligente con airbag contro le cadute.", "k79_valt": "Apertura degli airbag di Hipsafe"}, "ru": {"k79_acik": "В раскрытом виде", "k79_kapali": "В сложенном виде", "k79_karsi": "Спереди", "k79_izle": "Смотреть раскрытие", "k79_geri": "Вернуться к изображению", "k79_hs_alt": "Умный пояс с подушками безопасности при падениях.", "k79_valt": "Раскрытие подушек безопасности Hipsafe"}}))Object.assign(T[l]=T[l]||{},o);
 
 /* ===== Revize 79 madde 1 · Hipsafe: 3 görünüm (açık/kapalı/karşıdan) + "Açılışını izle" kısa videosu ===== */
 (function(){
@@ -465,6 +465,26 @@ for(const [l,o] of Object.entries({"tr": {"k79_acik": "Açık", "k79_kapali": "K
   document.querySelectorAll('.uc-vis>img.u3d,.pph>img.u3d').forEach(i=>{const c=i.parentElement;if(c&&c.dataset.u29==='hipsafe'){delete c.dataset.u29;IF29.mark(i,null,'hipsafe');}});};
  if(window.IF29)run();else document.addEventListener('DOMContentLoaded',run);
 })();
+
+/* ===== Revize 79 madde 2 · Hipsafe grubu açılış alanı videosu (grup değişince genel video geri gelir) ===== */
+window.k79Grp=function(on){const B=window.IF_BASE||'';
+ const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const go=()=>{const hero=document.querySelector('#vUrunler .k17-hero');if(!hero)return false;const f=hero.querySelector('.k17-m');if(!f||!f.firstElementChild)return false;const el=f.firstElementChild;
+  const was=hero.classList.contains('k79');if(!on&&!was)return true;
+  if(!f.dataset.k79o)f.dataset.k79o=JSON.stringify({src:el.getAttribute('src'),po:el.getAttribute('poster')||'',fp:el.style.getPropertyValue('--fp'),ah:f.getAttribute('aria-hidden')});
+  const O=JSON.parse(f.dataset.k79o),mob=matchMedia('(max-width:600px)').matches,vd=el.tagName==='VIDEO';
+  hero.classList.toggle('k79',on);
+  if(on){const n=mob?'hipsafe-hayat-dikey':'hipsafe-hayat',po=B+'media/video/'+n+'-poster.webp?v=79';
+   const l=(document.documentElement.lang||'tr').slice(0,2),alt=(T[l]&&T[l].k79_hs_alt)||T.tr.k79_hs_alt;
+   f.removeAttribute('aria-hidden');f.setAttribute('role','img');f.setAttribute('aria-label',alt);
+   el.style.setProperty('--fp',mob?'50% 50%':'60% 50%');
+   if(!vd||RM()){/* hareketi azalt: yalnız poster */if(vd){el.pause();el.autoplay=false;el.preload='none';if(el.getAttribute('poster')!==po){el.poster=po;el.setAttribute('src',B+'media/video/'+n+'.mp4?v=79');el.load();}}else if(el.getAttribute('src')!==po)el.setAttribute('src',po);}
+   else{const src=B+'media/video/'+n+'.mp4?v=79';if(el.getAttribute('src')!==src){el.poster=po;el.setAttribute('src',src);el.load();}el.autoplay=true;const p=el.play();if(p&&p.catch)p.catch(()=>{});}}
+  else{f.removeAttribute('role');f.removeAttribute('aria-label');if(O.ah!==null)f.setAttribute('aria-hidden',O.ah);
+   el.style.setProperty('--fp',O.fp);if(vd){el.autoplay=true;el.preload='metadata';}
+   if(el.getAttribute('src')!==O.src){el.setAttribute('src',O.src);if(vd){el.poster=O.po;el.load();if(!RM()){const p=el.play();if(p&&p.catch)p.catch(()=>{});}}}}
+  return true;};
+ if(!go()){let n=0;const t=setInterval(()=>{if(go()||++n>20)clearInterval(t);},150);}};
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 (function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
