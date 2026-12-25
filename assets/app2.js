@@ -877,10 +877,10 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',
  const M={urunler:{v:'lab-siringa',vm:'lab-siringa-dikey',fp:'70% 50%'},uretim:{i:'genis/ozel-uretim-hero.webp',fp:'74% 64%'}};
  const pg=document.querySelector('.view:not([hidden])>.pg.k17-hero'),key=(document.documentElement.dataset.page||'').toLowerCase(),o=M[key];
  if(pg&&o&&!pg.querySelector('.k17-m')){const f=document.createElement('figure');f.className='k17-m';f.setAttribute('aria-hidden','true');
-  if(o.v){if(o.vm&&matchMedia('(max-width:600px)').matches){o.v=o.vm;o.fp='50% 50%';}const po=B+'media/video/'+o.v+'-poster.webp';
+  if(o.v){if(o.vm&&matchMedia('(max-width:600px)').matches){o.v=o.vm;o.fp='50% 50%';}const po=B+'media/video/'+o.v+'-poster.webp?v=80';
    if(RM){f.innerHTML='<img src="'+po+'" alt="" decoding="async">';}
    else{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='metadata';v.poster=po;
-    ['muted','playsinline','autoplay','loop'].forEach(a=>v.setAttribute(a,''));v.src=B+'media/video/'+o.v+'.mp4';f.appendChild(v);
+    ['muted','playsinline','autoplay','loop'].forEach(a=>v.setAttribute(a,''));v.src=B+'media/video/'+o.v+'.mp4?v=80';f.appendChild(v);
     new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();});}).observe(f);}}
   else f.innerHTML='<img src="'+B+'media/'+o.i+'" alt="" decoding="async" fetchpriority="high">';
   f.firstElementChild.style.setProperty('--fp',o.fp);pg.appendChild(f);pg.classList.add('k17-has');}

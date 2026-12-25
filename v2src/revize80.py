@@ -33,10 +33,20 @@ html[dir=rtl] body header.site-top.site-top::after{background:linear-gradient(27
 """
 
 
+V80 = r'(media/video/(?:lab-siringa-dikey|lab-siringa|hero-mikro|lab-tezgah)(?:-poster)?\.(?:mp4|webp))(?![?\w-])'
+
+
 def revize80(h):
     act = {int(c) for c in R80 if c in '1234567'}
     if not act:
         return h
     if 1 in act:
         h = _ins_css(h, CSS80_1)
+    if 2 in act:
+        # yenilenen videolar ve posterleri: adres eki ?v=80 (aynı dosya adı, önbellek yenilensin)
+        h, n = _re80.subn(V80, r'\1?v=80', h)
+        if n < 8:
+            raise SystemExit('REVİZE 80: video adresi az bulundu: %d' % n)
+        h = _r80("const po=B+'media/video/'+o.v+'-poster.webp';", "const po=B+'media/video/'+o.v+'-poster.webp?v=80';", h)
+        h = _r80("v.src=B+'media/video/'+o.v+'.mp4';f.appendChild(v);", "v.src=B+'media/video/'+o.v+'.mp4?v=80';f.appendChild(v);", h)
     return h
