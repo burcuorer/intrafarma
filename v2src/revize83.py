@@ -144,12 +144,12 @@ html body .k83-bi dd{margin:6px 0 0;display:flex;flex-direction:column;align-ite
 html body .k83-bi dd b{font:700 clamp(24px,2.3vw,30px)/1.1 var(--f-d);color:#12365F;white-space:nowrap}
 html body .k83-bi dd small{font:600 14px/1.3 var(--f-b);color:#1F8F98;white-space:nowrap}
 html body .k83-bn{margin:-6px 0 0;font:400 14px/1.5 var(--f-b);color:#4A6078}
-html body .k83-ku h3{margin:0 0 10px;font:600 12.5px/1.4 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#1F8F98}
+/* başlıklar sitedeki .k51 h3 stiliyle (ör. KLİNİK KULLANIM ALANI) */
+html body .k83-ku h3,html body .k83-ort>h3{margin-top:0}
 html body .k83-ku ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px}
 /* etiket: tıklanmaz, düğmeye benzemez (kenarlık ve gölge yok, imleç normal) */
 html body .k83-ku li{padding:5px 11px;border-radius:999px;background:#EAF5F4;font:600 13px/1.25 var(--f-b);color:#16615E;cursor:default;user-select:text}
 html body .k83-ort{padding-top:20px;border-top:1px solid rgba(18,54,95,.1)}
-html body .k83-ort>h3{margin:0 0 10px;font:700 clamp(20px,1.8vw,24px)/1.25 var(--f-d);color:#12365F}
 html body .k83-ort>p{margin:0 0 10px;font:400 15.5px/1.7 var(--f-b);color:#4A6078}
 html body .k83-ol{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 html body .k83-ol li{position:relative;padding-inline-start:18px;font:400 15px/1.6 var(--f-b);color:#33475B}
@@ -157,7 +157,7 @@ html body .k83-ol li::before{content:"";position:absolute;inset-inline-start:2px
 html body .k83-gmp{margin-top:18px;display:flex;align-items:flex-start;gap:18px;padding:18px 20px;border:1px solid rgba(18,54,95,.12);border-radius:16px;background:#fff}
 html body .k83-gmp>img{flex:0 0 92px;width:92px;height:92px}
 html body .k83-gmp>div{min-width:0}
-html body .k83-gmp small{display:block;font:600 12.5px/1.4 var(--f-m);letter-spacing:.06em;color:#1F8F98}
+html body .k83-gmp small{display:block;font:600 13px/1.4 var(--f-b);color:#1F8F98}
 html body .k83-gmp h4{margin:4px 0 6px;font:700 17px/1.35 var(--f-d);color:#12365F}
 html body .k83-gmp p{margin:0;font:400 14.5px/1.65 var(--f-b);color:#4A6078}
 html body #zoom .k83-ort>p{font-size:14.5px}
