@@ -500,6 +500,15 @@ window.k79Grp=function(on){const B=window.IF_BASE||'';
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.tagName==='VIDEO'&&n.parentElement&&n.parentElement.matches('.k19-fc[data-k53]')&&!n.classList.contains('k22-pv'))fix(n);}))).observe(document.documentElement,{childList:true,subtree:true});
 })();
 
+/* ===== Revize 80 madde 4 · boş bölümlerde iskelet kutusu yok =====
+   Etkinlik / duyuru / haber: tek satırlık not. Bilgilendirme Yazıları: bölüm ve menü bağlantısı gizli.
+   İçerik eklenince (.pend-card yerine içerik gelir) bu kurallar devreye girmez. */
+window.k80Bos=function(id){const pc=document.querySelector(id+' > .pend-card');if(!pc)return false;
+ if(id==='#blog'){const w=document.getElementById('yayinlar')||pc.closest('section');if(w)w.hidden=true;
+  document.querySelectorAll('a[href$="#yayinlar"],a[href$="#blog"]').forEach(a=>{a.hidden=true;a.setAttribute('aria-hidden','true');a.tabIndex=-1;});return true;}
+ const sp=pc.querySelector('span[data-t]'),k=sp?sp.dataset.t:'';const p=document.createElement('p');p.className='soon-n k80-tek';
+ p.innerHTML='<span'+(k?' data-t="'+k+'"':'')+'>'+(sp?sp.innerHTML:'')+'</span>';pc.replaceWith(p);return true;};
+
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 (function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

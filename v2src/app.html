@@ -6369,6 +6369,10 @@ html body #site #vBilim .k80-bk{padding:clamp(40px,5vw,64px) 0 clamp(24px,3vw,40
 html body #site #vBilim .k80-bk .k15-ph{margin-top:0}
 @media (min-width:761px){[dir=rtl] body #site #vBilim>.pg.k17-hero.k17-hero .k17-m{left:0!important;right:auto!important;-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important;mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important}}
 
+/* ===== Revize 80 madde 4 · boş bölüm: tek satır, kutu yok ===== */
+html body #site .hs>.soon-n.k80-tek{margin:4px 0 0;max-width:760px;color:var(--k-tx2,#5B6B7B);font:400 16px/1.6 var(--f-b)}
+html body #site a.mg-c[hidden]{display:none!important}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}
@@ -7355,6 +7359,15 @@ window.k79Grp=function(on){const B=window.IF_BASE||'';
 (function(){const fix=v=>{if(!v||v.k79)return;v.k79=1;v.muted=false;v.defaultMuted=false;v.removeAttribute('muted');v.volume=1;v.controls=true;v.removeAttribute('controlslist');};
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.tagName==='VIDEO'&&n.parentElement&&n.parentElement.matches('.k19-fc[data-k53]')&&!n.classList.contains('k22-pv'))fix(n);}))).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* ===== Revize 80 madde 4 · boş bölümlerde iskelet kutusu yok =====
+   Etkinlik / duyuru / haber: tek satırlık not. Bilgilendirme Yazıları: bölüm ve menü bağlantısı gizli.
+   İçerik eklenince (.pend-card yerine içerik gelir) bu kurallar devreye girmez. */
+window.k80Bos=function(id){const pc=document.querySelector(id+' > .pend-card');if(!pc)return false;
+ if(id==='#blog'){const w=document.getElementById('yayinlar')||pc.closest('section');if(w)w.hidden=true;
+  document.querySelectorAll('a[href$="#yayinlar"],a[href$="#blog"]').forEach(a=>{a.hidden=true;a.setAttribute('aria-hidden','true');a.tabIndex=-1;});return true;}
+ const sp=pc.querySelector('span[data-t]'),k=sp?sp.dataset.t:'';const p=document.createElement('p');p.className='soon-n k80-tek';
+ p.innerHTML='<span'+(k?' data-t="'+k+'"':'')+'>'+(sp?sp.innerHTML:'')+'</span>';pc.replaceWith(p);return true;};
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 (function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
@@ -8491,9 +8504,9 @@ $$('.if-fm-f').forEach(f=>{f.querySelectorAll('input,textarea,select').forEach(x
   sync();new MutationObserver(sync).observe(ax,{childList:true,subtree:true,attributes:true});new MutationObserver(sync).observe(ca,{childList:true,subtree:true,attributes:true});}}
 
 /* Medya: içerik gelene kadar tek satırlık not yerine "Yakında" iskelet kartları */
-function soonCards(){['#haberler','#etkinlikler','#duyurular','#kurul','#blog'].forEach(id=>{const pc=$(id+' > .pend-card');if(!pc)return;const sp=pc.querySelector('span[data-t]'),k=sp?sp.dataset.t:'';
+function soonCards(){['#haberler','#etkinlikler','#duyurular','#kurul','#blog'].forEach(id=>{if(id!=='#kurul'&&window.k80Bos&&k80Bos(id))return;const pc=$(id+' > .pend-card');if(!pc)return;const sp=pc.querySelector('span[data-t]'),k=sp?sp.dataset.t:'';
  const d=document.createElement('div');d.className='soon-w';
- const kk=id==='#kurul';d.className='soon-w'+(kk?' soon-kur':'');d.innerHTML='<div class="soon-g"'+(kk?' style="--k49n:'+(IF_HEKIM.length||4)+'"':' aria-hidden="true"')+'>'+(kk?(IF_HEKIM.length?IF_HEKIM.map((_,j)=>j):[0,1,2,3]):[0,1,2]).map(j=>kk&&j<IF_HEKIM.length?k36Dr(j,'kur',tr,esc2):'<div class="soon-c"'+(kk?' aria-hidden="true"':'')+' style="--i:'+j+'"><span class="soon-im"><em data-t="soon_t">'+esc2(tr('soon_t'))+'</em></span><i></i><i></i><i class="s"></i></div>').join('')+'</div><p class="soon-n"><span'+(k?' data-t="'+k+'"':'')+'>'+esc2(k?tr(k):'')+'</span></p>';
+ const kk=id==='#kurul';d.className='soon-w'+(kk?' soon-kur':'');d.innerHTML='<div class="soon-g"'+(kk?' style="--k49n:'+(IF_HEKIM.length||4)+'"':' aria-hidden="true"')+'>'+(kk?(IF_HEKIM.length?IF_HEKIM.map((_,j)=>j):[0,1,2,3]):[0,1,2]).map(j=>kk&&j<IF_HEKIM.length?k36Dr(j,'kur',tr,esc2):'<div class="soon-c"'+(kk?' aria-hidden="true"':'')+' style="--i:'+j+'"><span class="soon-im"><em data-t="soon_t">'+esc2(tr('soon_t'))+'</em></span><i></i><i></i><i class="s"></i></div>').join('')+'</div>'+(kk&&IF_HEKIM.length?'':'<p class="soon-n"><span'+(k?' data-t="'+k+'"':'')+'>'+esc2(k?tr(k):'')+'</span></p>');
  pc.replaceWith(d);});}
 soonCards();
 /* Hakkımızda: tanıtım filmi/basın içeriği yoksa tek satırlık notla bölüm açmayalım */

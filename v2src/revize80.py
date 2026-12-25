@@ -42,6 +42,23 @@ html body #site #vBilim .k80-bk .k15-ph{margin-top:0}
 @media (min-width:761px){[dir=rtl] body #site #vBilim>.pg.k17-hero.k17-hero .k17-m{left:0!important;right:auto!important;-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important;mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important}}
 """
 
+JS80_4 = r"""
+/* ===== Revize 80 madde 4 · boş bölümlerde iskelet kutusu yok =====
+   Etkinlik / duyuru / haber: tek satırlık not. Bilgilendirme Yazıları: bölüm ve menü bağlantısı gizli.
+   İçerik eklenince (.pend-card yerine içerik gelir) bu kurallar devreye girmez. */
+window.k80Bos=function(id){const pc=document.querySelector(id+' > .pend-card');if(!pc)return false;
+ if(id==='#blog'){const w=document.getElementById('yayinlar')||pc.closest('section');if(w)w.hidden=true;
+  document.querySelectorAll('a[href$="#yayinlar"],a[href$="#blog"]').forEach(a=>{a.hidden=true;a.setAttribute('aria-hidden','true');a.tabIndex=-1;});return true;}
+ const sp=pc.querySelector('span[data-t]'),k=sp?sp.dataset.t:'';const p=document.createElement('p');p.className='soon-n k80-tek';
+ p.innerHTML='<span'+(k?' data-t="'+k+'"':'')+'>'+(sp?sp.innerHTML:'')+'</span>';pc.replaceWith(p);return true;};
+"""
+
+CSS80_4 = r"""
+/* ===== Revize 80 madde 4 · boş bölüm: tek satır, kutu yok ===== */
+html body #site .hs>.soon-n.k80-tek{margin:4px 0 0;max-width:760px;color:var(--k-tx2,#5B6B7B);font:400 16px/1.6 var(--f-b)}
+html body #site a.mg-c[hidden]{display:none!important}
+"""
+
 V80 = r'(media/video/(?:lab-siringa-dikey|lab-siringa|hero-mikro|lab-tezgah)(?:-poster)?\.(?:mp4|webp))(?![?\w-])'
 
 
@@ -81,4 +98,13 @@ def revize80(h):
             raise SystemExit('REVİZE 80: hero bileşeni kuralları az: %d' % h.count(L17))
         h = h.replace(L17, ':is(#vHakkimizda,#vUzmanlik,#vAlan,#vUrunler,#vUretim,#vYasal,#vIletisim,#vGuncel,#vBilim)>.pg.k17-hero')
         h = _ins_css(h, CSS80_3)
+    if 4 in act:
+        h = _ins_js(h, JS80_4)
+        h = _r80("function soonCards(){['#haberler','#etkinlikler','#duyurular','#kurul','#blog'].forEach(id=>{const pc=$(id+' > .pend-card');if(!pc)return;",
+                 "function soonCards(){['#haberler','#etkinlikler','#duyurular','#kurul','#blog'].forEach(id=>{if(id!=='#kurul'&&window.k80Bos&&k80Bos(id))return;const pc=$(id+' > .pend-card');if(!pc)return;", h)
+        # Danışman Hekimlerimiz altındaki "Danışma kurulu üyeleri bu alanda tanıtılacak." satırı kaldırıldı (hekim kartları kalır)
+        h = _r80("+'</div><p class=\"soon-n\"><span'+(k?' data-t=\"'+k+'\"':'')+'>'+esc2(k?tr(k):'')+'</span></p>';\n pc.replaceWith(d);});}",
+                 "+'</div>'+(kk&&IF_HEKIM.length?'':'<p class=\"soon-n\"><span'+(k?' data-t=\"'+k+'\"':'')+'>'+esc2(k?tr(k):'')+'</span></p>');\n pc.replaceWith(d);});}", h)
+        h = _ins_css(h, CSS80_4)
+    # SON (yeni maddeler bu satırın üstüne)
     return h
