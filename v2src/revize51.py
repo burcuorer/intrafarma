@@ -252,7 +252,7 @@ T51 = {
                   'Composants favorisant la production de collagène et le passage membranaire',
                   'Componenti che supportano la produzione di collagene e il passaggio di membrana',
                   'Компоненты, поддерживающие выработку коллагена и мембранный транспорт', 'مكوّنات تدعم إنتاج الكولاجين والعبور عبر الغشاء'),
-    'k51_a2_dz': _same('2 mg/ml · 2 ml'), 'k51_a5_dz': _same('5 mg/ml · 2 ml'), 'k51_ar_dz': _same('10 mg/ml · 10 ml'),
+    'k51_a2_dz': _same('2 mg/ml · 2 ml'), 'k51_a5_dz': _same('5 mg/ml · 2 ml'), 'k51_ar_dz': _same('1 mg/ml · 10 ml'),
     'k51_a2_slg': ('İntervertebral Disk Dejenerasyonlarında Destekleyici Yaklaşım', 'A supportive approach in intervertebral disc degeneration',
                    'Enfoque de apoyo en la degeneración del disco intervertebral', 'Approche de soutien dans la dégénérescence discale intervertébrale',
                    'Approccio di supporto nella degenerazione del disco intervertebrale', 'Поддерживающий подход при дегенерации межпозвонковых дисков',
