@@ -6343,6 +6343,16 @@ html body #vHakkimizda .k22-film .k22-ft>.k22-fb{grid-column:2;grid-row:3;justif
  html body #vHakkimizda .k22-film .k22-ft>h2{margin-bottom:14px}
  html body #site #vHakkimizda .k22-film .k19-fc.k19-fc{border-radius:18px}}
 
+/* Revize 79 madde 4: hekim kartından kişisel siteye bağlantı (boyut/hiza değişmez) */
+html body figure.k79-site{position:relative;cursor:pointer}
+html body figure.k79-site>a.k79-dl{position:absolute;inset:0;z-index:4;border-radius:inherit}
+html body figure.k79-site>a.k79-dl:focus-visible{outline:3px solid var(--k-t1,#1F8F98);outline-offset:3px}
+html body figure.k79-site figcaption>b::after{content:"";display:inline-block;width:.62em;height:.62em;margin-inline-start:.38em;vertical-align:.12em;opacity:.7;
+ background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5h6.5V8M10.5 1.5 1.5 10.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5h6.5V8M10.5 1.5 1.5 10.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+[dir=rtl] figure.k79-site figcaption>b::after{transform:scaleX(-1)}
+html body figure.k79-site:hover figcaption>b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+html body figure.k79-site:hover figcaption>b::after{opacity:1}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}

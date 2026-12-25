@@ -508,3 +508,4 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Revize 79 (25.12.2026)
 - Ürün kaydında görsel alanı için seçim: "3B model" veya "kısa video" (video + poster). Kısa video seçilirse 3B düğmesi yerine "Açılışını izle" düğmesi çıkar; video düğmeye basılınca yüklenir. Ek görünümler (ör. Hipsafe Açık/Kapalı/Karşıdan) etiketli galeri olarak eklenebilmeli.
+- Hekimler ekranına isteğe bağlı "Web sitesi" alanı (https). Doluysa kart yeni sekmede o siteye gider; boşsa kart bağlantısız kalır. Telefon, e-posta, adres alanı yok.

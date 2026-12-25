@@ -26,6 +26,7 @@ T79 = {
     'k79_geri': {'tr': 'Görsele dön', 'en': 'Back to image', 'es': 'Volver a la imagen', 'fr': 'Retour à l’image', 'ar': 'العودة إلى الصورة', 'it': 'Torna all’immagine', 'ru': 'Вернуться к изображению'},
     'ax_p7': {'tr': 'Düşmelere karşı hava yastıklı akıllı kemer.', 'en': 'Smart airbag belt against falls.', 'es': 'Cinturón inteligente con airbag frente a las caídas.', 'fr': 'Ceinture intelligente à airbag contre les chutes.', 'ar': 'حزام ذكي بوسائد هوائية للحماية من السقوط.', 'it': 'Cintura intelligente con airbag contro le cadute.', 'ru': 'Умный пояс с подушками безопасности при падениях.'},
     'k79_hs_alt': {'tr': 'Düşmelere karşı hava yastıklı akıllı kemer.', 'en': 'Smart airbag belt against falls.', 'es': 'Cinturón inteligente con airbag frente a las caídas.', 'fr': 'Ceinture intelligente à airbag contre les chutes.', 'ar': 'حزام ذكي بوسائد هوائية للحماية من السقوط.', 'it': 'Cintura intelligente con airbag contro le cadute.', 'ru': 'Умный пояс с подушками безопасности при падениях.'},
+    'k79_site': {'tr': 'web sitesi (yeni sekmede açılır)', 'en': 'website (opens in a new tab)', 'es': 'sitio web (se abre en una pestaña nueva)', 'fr': 'site web (s’ouvre dans un nouvel onglet)', 'ar': 'الموقع الإلكتروني (يُفتح في علامة تبويب جديدة)', 'it': 'sito web (si apre in una nuova scheda)', 'ru': 'веб-сайт (откроется в новой вкладке)'},
     'k79_valt': {'tr': 'Hipsafe hava yastıklarının açılışı', 'en': 'Hipsafe airbags deploying', 'es': 'Apertura de los airbags de Hipsafe', 'fr': 'Déploiement des airbags Hipsafe', 'ar': 'انفتاح الوسائد الهوائية في Hipsafe', 'it': 'Apertura degli airbag di Hipsafe', 'ru': 'Раскрытие подушек безопасности Hipsafe'},
 }
 
@@ -126,6 +127,32 @@ html body #vHakkimizda .k22-film .k22-ft>.k22-fb{grid-column:2;grid-row:3;justif
 """
 
 
+JS79_4 = r"""
+/* ===== Revize 79 madde 4 · hekim kartı: isteğe bağlı kişisel web sitesi (kartın tamamı bağlantı, yeni sekme) ===== */
+(function(){const g=window.k36Dr;if(!g||g.k79)return;
+ window.k36Dr=(j,m,tr,esc)=>{let o=g(j,m,tr,esc);const H=(window.IF_HEKIM||[])[j];const u=H&&String(H.site||'').trim();
+  if(!u||!/^https:\/\//.test(u))return o;
+  const n=(()=>{const v=tr(H.n);return v&&v!==H.n?v:'';})(),lb=(n?n+((document.documentElement.lang||'').slice(0,2)==='ar'?'، ':', '):'')+tr('k79_site');
+  o=o.replace(/^<figure class="([^"]*)"/,'<figure class="$1 k79-site"');
+  return o.replace(/<\/figure>$/,'<a class="k79-dl" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(lb)+'"></a></figure>');};
+ window.k36Dr.k79=1;})();
+"""
+
+CSS79_4 = r"""
+/* Revize 79 madde 4: hekim kartından kişisel siteye bağlantı (boyut/hiza değişmez) */
+html body figure.k79-site{position:relative;cursor:pointer}
+html body figure.k79-site>a.k79-dl{position:absolute;inset:0;z-index:4;border-radius:inherit}
+html body figure.k79-site>a.k79-dl:focus-visible{outline:3px solid var(--k-t1,#1F8F98);outline-offset:3px}
+html body figure.k79-site figcaption>b::after{content:"";display:inline-block;width:.62em;height:.62em;margin-inline-start:.38em;vertical-align:.12em;opacity:.7;
+ background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5h6.5V8M10.5 1.5 1.5 10.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5h6.5V8M10.5 1.5 1.5 10.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+[dir=rtl] figure.k79-site figcaption>b::after{transform:scaleX(-1)}
+html body figure.k79-site:hover figcaption>b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+html body figure.k79-site:hover figcaption>b::after{opacity:1}
+"""
+
+SITE79 = {'k54_dr5_n': 'https://drcopcu.com/', 'k71_dr6_n': 'https://guliskavadar.com/', 'k71_dr7_n': 'https://bugracetinmd.com/', 'k71_dr8_n': 'https://gokhanmeric.net/'}
+
+
 def revize79(h):
     act = {int(c) for c in R79 if c in '1234'}
     if not act:
@@ -154,4 +181,13 @@ def revize79(h):
         h = h[:k] + JS79_3 + h[k:]
         i = h.rindex('</style>')
         h = h[:i] + CSS79_3 + h[i:]
+    if 4 in act:
+        for n, u in SITE79.items():
+            h = _r79("n:'%s'," % n, "n:'%s',site:'%s'," % (n, u), h)
+        a = "window.k36Dr=(j,m,tr,esc)=>{"
+        i = h.index(a)
+        j = h.index('};', h.index("return m==='kur'", i)) + 2
+        h = h[:j] + JS79_4 + h[j:]
+        i = h.rindex('</style>')
+        h = h[:i] + CSS79_4 + h[i:]
     return h
