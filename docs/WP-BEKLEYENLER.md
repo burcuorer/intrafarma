@@ -520,3 +520,11 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Arama/paylaşım etiketleri: her sayfada `meta description` (en çok 155 karakter, sayfanın giriş metninden; panelde sayfa başına düzenlenebilir alan), `og:title/description/url/image`, `twitter:card=summary_large_image`. Paylaşım görseli `media/gorsel/paylasim.jpg` (1200×630; panelden değiştirilebilir). Ürün sayfasında başlık = ürün adı, açıklama = ürünün **Açıklama** alanından. Test adresinde `noindex` kalır; kaldırma adımı `docs/wp-kurulum.md` canlıya geçiş listesinde.
 - Telefonda Bilimsel Platform danışman hekimleri 2 sütun, kartlar eşit yükseklikte. Hücre bölümünde "Endoplazmik Retikulum" etiketi iki satır.
 - Arapça (RTL): iç sayfa ve klinik alan açılış görselleri solda; KVKK Türkçe metni kendi yönünde. Ana sayfada açık örtülü slayt telefonda açık alt geçişle (koyu yazı okunur).
+
+## Revize 81 (25.12.2026, v2src/revize81.py)
+- Pro ürün penceresi: ürün görseli/3D alanı çerçevenin tamamını doldurur (lacivert boşluk yok); 3D açılınca çerçeve boyu değişmez. Tema CSS'inde `#zoom .pph` `position:absolute; inset:0` kalmalı (Revize 78'deki `relative` kuralı yalnız kurumsal sayfaya, `#ucD .uc-vis`).
+- 3D: tüm modeller önden (0° ön yüz, 12° açıyla) açılır; kendiliğinden dönme 3 sn sonra ve yavaş (8°/sn) başlar, ziyaretçi dokununca kalıcı olarak durur.
+- Biyo-dekontaminasyon grubu (`urunler.html?eksen=biodekontaminant`): başlık · üç ürün eşit üç sütun (760 px altında tek sütun) · açıklamalar iki sütun (telefonda alt alta) · slogan ortalı. Pro kütüphanesi 761–1023 px'te de üç sütun.
+- Ortak metin: Wellisair'in biyo-dekontaminasyon metni (k58_bd_*) Nuvohla Room ve Nuvohla Lift'te de aynı anahtarlardan okunur; WP'de grup düzeyinde tek metin alanı (üç ürün paylaşır), "WADU-02" yalnız Wellisair'in slogan alanında. Dört maddelik liste yalnız Pro'da.
+- Ürün kaydına isteğe bağlı **"Modelin farkı"** alanı (tek cümle, ürün adının altında; boşsa görünmez).
+- "Örnek içerik · Intrafarma onayı bekleniyor" etiketi: ürün kaydında **"Metin onay bekliyor"** kutusu; şu an yalnız Mezenkimal Kök Hücre, Vivexo (2), Exonish, Exonish Nazal, Göz Damlası, PEXT, Easy PRP'de işaretli.
