@@ -533,3 +533,12 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Danışman hekimler: 9. **Dr. Cem Ergenç** (Takım Doktoru, `media/hekim/cem-ergenc.webp`), 10. **Prof. Dr. Cihan Aksoy** (Fiziksel Tıp ve Rehabilitasyon Uzmanı, `media/hekim/cihan-aksoy.webp`); kurum, iletişim, site bağlantısı yok. Ana sayfa yine ilk 4 hekim; tümü Bilimsel Platform › Kurul'da. 9+ hekim düzeni: ≥1100 px 5'li, 761–1099 px 4'lü (son sıra ortalı), telefonda 2'li. Bağlantılı kartta ok, adın son kelimesiyle aynı satırda (nowrap).
 - Ürün uygulama videoları (mevcut `videolar` alanı; YouTube kimliği, başlık, süre): Milliexo jFzhzk4QdVs 3:56 · Lipocell Mini Jru7kRykw64 4:59 · Regenflex T&M 7BefifmxnBk 17:27 · Arthrys 2 mg / 5 mg / Regain bB5fAuBKQ_4 2:51 · SW-ABMC oUOB09WUFIo 3:23 · Wellisair o6DROrm51mk 5:45 · Easy PRP M2y3dc56xpU 4:25. Başlıklar firmanın tablosundan (YouTube başlıkları kullanılmaz), 7 dilde. Hipsafe ve Nuvohla'ya video yok.
 - "Modelin farkı" alanı dolu: Nuvohla Room ve Nuvohla Lift (7 dilde). Ürün adı "Nuvohla Room" tek yerde (ürün kaydı); "Nuvohla Air" teyidi bekleniyor.
+
+## Revize 83 (25.12.2026)
+- Eksozom ürünleri (Vivexo 5 ml / 2 ml, Exonish, Exonish Nazal, Göz Damlası): panelden düzenlenebilir alanlar — "Ayırt edici bilgiler" (en fazla 4 satır: etiket + değer; değer çevrilmez, satır sonunda bölünmez), "Kullanım alanları" listesi (tıklanmaz etiket), isteğe bağlı bilgi notu.
+- Ortak "Eksozom" metni tek kaynaktan (bir seçenek/ortak blok): tanım, herkese açık liste, Pro listesi ("daha güvenli" ve "tedavi seçeneği" cümleleri yalnız Pro'da), üretim kartı + cGMP simgesi (media/urun/rozet/cgmp.svg, 88–96 px, simge zorunlu).
+- Mezenkimal Kök Hücre, PEXT, Easy PRP: Revize 78 şablonu alanları; Easy PRP "Made in Türkiye" rozeti.
+- Dört eksozom görseli media/urun/3d/ (tek görsel, 3B yok); Göz Damlası görseli bekleniyor.
+- "Örnek içerik" etiketi ve "… ekseninde yer alır." yedek cümlesi temada da hiçbir üründe çıkmamalı.
+- Prof. Dr. Cihan Aksoy: hekim kartı bağlantı alanı (resmî hastane sayfası).
+- Paylaşım görseli şu an site geneli tek görsel; ürün bazlı paylaşım görseli WP'de ürün görselinden üretilebilir.
