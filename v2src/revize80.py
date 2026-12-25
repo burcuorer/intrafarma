@@ -103,6 +103,24 @@ window.k80Meta=function(){const set=(sel,v)=>{const m=document.querySelector(sel
   const s=k.toString();u.setAttribute('content',u.dataset.k80+(s?(u.dataset.k80.endsWith('/')?'index.html':'')+'?'+s:''));}};
 """
 
+CSS80_7 = r"""
+/* ===== Revize 80 madde 7 · telefon düzeni ===== */
+/* Bilimsel Platform danışman hekimleri: telefonda 2 sütun, tüm kartlar aynı yükseklikte */
+@media (max-width:760px){
+ html body #site #vBilim #kurul .soon-kur .soon-g.soon-g{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:12px!important;align-items:stretch}
+ html body #site #vBilim #kurul .soon-kur .soon-g>*{height:100%;min-width:0;box-sizing:border-box}
+ html body #site #vBilim #kurul .soon-kur .dr31{padding:12px 8px 14px!important}
+ html body #site #vBilim #kurul .soon-kur .dr31-ph.dr31-ph{width:min(112px,72%)!important;max-width:112px!important;margin:4px auto 10px!important}
+ html body #site #vBilim #kurul .soon-kur .dr31 figcaption{padding:0 2px;overflow-wrap:anywhere;hyphens:auto}
+ html body #site #vBilim #kurul .soon-kur .dr31 b{font-size:13.5px;line-height:1.3}
+ html body #site #vBilim #kurul .soon-kur .dr31 span,html body #site #vBilim #kurul .soon-kur .dr31 small{font-size:12px;line-height:1.4}
+}
+/* hücre bölümü: "Endoplazmik Retikulum" etiketi panelden taşmasın diye iki satır */
+html body .k42-lb[data-k="k42_er"]{white-space:normal;align-items:flex-start}
+html body .k42-lb[data-k="k42_er"] i{margin-top:5px}
+html body .k42-lb[data-k="k42_er"] b{display:block;width:min-content;white-space:normal;line-height:1.2}
+"""
+
 V80 = r'(media/video/(?:lab-siringa-dikey|lab-siringa|hero-mikro|lab-tezgah)(?:-poster)?\.(?:mp4|webp))(?![?\w-])'
 
 
@@ -172,5 +190,7 @@ def revize80(h):
     if 6 in act:
         h = _ins_js(h, JS80_6)
         h = _r80(" document.title=t?t+' · Intrafarma':'Intrafarma';}", " document.title=t?t+' · Intrafarma':'Intrafarma';if(window.k80Meta)k80Meta();}", h)
+    if 7 in act:
+        h = _ins_css(h, CSS80_7)
     # SON (yeni maddeler bu satırın üstüne)
     return h
