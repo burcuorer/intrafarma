@@ -6403,6 +6403,10 @@ html[dir=rtl] body #vYasal :is(h1,h2,h3,h4,p,li,dt,dd,td,th,figcaption){unicode-
 /* ===== Revize 81 madde 3 · Pro ürün kütüphanesi: 761–1023 px'te de üç kart yan yana (Biyo-dekontaminasyon grubu dahil) ===== */
 @media (min-width:761px) and (max-width:1023px){html body #cat .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 
+/* Revize 81 madde 4: "Modelin farkı" satırı (ürün adının altında, slogan tonunda) */
+html body .k81-fark{margin:10px 0 0;max-width:60ch;font:600 16px/1.55 var(--f-b);color:#1B6F86}
+html body #zoom .k81-fark{margin:0 0 4px;font-size:15px}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}

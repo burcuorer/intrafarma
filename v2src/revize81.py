@@ -30,6 +30,33 @@ CSS81_3 = r"""
 """
 
 
+JS81_4 = r"""
+/* ===== Revize 81 madde 4 · Biyo-dekontaminasyon üç üründe ortak metin =====
+   Wellisair'in metni (alt başlıklar, iki açıklama, slogan; Pro'da dört madde) Nuvohla Room ve Nuvohla Lift'te de aynı anahtarlardan
+   (k58_bd_*) okunur: kayıt ürün adresine (slug) bağlı, adı değişse de kopmaz. "WADU-02" yalnız Wellisair'de.
+   "Modelin farkı" (fark): isteğe bağlı tek cümle; anahtarın metni boşsa görünmez (WordPress: ürün kaydında "Modelin farkı" alanı). */
+(function(){if(!window.UD51)return;
+ const K81={'nuvohla':{bd:1,fark:'k81_fark_nuvohla'},'nuvohla-lift':{bd:1,fark:'k81_fark_nuvohla_lift'}};
+ const tr=k=>{if(!k)return'';const v=window.IF&&IF.tr?IF.tr(k):k;return v&&v!==k?v:'';};
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const sl=n=>(window.SLA51&&SLA51[n])||String(n).toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const fill=()=>{const P=((window.IFD||{}).PRODS)||[];P.forEach(q=>{const x=K81[sl(q.n)];if(x&&!UD51[q.n])UD51[q.n]=x;});};
+ window.k81Fark=n=>{const x=window.UD51&&UD51[n];return x&&x.fark?tr(x.fark):'';};
+ const d=window.k51Det;window.k51Det=function(p,L){fill();d&&d(p,L);const D=document.getElementById('ucD');if(!D)return;D.querySelectorAll('.k81-fark').forEach(e=>e.remove());
+  const f=p&&k81Fark(p.n);if(!f)return;const hd=D.querySelector('.k36-hd'),h1=hd&&hd.querySelector('.k36-h');if(h1)h1.insertAdjacentHTML('afterend','<p class="k81-fark">'+esc(f)+'</p>');};
+ const pr=window.k51Pro;window.k51Pro=function(p){fill();pr&&pr(p);const z=document.getElementById('zoom');if(!z)return;z.querySelectorAll('.k81-fark').forEach(e=>e.remove());
+  const f=p&&k81Fark(p.n);if(!f)return;const k=z.querySelector('.k51-pro');if(k)k.insertAdjacentHTML('afterbegin','<p class="k81-fark">'+esc(f)+'</p>');};
+ fill();
+})();
+"""
+
+CSS81_4 = r"""
+/* Revize 81 madde 4: "Modelin farkı" satırı (ürün adının altında, slogan tonunda) */
+html body .k81-fark{margin:10px 0 0;max-width:60ch;font:600 16px/1.55 var(--f-b);color:#1B6F86}
+html body #zoom .k81-fark{margin:0 0 4px;font-size:15px}
+"""
+
+
 def revize81(h):
     act = {int(c) for c in R81 if c in '23456'}
     if not act:
@@ -47,5 +74,10 @@ def revize81(h):
                  "     mv.addEventListener('pointerdown',()=>mv.removeAttribute('auto-rotate'),{once:true});\n", h)
     if 3 in act:
         h = _ins_css81(h, CSS81_3)
+    if 4 in act:
+        # Pro penceresi: yalnız ortak biyo-dekontaminasyon bloğu olan üründe (Nuvohla) de .k51-pro kurulsun; "Temsili ürün sayfası" cümlesi gizlenir
+        h = _r81("  if(!h)return;if(l)l.hidden=true;", "  if(!h&&!x.bd)return;if(l)l.hidden=true;", h)
+        h = _ins_js81(h, JS81_4)
+        h = _ins_css81(h, CSS81_4)
     # SON (yeni maddeler bu satırın üstüne)
     return h

@@ -268,7 +268,7 @@ window.UD51={"Regenflex Starter": {"m": 1, "rows": [["k51_l_ha", "k51_c32"], ["k
    +(i===0&&x.gap?'<li class="k51-pgap" aria-hidden="true">↓ '+esc(tr(x.gap))+'</li>':'')).join('')+'</ol>';
   h+=k51Html(x);
   if(x.oz)h+='<dl class="k51-poz">'+x.oz.map(o=>'<div><dt>'+esc(tr(o[1]))+'</dt><dd>'+esc(tr(o[2]))+'</dd></div>').join('')+'</dl>';
-  if(!h)return;if(l)l.hidden=true;
+  if(!h&&!x.bd)return;if(l)l.hidden=true;
   const d=document.createElement('div');d.className='k51 k51-pro';d.innerHTML=h;if(l)l.after(d);else{const b=z.querySelector('.z-body');if(b)b.prepend(d);}
  };
  setTimeout(()=>{if(window.IF&&IF.onLang)IF.onLang.push(()=>setTimeout(()=>{if(IF.mode==='pro'&&window.IF_CUR){const P=((window.IFD||{}).PRODS||[]).find(q=>q.n===IF_CUR);if(P)k51Pro(P);}},0));},0);
@@ -549,6 +549,24 @@ window.k80Meta=function(){const set=(sel,v)=>{const m=document.querySelector(sel
  const u=document.querySelector('meta[property="og:url"]');if(u){if(!u.dataset.k80)u.dataset.k80=u.getAttribute('content');
   const q=new URLSearchParams(location.search),k=new URLSearchParams();['urun','alan','ax','ca'].forEach(x=>{if(q.get(x))k.set(x,q.get(x));});
   const s=k.toString();u.setAttribute('content',u.dataset.k80+(s?(u.dataset.k80.endsWith('/')?'index.html':'')+'?'+s:''));}};
+
+/* ===== Revize 81 madde 4 · Biyo-dekontaminasyon üç üründe ortak metin =====
+   Wellisair'in metni (alt başlıklar, iki açıklama, slogan; Pro'da dört madde) Nuvohla Room ve Nuvohla Lift'te de aynı anahtarlardan
+   (k58_bd_*) okunur: kayıt ürün adresine (slug) bağlı, adı değişse de kopmaz. "WADU-02" yalnız Wellisair'de.
+   "Modelin farkı" (fark): isteğe bağlı tek cümle; anahtarın metni boşsa görünmez (WordPress: ürün kaydında "Modelin farkı" alanı). */
+(function(){if(!window.UD51)return;
+ const K81={'nuvohla':{bd:1,fark:'k81_fark_nuvohla'},'nuvohla-lift':{bd:1,fark:'k81_fark_nuvohla_lift'}};
+ const tr=k=>{if(!k)return'';const v=window.IF&&IF.tr?IF.tr(k):k;return v&&v!==k?v:'';};
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const sl=n=>(window.SLA51&&SLA51[n])||String(n).toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const fill=()=>{const P=((window.IFD||{}).PRODS)||[];P.forEach(q=>{const x=K81[sl(q.n)];if(x&&!UD51[q.n])UD51[q.n]=x;});};
+ window.k81Fark=n=>{const x=window.UD51&&UD51[n];return x&&x.fark?tr(x.fark):'';};
+ const d=window.k51Det;window.k51Det=function(p,L){fill();d&&d(p,L);const D=document.getElementById('ucD');if(!D)return;D.querySelectorAll('.k81-fark').forEach(e=>e.remove());
+  const f=p&&k81Fark(p.n);if(!f)return;const hd=D.querySelector('.k36-hd'),h1=hd&&hd.querySelector('.k36-h');if(h1)h1.insertAdjacentHTML('afterend','<p class="k81-fark">'+esc(f)+'</p>');};
+ const pr=window.k51Pro;window.k51Pro=function(p){fill();pr&&pr(p);const z=document.getElementById('zoom');if(!z)return;z.querySelectorAll('.k81-fark').forEach(e=>e.remove());
+  const f=p&&k81Fark(p.n);if(!f)return;const k=z.querySelector('.k51-pro');if(k)k.insertAdjacentHTML('afterbegin','<p class="k81-fark">'+esc(f)+'</p>');};
+ fill();
+})();
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 (function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
