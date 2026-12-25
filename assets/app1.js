@@ -486,6 +486,11 @@ window.k79Grp=function(on){const B=window.IF_BASE||'';
   return true;};
  if(!go()){let n=0;const t=setInterval(()=>{if(go()||++n>20)clearInterval(t);},150);}};
 
+/* ===== Revize 79 madde 3 · tanıtım filmi tıklanınca sesi açık başlar (muted yok, ses 1) ===== */
+(function(){const fix=v=>{if(!v||v.k79)return;v.k79=1;v.muted=false;v.defaultMuted=false;v.removeAttribute('muted');v.volume=1;v.controls=true;v.removeAttribute('controlslist');};
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.tagName==='VIDEO'&&n.parentElement&&n.parentElement.matches('.k19-fc[data-k53]')&&!n.classList.contains('k22-pv'))fix(n);}))).observe(document.documentElement,{childList:true,subtree:true});
+})();
+
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 (function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

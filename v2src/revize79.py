@@ -102,6 +102,30 @@ html body #site #vUrunler .k17-hero.k79>.k17-m>:is(video,img){object-position:va
 """
 
 
+JS79_3 = r"""
+/* ===== Revize 79 madde 3 · tanıtım filmi tıklanınca sesi açık başlar (muted yok, ses 1) ===== */
+(function(){const fix=v=>{if(!v||v.k79)return;v.k79=1;v.muted=false;v.defaultMuted=false;v.removeAttribute('muted');v.volume=1;v.controls=true;v.removeAttribute('controlslist');};
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.tagName==='VIDEO'&&n.parentElement&&n.parentElement.matches('.k19-fc[data-k53]')&&!n.classList.contains('k22-pv'))fix(n);}))).observe(document.documentElement,{childList:true,subtree:true});
+})();
+"""
+
+CSS79_3 = r"""
+/* ===== Revize 79 madde 3 · Hakkımızda › Tanıtım Filmi: tek sütun, video üstte (en çok 1180 px, 1920/804), metin altta ===== */
+html body #vHakkimizda .k22-film .k22-fw.k22-fw{display:block!important;max-width:1180px;margin-inline:auto}
+html body #vHakkimizda .k22-film .k22-fv{width:100%}
+html body #site #vHakkimizda .k22-film .k19-fc.k19-fc{aspect-ratio:1920/804!important;max-height:none!important;width:100%!important;max-width:none!important;margin:0!important}
+html body #site #vHakkimizda .k22-film .k19-fc>:is(img,video){position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;background:#000}
+html body #vHakkimizda .k22-film .k22-ft{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(28px,3.5vw,44px)}
+html body #vHakkimizda .k22-film .k22-ft>.k22-ey{grid-column:1;grid-row:1;margin-bottom:10px}
+html body #vHakkimizda .k22-film .k22-ft>h2{grid-column:1;grid-row:2/4;margin:0}
+html body #vHakkimizda .k22-film .k22-ft>.k12-p{grid-column:2;grid-row:1/3;margin:0 0 20px}
+html body #vHakkimizda .k22-film .k22-ft>.k22-fb{grid-column:2;grid-row:3;justify-self:start}
+@media (max-width:760px){html body #vHakkimizda .k22-film .k22-ft{display:block}
+ html body #vHakkimizda .k22-film .k22-ft>h2{margin-bottom:14px}
+ html body #site #vHakkimizda .k22-film .k19-fc.k19-fc{border-radius:18px}}
+"""
+
+
 def revize79(h):
     act = {int(c) for c in R79 if c in '1234'}
     if not act:
@@ -121,4 +145,13 @@ def revize79(h):
         h = h[:k] + JS79_2 + h[k:]
         i = h.rindex('</style>')
         h = h[:i] + CSS79_2 + h[i:]
+    if 3 in act:
+        n = h.count('intrafarma-tanitim-filmi.mp4?v=6')
+        if n < 1:
+            raise SystemExit('REVİZE 79: film adresi (?v=6) bulunamadı')
+        h = h.replace('intrafarma-tanitim-filmi.mp4?v=6', 'intrafarma-tanitim-filmi.mp4?v=7')  # yeni ses kanalı: önbellek yenilensin
+        k = h.index('const IF=window.IF=')
+        h = h[:k] + JS79_3 + h[k:]
+        i = h.rindex('</style>')
+        h = h[:i] + CSS79_3 + h[i:]
     return h

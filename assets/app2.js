@@ -1057,7 +1057,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',
   v.addEventListener('playing',()=>{const im=fm.querySelector('img');if(im)im.remove();},{once:true});fm.appendChild(v);}
  /* Tanıtım Filmi kartı: tıklanınca aynı kartta sesli ve kontrollü oynar. Panelde YouTube linki doluysa YouTube (nocookie) */
  /* Revize 53 · tanıtım filmi: kaynak tek sabitte (YouTube'a geçişte yalnız bu satır değişir) */
- window.IF_FILM_SRC=window.IF_FILM_SRC||'media/video/intrafarma-tanitim-filmi.mp4?v=6';
+ window.IF_FILM_SRC=window.IF_FILM_SRC||'media/video/intrafarma-tanitim-filmi.mp4?v=7';
  document.querySelectorAll('.k19-fc[data-k53]').forEach(fc=>{const b=fc.querySelector(':scope>button');if(!b||fc.k53)return;fc.k53=1;
   b.addEventListener('click',()=>{if(fc.classList.contains('on'))return;fc.classList.add('on');
    const fs=String(window.IF_FILM_SRC||''),yt=String(((window.IF_CMS&&IF_CMS.orn)||{}).tanitim||'').trim()||fs,
