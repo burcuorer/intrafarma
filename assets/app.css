@@ -6311,6 +6311,8 @@ html body #zoom .k51-pd.k78-p{margin-top:10px}
 html body #ucD .uc-vis,html body #zoom .pph{position:relative}
 html body .k78-vu{position:absolute;z-index:3;top:18px;inset-inline-start:18px;max-width:calc(100% - 36px);padding:9px 16px;border-radius:999px;background:#12365F;color:#fff;
  font:700 15px/1.25 var(--f-b);letter-spacing:.01em;box-shadow:0 8px 22px rgba(18,54,95,.22);pointer-events:none}
+/* Arapça: doz satırı (ör. Arthrys "1 mg/ml · 10 ml") ters dönmez */
+[dir=rtl] .k51-dz{unicode-bidi:plaintext;text-align:right}
 @media (max-width:760px){html body .k78-vu{top:12px;inset-inline-start:12px;padding:7px 12px;font-size:13.5px}}
 
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */

@@ -137,6 +137,8 @@ html body #zoom .k51-pd.k78-p{margin-top:10px}
 html body #ucD .uc-vis,html body #zoom .pph{position:relative}
 html body .k78-vu{position:absolute;z-index:3;top:18px;inset-inline-start:18px;max-width:calc(100% - 36px);padding:9px 16px;border-radius:999px;background:#12365F;color:#fff;
  font:700 15px/1.25 var(--f-b);letter-spacing:.01em;box-shadow:0 8px 22px rgba(18,54,95,.22);pointer-events:none}
+/* Arapça: doz satırı (ör. Arthrys "1 mg/ml · 10 ml") ters dönmez */
+[dir=rtl] .k51-dz{unicode-bidi:plaintext;text-align:right}
 @media (max-width:760px){html body .k78-vu{top:12px;inset-inline-start:12px;padding:7px 12px;font-size:13.5px}}
 """
 
@@ -154,6 +156,15 @@ JS78C = r"""
 """
 
 
+def _tx78(k, l, v):
+    """çeviride de içerik satırlarında miktar bölünmez; Arapçada miktar soldan sağa kalır (ters dönmez)"""
+    if _re78.search(r'_l\d+$', k):
+        v = nb78(v)
+    if l == 'ar':
+        v = _re78.sub(r'(?<!\u2066)([\d.,]+\u00a0(?:mg|µg|mL|ml))', '\u2066\\1\u2069', v)
+    return v
+
+
 def revize78(h):
     act = {int(c) for c in R78 if c in '234'}
     if not act:
@@ -165,7 +176,7 @@ def revize78(h):
         C = {}
     if 2 in act:
         # metinler: Türkçe; çevirisi olan dillerde kendi dili, olmayanlarda Türkçesi
-        d = {l: {k: (C.get(k, {}).get(l) or v) for k, v in tt.items()} for l in L78}
+        d = {l: {k: _tx78(k, l, C.get(k, {}).get(l) or v) for k, v in tt.items()} for l in L78}
         for k, o in C.items():
             if k not in tt:
                 for l in L78:
