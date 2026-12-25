@@ -6353,6 +6353,12 @@ html body figure.k79-site figcaption>b::after{content:"";display:inline-block;wi
 html body figure.k79-site:hover figcaption>b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 html body figure.k79-site:hover figcaption>b::after{opacity:1}
 
+/* ===== Revize 80 madde 1 · üst menü alt çizgisi: 2 px marka çizgisi + yumuşak gölge (her genişlikte, kaydırınca da aynı) ===== */
+html body header.site-top.site-top,html body header.site-top.site-top.scrolled{border-bottom:0!important;box-shadow:0 10px 30px -12px rgba(18,54,95,.28)!important}
+html body header.site-top.site-top::after{content:""!important;position:absolute!important;left:0;right:0;bottom:0;top:auto!important;height:2px!important;width:auto!important;display:block!important;pointer-events:none;z-index:1;
+ background:linear-gradient(90deg,#4CBDB4,#1E5AA8 55%,rgba(30,90,168,0))!important;opacity:1!important;transform:none!important}
+html[dir=rtl] body header.site-top.site-top::after{background:linear-gradient(270deg,#4CBDB4,#1E5AA8 55%,rgba(30,90,168,0))!important}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}
