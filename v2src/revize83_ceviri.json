@@ -1,0 +1,426 @@
+{
+ "Kullanım Alanları": {
+  "en": "Areas of Use",
+  "es": "Áreas de uso",
+  "fr": "Domaines d'utilisation",
+  "it": "Aree di utilizzo",
+  "ru": "Области применения",
+  "ar": "مجالات الاستخدام"
+ },
+ "Ortopedi ve Travmatoloji": {
+  "en": "Orthopaedics and Traumatology",
+  "es": "Ortopedia y Traumatología",
+  "fr": "Orthopédie et traumatologie",
+  "it": "Ortopedia e traumatologia",
+  "ru": "Ортопедия и травматология",
+  "ar": "جراحة العظام والكسور"
+ },
+ "Fizik Tedavi ve Rehabilitasyon": {
+  "en": "Physical Therapy and Rehabilitation",
+  "es": "Fisioterapia y Rehabilitación",
+  "fr": "Médecine physique et réadaptation",
+  "it": "Medicina fisica e riabilitazione",
+  "ru": "Физиотерапия и реабилитация",
+  "ar": "العلاج الطبيعي وإعادة التأهيل"
+ },
+ "Plastik ve Rekonstrüktif Cerrahi": {
+  "en": "Plastic and Reconstructive Surgery",
+  "es": "Cirugía Plástica y Reconstructiva",
+  "fr": "Chirurgie plastique et reconstructrice",
+  "it": "Chirurgia plastica e ricostruttiva",
+  "ru": "Пластическая и реконструктивная хирургия",
+  "ar": "الجراحة التجميلية والترميمية"
+ },
+ "Medikal Estetik": {
+  "en": "Medical Aesthetics",
+  "es": "Medicina Estética",
+  "fr": "Médecine esthétique",
+  "it": "Medicina estetica",
+  "ru": "Медицинская эстетика",
+  "ar": "الطب التجميلي"
+ },
+ "Beyin Cerrahisi": {
+  "en": "Neurosurgery",
+  "es": "Neurocirugía",
+  "fr": "Neurochirurgie",
+  "it": "Neurochirurgia",
+  "ru": "Нейрохирургия",
+  "ar": "جراحة الدماغ والأعصاب"
+ },
+ "Nöroloji": {
+  "en": "Neurology",
+  "es": "Neurología",
+  "fr": "Neurologie",
+  "it": "Neurologia",
+  "ru": "Неврология",
+  "ar": "طب الأعصاب"
+ },
+ "Üroloji": {
+  "en": "Urology",
+  "es": "Urología",
+  "fr": "Urologie",
+  "it": "Urologia",
+  "ru": "Урология",
+  "ar": "المسالك البولية"
+ },
+ "Kadın Doğum": {
+  "en": "Obstetrics and Gynaecology",
+  "es": "Obstetricia y Ginecología",
+  "fr": "Gynécologie-obstétrique",
+  "it": "Ostetricia e ginecologia",
+  "ru": "Акушерство и гинекология",
+  "ar": "أمراض النساء والتوليد"
+ },
+ "Göğüs Hastalıkları": {
+  "en": "Pulmonology",
+  "es": "Neumología",
+  "fr": "Pneumologie",
+  "it": "Pneumologia",
+  "ru": "Пульмонология",
+  "ar": "الأمراض الصدرية"
+ },
+ "Göz Hastalıkları": {
+  "en": "Ophthalmology",
+  "es": "Oftalmología",
+  "fr": "Ophtalmologie",
+  "it": "Oftalmologia",
+  "ru": "Офтальмология",
+  "ar": "طب العيون"
+ },
+ "Genel Cerrahi": {
+  "en": "General Surgery",
+  "es": "Cirugía General",
+  "fr": "Chirurgie générale",
+  "it": "Chirurgia generale",
+  "ru": "Общая хирургия",
+  "ar": "الجراحة العامة"
+ },
+ "Yara Bakımı": {
+  "en": "Wound Care",
+  "es": "Cuidado de heridas",
+  "fr": "Soins des plaies",
+  "it": "Cura delle ferite",
+  "ru": "Уход за ранами",
+  "ar": "العناية بالجروح"
+ },
+ "Partikül Sayısı": {
+  "en": "Particle Count",
+  "es": "Número de partículas",
+  "fr": "Nombre de particules",
+  "it": "Numero di particelle",
+  "ru": "Количество частиц",
+  "ar": "عدد الجسيمات"
+ },
+ "Flakon Hacmi": {
+  "en": "Vial Volume",
+  "es": "Volumen del vial",
+  "fr": "Volume du flacon",
+  "it": "Volume del flaconcino",
+  "ru": "Объём флакона",
+  "ar": "حجم القارورة"
+ },
+ "Sprey Hacmi": {
+  "en": "Spray Volume",
+  "es": "Volumen del espray",
+  "fr": "Volume du spray",
+  "it": "Volume dello spray",
+  "ru": "Объём спрея",
+  "ar": "حجم البخاخ"
+ },
+ "Damlalık Hacmi": {
+  "en": "Dropper Volume",
+  "es": "Volumen del gotero",
+  "fr": "Volume du compte-gouttes",
+  "it": "Volume del contagocce",
+  "ru": "Объём капельницы",
+  "ar": "حجم القطّارة"
+ },
+ "Toplamda 5 adet tek kullanımlık damla": {
+  "en": "A total of 5 single-use drops",
+  "es": "En total, 5 gotas de un solo uso",
+  "fr": "Au total, 5 gouttes à usage unique",
+  "it": "In totale 5 gocce monouso",
+  "ru": "Всего 5 одноразовых капель",
+  "ar": "إجمالي 5 قطرات للاستخدام مرة واحدة"
+ },
+ "Allojenik Wharton Jeli Kaynaklı Mezenkimal Kök Hücre Eksozomu": {
+  "en": "Allogeneic Wharton's Jelly-Derived Mesenchymal Stem Cell Exosome",
+  "es": "Exosoma de células madre mesenquimales alogénicas derivadas de la gelatina de Wharton",
+  "fr": "Exosome de cellules souches mésenchymateuses allogéniques issues de la gelée de Wharton",
+  "it": "Esosoma di cellule staminali mesenchimali allogeniche derivate dalla gelatina di Wharton",
+  "ru": "Экзосома аллогенных мезенхимальных стволовых клеток из вартонова студня",
+  "ar": "إكسوسوم الخلايا الجذعية الوسيطة الخيفية المشتقة من هلام وارتون"
+ },
+ "Eksozom": {
+  "en": "Exosome",
+  "es": "Exosoma",
+  "fr": "Exosome",
+  "it": "Esosoma",
+  "ru": "Экзосома",
+  "ar": "الإكسوسوم"
+ },
+ "Eksozomlar, hücreler arası iletişimi düzenleyen, çapları 30-150 nanometre arasında değişen biyoaktif veziküller/keseciklerdir.": {
+  "en": "Exosomes are bioactive vesicles, ranging from 30 to 150 nanometres in diameter, that regulate intercellular communication.",
+  "es": "Los exosomas son vesículas bioactivas, de entre 30 y 150 nanómetros de diámetro, que regulan la comunicación intercelular.",
+  "fr": "Les exosomes sont des vésicules bioactives, d'un diamètre compris entre 30 et 150 nanomètres, qui régulent la communication intercellulaire.",
+  "it": "Gli esosomi sono vescicole bioattive, con un diametro compreso tra 30 e 150 nanometri, che regolano la comunicazione intercellulare.",
+  "ru": "Экзосомы — биоактивные везикулы диаметром от 30 до 150 нанометров, регулирующие межклеточную коммуникацию.",
+  "ar": "الإكسوسومات حويصلات نشطة حيويًا يتراوح قطرها بين 30 و150 نانومترًا، تنظّم التواصل بين الخلايا."
+ },
+ "İçerdiği proteinler, büyüme faktörleri, miRNA, siRNA, lipidler aracılığı ile vücudun doğal iyileşme mekanizmalarını aktive ederek hedef dokularda rejenerasyon, anti-inflamatuar ve immünmodülatör süreçleri aktive eder.": {
+  "en": "Through the proteins, growth factors, miRNA, siRNA and lipids they contain, they activate the body's natural healing mechanisms and, in doing so, activate regenerative, anti-inflammatory and immunomodulatory processes in target tissues.",
+  "es": "A través de las proteínas, los factores de crecimiento, el miARN, el siARN y los lípidos que contienen, activan los mecanismos naturales de curación del organismo y, con ello, los procesos regenerativos, antiinflamatorios e inmunomoduladores en los tejidos diana.",
+  "fr": "Grâce aux protéines, facteurs de croissance, miARN, siARN et lipides qu'ils contiennent, ils activent les mécanismes naturels de guérison de l'organisme et, ce faisant, les processus de régénération, anti-inflammatoires et immunomodulateurs dans les tissus cibles.",
+  "it": "Attraverso le proteine, i fattori di crescita, i miRNA, i siRNA e i lipidi che contengono, attivano i meccanismi naturali di guarigione dell'organismo e, di conseguenza, i processi rigenerativi, antinfiammatori e immunomodulatori nei tessuti bersaglio.",
+  "ru": "Благодаря содержащимся в них белкам, факторам роста, микроРНК, siRNA и липидам они активируют естественные механизмы заживления организма и запускают в тканях-мишенях процессы регенерации, противовоспалительные и иммуномодулирующие процессы.",
+  "ar": "ومن خلال ما تحتويه من بروتينات وعوامل نمو وmiRNA وsiRNA ودهون، تنشّط آليات الشفاء الطبيعية في الجسم، فتحفّز عمليات التجدد والعمليات المضادة للالتهاب والمعدِّلة للمناعة في الأنسجة المستهدفة."
+ },
+ "Boyutlarının çok küçük olması, eksozomların biyolojik bariyerleri aşarak hedef dokulara ulaşabilmesini sağlar.": {
+  "en": "Their very small size allows exosomes to cross biological barriers and reach target tissues.",
+  "es": "Su tamaño muy pequeño permite a los exosomas atravesar las barreras biológicas y llegar a los tejidos diana.",
+  "fr": "Leur très petite taille permet aux exosomes de franchir les barrières biologiques et d'atteindre les tissus cibles.",
+  "it": "Le dimensioni molto ridotte consentono agli esosomi di superare le barriere biologiche e di raggiungere i tessuti bersaglio.",
+  "ru": "Очень малый размер позволяет экзосомам преодолевать биологические барьеры и достигать тканей-мишеней.",
+  "ar": "يتيح الحجم الصغير جدًا للإكسوسومات عبور الحواجز البيولوجية والوصول إلى الأنسجة المستهدفة."
+ },
+ "Eksozomlar hücre değildir; bu sayede hücresel tedavilere kıyasla daha güvenli ve kontrollü bir biyolojik yaklaşım sunar.": {
+  "en": "Exosomes are not cells; as a result, they offer a safer and more controlled biological approach than cellular therapies.",
+  "es": "Los exosomas no son células; por ello, ofrecen un enfoque biológico más seguro y controlado que las terapias celulares.",
+  "fr": "Les exosomes ne sont pas des cellules ; ils offrent ainsi une approche biologique plus sûre et mieux contrôlée que les thérapies cellulaires.",
+  "it": "Gli esosomi non sono cellule; per questo offrono un approccio biologico più sicuro e controllato rispetto alle terapie cellulari.",
+  "ru": "Экзосомы не являются клетками, поэтому по сравнению с клеточной терапией они представляют более безопасный и контролируемый биологический подход.",
+  "ar": "الإكسوسومات ليست خلايا؛ ولذلك تقدّم نهجًا بيولوجيًا أكثر أمانًا وتحكّمًا مقارنةً بالعلاجات الخلوية."
+ },
+ "Hücre içi mekanizmaları doğrudan yönlendirmek yerine, doğal biyolojik sinyallerle iyileşme sürecini desteklemeleri, eksozomları modern tıbbın en yenilikçi rejeneratif tedavi seçeneklerinden biri haline getirmiştir.": {
+  "en": "Because they support the healing process through natural biological signals rather than directly steering intracellular mechanisms, exosomes have become one of the most innovative regenerative treatment options in modern medicine.",
+  "es": "Al favorecer el proceso de curación mediante señales biológicas naturales, en lugar de dirigir directamente los mecanismos intracelulares, los exosomas se han convertido en una de las opciones de tratamiento regenerativo más innovadoras de la medicina moderna.",
+  "fr": "Parce qu'ils soutiennent le processus de guérison par des signaux biologiques naturels plutôt qu'en orientant directement les mécanismes intracellulaires, les exosomes sont devenus l'une des options thérapeutiques régénératives les plus innovantes de la médecine moderne.",
+  "it": "Poiché sostengono il processo di guarigione attraverso segnali biologici naturali anziché guidare direttamente i meccanismi intracellulari, gli esosomi sono diventati una delle opzioni di trattamento rigenerativo più innovative della medicina moderna.",
+  "ru": "Поскольку экзосомы поддерживают процесс заживления с помощью естественных биологических сигналов, а не напрямую управляют внутриклеточными механизмами, они стали одним из самых инновационных вариантов регенеративного лечения в современной медицине.",
+  "ar": "ولأنها تدعم عملية الشفاء عبر إشارات بيولوجية طبيعية بدلًا من توجيه الآليات داخل الخلية مباشرةً، أصبحت الإكسوسومات من أكثر خيارات العلاج التجديدي ابتكارًا في الطب الحديث."
+ },
+ "Allojenik Wharton Jeli Kaynaklı Mezenkimal Kök Hücre Eksozomları": {
+  "en": "Allogeneic Wharton's Jelly-Derived Mesenchymal Stem Cell Exosomes",
+  "es": "Exosomas de células madre mesenquimales alogénicas derivadas de la gelatina de Wharton",
+  "fr": "Exosomes de cellules souches mésenchymateuses allogéniques issues de la gelée de Wharton",
+  "it": "Esosomi di cellule staminali mesenchimali allogeniche derivate dalla gelatina di Wharton",
+  "ru": "Экзосомы аллогенных мезенхимальных стволовых клеток из вартонова студня",
+  "ar": "إكسوسومات الخلايا الجذعية الوسيطة الخيفية المشتقة من هلام وارتون"
+ },
+ "VİVOSEL Laboratuvar Güvencesi ile GMP Standartlarında Üretim": {
+  "en": "GMP-Standard Production with VİVOSEL Laboratory Assurance",
+  "es": "Producción con estándares GMP y la garantía del laboratorio VİVOSEL",
+  "fr": "Production aux normes GMP avec la garantie du laboratoire VİVOSEL",
+  "it": "Produzione secondo gli standard GMP con la garanzia del laboratorio VİVOSEL",
+  "ru": "Производство по стандартам GMP с гарантией лаборатории VİVOSEL",
+  "ar": "إنتاج وفق معايير GMP بضمان مختبر VİVOSEL"
+ },
+ "İleri biyomühendislik teknikleriyle saflaştırılan, hücre içermeyen eksozomlar; Sağlık Bakanlığı’ndan onaylı özel üretim merkezinde kalite kontrol testlerinden geçtikten sonra doğrudan enjekte edilebilen steril flakon formunda son ürün halini alır ve soğuk zincir güvencesiyle kullanıma sunulur.": {
+  "en": "Purified using advanced bioengineering techniques, the cell-free exosomes pass quality control tests at a dedicated production centre approved by the Ministry of Health, take their final form as a sterile vial ready for direct injection and are supplied with cold-chain assurance.",
+  "es": "Purificados con técnicas avanzadas de bioingeniería, los exosomas libres de células superan las pruebas de control de calidad en un centro de producción especializado aprobado por el Ministerio de Sanidad, adoptan su forma final como vial estéril listo para inyección directa y se suministran con garantía de cadena de frío.",
+  "fr": "Purifiés par des techniques avancées de bio-ingénierie, les exosomes sans cellules passent les contrôles qualité dans un centre de production dédié agréé par le ministère de la Santé, prennent leur forme finale en flacon stérile injectable directement et sont fournis avec la garantie de la chaîne du froid.",
+  "it": "Purificati con tecniche avanzate di bioingegneria, gli esosomi privi di cellule superano i test di controllo qualità in un centro di produzione dedicato approvato dal Ministero della Salute, assumono la forma finale di flaconcino sterile pronto per l'iniezione diretta e vengono forniti con la garanzia della catena del freddo.",
+  "ru": "Очищенные передовыми биоинженерными методами бесклеточные экзосомы проходят контроль качества в специализированном производственном центре, одобренном Министерством здравоохранения, получают окончательную форму стерильного флакона для прямой инъекции и поставляются с соблюдением холодовой цепи.",
+  "ar": "تُنقّى الإكسوسومات الخالية من الخلايا بتقنيات هندسة حيوية متقدمة، وتخضع لاختبارات مراقبة الجودة في مركز إنتاج متخصص معتمد من وزارة الصحة، ثم تأخذ شكلها النهائي في قارورة معقّمة قابلة للحقن مباشرةً، وتُقدَّم بضمان سلسلة التبريد."
+ },
+ "Allojenik Wharton Jeli Kaynaklı": {
+  "en": "Allogeneic, Wharton's Jelly-Derived",
+  "es": "Alogénicas, derivadas de la gelatina de Wharton",
+  "fr": "Allogéniques, issues de la gelée de Wharton",
+  "it": "Allogeniche, derivate dalla gelatina di Wharton",
+  "ru": "Аллогенные, из вартонова студня",
+  "ar": "خيفية مشتقة من هلام وارتون"
+ },
+ "Mezenkimal kök hücreler bağ dokuda bulunan erişkin tipi kök hücrelerdir. Kendini yenileyebilme, belirli hücre tiplerine farklılaşabilme ve salgıladıkları biyoaktif moleküller aracılığıyla hücresel mikroçevreyi düzenleme potansiyellerinden dolayı klinik kullanımda en çok tercih edilen kök hücreler haline gelmiştir.": {
+  "en": "Mesenchymal stem cells are adult-type stem cells found in connective tissue. Owing to their capacity for self-renewal, their ability to differentiate into specific cell types and their potential to regulate the cellular microenvironment through the bioactive molecules they secrete, they have become the most widely preferred stem cells in clinical use.",
+  "es": "Las células madre mesenquimales son células madre de tipo adulto presentes en el tejido conectivo. Gracias a su capacidad de autorrenovación, de diferenciarse en tipos celulares específicos y de regular el microentorno celular mediante las moléculas bioactivas que secretan, se han convertido en las células madre más utilizadas en la práctica clínica.",
+  "fr": "Les cellules souches mésenchymateuses sont des cellules souches de type adulte présentes dans le tissu conjonctif. En raison de leur capacité d'auto-renouvellement, de leur aptitude à se différencier en types cellulaires spécifiques et de leur potentiel à réguler le microenvironnement cellulaire grâce aux molécules bioactives qu'elles sécrètent, elles sont devenues les cellules souches les plus utilisées en clinique.",
+  "it": "Le cellule staminali mesenchimali sono cellule staminali di tipo adulto presenti nel tessuto connettivo. Grazie alla capacità di autorinnovarsi, di differenziarsi in tipi cellulari specifici e di regolare il microambiente cellulare attraverso le molecole bioattive che secernono, sono diventate le cellule staminali più utilizzate nella pratica clinica.",
+  "ru": "Мезенхимальные стволовые клетки — это стволовые клетки взрослого типа, находящиеся в соединительной ткани. Благодаря способности к самообновлению, дифференцировке в определённые типы клеток и регуляции клеточного микроокружения с помощью секретируемых биоактивных молекул они стали наиболее востребованными стволовыми клетками в клинической практике.",
+  "ar": "الخلايا الجذعية الوسيطة خلايا جذعية من النوع البالغ توجد في النسيج الضام. وبفضل قدرتها على التجدد الذاتي والتمايز إلى أنواع محددة من الخلايا، وإمكانها تنظيم البيئة الخلوية الدقيقة عبر الجزيئات النشطة حيويًا التي تفرزها، أصبحت أكثر الخلايا الجذعية استخدامًا في الممارسة السريرية."
+ },
+ "Çevresel sinyal iletimleriyle yaralı bölgelere göç etme ve doku rejenerasyonunu başlatma kapasitesine sahip olan mezenkimal kök hücreler farklı birçok kaynaktan elde edilmektedir.": {
+  "en": "With their capacity to migrate to injured areas in response to environmental signalling and to initiate tissue regeneration, mesenchymal stem cells are obtained from many different sources.",
+  "es": "Con su capacidad de migrar a las zonas lesionadas en respuesta a las señales del entorno e iniciar la regeneración tisular, las células madre mesenquimales se obtienen de muchas fuentes diferentes.",
+  "fr": "Capables de migrer vers les zones lésées en réponse aux signaux de l'environnement et d'initier la régénération tissulaire, les cellules souches mésenchymateuses sont obtenues à partir de nombreuses sources différentes.",
+  "it": "Capaci di migrare verso le aree lesionate in risposta ai segnali ambientali e di avviare la rigenerazione tissutale, le cellule staminali mesenchimali si ottengono da molte fonti diverse.",
+  "ru": "Мезенхимальные стволовые клетки, способные мигрировать в повреждённые области под действием сигналов окружения и запускать регенерацию тканей, получают из множества различных источников.",
+  "ar": "وتُستخلص الخلايا الجذعية الوسيطة، القادرة على الهجرة إلى المناطق المصابة استجابةً لإشارات البيئة المحيطة وبدء تجدد الأنسجة، من مصادر متعددة ومختلفة."
+ },
+ "Intrafarma olarak sunduğumuz kaynak **yenidoğan göbek kordonundaki Wharton jelinden izole edilen mezenkimal kök hücrelerdir.**": {
+  "en": "As Intrafarma, the source we offer is **mesenchymal stem cells isolated from Wharton's jelly in the newborn umbilical cord.**",
+  "es": "En Intrafarma, la fuente que ofrecemos son **células madre mesenquimales aisladas de la gelatina de Wharton del cordón umbilical del recién nacido.**",
+  "fr": "Chez Intrafarma, la source que nous proposons est constituée de **cellules souches mésenchymateuses isolées de la gelée de Wharton du cordon ombilical du nouveau-né.**",
+  "it": "Come Intrafarma, la fonte che offriamo è costituita da **cellule staminali mesenchimali isolate dalla gelatina di Wharton del cordone ombelicale del neonato.**",
+  "ru": "Intrafarma предлагает в качестве источника **мезенхимальные стволовые клетки, выделенные из вартонова студня пуповины новорождённого.**",
+  "ar": "والمصدر الذي نقدّمه في Intrafarma هو **الخلايا الجذعية الوسيطة المعزولة من هلام وارتون في الحبل السري لحديثي الولادة.**"
+ },
+ "Avantajları": {
+  "en": "Advantages",
+  "es": "Ventajas",
+  "fr": "Avantages",
+  "it": "Vantaggi",
+  "ru": "Преимущества",
+  "ar": "المزايا"
+ },
+ "Genç ve perinatal hücresel kaynak": {
+  "en": "Young, perinatal cell source",
+  "es": "Fuente celular joven y perinatal",
+  "fr": "Source cellulaire jeune et périnatale",
+  "it": "Fonte cellulare giovane e perinatale",
+  "ru": "Молодой перинатальный клеточный источник",
+  "ar": "مصدر خلوي فتي في الفترة المحيطة بالولادة"
+ },
+ "Zengin mezenkimal kök hücre popülasyonu": {
+  "en": "Rich mesenchymal stem cell population",
+  "es": "Población rica en células madre mesenquimales",
+  "fr": "Population riche en cellules souches mésenchymateuses",
+  "it": "Popolazione ricca di cellule staminali mesenchimali",
+  "ru": "Богатая популяция мезенхимальных стволовых клеток",
+  "ar": "مجموعة غنية من الخلايا الجذعية الوسيطة"
+ },
+ "Yüksek proliferasyon kapasitesi": {
+  "en": "High proliferation capacity",
+  "es": "Alta capacidad de proliferación",
+  "fr": "Forte capacité de prolifération",
+  "it": "Elevata capacità proliferativa",
+  "ru": "Высокая пролиферативная способность",
+  "ar": "قدرة عالية على التكاثر"
+ },
+ "Yüksek farklılaşma potansiyeli": {
+  "en": "High differentiation potential",
+  "es": "Alto potencial de diferenciación",
+  "fr": "Fort potentiel de différenciation",
+  "it": "Elevato potenziale di differenziazione",
+  "ru": "Высокий потенциал дифференцировки",
+  "ar": "إمكانات عالية للتمايز"
+ },
+ "Etik ve non-invaziv kaynak": {
+  "en": "Ethical, non-invasive source",
+  "es": "Fuente ética y no invasiva",
+  "fr": "Source éthique et non invasive",
+  "it": "Fonte etica e non invasiva",
+  "ru": "Этичный и неинвазивный источник",
+  "ar": "مصدر أخلاقي وغير جراحي"
+ },
+ "**Sağlık Bakanlığı onaylı** ve **cGMP koşullarına** sahip laboratuvarlarda üretilmektedir.": {
+  "en": "Produced in laboratories **approved by the Ministry of Health** and operating under **cGMP conditions**.",
+  "es": "Se produce en laboratorios **aprobados por el Ministerio de Sanidad** y que cumplen las **condiciones cGMP**.",
+  "fr": "Produit dans des laboratoires **agréés par le ministère de la Santé** et répondant aux **conditions cGMP**.",
+  "it": "Prodotto in laboratori **approvati dal Ministero della Salute** e conformi alle **condizioni cGMP**.",
+  "ru": "Производится в лабораториях, **одобренных Министерством здравоохранения** и соответствующих **условиям cGMP**.",
+  "ar": "يُنتَج في مختبرات **معتمدة من وزارة الصحة** وتعمل وفق **شروط cGMP**."
+ },
+ "Hücresel Kaliteden Başlayan Yeni Nesil Eksozom Teknolojisi": {
+  "en": "A New-Generation Exosome Technology That Begins with Cellular Quality",
+  "es": "Tecnología de exosomas de nueva generación que parte de la calidad celular",
+  "fr": "Une technologie d’exosomes de nouvelle génération qui commence par la qualité cellulaire",
+  "it": "Una tecnologia di esosomi di nuova generazione che parte dalla qualità cellulare",
+  "ru": "Экзосомная технология нового поколения, которая начинается с качества клеток",
+  "ar": "تقنية إكسوسومات من الجيل الجديد تبدأ من الجودة الخلوية"
+ },
+ "Allojenik Wharton Jeli Kaynaklı Liyofilize Eksozom": {
+  "en": "Allogeneic Wharton's Jelly-Derived Lyophilised Exosome",
+  "es": "Exosoma liofilizado alogénico derivado de la gelatina de Wharton",
+  "fr": "Exosome lyophilisé allogénique issu de la gelée de Wharton",
+  "it": "Esosoma liofilizzato allogenico derivato dalla gelatina di Wharton",
+  "ru": "Аллогенная лиофилизированная экзосома из вартонова студня",
+  "ar": "إكسوسوم خيفي مجفّف بالتجميد مشتق من هلام وارتون"
+ },
+ "PEXT, mezenkimal kök hücre kaynaklı liyofilize eksozom üretiminde kaynak hücrenin fonksiyonel kalitesini esas alan yenilikçi bir biyoteknoloji platformudur. FreSHtracer™ teknolojisi ile glutatyon dinamikleri ve oksidatif strese karşı direnç analiz edilerek yüksek biyolojik potansiyele sahip kaynak hücrelerin seçilmesi hedeflenir. Biyolojik aktivite ve kalite standardizasyonu odaklı üretim yaklaşımıyla PEXT, rejeneratif tıp alanında yeni nesil bir eksozom teknolojisi sunar.": {
+  "en": "PEXT is an innovative biotechnology platform that bases the production of lyophilised exosomes derived from mesenchymal stem cells on the functional quality of the source cell. With FreSHtracer™ technology, glutathione dynamics and resistance to oxidative stress are analysed with the aim of selecting source cells with high biological potential. With its production approach focused on biological activity and quality standardisation, PEXT offers a new-generation exosome technology in regenerative medicine.",
+  "es": "PEXT es una plataforma biotecnológica innovadora que basa la producción de exosomas liofilizados derivados de células madre mesenquimales en la calidad funcional de la célula de origen. Con la tecnología FreSHtracer™ se analizan la dinámica del glutatión y la resistencia al estrés oxidativo con el objetivo de seleccionar células de origen con alto potencial biológico. Con su enfoque de producción centrado en la actividad biológica y la estandarización de la calidad, PEXT ofrece una tecnología de exosomas de nueva generación en medicina regenerativa.",
+  "fr": "PEXT est une plateforme biotechnologique innovante qui fonde la production d'exosomes lyophilisés issus de cellules souches mésenchymateuses sur la qualité fonctionnelle de la cellule source. Grâce à la technologie FreSHtracer™, la dynamique du glutathion et la résistance au stress oxydatif sont analysées afin de sélectionner des cellules sources à fort potentiel biologique. Avec une approche de production axée sur l'activité biologique et la standardisation de la qualité, PEXT offre une technologie d'exosomes de nouvelle génération en médecine régénérative.",
+  "it": "PEXT è una piattaforma biotecnologica innovativa che basa la produzione di esosomi liofilizzati derivati da cellule staminali mesenchimali sulla qualità funzionale della cellula di origine. Con la tecnologia FreSHtracer™ vengono analizzate la dinamica del glutatione e la resistenza allo stress ossidativo, con l'obiettivo di selezionare cellule di origine ad alto potenziale biologico. Con un approccio produttivo incentrato sull'attività biologica e sulla standardizzazione della qualità, PEXT offre una tecnologia di esosomi di nuova generazione nella medicina rigenerativa.",
+  "ru": "PEXT — инновационная биотехнологическая платформа, в которой производство лиофилизированных экзосом из мезенхимальных стволовых клеток основано на функциональном качестве исходной клетки. С помощью технологии FreSHtracer™ анализируются динамика глутатиона и устойчивость к окислительному стрессу, чтобы отобрать исходные клетки с высоким биологическим потенциалом. Благодаря производственному подходу, ориентированному на биологическую активность и стандартизацию качества, PEXT предлагает экзосомную технологию нового поколения в регенеративной медицине.",
+  "ar": "PEXT منصة تقنية حيوية مبتكرة تعتمد في إنتاج الإكسوسومات المجففة بالتجميد المشتقة من الخلايا الجذعية الوسيطة على الجودة الوظيفية للخلية المصدر. وبتقنية FreSHtracer™ تُحلَّل ديناميكيات الغلوتاثيون ومقاومة الإجهاد التأكسدي بهدف اختيار خلايا مصدر ذات إمكانات بيولوجية عالية. وبنهج إنتاج يركّز على النشاط البيولوجي وتوحيد معايير الجودة، تقدّم PEXT تقنية إكسوسومات من الجيل الجديد في الطب التجديدي."
+ },
+ "**Eksozom kalitesi, kaynak hücrenin kalitesiyle başlar.**": {
+  "en": "**Exosome quality begins with the quality of the source cell.**",
+  "es": "**La calidad del exosoma empieza por la calidad de la célula de origen.**",
+  "fr": "**La qualité de l'exosome commence par la qualité de la cellule source.**",
+  "it": "**La qualità dell'esosoma inizia dalla qualità della cellula di origine.**",
+  "ru": "**Качество экзосомы начинается с качества исходной клетки.**",
+  "ar": "**جودة الإكسوسوم تبدأ من جودة الخلية المصدر.**"
+ },
+ "Pratik Sistem, Kişiye Özgü Biyolojik Potansiyel": {
+  "en": "Practical System, Personal Biological Potential",
+  "es": "Sistema práctico, potencial biológico personalizado",
+  "fr": "Système pratique, potentiel biologique personnalisé",
+  "it": "Sistema pratico, potenziale biologico personalizzato",
+  "ru": "Практичная система, индивидуальный биологический потенциал",
+  "ar": "نظام عملي وإمكانات بيولوجية خاصة بكل شخص"
+ },
+ "Easy PRP, hastanın kendi kanından trombositten zengin plazma (PRP) elde etmek üzere geliştirilmiş otolog biyolojik hazırlama sistemidir.": {
+  "en": "Easy PRP is an autologous biological preparation system developed to obtain platelet-rich plasma (PRP) from the patient's own blood.",
+  "es": "Easy PRP es un sistema autólogo de preparación biológica desarrollado para obtener plasma rico en plaquetas (PRP) a partir de la propia sangre del paciente.",
+  "fr": "Easy PRP est un système autologue de préparation biologique conçu pour obtenir du plasma riche en plaquettes (PRP) à partir du propre sang du patient.",
+  "it": "Easy PRP è un sistema autologo di preparazione biologica sviluppato per ottenere plasma ricco di piastrine (PRP) dal sangue del paziente stesso.",
+  "ru": "Easy PRP — аутологичная система биологической подготовки, разработанная для получения богатой тромбоцитами плазмы (PRP) из собственной крови пациента.",
+  "ar": "Easy PRP نظام تحضير بيولوجي ذاتي المنشأ طُوّر للحصول على البلازما الغنية بالصفائح الدموية (PRP) من دم المريض نفسه."
+ },
+ "Trombosit kaynaklı büyüme faktörlerini ve biyolojik mediyatörleri odağına alan Easy PRP, rejeneratif tıpta farklı klinik ihtiyaçlara yönelik kişiselleştirilmiş bir yaklaşım sunar.": {
+  "en": "Focusing on platelet-derived growth factors and biological mediators, Easy PRP offers a personalised approach to different clinical needs in regenerative medicine.",
+  "es": "Centrado en los factores de crecimiento derivados de las plaquetas y en los mediadores biológicos, Easy PRP ofrece un enfoque personalizado para distintas necesidades clínicas en medicina regenerativa.",
+  "fr": "Axé sur les facteurs de croissance d'origine plaquettaire et les médiateurs biologiques, Easy PRP offre une approche personnalisée répondant à différents besoins cliniques en médecine régénérative.",
+  "it": "Incentrato sui fattori di crescita di origine piastrinica e sui mediatori biologici, Easy PRP offre un approccio personalizzato alle diverse esigenze cliniche della medicina rigenerativa.",
+  "ru": "Ориентированная на тромбоцитарные факторы роста и биологические медиаторы, Easy PRP предлагает персонализированный подход к различным клиническим задачам регенеративной медицины.",
+  "ar": "ومن خلال تركيزه على عوامل النمو المشتقة من الصفائح الدموية والوسائط البيولوجية، يقدّم Easy PRP نهجًا مخصّصًا لاحتياجات سريرية مختلفة في الطب التجديدي."
+ },
+ "Öne Çıkan Özellikler": {
+  "en": "Key Features",
+  "es": "Características destacadas",
+  "fr": "Caractéristiques principales",
+  "it": "Caratteristiche principali",
+  "ru": "Ключевые особенности",
+  "ar": "أبرز الميزات"
+ },
+ "Yerli ilk PRP üretim teknolojisi": {
+  "en": "First domestically developed PRP production technology",
+  "es": "Primera tecnología nacional de producción de PRP",
+  "fr": "Première technologie nationale de production de PRP",
+  "it": "Prima tecnologia nazionale di produzione di PRP",
+  "ru": "Первая отечественная технология производства PRP",
+  "ar": "أول تقنية محلية لإنتاج PRP"
+ },
+ "Klinik çalışmalarla desteklenen ürün profili": {
+  "en": "Product profile supported by clinical studies",
+  "es": "Perfil de producto respaldado por estudios clínicos",
+  "fr": "Profil de produit étayé par des études cliniques",
+  "it": "Profilo di prodotto supportato da studi clinici",
+  "ru": "Профиль продукта, подтверждённый клиническими исследованиями",
+  "ar": "ملف منتج تدعمه دراسات سريرية"
+ },
+ "Kullanım kolaylığı ve 15 dakikalık hazırlama süresi": {
+  "en": "Ease of use and a 15-minute preparation time",
+  "es": "Facilidad de uso y tiempo de preparación de 15 minutos",
+  "fr": "Facilité d’utilisation et temps de préparation de 15 minutes",
+  "it": "Facilità d'uso e tempo di preparazione di 15 minuti",
+  "ru": "Простота использования и время подготовки 15 минут",
+  "ar": "سهولة الاستخدام ومدة تحضير 15 دقيقة"
+ },
+ "Kontaminasyon riskini azaltmaya yönelik kapalı sistem tasarımı": {
+  "en": "Closed-system design to reduce the risk of contamination",
+  "es": "Diseño de sistema cerrado para reducir el riesgo de contaminación",
+  "fr": "Conception en système clos pour réduire le risque de contamination",
+  "it": "Design a sistema chiuso per ridurre il rischio di contaminazione",
+  "ru": "Конструкция закрытой системы для снижения риска контаминации",
+  "ar": "تصميم نظام مغلق للحد من خطر التلوث"
+ },
+ "Belirgin “Buffy Coat” tabakası ile kontrollü hücresel ayrıştırma": {
+  "en": "Controlled cell separation with a distinct “buffy coat” layer",
+  "es": "Separación celular controlada con una capa “buffy coat” bien definida",
+  "fr": "Séparation cellulaire contrôlée avec une couche « buffy coat » bien distincte",
+  "it": "Separazione cellulare controllata con uno strato “buffy coat” ben definito",
+  "ru": "Контролируемое разделение клеток с чётко выраженным слоем «buffy coat»",
+  "ar": "فصل خلوي مضبوط مع طبقة «Buffy Coat» واضحة"
+ },
+ "Ayarlanabilir trombosit konsantrasyonu": {
+  "en": "Adjustable platelet concentration",
+  "es": "Concentración de plaquetas ajustable",
+  "fr": "Concentration plaquettaire réglable",
+  "it": "Concentrazione piastrinica regolabile",
+  "ru": "Регулируемая концентрация тромбоцитов",
+  "ar": "تركيز صفائح دموية قابل للضبط"
+ }
+}

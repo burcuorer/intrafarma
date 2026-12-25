@@ -37,6 +37,10 @@ for _k, _v in list(_IMG0.items()):
 # Revize 79 madde 1: Hipsafe görseli 3B klasöründen (açık hâli ana görsel); eski site bağlantısı kaldırıldı
 if os.path.isfile(os.path.join(_U3D, 'hipsafe.webp')):
     _IMG0['hip-safe'] = _IMG0['hipsafe'] = 'media/urun/3d/hipsafe.webp?v=79'
+# Revize 83 madde 1: dört eksozom ürününün orijinal görseli (firmanın fotoğrafı) ?v=83
+for _s in ('vivexo-5-milyar-5-ml', 'vivexo-5-milyar-2-ml', 'exonish-20-milyar-5-ml', 'exonish-nazal-5-milyar-5-ml'):
+    if os.path.isfile(os.path.join(_U3D, _s + '.webp')):
+        _IMG0[_s] = 'media/urun/3d/' + _s + '.webp?v=83'
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 

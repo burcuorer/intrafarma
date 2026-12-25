@@ -1,0 +1,193 @@
+{
+ "_ortak": {
+  "eksozom": {
+   "baslik": "Eksozom",
+   "aciklama": [
+    "Eksozomlar, hücreler arası iletişimi düzenleyen, çapları 30-150 nanometre arasında değişen biyoaktif veziküller/keseciklerdir.",
+    "İçerdiği proteinler, büyüme faktörleri, miRNA, siRNA, lipidler aracılığı ile vücudun doğal iyileşme mekanizmalarını aktive ederek hedef dokularda rejenerasyon, anti-inflamatuar ve immünmodülatör süreçleri aktive eder."
+   ],
+   "liste": [
+    "Boyutlarının çok küçük olması, eksozomların biyolojik bariyerleri aşarak hedef dokulara ulaşabilmesini sağlar."
+   ],
+   "pro_liste": [
+    "Eksozomlar hücre değildir; bu sayede hücresel tedavilere kıyasla daha güvenli ve kontrollü bir biyolojik yaklaşım sunar.",
+    "Boyutlarının çok küçük olması, eksozomların biyolojik bariyerleri aşarak hedef dokulara ulaşabilmesini sağlar.",
+    "Hücre içi mekanizmaları doğrudan yönlendirmek yerine, doğal biyolojik sinyallerle iyileşme sürecini desteklemeleri, eksozomları modern tıbbın en yenilikçi rejeneratif tedavi seçeneklerinden biri haline getirmiştir."
+   ],
+   "uretim_ust": "Allojenik Wharton Jeli Kaynaklı Mezenkimal Kök Hücre Eksozomları",
+   "uretim_baslik": "VİVOSEL Laboratuvar Güvencesi ile GMP Standartlarında Üretim",
+   "uretim": "İleri biyomühendislik teknikleriyle saflaştırılan, hücre içermeyen eksozomlar; Sağlık Bakanlığı’ndan onaylı özel üretim merkezinde kalite kontrol testlerinden geçtikten sonra doğrudan enjekte edilebilen steril flakon formunda son ürün halini alır ve soğuk zincir güvencesiyle kullanıma sunulur.",
+   "rozet": "media/urun/rozet/cgmp.svg"
+  }
+ },
+ "Vivexo · 5 milyar / 5 ml": {
+  "baslik": "Allojenik Wharton Jeli Kaynaklı Mezenkimal Kök Hücre Eksozomu",
+  "bilgi": [
+   [
+    "Partikül Sayısı",
+    "5 milyar (5 × 10⁹)"
+   ],
+   [
+    "Flakon Hacmi",
+    "5 ml"
+   ]
+  ],
+  "kullanim_baslik": "Kullanım Alanları",
+  "kullanim_liste": [
+   "Ortopedi ve Travmatoloji",
+   "Fizik Tedavi ve Rehabilitasyon",
+   "Plastik ve Rekonstrüktif Cerrahi",
+   "Medikal Estetik",
+   "Beyin Cerrahisi",
+   "Nöroloji",
+   "Üroloji",
+   "Kadın Doğum",
+   "Göğüs Hastalıkları",
+   "Göz Hastalıkları",
+   "Genel Cerrahi",
+   "Yara Bakımı"
+  ],
+  "ortak": "eksozom"
+ },
+ "Vivexo · 5 milyar / 2 ml": {
+  "baslik": "Allojenik Wharton Jeli Kaynaklı Mezenkimal Kök Hücre Eksozomu",
+  "bilgi": [
+   [
+    "Partikül Sayısı",
+    "5 milyar (5 × 10⁹)"
+   ],
+   [
+    "Flakon Hacmi",
+    "2 ml"
+   ]
+  ],
+  "kullanim_baslik": "Kullanım Alanları",
+  "kullanim_liste": [
+   "Ortopedi ve Travmatoloji",
+   "Fizik Tedavi ve Rehabilitasyon",
+   "Plastik ve Rekonstrüktif Cerrahi",
+   "Medikal Estetik",
+   "Beyin Cerrahisi",
+   "Nöroloji",
+   "Üroloji",
+   "Kadın Doğum",
+   "Göğüs Hastalıkları",
+   "Göz Hastalıkları",
+   "Genel Cerrahi",
+   "Yara Bakımı"
+  ],
+  "ortak": "eksozom"
+ },
+ "Exonish · 20 milyar / 5 ml": {
+  "baslik": "Allojenik Wharton Jeli Kaynaklı Mezenkimal Kök Hücre Eksozomu",
+  "bilgi": [
+   [
+    "Partikül Sayısı",
+    "20 milyar (20 × 10⁹)"
+   ],
+   [
+    "Flakon Hacmi",
+    "5 ml"
+   ]
+  ],
+  "kullanim_baslik": "Kullanım Alanları",
+  "kullanim_liste": [
+   "Ortopedi ve Travmatoloji",
+   "Fizik Tedavi ve Rehabilitasyon",
+   "Plastik ve Rekonstrüktif Cerrahi",
+   "Medikal Estetik",
+   "Beyin Cerrahisi",
+   "Nöroloji",
+   "Üroloji",
+   "Kadın Doğum",
+   "Göğüs Hastalıkları",
+   "Göz Hastalıkları",
+   "Genel Cerrahi",
+   "Yara Bakımı"
+  ],
+  "ortak": "eksozom"
+ },
+ "Exonish Nazal · 5 milyar / 5 ml": {
+  "baslik": "Allojenik Wharton Jeli Kaynaklı Mezenkimal Kök Hücre Eksozomu",
+  "bilgi": [
+   [
+    "Partikül Sayısı",
+    "5 milyar (5 × 10⁹)"
+   ],
+   [
+    "Sprey Hacmi",
+    "5 ml"
+   ]
+  ],
+  "kullanim_baslik": "Kullanım Alanları",
+  "kullanim_liste": [
+   "Göğüs Hastalıkları",
+   "Fizik Tedavi ve Rehabilitasyon",
+   "Beyin Cerrahisi",
+   "Nöroloji"
+  ],
+  "ortak": "eksozom",
+  "_not": "Firmanın son metninde 10 milyar / 7 ml yazıyor, etikette 5 milyar / 5 ml. Teyit gelene kadar etiketteki değer."
+ },
+ "Göz Damlası · 10 milyar / 5 ml": {
+  "baslik": "Allojenik Wharton Jeli Kaynaklı Mezenkimal Kök Hücre Eksozomu",
+  "bilgi": [
+   [
+    "Partikül Sayısı",
+    "10 milyar (10 × 10⁹)"
+   ],
+   [
+    "Damlalık Hacmi",
+    "5 ml"
+   ]
+  ],
+  "kullanim_baslik": "Kullanım Alanları",
+  "kullanim_liste": [
+   "Göz Hastalıkları"
+  ],
+  "ortak": "eksozom",
+  "bilgi_not": "Toplamda 5 adet tek kullanımlık damla"
+ },
+ "Mezenkimal Kök Hücre": {
+  "baslik": "Allojenik Wharton Jeli Kaynaklı",
+  "aciklama": [
+   "Mezenkimal kök hücreler bağ dokuda bulunan erişkin tipi kök hücrelerdir. Kendini yenileyebilme, belirli hücre tiplerine farklılaşabilme ve salgıladıkları biyoaktif moleküller aracılığıyla hücresel mikroçevreyi düzenleme potansiyellerinden dolayı klinik kullanımda en çok tercih edilen kök hücreler haline gelmiştir.",
+   "Çevresel sinyal iletimleriyle yaralı bölgelere göç etme ve doku rejenerasyonunu başlatma kapasitesine sahip olan mezenkimal kök hücreler farklı birçok kaynaktan elde edilmektedir.",
+   "Intrafarma olarak sunduğumuz kaynak **yenidoğan göbek kordonundaki Wharton jelinden izole edilen mezenkimal kök hücrelerdir.**"
+  ],
+  "liste_baslik": "Avantajları",
+  "liste": [
+   "Genç ve perinatal hücresel kaynak",
+   "Zengin mezenkimal kök hücre popülasyonu",
+   "Yüksek proliferasyon kapasitesi",
+   "Yüksek farklılaşma potansiyeli",
+   "Etik ve non-invaziv kaynak"
+  ],
+  "liste_not": "**Sağlık Bakanlığı onaylı** ve **cGMP koşullarına** sahip laboratuvarlarda üretilmektedir."
+ },
+ "PEXT": {
+  "slogan": "Hücresel Kaliteden Başlayan Yeni Nesil Eksozom Teknolojisi",
+  "baslik": "Allojenik Wharton Jeli Kaynaklı Liyofilize Eksozom",
+  "aciklama": [
+   "PEXT, mezenkimal kök hücre kaynaklı liyofilize eksozom üretiminde kaynak hücrenin fonksiyonel kalitesini esas alan yenilikçi bir biyoteknoloji platformudur. FreSHtracer™ teknolojisi ile glutatyon dinamikleri ve oksidatif strese karşı direnç analiz edilerek yüksek biyolojik potansiyele sahip kaynak hücrelerin seçilmesi hedeflenir. Biyolojik aktivite ve kalite standardizasyonu odaklı üretim yaklaşımıyla PEXT, rejeneratif tıp alanında yeni nesil bir eksozom teknolojisi sunar.",
+   "**Eksozom kalitesi, kaynak hücrenin kalitesiyle başlar.**"
+  ]
+ },
+ "Easy PRP": {
+  "slogan": "Pratik Sistem, Kişiye Özgü Biyolojik Potansiyel",
+  "aciklama": [
+   "Easy PRP, hastanın kendi kanından trombositten zengin plazma (PRP) elde etmek üzere geliştirilmiş otolog biyolojik hazırlama sistemidir.",
+   "Trombosit kaynaklı büyüme faktörlerini ve biyolojik mediyatörleri odağına alan Easy PRP, rejeneratif tıpta farklı klinik ihtiyaçlara yönelik kişiselleştirilmiş bir yaklaşım sunar."
+  ],
+  "liste_baslik": "Öne Çıkan Özellikler",
+  "liste": [
+   "Yerli ilk PRP üretim teknolojisi",
+   "Klinik çalışmalarla desteklenen ürün profili",
+   "Kullanım kolaylığı ve 15 dakikalık hazırlama süresi",
+   "Kontaminasyon riskini azaltmaya yönelik kapalı sistem tasarımı",
+   "Belirgin “Buffy Coat” tabakası ile kontrollü hücresel ayrıştırma",
+   "Ayarlanabilir trombosit konsantrasyonu"
+  ],
+  "rozet": "Made in Türkiye"
+ }
+}
