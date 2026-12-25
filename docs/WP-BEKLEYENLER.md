@@ -499,3 +499,9 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Ön yüz kancaları `v2src/wp77.py` (panel verisi yoksa GitHub sürümünde etkisiz).
 - Basitleştirilenler: açılış slaytı ve klinik alan yeni eklenemez (sırası/görünürlüğü/metni değişir); ürünün ana metin blokları Metinler ekranından düzenlenir; KVKK ve çerez metinleri Türkçe (hukuk onayı bekliyor); Hipsafe görseli eski siteden geldiği için pakette yok (panelden yüklenmeli).
 - Medya 60 MB üstü olduğu için ayrı pakette (`intrafarma-medya-0.7.0.zip` → `wp-content/uploads/intrafarma-medya/`). Kurulum: `docs/wp-kurulum.md`.
+
+## Revize 78 (25.12.2026)
+- Ürün kaydında iki ayrı açıklama alanı: **Açıklama** (kurumsal sayfa, listeler, arama, meta, yapılandırılmış veri) ve **Pro açıklaması** (yalnızca Pro penceresi; boşsa Açıklama kullanılır). Panelde ayrı ayrı düzenlenebilmeli.
+- Ürün kaydına yeni alanlar: slogan, form etiketi, öne çıkan vurgu etiketi (ör. Collpeak "5.000 mg Hidrolize Kolajen"), görünen ad (ör. "IF PRP Kit Ailesi"; adres değişmez), "Made in Türkiye" rozeti.
+- Klinik alanlar ürün bazında seçilir (grup varsayılanı yerine). Ürünü olmayan alan menü, filtre ve şeritte otomatik gizlenir.
+- Arthrys Regain dozu: 1 mg/ml · 10 ml.
