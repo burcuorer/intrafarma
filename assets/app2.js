@@ -208,7 +208,7 @@ function renderUC(){
    if(ks.length>1){sb.appendChild(chip(tr('cat_all'),ucHref({ax:UC.ax,s:''}),!UC.s,'sm'));ks.forEach(k=>sb.appendChild(chip(tr(SUBS()[k][1]),ucHref({ax:UC.ax,s:k}),UC.s===k,'sm')));}}
   const ca=$('#ucCa');ca.innerHTML='<span class="lab">'+esc2(tr('cat_ca'))+'</span>';
   ca.appendChild(chip(tr('cat_all'),ucHref({ca:-1}),UC.ca<0,'sm'));
-  const O68=k68.off(PR,UC.ax,UC.ca,UC.s,AX.length,CA.length);CA.forEach((n,i)=>{const cf=UC.ax>=0&&!PR.some(p=>k68.m(p,UC.ax,i,UC.s));const c=chip(IF_CA1(n),ucHref(cf?{ca:i,ax:-1}:{ca:i}),UC.ca===i,'sm');if(O68.c.has(i))k68.dis(c);if(IF_CAs(n))c.title=IF_CAs(n);ca.appendChild(c);});
+  const O68=k68.off(PR,UC.ax,UC.ca,UC.s,AX.length,CA.length);CA.forEach((n,i)=>{if(k78E(i)&&UC.ca!==i)return;const cf=UC.ax>=0&&!PR.some(p=>k68.m(p,UC.ax,i,UC.s));const c=chip(IF_CA1(n),ucHref(cf?{ca:i,ax:-1}:{ca:i}),UC.ca===i,'sm');if(O68.c.has(i))k68.dis(c);if(IF_CAs(n))c.title=IF_CAs(n);ca.appendChild(c);});
   const q=UC.q.trim().toLocaleLowerCase(L);
   const list=PR.map((p,i)=>({p,i})).filter(({p})=>(UC.ax<0||pIn(p,UC.ax))&&(!UC.s||p.s===UC.s)&&(UC.ca<0||pCA(p).includes(UC.ca))&&(!q||p.n.toLocaleLowerCase(L).includes(q)));
   $('#ucN').textContent=tr('cat_n').replace('{n}',list.length);
@@ -771,7 +771,7 @@ urBuild();
   let sel=-1;const idx=()=>Math.round(Math.abs(g.scrollLeft)/step())%Math.max(1,cards().length);
   const go=i=>{const n=cards().length;i=Math.max(0,Math.min(n-1,i));g.scrollTo({left:(rtl()?-1:1)*i*step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
   const chips=()=>{const D=window.IFD;if(!D)return;const L=IF.lang||'tr',CA=D.CA[L]||D.CA.en;ch.innerHTML='';
-   CA.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='k13-chip';const k='k13_s'+i,s=L==='tr'?tr(k):'';b.textContent=s&&s!==k?s:IF_CA1(n);if(IF_CAs(n))b.title=IF_CAs(n);b.addEventListener('click',()=>{sel=i;go(i);});ch.appendChild(b);});sync();};
+   CA.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='k13-chip';if(window.k78E&&k78E(i))b.style.display='none';const k='k13_s'+i,s=L==='tr'?tr(k):'';b.textContent=s&&s!==k?s:IF_CA1(n);if(IF_CAs(n))b.title=IF_CAs(n);b.addEventListener('click',()=>{sel=i;go(i);});ch.appendChild(b);});sync();};
   const sync=()=>{const n=cards().length,i0=idx(),end=Math.abs(g.scrollLeft)+g.clientWidth>=g.scrollWidth-4,i=end&&sel>i0?sel:i0,vis=Math.max(1,Math.min(n,Math.round(g.clientWidth/step())));
    $('#uaCur').textContent=String(i+1).padStart(2,'0');$('#uaTot').textContent=String(n).padStart(2,'0');
    $('#uaBar').style.width=Math.min(100,Math.round((Math.min(n,i+vis))/Math.max(1,n)*100))+'%';
@@ -1342,7 +1342,7 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
   new MutationObserver(sync).observe(vh.querySelector('.vh-media'),{subtree:true,attributes:true,attributeFilter:['class']});sync();}}
 /* yeni klinik alanlar (Göğüs Hastalıkları, Oftalmoloji): ürün eşleştirmesi firma onayı bekliyor — sayfada küçük not (WordPress: IF_CMS.orn.alanNot=false kapatır) */
 {const NOTE=[5,6,7],draw=()=>{const g=$('#alG');if(!g)return;const i=IFU.AL.indexOf(new URLSearchParams(location.search).get('alan')||'');let n=$('#alNote');
-  const on=NOTE.includes(i)&&!(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.alanNot===false);
+  const on=NOTE.includes(i)&&!(window.k78E&&!k78E(i))&&!(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.alanNot===false);
   if(!on){if(n)n.remove();return;}if(!n){n=document.createElement('p');n.id='alNote';n.className='al-note';g.before(n);}n.textContent=tr('al_ph_note');};
  if(P==='uzmanlik'){draw();IF.onLang.push(draw);}}
 

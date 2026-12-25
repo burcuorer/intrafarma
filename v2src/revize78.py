@@ -148,7 +148,7 @@ JS78C = r"""
  window.k78E=i=>!PRODS.some(p=>pCA(p).includes(i));
  const st=()=>{const AL=(window.IFU&&IFU.AL)||[],s=[];(CA.tr||[]).forEach((n,i)=>{if(k78E(i)&&AL[i])s.push(AL[i].replace(/[^a-z0-9-]/g,''));});
   let e=document.getElementById('k78ca');if(!e){e=document.createElement('style');e.id='k78ca';document.head.appendChild(e);}
-  e.textContent=s.length?s.map(a=>'html body a[href*="alan='+a+'"]:not([aria-current]),html body [data-alan="'+a+'"]').join(',')+'{display:none!important}':'';};
+  e.textContent=s.length?s.map(a=>'html body a[href*="alan='+a+'"]:not([aria-current]):not(#k78a):not(#k78b),html body [data-alan="'+a+'"]:not(#k78a):not(#k78b)').join(',')+'{display:none!important}':'';};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',st);else setTimeout(st,0);
 })();
 """
@@ -187,5 +187,5 @@ def revize78(h):
         h = _r78("CA.forEach((n,i)=>{const cf=UC.ax>=0&&!PR.some(p=>k68.m(p,UC.ax,i,UC.s));", "CA.forEach((n,i)=>{if(k78E(i)&&UC.ca!==i)return;const cf=UC.ax>=0&&!PR.some(p=>k68.m(p,UC.ax,i,UC.s));", h)
         h = _r78("b.className='k13-chip';", "b.className='k13-chip';if(window.k78E&&k78E(i))b.style.display='none';", h)
         # Veteriner Hekimlik: "eşleştirme firma onayıyla kesinleşecek" notu kalkar (ürünleri artık belli)
-        h = _r78("const on=NOTE.includes(i)&&", "const on=NOTE.includes(i)&&i!==7&&", h)
+        h = _r78("const on=NOTE.includes(i)&&", "const on=NOTE.includes(i)&&!(window.k78E&&!k78E(i))&&", h)
     return h
