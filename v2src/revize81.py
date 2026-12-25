@@ -24,6 +24,12 @@ def _ins_css81(h, css):
     return h[:i] + css + h[i:]
 
 
+CSS81_3 = r"""
+/* ===== Revize 81 madde 3 · Pro ürün kütüphanesi: 761–1023 px'te de üç kart yan yana (Biyo-dekontaminasyon grubu dahil) ===== */
+@media (min-width:761px) and (max-width:1023px){html body #cat .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+"""
+
+
 def revize81(h):
     act = {int(c) for c in R81 if c in '23456'}
     if not act:
@@ -39,5 +45,7 @@ def revize81(h):
                  "     /* Revize 81: ziyaretçi modele dokununca/sürükleyince kendiliğinden dönme kalıcı olarak durur */\n"
                  "     mv.addEventListener('camera-change',ev=>{if(ev.detail&&ev.detail.source==='user-interaction')mv.removeAttribute('auto-rotate');});\n"
                  "     mv.addEventListener('pointerdown',()=>mv.removeAttribute('auto-rotate'),{once:true});\n", h)
+    if 3 in act:
+        h = _ins_css81(h, CSS81_3)
     # SON (yeni maddeler bu satırın üstüne)
     return h

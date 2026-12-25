@@ -17,10 +17,12 @@ html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-ins.k58-ins ol{disp
 html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-ins.k58-ins li{padding-inline-start:20px!important}
 html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-ins.k58-ins li::before{content:""!important;width:7px!important;height:7px!important;border-radius:50%!important;background:#2AA9A6!important;top:10px!important;inset-inline-start:2px!important;font-size:0!important}
 html body #site #vUrunler :is(#ucG .k61-r,#ucD .k58-bd) .k58-ins.k58-ins li b{color:#12365F!important;font-weight:600!important}
-/* grup sayfası: sağ sütun esnemez, ilk başlık Wellisair görseliyle (kart iç boşluğu 12 px) hizalı */
-html body #vUrunler #ucG.k61.k61{align-items:start!important}
-html body #ucG.k61>.k61-r.k61-r{display:block!important;padding-top:12px}
-@media (max-width:1023px){html body #ucG.k61>.k61-r.k61-r{padding-top:8px}}
+/* grup sayfası (Revize 81 madde 3): açıklamalar ürünlerin altında iki sütun, aralarında çizgi yok; telefonda alt alta (çizgili) */
+html body #ucG.k61>.k61-r.k61-r{display:block!important;padding-top:0}
+@media (min-width:761px){
+ html body #site #vUrunler #ucG .k61-r .k58-bdg.k58-bdg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px!important;align-items:start}
+ html body #site #vUrunler #ucG .k61-r .k58-bdg .k58-bdc.k58-bdc+.k58-bdc{margin-top:0!important;padding-top:0!important;border-top:0!important}
+}
 
 /* Revize 63 · madde 2: ürün sayfası görseli üste hizalı + sticky (tüm ürünler) */
 html body #site #vUrunler #ucD .uc-dg.uc-dg{align-items:start!important}
