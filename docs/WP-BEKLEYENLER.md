@@ -528,3 +528,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Ortak metin: Wellisair'in biyo-dekontaminasyon metni (k58_bd_*) Nuvohla Room ve Nuvohla Lift'te de aynı anahtarlardan okunur; WP'de grup düzeyinde tek metin alanı (üç ürün paylaşır), "WADU-02" yalnız Wellisair'in slogan alanında. Dört maddelik liste yalnız Pro'da.
 - Ürün kaydına isteğe bağlı **"Modelin farkı"** alanı (tek cümle, ürün adının altında; boşsa görünmez).
 - "Örnek içerik · Intrafarma onayı bekleniyor" etiketi: ürün kaydında **"Metin onay bekliyor"** kutusu; şu an yalnız Mezenkimal Kök Hücre, Vivexo (2), Exonish, Exonish Nazal, Göz Damlası, PEXT, Easy PRP'de işaretli.
+
+## Revize 82 (25.12.2026, v2src/revize82.py)
+- Danışman hekimler: 9. **Dr. Cem Ergenç** (Takım Doktoru, `media/hekim/cem-ergenc.webp`), 10. **Prof. Dr. Cihan Aksoy** (Fiziksel Tıp ve Rehabilitasyon Uzmanı, `media/hekim/cihan-aksoy.webp`); kurum, iletişim, site bağlantısı yok. Ana sayfa yine ilk 4 hekim; tümü Bilimsel Platform › Kurul'da. 9+ hekim düzeni: ≥1100 px 5'li, 761–1099 px 4'lü (son sıra ortalı), telefonda 2'li. Bağlantılı kartta ok, adın son kelimesiyle aynı satırda (nowrap).
+- Ürün uygulama videoları (mevcut `videolar` alanı; YouTube kimliği, başlık, süre): Milliexo jFzhzk4QdVs 3:56 · Lipocell Mini Jru7kRykw64 4:59 · Regenflex T&M 7BefifmxnBk 17:27 · Arthrys 2 mg / 5 mg / Regain bB5fAuBKQ_4 2:51 · SW-ABMC oUOB09WUFIo 3:23 · Wellisair o6DROrm51mk 5:45 · Easy PRP M2y3dc56xpU 4:25. Başlıklar firmanın tablosundan (YouTube başlıkları kullanılmaz), 7 dilde. Hipsafe ve Nuvohla'ya video yok.
+- "Modelin farkı" alanı dolu: Nuvohla Room ve Nuvohla Lift (7 dilde). Ürün adı "Nuvohla Room" tek yerde (ürün kaydı); "Nuvohla Air" teyidi bekleniyor.
