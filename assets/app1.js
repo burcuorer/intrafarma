@@ -509,6 +509,40 @@ window.k80Bos=function(id){const pc=document.querySelector(id+' > .pend-card');i
  const sp=pc.querySelector('span[data-t]'),k=sp?sp.dataset.t:'';const p=document.createElement('p');p.className='soon-n k80-tek';
  p.innerHTML='<span'+(k?' data-t="'+k+'"':'')+'>'+(sp?sp.innerHTML:'')+'</span>';pc.replaceWith(p);return true;};
 
+/* ===== Revize 80 madde 5 · hız =====
+   a) Sayfada görünmeyen bölümlerin görselleri derlemede data-k80s/ss/p'ye alınır; öğe görünür olunca (yakınlaşınca) yüklenir.
+   b) Mega menü görselleri menü açılınca yüklenir (data-k80m).
+   c) Ana sayfa açılışı: yalnız etkin slaydın videosu; sıradaki, bitişe 2 sn kala hazırlanır (her video bir kez istenir). */
+(function(){
+ const R=e=>{if(!e||!e.dataset)return;const d=e.dataset;
+  if(d.k80ss!=null){if(!e.getAttribute('srcset'))e.setAttribute('srcset',d.k80ss);delete d.k80ss;}
+  if(d.k80s!=null){if(!e.getAttribute('src'))e.setAttribute('src',d.k80s);delete d.k80s;}
+  if(d.k80p!=null){e.setAttribute('poster',d.k80p);delete d.k80p;}
+  if(d.k80m!=null){e.setAttribute('src',d.k80m);delete d.k80m;}
+  e.querySelectorAll&&e.querySelectorAll('source[data-k80s],source[data-k80ss]').forEach(R);
+  if(e.tagName==='VIDEO'&&e.querySelector('source')&&e.preload!=='none'&&e.readyState===0)try{e.load();}catch(x){}};
+ window.k80Yukle=r=>{if(!r)return;if(r.dataset&&(r.dataset.k80s!=null||r.dataset.k80ss!=null||r.dataset.k80p!=null||r.dataset.k80m!=null))R(r);
+  r.querySelectorAll('[data-k80s],[data-k80ss],[data-k80p],[data-k80m]').forEach(e=>{if(!e.closest('[hidden]'))R(e.tagName==='SOURCE'?e.parentElement:e);});};
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);R(x.target);}}),{rootMargin:'700px 1600px'}):null;
+ const scan=()=>document.querySelectorAll('[data-k80s],[data-k80ss],[data-k80p]').forEach(e=>{const t=e.tagName==='SOURCE'?e.parentElement:e;if(!t||t.k80o)return;t.k80o=1;if(io)io.observe(t);else R(t);});
+ window.k80Tara=scan;
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
+ /* betikle eklenen loading=lazy görseller: tarayıcının geniş ön yükleme payı yerine ekrana ~700 px kala yüklenir
+    (adres sonradan başka bir değerle değişirse eski adres geri yazılmaz; kayan logo şeridi hariç) */
+ if(io){const lz=g=>{if(g.k80o||g.getAttribute('loading')!=='lazy'||g.closest('#ptTrack,.k80-ac,[data-k80keep]'))return;
+   const s=g.getAttribute('src'),ss=g.getAttribute('srcset');if(!s&&!ss)return;g.k80o=1;
+   if(ss){g.dataset.k80ss=ss;g.removeAttribute('srcset');}if(s){g.dataset.k80s=s;g.removeAttribute('src');}io.observe(g);};
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='IMG')lz(n);else if(n.querySelectorAll)n.querySelectorAll('img[loading="lazy"]').forEach(lz);}))).observe(document.documentElement,{childList:true,subtree:true});
+  document.querySelectorAll('img[loading="lazy"]').forEach(g=>{if(!g.naturalWidth)lz(g);});}
+ /* mega menü: üstüne gelince, odaklanınca ya da telefonda menü açılınca */
+ const ac=n=>{if(!n||n.classList.contains('k80-ac'))return;n.classList.add('k80-ac');k80Yukle(n);};
+ const near=e=>{const n=e.target&&e.target.closest&&e.target.closest('.nv');if(n)ac(n);};
+ document.addEventListener('pointerover',near,{passive:true});document.addEventListener('focusin',near);document.addEventListener('touchstart',near,{passive:true});
+ const st=()=>{const si=document.querySelector('.site');if(!si)return;new MutationObserver(()=>{if(si.classList.contains('nav-open')){document.documentElement.classList.add('k80-mga');document.querySelectorAll('.nv').forEach(ac);}}).observe(si,{attributes:true,attributeFilter:['class']});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',st);else st();
+})();
+window.K80_PT=["dual-trend", "emotec", "endorfinmed", "helite", "hyjawe", "meika", "neftis", "regenyal"];  /* Revize 80: media/ortaklar içinde dosyası olan logolar (derlemede) */
+
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 (function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

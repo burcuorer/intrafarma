@@ -9,6 +9,7 @@ const tr=k=>window.IF&&IF.tr?IF.tr(k):k;
 const PT=(window.IF_CMS&&Array.isArray(window.IF_CMS.partners)&&window.IF_CMS.partners.length&&window.IF_CMS.partners)||window.IF_PT50;
 const track=$('#ptTrack');
 [0,1].forEach(copy=>PT.forEach(([f,n,u,dk])=>{
+ if(f&&!/[\/.]/.test(f)&&window.K80_PT&&K80_PT.indexOf(f)<0)f='';
  const a=document.createElement(u?'a':'span');a.className='pt-l'+(dk?' dk':'');
  if(u){a.href=u;a.target='_blank';a.rel='noopener';}
  if(copy){a.setAttribute('aria-hidden','true');if(u)a.tabIndex=-1;}
@@ -29,7 +30,7 @@ function go(k,user){
  const prev=vs[cur];cur=(k+vs.length)%vs.length;const v=vs[cur];
  K23.po(v);if(v.dataset.srcM&&matchMedia('(max-width:640px)').matches){const s=v.querySelector('source');if(s&&s.getAttribute('src')!==v.dataset.srcM)s.setAttribute('src',v.dataset.srcM);}
  if(v.preload==='none'){v.preload='auto';v.load();}
- const nx=vs[(cur+1)%vs.length];clearTimeout(go.k23);go.k23=setTimeout(()=>K23.po(nx),3000);
+ const nx=vs[(cur+1)%vs.length];clearTimeout(go.k23);go.k23=setTimeout(()=>K23.po(nx),3000);if(!v.k80t){v.k80t=1;v.addEventListener('timeupdate',()=>{const n=vs[(vs.indexOf(v)+1)%vs.length];if(n===v||n.preload!=='none'||!v.classList.contains('on'))return;if(v.duration&&v.duration-v.currentTime<=2){K23.po(n);if(n.dataset.srcM&&matchMedia('(max-width:640px)').matches){const s=n.querySelector('source');if(s&&s.getAttribute('src')!==n.dataset.srcM)s.setAttribute('src',n.dataset.srcM);}n.preload='auto';n.load();}});}
  vs.forEach(x=>x.classList.toggle('on',x===v));
  try{v.currentTime=0;}catch(e){}
  if(playing&&inView){const p=v.play();if(p&&p.catch)p.catch(()=>{});}
@@ -647,7 +648,7 @@ soonCards();
 {const MG_IMG={nav_kurul:'assets/img/bp-kurul.webp',nv_yay:'assets/img/bp-kutuphane.webp',ft_sss:'assets/img/bp-sss.webp',nv_urg:'genis/intrafarma-depo-1200.webp',nv_urs:'genis/intrafarma-flakon-paket-1200.webp',nv_ozc:'genis/ozel-uretim-hero.webp',nv_ilk:'genis/intrafarma-ambalaj-1200.webp',kurumsal:'genis/intrafarma-lobi-1200.webp',iletisim:'genis/intrafarma-bina-1200.webp'};
 
  const B=()=>window.IF_BASE||'',mgO=()=>(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.menu)||{};
- const im=(s,u,fit)=>{s.classList.toggle('mg-ph',!u);s.classList.toggle('mg-fit',!!(u&&fit));s.innerHTML=u?'<img src="'+esc2(u)+'" alt="" loading="lazy" decoding="async">':'';
+ const im=(s,u,fit)=>{s.classList.toggle('mg-ph',!u);s.classList.toggle('mg-fit',!!(u&&fit));s.innerHTML=u?'<img '+(s.closest('.k80-ac')||document.documentElement.classList.contains('k80-mga')?'src':'data-k80m')+'="'+esc2(u)+'" alt="" loading="lazy" decoding="async">':'';
   const g=s.firstChild;if(g)g.addEventListener('error',()=>{g.remove();s.classList.remove('mg-fit');s.classList.add('mg-ph');},{once:true});};
  const card=(href,txt,u,fit)=>{const a=document.createElement('a');a.className='mg-c';a.href=href;a.innerHTML='<span class="mg-im" aria-hidden="true"></span><span class="mg-tx"></span>';a.lastChild.textContent=txt;im(a.firstChild,u,fit);return a;};
  const ua=$('#nvUa'),hp=$('#nvHp');

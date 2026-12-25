@@ -106,6 +106,35 @@ else:
         need(os.path.isfile(os.path.join(A, rel)), 'eksik yerel dosya: ' + rel)
     h_f = hashlib.sha1(open(os.path.join(A, 'fonts.css'), 'rb').read()).hexdigest()[:8]
 
+# Revize 80 madde 5: o sayfada görünmeyen görünümlerdeki (ve başka sayfalarda ana sayfa bölümündeki) görseller
+# ilk yüklemede istenmez: src/srcset/poster -> data-k80s/data-k80ss/data-k80p. Görünür olunca app JS geri yazar.
+K80_ON = {'home': ('vHome',), 'uzmanlik': ('vUzmanlik', 'vAlan'), 'urunler': ('vUrunler',), 'uretim': ('vUretim',),
+          'bilim': ('vBilim',), 'guncel': ('vGuncel',), 'iletisim': ('vIletisim',), 'hakkimizda': ('vHakkimizda',), 'kvkk': ('vYasal',)}
+def _k80_tag(m):
+    t = m.group(0)
+    if 'data-k80keep' in t:
+        return t
+    t = re.sub(r'\s(src|srcset|poster)="', lambda x: ' data-k80%s="' % {'src': 's', 'srcset': 'ss', 'poster': 'p'}[x.group(1)], t)
+    return t.replace(' fetchpriority="high"', '')
+def k80_body(b, pid):
+    on = K80_ON[pid]
+    marks = [(m.start(), m.group(1)) for m in re.finditer(r'<div (?:class="view" )?id="(v[A-Z][a-zA-Z]+)"', b)]
+    need(marks and marks[0][1] == 'vHome' and len(marks) >= 10, 'görünüm sınırları')
+    end = b.index('<footer class="site-foot"')
+    out, last = [], 0
+    for i, (a, vid) in enumerate(marks):
+        z = marks[i + 1][0] if i + 1 < len(marks) else end
+        out.append(b[last:a])
+        seg = b[a:z]
+        if vid not in on:
+            seg = re.sub(r'<(?:img|source|video)\b[^>]*>', _k80_tag, seg)
+        out.append(seg)
+        last = z
+    out.append(b[last:])
+    r = ''.join(out)
+    need(len(r) >= len(b), 'k80 gövde')
+    return r
+
 for fn, pid, title in PAGES:
     h = re.sub(r'<html lang="tr"[^>]*>', '<html lang="tr" data-page="%s">' % pid, head, count=1)
     need('data-page="%s"' % pid in h, 'html etiketi')
@@ -114,7 +143,7 @@ for fn, pid, title in PAGES:
         h = h.replace('</head>', '<link rel="preload" as="image" href="media/video/hero-firma-poster.webp" fetchpriority="high" media="(min-width:641px)">\n<link rel="preload" as="image" href="media/video/hero-firma-dikey-poster.webp" fetchpriority="high" media="(max-width:640px)">\n</head>', 1)
     if '</head>' not in head:
         sys.exit('head kapanışı yok')
-    html = (h + '<body>' + body +
+    html = (h + '<body>' + k80_body(body, pid) +
             '<script src="assets/app1.js?v=%s"></script>\n<script src="assets/app2.js?v=%s"></script>\n' % (h_1, h_2) +
             imap_txt + '\n' + cellmod + '\n</body></html>\n')
     io.open(os.path.join(OUT, fn), 'w', encoding='utf-8', newline='\n').write(html)

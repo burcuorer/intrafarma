@@ -59,6 +59,41 @@ html body #site .hs>.soon-n.k80-tek{margin:4px 0 0;max-width:760px;color:var(--k
 html body #site a.mg-c[hidden]{display:none!important}
 """
 
+JS80_5 = r"""
+/* ===== Revize 80 madde 5 · hız =====
+   a) Sayfada görünmeyen bölümlerin görselleri derlemede data-k80s/ss/p'ye alınır; öğe görünür olunca (yakınlaşınca) yüklenir.
+   b) Mega menü görselleri menü açılınca yüklenir (data-k80m).
+   c) Ana sayfa açılışı: yalnız etkin slaydın videosu; sıradaki, bitişe 2 sn kala hazırlanır (her video bir kez istenir). */
+(function(){
+ const R=e=>{if(!e||!e.dataset)return;const d=e.dataset;
+  if(d.k80ss!=null){if(!e.getAttribute('srcset'))e.setAttribute('srcset',d.k80ss);delete d.k80ss;}
+  if(d.k80s!=null){if(!e.getAttribute('src'))e.setAttribute('src',d.k80s);delete d.k80s;}
+  if(d.k80p!=null){e.setAttribute('poster',d.k80p);delete d.k80p;}
+  if(d.k80m!=null){e.setAttribute('src',d.k80m);delete d.k80m;}
+  e.querySelectorAll&&e.querySelectorAll('source[data-k80s],source[data-k80ss]').forEach(R);
+  if(e.tagName==='VIDEO'&&e.querySelector('source')&&e.preload!=='none'&&e.readyState===0)try{e.load();}catch(x){}};
+ window.k80Yukle=r=>{if(!r)return;if(r.dataset&&(r.dataset.k80s!=null||r.dataset.k80ss!=null||r.dataset.k80p!=null||r.dataset.k80m!=null))R(r);
+  r.querySelectorAll('[data-k80s],[data-k80ss],[data-k80p],[data-k80m]').forEach(e=>{if(!e.closest('[hidden]'))R(e.tagName==='SOURCE'?e.parentElement:e);});};
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);R(x.target);}}),{rootMargin:'700px 1600px'}):null;
+ const scan=()=>document.querySelectorAll('[data-k80s],[data-k80ss],[data-k80p]').forEach(e=>{const t=e.tagName==='SOURCE'?e.parentElement:e;if(!t||t.k80o)return;t.k80o=1;if(io)io.observe(t);else R(t);});
+ window.k80Tara=scan;
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
+ /* betikle eklenen loading=lazy görseller: tarayıcının geniş ön yükleme payı yerine ekrana ~700 px kala yüklenir
+    (adres sonradan başka bir değerle değişirse eski adres geri yazılmaz; kayan logo şeridi hariç) */
+ if(io){const lz=g=>{if(g.k80o||g.getAttribute('loading')!=='lazy'||g.closest('#ptTrack,.k80-ac,[data-k80keep]'))return;
+   const s=g.getAttribute('src'),ss=g.getAttribute('srcset');if(!s&&!ss)return;g.k80o=1;
+   if(ss){g.dataset.k80ss=ss;g.removeAttribute('srcset');}if(s){g.dataset.k80s=s;g.removeAttribute('src');}io.observe(g);};
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='IMG')lz(n);else if(n.querySelectorAll)n.querySelectorAll('img[loading="lazy"]').forEach(lz);}))).observe(document.documentElement,{childList:true,subtree:true});
+  document.querySelectorAll('img[loading="lazy"]').forEach(g=>{if(!g.naturalWidth)lz(g);});}
+ /* mega menü: üstüne gelince, odaklanınca ya da telefonda menü açılınca */
+ const ac=n=>{if(!n||n.classList.contains('k80-ac'))return;n.classList.add('k80-ac');k80Yukle(n);};
+ const near=e=>{const n=e.target&&e.target.closest&&e.target.closest('.nv');if(n)ac(n);};
+ document.addEventListener('pointerover',near,{passive:true});document.addEventListener('focusin',near);document.addEventListener('touchstart',near,{passive:true});
+ const st=()=>{const si=document.querySelector('.site');if(!si)return;new MutationObserver(()=>{if(si.classList.contains('nav-open')){document.documentElement.classList.add('k80-mga');document.querySelectorAll('.nv').forEach(ac);}}).observe(si,{attributes:true,attributeFilter:['class']});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',st);else st();
+})();
+"""
+
 V80 = r'(media/video/(?:lab-siringa-dikey|lab-siringa|hero-mikro|lab-tezgah)(?:-poster)?\.(?:mp4|webp))(?![?\w-])'
 
 
@@ -106,5 +141,24 @@ def revize80(h):
         h = _r80("+'</div><p class=\"soon-n\"><span'+(k?' data-t=\"'+k+'\"':'')+'>'+esc2(k?tr(k):'')+'</span></p>';\n pc.replaceWith(d);});}",
                  "+'</div>'+(kk&&IF_HEKIM.length?'':'<p class=\"soon-n\"><span'+(k?' data-t=\"'+k+'\"':'')+'>'+esc2(k?tr(k):'')+'</span></p>');\n pc.replaceWith(d);});}", h)
         h = _ins_css(h, CSS80_4)
+    if 5 in act:
+        h = _ins_js(h, JS80_5)
+        # b) mega menü kart görselleri: menü açılana dek adres data-k80m'de
+        h = _r80("""s.innerHTML=u?'<img src="'+esc2(u)+'" alt="" loading="lazy" decoding="async">':'';""",
+                 """s.innerHTML=u?'<img '+(s.closest('.k80-ac')||document.documentElement.classList.contains('k80-mga')?'src':'data-k80m')+'="'+esc2(u)+'" alt="" loading="lazy" decoding="async">':'';""", h)
+        # c) açılış slaytları: sıradaki video bitişe 2 sn kala hazırlanır; go() içinde yeniden load yok
+        h = _r80("const nx=vs[(cur+1)%vs.length];clearTimeout(go.k23);go.k23=setTimeout(()=>K23.po(nx),3000);",
+                 "const nx=vs[(cur+1)%vs.length];clearTimeout(go.k23);go.k23=setTimeout(()=>K23.po(nx),3000);"
+                 "if(!v.k80t){v.k80t=1;v.addEventListener('timeupdate',()=>{const n=vs[(vs.indexOf(v)+1)%vs.length];if(n===v||n.preload!=='none'||!v.classList.contains('on'))return;"
+                 "if(v.duration&&v.duration-v.currentTime<=2){K23.po(n);if(n.dataset.srcM&&matchMedia('(max-width:640px)').matches){const s=n.querySelector('source');if(s&&s.getAttribute('src')!==n.dataset.srcM)s.setAttribute('src',n.dataset.srcM);}n.preload='auto';n.load();}});}", h)
+        # d) iş ortağı logoları: dosyası olmayanlar için istek yok (ad yazıyla gösterilir)
+        _pd = _os80.path.join(_os80.path.dirname(_os80.path.abspath(HERE)), 'media', 'ortaklar')
+        _pt = sorted(f[:-5] for f in _os80.listdir(_pd) if f.endswith('.webp'))
+        if len(_pt) < 5:
+            raise SystemExit('REVİZE 80: ortak logoları bulunamadı')
+        # (sonraki wp77 "if(!f)" satırı adı yazıyla gösterir; burada yalnız dosyası olmayan yerel logoyu boşaltıyoruz)
+        h = _r80("[0,1].forEach(copy=>PT.forEach(([f,n,u,dk])=>{\n const a=document.createElement(u?'a':'span');",
+                 "[0,1].forEach(copy=>PT.forEach(([f,n,u,dk])=>{\n if(f&&!/[\\/.]/.test(f)&&window.K80_PT&&K80_PT.indexOf(f)<0)f='';\n const a=document.createElement(u?'a':'span');", h)
+        h = _ins_js(h, 'window.K80_PT=' + _json80.dumps(_pt) + ';  /* Revize 80: media/ortaklar içinde dosyası olan logolar (derlemede) */\n')
     # SON (yeni maddeler bu satırın üstüne)
     return h
