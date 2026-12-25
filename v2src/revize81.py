@@ -30,6 +30,22 @@ CSS81_3 = r"""
 """
 
 
+JS81_0 = r"""
+/* ===== Revize 81 · ortak: ürün adı → adres (urunler.html?urun=…) ===== */
+window.k81Sl=function(n){if(window.SLA51&&SLA51[n])return SLA51[n];const M={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'};
+ return String(n).toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>M[c]||c).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');};
+"""
+
+JS81_5 = r"""
+/* ===== Revize 81 madde 5 · "Örnek içerik · Intrafarma onayı bekleniyor" etiketi yalnız metni firmadan gelmemiş ürünlerde =====
+   Liste ürün adresine göre; firma metni gelince ürün listeden çıkarılır (WordPress: ürün kaydında "Metin onay bekliyor" kutusu). */
+(function(){
+ const BEKLEYEN=['mezenkimal-kok-hucre','vivexo-5-milyar-5-ml','vivexo-5-milyar-2-ml','exonish-20-milyar-5-ml','exonish-nazal-5-milyar-5-ml','goz-damlasi-10-milyar-5-ml','pext','easy-prp'];
+ window.k81Ornek=n=>BEKLEYEN.indexOf(window.k81Sl(n))>=0;
+ const pr=window.k51Pro;window.k51Pro=function(p){pr&&pr(p);const tg=document.querySelector('#zoom .z-body>.tag');if(tg&&p)tg.hidden=!k81Ornek(p.n);};
+})();
+"""
+
 JS81_4 = r"""
 /* ===== Revize 81 madde 4 · Biyo-dekontaminasyon üç üründe ortak metin =====
    Wellisair'in metni (alt başlıklar, iki açıklama, slogan; Pro'da dört madde) Nuvohla Room ve Nuvohla Lift'te de aynı anahtarlardan
@@ -39,7 +55,7 @@ JS81_4 = r"""
  const K81={'nuvohla':{bd:1,fark:'k81_fark_nuvohla'},'nuvohla-lift':{bd:1,fark:'k81_fark_nuvohla_lift'}};
  const tr=k=>{if(!k)return'';const v=window.IF&&IF.tr?IF.tr(k):k;return v&&v!==k?v:'';};
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const sl=n=>(window.SLA51&&SLA51[n])||String(n).toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const sl=window.k81Sl;
  const fill=()=>{const P=((window.IFD||{}).PRODS)||[];P.forEach(q=>{const x=K81[sl(q.n)];if(x&&!UD51[q.n])UD51[q.n]=x;});};
  window.k81Fark=n=>{const x=window.UD51&&UD51[n];return x&&x.fark?tr(x.fark):'';};
  const d=window.k51Det;window.k51Det=function(p,L){fill();d&&d(p,L);const D=document.getElementById('ucD');if(!D)return;D.querySelectorAll('.k81-fark').forEach(e=>e.remove());
@@ -74,10 +90,14 @@ def revize81(h):
                  "     mv.addEventListener('pointerdown',()=>mv.removeAttribute('auto-rotate'),{once:true});\n", h)
     if 3 in act:
         h = _ins_css81(h, CSS81_3)
+    h = _ins_js81(h, JS81_0)
     if 4 in act:
         # Pro penceresi: yalnız ortak biyo-dekontaminasyon bloğu olan üründe (Nuvohla) de .k51-pro kurulsun; "Temsili ürün sayfası" cümlesi gizlenir
         h = _r81("  if(!h)return;if(l)l.hidden=true;", "  if(!h&&!x.bd)return;if(l)l.hidden=true;", h)
         h = _ins_js81(h, JS81_4)
         h = _ins_css81(h, CSS81_4)
+    if 5 in act:
+        h = _ins_js81(h, JS81_5)
+        h = _r81("<span class=\"stag\">'+IF.tr('d_sample')+'</span>", "'+(window.k81Ornek&&!k81Ornek(p.n)?'':'<span class=\"stag\">'+IF.tr('d_sample')+'</span>')+'", h)
     # SON (yeni maddeler bu satırın üstüne)
     return h

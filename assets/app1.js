@@ -550,6 +550,10 @@ window.k80Meta=function(){const set=(sel,v)=>{const m=document.querySelector(sel
   const q=new URLSearchParams(location.search),k=new URLSearchParams();['urun','alan','ax','ca'].forEach(x=>{if(q.get(x))k.set(x,q.get(x));});
   const s=k.toString();u.setAttribute('content',u.dataset.k80+(s?(u.dataset.k80.endsWith('/')?'index.html':'')+'?'+s:''));}};
 
+/* ===== Revize 81 · ortak: ürün adı → adres (urunler.html?urun=…) ===== */
+window.k81Sl=function(n){if(window.SLA51&&SLA51[n])return SLA51[n];const M={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'};
+ return String(n).toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>M[c]||c).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');};
+
 /* ===== Revize 81 madde 4 · Biyo-dekontaminasyon üç üründe ortak metin =====
    Wellisair'in metni (alt başlıklar, iki açıklama, slogan; Pro'da dört madde) Nuvohla Room ve Nuvohla Lift'te de aynı anahtarlardan
    (k58_bd_*) okunur: kayıt ürün adresine (slug) bağlı, adı değişse de kopmaz. "WADU-02" yalnız Wellisair'de.
@@ -558,7 +562,7 @@ window.k80Meta=function(){const set=(sel,v)=>{const m=document.querySelector(sel
  const K81={'nuvohla':{bd:1,fark:'k81_fark_nuvohla'},'nuvohla-lift':{bd:1,fark:'k81_fark_nuvohla_lift'}};
  const tr=k=>{if(!k)return'';const v=window.IF&&IF.tr?IF.tr(k):k;return v&&v!==k?v:'';};
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const sl=n=>(window.SLA51&&SLA51[n])||String(n).toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const sl=window.k81Sl;
  const fill=()=>{const P=((window.IFD||{}).PRODS)||[];P.forEach(q=>{const x=K81[sl(q.n)];if(x&&!UD51[q.n])UD51[q.n]=x;});};
  window.k81Fark=n=>{const x=window.UD51&&UD51[n];return x&&x.fark?tr(x.fark):'';};
  const d=window.k51Det;window.k51Det=function(p,L){fill();d&&d(p,L);const D=document.getElementById('ucD');if(!D)return;D.querySelectorAll('.k81-fark').forEach(e=>e.remove());
@@ -566,6 +570,14 @@ window.k80Meta=function(){const set=(sel,v)=>{const m=document.querySelector(sel
  const pr=window.k51Pro;window.k51Pro=function(p){fill();pr&&pr(p);const z=document.getElementById('zoom');if(!z)return;z.querySelectorAll('.k81-fark').forEach(e=>e.remove());
   const f=p&&k81Fark(p.n);if(!f)return;const k=z.querySelector('.k51-pro');if(k)k.insertAdjacentHTML('afterbegin','<p class="k81-fark">'+esc(f)+'</p>');};
  fill();
+})();
+
+/* ===== Revize 81 madde 5 · "Örnek içerik · Intrafarma onayı bekleniyor" etiketi yalnız metni firmadan gelmemiş ürünlerde =====
+   Liste ürün adresine göre; firma metni gelince ürün listeden çıkarılır (WordPress: ürün kaydında "Metin onay bekliyor" kutusu). */
+(function(){
+ const BEKLEYEN=['mezenkimal-kok-hucre','vivexo-5-milyar-5-ml','vivexo-5-milyar-2-ml','exonish-20-milyar-5-ml','exonish-nazal-5-milyar-5-ml','goz-damlasi-10-milyar-5-ml','pext','easy-prp'];
+ window.k81Ornek=n=>BEKLEYEN.indexOf(window.k81Sl(n))>=0;
+ const pr=window.k51Pro;window.k51Pro=function(p){pr&&pr(p);const tg=document.querySelector('#zoom .z-body>.tag');if(tg&&p)tg.hidden=!k81Ornek(p.n);};
 })();
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
@@ -766,7 +778,7 @@ function renderDet(p){
  const L=IF.lang,axn=AX[L][p.a],cas=pCA(p).map(i=>CA[L][i]).join(', ');
  catBody.innerHTML='<div class="pdet"><div class="pvis" style="--tc:'+AXC[p.a]+'"><small>'+esc(axn)+'</small><span>'+esc(p.n)+'</span></div>'+
  '<div class="pinfo"><button type="button" class="pback" id="pBack">'+IF.tr('cat_back')+'</button><p class="eyebrow">'+esc(axn)+'</p><h4>'+esc(p.n)+'</h4>'+
- '<p class="lede">'+esc(IF.tr('d_lede').replace('{n}',p.n).replace('{a}',axn))+'</p><span class="stag">'+IF.tr('d_sample')+'</span>'+
+ '<p class="lede">'+esc(IF.tr('d_lede').replace('{n}',p.n).replace('{a}',axn))+'</p>'+(window.k81Ornek&&!k81Ornek(p.n)?'':'<span class="stag">'+IF.tr('d_sample')+'</span>')+''+
  '<dl class="pmeta"><div><dt>'+IF.tr('d_ax')+'</dt><dd>'+esc(axn)+'</dd></div><div><dt>'+IF.tr('d_ca')+'</dt><dd class="k52-dd">'+IF_CAl(pCA(p),CA[L],null,esc)+'</dd></div><div><dt>'+IF.tr('d_lang')+'</dt><dd>TR · EN</dd></div></dl>'+
  (p.open?'<div class="openbox"><h5>'+IF.tr('op_t')+'</h5><p>'+IF.tr('op_b')+'</p></div>':
  '<div class="lockbox"><h5><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'+IF.tr('lk_t')+'</h5><p>'+IF.tr('lk_b')+'</p><button type="button" class="b-white" id="pGate" data-magnet>'+IF.tr('lk_cta')+'</button></div>')+
