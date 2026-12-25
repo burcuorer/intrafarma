@@ -6461,6 +6461,10 @@ html body #zoom .k83-ort>p{font-size:14.5px}
  html body .k83-gmp{flex-direction:column;gap:12px;padding:16px}
  html body .k83-gmp>img{flex-basis:auto;width:88px;height:88px}}
 
+/* Revize 83 madde 5: "Örnek içerik" etiketi hiçbir yerde görünmez */
+html body #zoom .z-body>.tag,html body .pinfo .stag{display:none!important}
+html body .k36-hd>.k36-p[hidden],html body #ucP[hidden]{display:none!important}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}
@@ -7565,6 +7569,16 @@ for(const [l,o] of Object.entries({"tr": {"k83_o_eksozom_h": "Eksozom", "k83_o_e
   const at=hd.querySelector('.k58-sl')||hd.querySelector('.k36-h');if(at)at.insertAdjacentHTML('afterend','<p class="k36-slg k83-slg">'+rt(x.slg)+'</p>');};
  /* Pro penceresi: ortak blokta Pro listesi */
  const p0=window.k51Pro;window.k51Pro=function(p){PRO=1;try{p0&&p0(p);}finally{PRO=0;}};
+})();
+
+/* ===== Revize 83 madde 5: son 8 ürünün metni geldi — "Örnek içerik" etiketi ve "… ekseninde yer alır." cümlesi hiçbir üründe yok ===== */
+(function(){window.k81Ornek=()=>false;
+ const tr=k=>{const v=window.IF&&IF.tr?IF.tr(k):k;return v&&v!==k?v:'';};
+ const lede=t=>{const s=String(tr('d_lede')||'');const a=s.split('{n}')[1];const m=a&&a.split('{a}')[0];return !!(m&&m.trim().length>3&&String(t||'').includes(m.trim()));};
+ const clean=()=>{document.querySelectorAll('#ucD .k36-hd>.k36-p,#ucP,.pinfo .lede,.pinfo .stag,#zoom .z-body>.tag').forEach(e=>{if(e.matches('.stag,.tag')||lede(e.textContent))e.hidden=true;});};
+ const d0=window.k51Det;window.k51Det=function(p,L){d0&&d0(p,L);clean();};
+ const p0=window.k51Pro;window.k51Pro=function(p){p0&&p0(p);clean();};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(clean,0));else setTimeout(clean,0);
 })();
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */

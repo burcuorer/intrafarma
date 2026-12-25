@@ -6458,6 +6458,10 @@ html body #zoom .k83-ort>p{font-size:14.5px}
  html body .k83-gmp{flex-direction:column;gap:12px;padding:16px}
  html body .k83-gmp>img{flex-basis:auto;width:88px;height:88px}}
 
+/* Revize 83 madde 5: "Örnek içerik" etiketi hiçbir yerde görünmez */
+html body #zoom .z-body>.tag,html body .pinfo .stag{display:none!important}
+html body .k36-hd>.k36-p[hidden],html body #ucP[hidden]{display:none!important}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}

@@ -619,6 +619,16 @@ for(const [l,o] of Object.entries({"tr": {"k83_o_eksozom_h": "Eksozom", "k83_o_e
  const p0=window.k51Pro;window.k51Pro=function(p){PRO=1;try{p0&&p0(p);}finally{PRO=0;}};
 })();
 
+/* ===== Revize 83 madde 5: son 8 ürünün metni geldi — "Örnek içerik" etiketi ve "… ekseninde yer alır." cümlesi hiçbir üründe yok ===== */
+(function(){window.k81Ornek=()=>false;
+ const tr=k=>{const v=window.IF&&IF.tr?IF.tr(k):k;return v&&v!==k?v:'';};
+ const lede=t=>{const s=String(tr('d_lede')||'');const a=s.split('{n}')[1];const m=a&&a.split('{a}')[0];return !!(m&&m.trim().length>3&&String(t||'').includes(m.trim()));};
+ const clean=()=>{document.querySelectorAll('#ucD .k36-hd>.k36-p,#ucP,.pinfo .lede,.pinfo .stag,#zoom .z-body>.tag').forEach(e=>{if(e.matches('.stag,.tag')||lede(e.textContent))e.hidden=true;});};
+ const d0=window.k51Det;window.k51Det=function(p,L){d0&&d0(p,L);clean();};
+ const p0=window.k51Pro;window.k51Pro=function(p){p0&&p0(p);clean();};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(clean,0));else setTimeout(clean,0);
+})();
+
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 (function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
