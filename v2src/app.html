@@ -6318,6 +6318,17 @@ html body .k78-vu{position:absolute;z-index:3;top:18px;inset-inline-start:18px;m
 [dir=rtl] .k51-dz{unicode-bidi:plaintext;text-align:right}
 @media (max-width:760px){html body .k78-vu{top:12px;inset-inline-start:12px;padding:7px 12px;font-size:13.5px}}
 
+/* ===== Revize 79 madde 1 · Hipsafe açılış videosu (görsel alanında; zemin videonun kenar rengiyle aynı) ===== */
+html body #site .uc-vis.u79-on.u79-on,html body #site #vUrunler #ucD .uc-vis.u79-on.u79-on.u79-on.u79-on,html body #site .pph.u79-on.u79-on,html body .pph.u79-on{background:linear-gradient(90deg,#D1DEED 0%,#DAE5F2 16.7%,#E0E9F4 33.3%,#E4ECF5 50%,#E4ECF5 66.7%,#DFE8F3 83.3%,#DAE4F0 100%) top/100% 50.5% no-repeat,linear-gradient(90deg,#CCDBEB 0%,#D1DEED 16.7%,#D7E2EF 33.3%,#DAE5F0 50%,#DAE5F2 66.7%,#D7E2EF 83.3%,#D2DFEC 100%) bottom/100% 50% no-repeat,#DAE5F0!important}
+html body .uc-vis>.u79-v{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;background:transparent;border-radius:inherit}
+html body .pph>.u79-v{flex:1 1 auto;min-height:220px;width:100%;height:auto;object-fit:contain;background:transparent}
+.uc-vis.u79-on>small{visibility:hidden}
+html body #site .uc-vis.u79-on::after,html body #site .uc-vis.u79-on::before,html body .pph.u79-on::after,html body .pph.u79-on::before{opacity:0!important}
+.u29-3d.u79-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;letter-spacing:0;white-space:nowrap}
+.u29-3d.u79-play svg{margin:0;flex:0 0 auto}
+.u29-3d.u79-play>b{font:inherit;display:inline}
+@media (max-width:767px){.u29-3d.u79-play{font-size:13px;padding:0 12px}}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}
@@ -7238,6 +7249,36 @@ for(const [l,o] of Object.entries({"tr": {"k78_ct_d0": "**CHRONOHYAL® TIME**, h
   if(x.pp&&x.pp.length&&tr(x.pp[0])){pd.innerHTML=rt(x.pp[0]);pd.insertAdjacentHTML('afterend',para(x.pp.slice(1),'k51-pd k78-p'));}
   else if(x.dx)pd.insertAdjacentHTML('afterend',para(x.dx,'k51-pd k78-p'));};
  const k44=window.k44N;if(k44)window.k44N=function(n){return nmOf(n)||k44(n);};
+})();
+for(const [l,o] of Object.entries({"tr": {"k79_acik": "Açık", "k79_kapali": "Kapalı", "k79_karsi": "Karşıdan", "k79_izle": "Açılışını izle", "k79_geri": "Görsele dön", "k79_valt": "Hipsafe hava yastıklarının açılışı"}, "en": {"k79_acik": "Open", "k79_kapali": "Closed", "k79_karsi": "Front", "k79_izle": "Watch it open", "k79_geri": "Back to image", "k79_valt": "Hipsafe airbags deploying"}, "es": {"k79_acik": "Abierto", "k79_kapali": "Cerrado", "k79_karsi": "De frente", "k79_izle": "Ver cómo se abre", "k79_geri": "Volver a la imagen", "k79_valt": "Apertura de los airbags de Hipsafe"}, "fr": {"k79_acik": "Ouvert", "k79_kapali": "Fermé", "k79_karsi": "De face", "k79_izle": "Voir l’ouverture", "k79_geri": "Retour à l’image", "k79_valt": "Déploiement des airbags Hipsafe"}, "ar": {"k79_acik": "مفتوح", "k79_kapali": "مغلق", "k79_karsi": "من الأمام", "k79_izle": "شاهد طريقة الانفتاح", "k79_geri": "العودة إلى الصورة", "k79_valt": "انفتاح الوسائد الهوائية في Hipsafe"}, "it": {"k79_acik": "Aperto", "k79_kapali": "Chiuso", "k79_karsi": "Frontale", "k79_izle": "Guarda l’apertura", "k79_geri": "Torna all’immagine", "k79_valt": "Apertura degli airbag di Hipsafe"}, "ru": {"k79_acik": "В раскрытом виде", "k79_kapali": "В сложенном виде", "k79_karsi": "Спереди", "k79_izle": "Смотреть раскрытие", "k79_geri": "Вернуться к изображению", "k79_valt": "Раскрытие подушек безопасности Hipsafe"}}))Object.assign(T[l]=T[l]||{},o);
+
+/* ===== Revize 79 madde 1 · Hipsafe: 3 görünüm (açık/kapalı/karşıdan) + "Açılışını izle" kısa videosu ===== */
+(function(){
+ const B=()=>window.IF_BASE||'',tx=k=>{const l=(document.documentElement.lang||'tr').slice(0,2);return (T[l]&&T[l][k])||T.tr[k];};
+ const VID={hipsafe:{v:'media/video/hipsafe-acilis.mp4?v=79',p:'media/video/hipsafe-acilis-poster.webp?v=79',fr:['media/urun/3d/hipsafe-kapali.webp?v=79','media/urun/3d/on/hipsafe.webp?v=68'],lb:['k79_acik','k79_kapali','k79_karsi']}};
+ const PLAY='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>',
+  X='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+ const run=()=>{if(!window.IF29||IF29.k79)return;const orig=IF29.mark;IF29.k79=1;
+  IF29.mark=(img,p,sl)=>{const o=VID[sl];if(!o)return orig(img,p,sl);
+   const c=img.parentElement;if(!c||!c.matches('.uc-vis,.pph'))return;if(c.dataset.u29===sl)return;c.dataset.u29=sl;
+   c.querySelectorAll(':scope>.u29-x,:scope>.u29-bar,:scope>model-viewer,:scope>.u79-v').forEach(e=>e.remove());c.classList.remove('u29-3d-on','u79-on');img.hidden=false;
+   const bar=document.createElement('div');bar.className='u29-bar';const fr=[img];
+   o.fr.forEach((u,k)=>{const i2=document.createElement('img');i2.className='u29-x u3d';i2.src=B()+u;i2.alt=(img.alt||'')+' · '+tx(o.lb[k+1]);i2.loading='lazy';i2.decoding='async';i2.hidden=true;c.insertBefore(i2,fr[fr.length-1].nextSibling);fr.push(i2);});
+   let cur=0,vd=null;const show=k=>{cur=k;fr.forEach((f,j)=>f.hidden=j!==k);th.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k&&!vd)));};
+   const btn=document.createElement('button');btn.type='button';btn.className='u29-3d u79-play';
+   const lbl=()=>{btn.innerHTML=vd?X:PLAY+'<b>'+tx('k79_izle')+'</b>';btn.setAttribute('aria-label',vd?tx('k79_geri'):tx('k79_izle'));btn.setAttribute('aria-pressed',String(!!vd));};
+   const stop=()=>{if(!vd)return;vd.pause();vd.removeAttribute('src');vd.load();vd.remove();vd=null;c.classList.remove('u79-on');lbl();show(cur);};
+   const th=fr.map((f,k)=>{const b=document.createElement('button');b.type='button';b.className='u29-th';b.setAttribute('aria-label',tx(o.lb[k]));b.title=tx(o.lb[k]);
+    b.innerHTML='<img alt="" src="'+(k?B()+o.fr[k-1]:img.getAttribute('src'))+'">';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();stop();show(k);});bar.appendChild(b);return b;});
+   btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(vd){stop();return;}
+    vd=document.createElement('video');vd.className='u79-v';vd.muted=true;vd.defaultMuted=true;vd.loop=true;vd.playsInline=true;vd.setAttribute('playsinline','');vd.setAttribute('muted','');
+    vd.poster=B()+o.p;vd.setAttribute('aria-label',tx('k79_valt'));vd.preload='auto';vd.src=B()+o.v;
+    fr.forEach(f=>f.hidden=true);fr[fr.length-1].after(vd);c.classList.add('u79-on');lbl();th.forEach(b=>b.setAttribute('aria-pressed','false'));
+    const pl=vd.play();if(pl&&pl.catch)pl.catch(()=>{});});
+   lbl();bar.appendChild(btn);c.appendChild(bar);show(0);};
+  /* sayfa zaten çizildiyse yeniden işaretle */
+  document.querySelectorAll('.uc-vis>img.u3d,.pph>img.u3d').forEach(i=>{const c=i.parentElement;if(c&&c.dataset.u29==='hipsafe'){delete c.dataset.u29;IF29.mark(i,null,'hipsafe');}});};
+ if(window.IF29)run();else document.addEventListener('DOMContentLoaded',run);
 })();
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
@@ -8714,7 +8755,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',
  const scan=()=>{const M=pmap();
   $$('.uc-art>img.uc-ci,.uc-vis>img:not(.u29-x),.kb-c>img,.mg-im>img,.srch-r img,.pthumb>img,.pph>img:not(.u29-x),.u29-th>img').forEach(img=>{if(img.closest('.u29-th'))return;if(img.dataset.b3==='1'&&img.parentElement.querySelector(':scope>.box3d'))return;
    const p=M[base(img.getAttribute('src'))];if(!p)return;img.dataset.b3='1';
-   {const K3D=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "chronohyal-time", "chronohyal-volume", "collpeak", "collygen-membran", "easy-prp", "hyalint", "hyaluaura", "hyaluzen", "imag", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "mezenkimal-kok-hucre", "milliexo", "moveura", "nemact", "nemplus", "nuvohla", "nuvohla-lift", "osblass", "osblass-sase", "pext", "pext-kutu", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "sw-abmc-bmac", "synchro-forte", "wellisair"],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp'+(['arthroplus-kit','arthrys-2-mg','arthrys-5-mg','arthrys-regain','atrofit','chronohyal-time','chronohyal-volume','collpeak','collygen-membran','easy-prp','inartro','intra-type-ii','lipocell-mini-svf','milliexo','nuvohla','nuvohla-lift','osblass','plusflex-kit','regenflex-bio-plus','regenflex-kit','regenflex-starter','regenflex-t-m','sw-abmc-bmac','synchro-forte'].includes(sl)?'?v=73':['pext','imag','mezenkimal-kok-hucre'].includes(sl)?'?v=70':'?v=68'):'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}
+   {const K3D=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "chronohyal-time", "chronohyal-volume", "collpeak", "collygen-membran", "easy-prp", "hipsafe", "hipsafe-kapali", "hyalint", "hyaluaura", "hyaluzen", "imag", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "mezenkimal-kok-hucre", "milliexo", "moveura", "nemact", "nemplus", "nuvohla", "nuvohla-lift", "osblass", "osblass-sase", "pext", "pext-kutu", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "sw-abmc-bmac", "synchro-forte", "wellisair"],sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||(sl&&K3D.includes(sl)?(window.IF_BASE||'')+'media/urun/3d/'+sl+'.webp'+(['arthroplus-kit','arthrys-2-mg','arthrys-5-mg','arthrys-regain','atrofit','chronohyal-time','chronohyal-volume','collpeak','collygen-membran','easy-prp','inartro','intra-type-ii','lipocell-mini-svf','milliexo','nuvohla','nuvohla-lift','osblass','plusflex-kit','regenflex-bio-plus','regenflex-kit','regenflex-starter','regenflex-t-m','sw-abmc-bmac','synchro-forte'].includes(sl)?'?v=73':['pext','imag','mezenkimal-kok-hucre'].includes(sl)?'?v=70':'?v=68'):'');if(k3){if(img.getAttribute('src')!==k3)img.src=k3;img.classList.add('u3d');img.parentElement.classList.add('has-u3d');window.IF29&&IF29.mark(img,p,sl);return;}}
    return; /* Revize 21: CSS 3D kutu kaldırıldı (gerçek render gelene kadar düz fotoğraf) */
    const go=()=>info(img.getAttribute('src')).then(I=>{if(I)make(img,I);});
    if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});});};
@@ -9027,7 +9068,7 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
 
 /* ===== Revize 29 · ürün 3D: galeri (3/4 + karşıdan) ve döndürülebilir model (model-viewer, düğmeyle yüklenir) ===== */
 (function(){
- const ON=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "chronohyal-time", "chronohyal-volume", "collpeak", "collygen-membran", "easy-prp", "hyalint", "hyaluaura", "hyaluzen", "imag", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "mezenkimal-kok-hucre", "milliexo", "moveura", "nemact", "nemplus", "osblass", "osblass-sase", "pext", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "sw-abmc-bmac", "synchro-forte", "wellisair"],GLB=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "chronohyal-time", "chronohyal-volume", "collpeak", "collygen-membran", "easy-prp", "hyalint", "hyaluaura", "hyaluzen", "imag", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "mezenkimal-kok-hucre", "milliexo", "moveura", "nemact", "nemplus", "osblass", "osblass-sase", "pext", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "sw-abmc-bmac", "synchro-forte", "wellisair"],B=()=>window.IF_BASE||'';
+ const ON=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "chronohyal-time", "chronohyal-volume", "collpeak", "collygen-membran", "easy-prp", "hipsafe", "hyalint", "hyaluaura", "hyaluzen", "imag", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "mezenkimal-kok-hucre", "milliexo", "moveura", "nemact", "nemplus", "osblass", "osblass-sase", "pext", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "sw-abmc-bmac", "synchro-forte", "wellisair"],GLB=["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "chronohyal-time", "chronohyal-volume", "collpeak", "collygen-membran", "easy-prp", "hyalint", "hyaluaura", "hyaluzen", "imag", "inartro", "intra-type-ii", "lipocell-mini", "lipocell-mini-svf", "mezenkimal-kok-hucre", "milliexo", "moveura", "nemact", "nemplus", "osblass", "osblass-sase", "pext", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "sw-abmc-bmac", "synchro-forte", "wellisair"],B=()=>window.IF_BASE||'';
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const T=()=>{const l=(document.documentElement.lang||'tr').slice(0,2);return {
   on:{tr:'Karşıdan',en:'Front'}[l]||'Karşıdan',tq:{tr:'3/4 görünüm',en:'3/4 view'}[l]||'3/4 görünüm',

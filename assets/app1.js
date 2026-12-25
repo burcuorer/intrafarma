@@ -435,6 +435,36 @@ for(const [l,o] of Object.entries({"tr": {"k78_ct_d0": "**CHRONOHYAL® TIME**, h
   else if(x.dx)pd.insertAdjacentHTML('afterend',para(x.dx,'k51-pd k78-p'));};
  const k44=window.k44N;if(k44)window.k44N=function(n){return nmOf(n)||k44(n);};
 })();
+for(const [l,o] of Object.entries({"tr": {"k79_acik": "Açık", "k79_kapali": "Kapalı", "k79_karsi": "Karşıdan", "k79_izle": "Açılışını izle", "k79_geri": "Görsele dön", "k79_valt": "Hipsafe hava yastıklarının açılışı"}, "en": {"k79_acik": "Open", "k79_kapali": "Closed", "k79_karsi": "Front", "k79_izle": "Watch it open", "k79_geri": "Back to image", "k79_valt": "Hipsafe airbags deploying"}, "es": {"k79_acik": "Abierto", "k79_kapali": "Cerrado", "k79_karsi": "De frente", "k79_izle": "Ver cómo se abre", "k79_geri": "Volver a la imagen", "k79_valt": "Apertura de los airbags de Hipsafe"}, "fr": {"k79_acik": "Ouvert", "k79_kapali": "Fermé", "k79_karsi": "De face", "k79_izle": "Voir l’ouverture", "k79_geri": "Retour à l’image", "k79_valt": "Déploiement des airbags Hipsafe"}, "ar": {"k79_acik": "مفتوح", "k79_kapali": "مغلق", "k79_karsi": "من الأمام", "k79_izle": "شاهد طريقة الانفتاح", "k79_geri": "العودة إلى الصورة", "k79_valt": "انفتاح الوسائد الهوائية في Hipsafe"}, "it": {"k79_acik": "Aperto", "k79_kapali": "Chiuso", "k79_karsi": "Frontale", "k79_izle": "Guarda l’apertura", "k79_geri": "Torna all’immagine", "k79_valt": "Apertura degli airbag di Hipsafe"}, "ru": {"k79_acik": "В раскрытом виде", "k79_kapali": "В сложенном виде", "k79_karsi": "Спереди", "k79_izle": "Смотреть раскрытие", "k79_geri": "Вернуться к изображению", "k79_valt": "Раскрытие подушек безопасности Hipsafe"}}))Object.assign(T[l]=T[l]||{},o);
+
+/* ===== Revize 79 madde 1 · Hipsafe: 3 görünüm (açık/kapalı/karşıdan) + "Açılışını izle" kısa videosu ===== */
+(function(){
+ const B=()=>window.IF_BASE||'',tx=k=>{const l=(document.documentElement.lang||'tr').slice(0,2);return (T[l]&&T[l][k])||T.tr[k];};
+ const VID={hipsafe:{v:'media/video/hipsafe-acilis.mp4?v=79',p:'media/video/hipsafe-acilis-poster.webp?v=79',fr:['media/urun/3d/hipsafe-kapali.webp?v=79','media/urun/3d/on/hipsafe.webp?v=68'],lb:['k79_acik','k79_kapali','k79_karsi']}};
+ const PLAY='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>',
+  X='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+ const run=()=>{if(!window.IF29||IF29.k79)return;const orig=IF29.mark;IF29.k79=1;
+  IF29.mark=(img,p,sl)=>{const o=VID[sl];if(!o)return orig(img,p,sl);
+   const c=img.parentElement;if(!c||!c.matches('.uc-vis,.pph'))return;if(c.dataset.u29===sl)return;c.dataset.u29=sl;
+   c.querySelectorAll(':scope>.u29-x,:scope>.u29-bar,:scope>model-viewer,:scope>.u79-v').forEach(e=>e.remove());c.classList.remove('u29-3d-on','u79-on');img.hidden=false;
+   const bar=document.createElement('div');bar.className='u29-bar';const fr=[img];
+   o.fr.forEach((u,k)=>{const i2=document.createElement('img');i2.className='u29-x u3d';i2.src=B()+u;i2.alt=(img.alt||'')+' · '+tx(o.lb[k+1]);i2.loading='lazy';i2.decoding='async';i2.hidden=true;c.insertBefore(i2,fr[fr.length-1].nextSibling);fr.push(i2);});
+   let cur=0,vd=null;const show=k=>{cur=k;fr.forEach((f,j)=>f.hidden=j!==k);th.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k&&!vd)));};
+   const btn=document.createElement('button');btn.type='button';btn.className='u29-3d u79-play';
+   const lbl=()=>{btn.innerHTML=vd?X:PLAY+'<b>'+tx('k79_izle')+'</b>';btn.setAttribute('aria-label',vd?tx('k79_geri'):tx('k79_izle'));btn.setAttribute('aria-pressed',String(!!vd));};
+   const stop=()=>{if(!vd)return;vd.pause();vd.removeAttribute('src');vd.load();vd.remove();vd=null;c.classList.remove('u79-on');lbl();show(cur);};
+   const th=fr.map((f,k)=>{const b=document.createElement('button');b.type='button';b.className='u29-th';b.setAttribute('aria-label',tx(o.lb[k]));b.title=tx(o.lb[k]);
+    b.innerHTML='<img alt="" src="'+(k?B()+o.fr[k-1]:img.getAttribute('src'))+'">';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();stop();show(k);});bar.appendChild(b);return b;});
+   btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(vd){stop();return;}
+    vd=document.createElement('video');vd.className='u79-v';vd.muted=true;vd.defaultMuted=true;vd.loop=true;vd.playsInline=true;vd.setAttribute('playsinline','');vd.setAttribute('muted','');
+    vd.poster=B()+o.p;vd.setAttribute('aria-label',tx('k79_valt'));vd.preload='auto';vd.src=B()+o.v;
+    fr.forEach(f=>f.hidden=true);fr[fr.length-1].after(vd);c.classList.add('u79-on');lbl();th.forEach(b=>b.setAttribute('aria-pressed','false'));
+    const pl=vd.play();if(pl&&pl.catch)pl.catch(()=>{});});
+   lbl();bar.appendChild(btn);c.appendChild(bar);show(0);};
+  /* sayfa zaten çizildiyse yeniden işaretle */
+  document.querySelectorAll('.uc-vis>img.u3d,.pph>img.u3d').forEach(i=>{const c=i.parentElement;if(c&&c.dataset.u29==='hipsafe'){delete c.dataset.u29;IF29.mark(i,null,'hipsafe');}});};
+ if(window.IF29)run();else document.addEventListener('DOMContentLoaded',run);
+})();
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 (function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';

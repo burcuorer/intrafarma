@@ -6315,6 +6315,17 @@ html body .k78-vu{position:absolute;z-index:3;top:18px;inset-inline-start:18px;m
 [dir=rtl] .k51-dz{unicode-bidi:plaintext;text-align:right}
 @media (max-width:760px){html body .k78-vu{top:12px;inset-inline-start:12px;padding:7px 12px;font-size:13.5px}}
 
+/* ===== Revize 79 madde 1 · Hipsafe açılış videosu (görsel alanında; zemin videonun kenar rengiyle aynı) ===== */
+html body #site .uc-vis.u79-on.u79-on,html body #site #vUrunler #ucD .uc-vis.u79-on.u79-on.u79-on.u79-on,html body #site .pph.u79-on.u79-on,html body .pph.u79-on{background:linear-gradient(90deg,#D1DEED 0%,#DAE5F2 16.7%,#E0E9F4 33.3%,#E4ECF5 50%,#E4ECF5 66.7%,#DFE8F3 83.3%,#DAE4F0 100%) top/100% 50.5% no-repeat,linear-gradient(90deg,#CCDBEB 0%,#D1DEED 16.7%,#D7E2EF 33.3%,#DAE5F0 50%,#DAE5F2 66.7%,#D7E2EF 83.3%,#D2DFEC 100%) bottom/100% 50% no-repeat,#DAE5F0!important}
+html body .uc-vis>.u79-v{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;background:transparent;border-radius:inherit}
+html body .pph>.u79-v{flex:1 1 auto;min-height:220px;width:100%;height:auto;object-fit:contain;background:transparent}
+.uc-vis.u79-on>small{visibility:hidden}
+html body #site .uc-vis.u79-on::after,html body #site .uc-vis.u79-on::before,html body .pph.u79-on::after,html body .pph.u79-on::before{opacity:0!important}
+.u29-3d.u79-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;letter-spacing:0;white-space:nowrap}
+.u29-3d.u79-play svg{margin:0;flex:0 0 auto}
+.u29-3d.u79-play>b{font:inherit;display:inline}
+@media (max-width:767px){.u29-3d.u79-play{font-size:13px;padding:0 12px}}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}

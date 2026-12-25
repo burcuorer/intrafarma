@@ -505,3 +505,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Ürün kaydına yeni alanlar: slogan, form etiketi, öne çıkan vurgu etiketi (ör. Collpeak "5.000 mg Hidrolize Kolajen"), görünen ad (ör. "IF PRP Kit Ailesi"; adres değişmez), "Made in Türkiye" rozeti.
 - Klinik alanlar ürün bazında seçilir (grup varsayılanı yerine). Ürünü olmayan alan menü, filtre ve şeritte otomatik gizlenir.
 - Arthrys Regain dozu: 1 mg/ml · 10 ml.
+
+## Revize 79 (25.12.2026)
+- Ürün kaydında görsel alanı için seçim: "3B model" veya "kısa video" (video + poster). Kısa video seçilirse 3B düğmesi yerine "Açılışını izle" düğmesi çıkar; video düğmeye basılınca yüklenir. Ek görünümler (ör. Hipsafe Açık/Kapalı/Karşıdan) etiketli galeri olarak eklenebilmeli.

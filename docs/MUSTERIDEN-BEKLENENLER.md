@@ -81,3 +81,6 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 ## Revize 78 (25.12.2026)
 - Gelen: 13 ürünün metinleri (Chronohyal Time/Volume, Collpeak, Osblass, Imag, Atrofit, Intra Type II, Nemact, Intrakin, Seawon ACP, IF PRP Kit, Intranova PRP, Hipsafe) ve 39 ürünün klinik alan listesi.
 - 4 takviyenin Pro metni şimdilik yayında, firmanın mevzuat teyidi bekleniyor (Osblass, Atrofit, Intra Type II, Nemact; hastalık ve şikâyet ifadeli metin yalnız Pro penceresinde).
+
+## Revize 79 (25.12.2026)
+- Hipsafe görselleri ve videoları temsilîdir, firma onayı bekleniyor.

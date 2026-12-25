@@ -34,6 +34,9 @@ if os.path.isfile(os.path.join(_U3D, 'mezenkimal-kok-hucre.webp')):
 for _k, _v in list(_IMG0.items()):
     if _v.startswith('media/urun/3d/') and _v.split('/')[-1].split('.webp')[0] in V73_71:
         _IMG0[_k] = _v.split('?')[0] + '?v=73'
+# Revize 79 madde 1: Hipsafe görseli 3B klasöründen (açık hâli ana görsel); eski site bağlantısı kaldırıldı
+if os.path.isfile(os.path.join(_U3D, 'hipsafe.webp')):
+    _IMG0['hip-safe'] = _IMG0['hipsafe'] = 'media/urun/3d/hipsafe.webp?v=79'
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 
