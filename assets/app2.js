@@ -1304,11 +1304,14 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
     btn.classList.add('ld');load().then(()=>{btn.classList.remove('ld');
      mv=document.createElement('model-viewer');mv.className='u29-mv';
      const A={src:glb,alt:(p&&p.n?p.n:'Ürün')+' 3D model','camera-controls':'','touch-action':'pan-y','shadow-intensity':'0.6',exposure:'0.85','tone-mapping':'neutral','environment-image':'neutral',
-      'interaction-prompt':'none','camera-orbit':(sl==='wellisair'?'-28deg 80deg auto':'35deg 72deg auto'),'min-camera-orbit':'auto 30deg auto','max-camera-orbit':'auto 88deg auto',
+      'interaction-prompt':'none','camera-orbit':(sl==='wellisair'?'12deg 80deg auto':'12deg 75deg auto'),'min-camera-orbit':'auto 30deg auto','max-camera-orbit':'auto 88deg auto',
       'min-field-of-view':'27deg','max-field-of-view':'30deg','field-of-view':'30deg','disable-pan':'',loading:'eager'};
-     if(!RM){A['auto-rotate']='';A['auto-rotate-delay']='0';A['rotation-per-second']='14deg';}
+     if(!RM){A['auto-rotate']='';A['auto-rotate-delay']='3000';A['rotation-per-second']='8deg';}
      Object.keys(A).forEach(k=>mv.setAttribute(k,A[k]));
      mv.addEventListener('error',fail);
+     /* Revize 81: ziyaretçi modele dokununca/sürükleyince kendiliğinden dönme kalıcı olarak durur */
+     mv.addEventListener('camera-change',ev=>{if(ev.detail&&ev.detail.source==='user-interaction')mv.removeAttribute('auto-rotate');});
+     mv.addEventListener('pointerdown',()=>mv.removeAttribute('auto-rotate'),{once:true});
      mv.addEventListener('load',()=>{try{const r=mv.getCameraOrbit().radius;mv.minCameraOrbit='auto 30deg '+(r*1.05).toFixed(3)+'m';mv.maxCameraOrbit='auto 88deg '+(r*1.4).toFixed(3)+'m';}catch(e){}},{once:true});
      fr.forEach(f=>f.hidden=true);fr[0].after(mv);c.classList.add('u29-3d-on');
      btn.innerHTML='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';btn.setAttribute('aria-label',t.im);btn.setAttribute('aria-pressed','true');}).catch(()=>{btn.classList.remove('ld');fail();});});
