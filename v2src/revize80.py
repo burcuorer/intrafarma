@@ -4,7 +4,7 @@ R80 ortam değişkeni hangi maddelerin uygulanacağını seçer (varsayılan hep
 Sayfa bazındaki işler (gizli görünüm görselleri, paylaşım/arama etiketleri) build.py'dedir."""
 import json as _json80, os as _os80, re as _re80
 
-R80 = _os80.environ.get('R80', '1234567')
+R80 = _os80.environ.get('R80', '12345678')
 
 
 def _r80(a, b, h, n=1):
@@ -121,11 +121,25 @@ html body .k42-lb[data-k="k42_er"] i{margin-top:5px}
 html body .k42-lb[data-k="k42_er"] b{display:block;width:min-content;white-space:normal;line-height:1.2}
 """
 
+CSS80_8 = r"""
+/* ===== Revize 80 madde 8 · kontrolde bulunan Arapça düzen hataları ===== */
+/* iç sayfa açılış görseli RTL'de solda (Hakkımızda'daki gibi); metnin altına binmez */
+@media (min-width:761px){[dir=rtl] body #site :is(#vUrunler,#vUretim,#vIletisim,#vGuncel,#vUzmanlik,#vAlan,#vYasal)>.pg.k17-hero.k17-hero:not(.k62) .k17-m{left:0!important;right:auto!important;
+ -webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important;mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important}}
+/* klinik alan açılışı (k19 şablonu): RTL'de görsel solda, maske ters yönde */
+@media (min-width:761px){[dir=rtl] body #site #vAlan>.pg.k19-hh .k19-hm{left:0!important;right:auto!important;
+ -webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important;mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important}}
+/* ana sayfa slaytı: açık örtülü slaytta telefonda koyu alt geçiş kaldırılır (koyu yazı açık zeminde okunur) */
+@media (max-width:760px){html body .vh[data-veil=acik] .vh-media::after{background:linear-gradient(0deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.62) 42%,rgba(255,255,255,0) 72%)!important}}
+/* KVKK: Türkçe yasal metin Arapça arayüzde de kendi yönünde (kelime ve noktalama sırası bozulmaz) */
+html[dir=rtl] body #vYasal :is(h1,h2,h3,h4,p,li,dt,dd,td,th,figcaption){unicode-bidi:plaintext;text-align:start}
+"""
+
 V80 = r'(media/video/(?:lab-siringa-dikey|lab-siringa|hero-mikro|lab-tezgah)(?:-poster)?\.(?:mp4|webp))(?![?\w-])'
 
 
 def revize80(h):
-    act = {int(c) for c in R80 if c in '1234567'}
+    act = {int(c) for c in R80 if c in '12345678'}
     if not act:
         return h
     if 1 in act:
@@ -192,5 +206,7 @@ def revize80(h):
         h = _r80(" document.title=t?t+' · Intrafarma':'Intrafarma';}", " document.title=t?t+' · Intrafarma':'Intrafarma';if(window.k80Meta)k80Meta();}", h)
     if 7 in act:
         h = _ins_css(h, CSS80_7)
+    if 8 in act:
+        h = _ins_css(h, CSS80_8)
     # SON (yeni maddeler bu satırın üstüne)
     return h

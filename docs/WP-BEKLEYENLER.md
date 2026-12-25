@@ -509,3 +509,14 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 79 (25.12.2026)
 - Ürün kaydında görsel alanı için seçim: "3B model" veya "kısa video" (video + poster). Kısa video seçilirse 3B düğmesi yerine "Açılışını izle" düğmesi çıkar; video düğmeye basılınca yüklenir. Ek görünümler (ör. Hipsafe Açık/Kapalı/Karşıdan) etiketli galeri olarak eklenebilmeli.
 - Hekimler ekranına isteğe bağlı "Web sitesi" alanı (https). Doluysa kart yeni sekmede o siteye gider; boşsa kart bağlantısız kalır. Telefon, e-posta, adres alanı yok.
+
+## Revize 80 (25.12.2026, v2src/revize80.py)
+- Üst menü: alt çizgi yerine 2 px turkuaz → lacivert geçişli çizgi ve hafif gölge (Arapçada yön ters). Tema başlığında aynı.
+- Videolar: lab-siringa (+ dikey), hero-mikro, lab-tezgah ve posterleri yenilendi; adreslerinde `?v=80`. Medya paketi güncellenirken bu dosyalar da değişmeli.
+- Bilimsel Platform açılışı diğer iç sayfalarla aynı şablonda (yol gösterici, başlık, kısa metin, 3 bağlantı, sağda video; Arapçada solda). "Temiz oda / Kalite kontrol / Kliniğe hazır" kartları açılışın altında ayrı bölüm.
+- Boş bölümler: içerik yoksa iskelet kutu yerine tek satır "yakında" yazısı. Bilgilendirme yazıları boşsa bölüm ve menü bağlantısı hiç görünmez. Hekim listesi doluysa "yakında" satırı çıkmaz.
+- Hız: görüntülenmeyen sayfa bölümlerindeki görseller/videolar ve mega menü görselleri ancak gerektiğinde yüklenir; ana sayfa slaytında sonraki video bitişe 2 sn kala yüklenir. WordPress'te her sayfa ayrı şablon olduğu için yalnızca o sayfanın görselleri basılmalı (`loading="lazy"`, mega menü görselleri ilk üzerine gelişte).
+- Ortak firmalar: logo dosyası olmayan firma metin olarak gösterilir.
+- Arama/paylaşım etiketleri: her sayfada `meta description` (en çok 155 karakter, sayfanın giriş metninden; panelde sayfa başına düzenlenebilir alan), `og:title/description/url/image`, `twitter:card=summary_large_image`. Paylaşım görseli `media/gorsel/paylasim.jpg` (1200×630; panelden değiştirilebilir). Ürün sayfasında başlık = ürün adı, açıklama = ürünün **Açıklama** alanından. Test adresinde `noindex` kalır; kaldırma adımı `docs/wp-kurulum.md` canlıya geçiş listesinde.
+- Telefonda Bilimsel Platform danışman hekimleri 2 sütun, kartlar eşit yükseklikte. Hücre bölümünde "Endoplazmik Retikulum" etiketi iki satır.
+- Arapça (RTL): iç sayfa ve klinik alan açılış görselleri solda; KVKK Türkçe metni kendi yönünde. Ana sayfada açık örtülü slayt telefonda açık alt geçişle (koyu yazı okunur).

@@ -6386,6 +6386,18 @@ html body .k42-lb[data-k="k42_er"]{white-space:normal;align-items:flex-start}
 html body .k42-lb[data-k="k42_er"] i{margin-top:5px}
 html body .k42-lb[data-k="k42_er"] b{display:block;width:min-content;white-space:normal;line-height:1.2}
 
+/* ===== Revize 80 madde 8 · kontrolde bulunan Arapça düzen hataları ===== */
+/* iç sayfa açılış görseli RTL'de solda (Hakkımızda'daki gibi); metnin altına binmez */
+@media (min-width:761px){[dir=rtl] body #site :is(#vUrunler,#vUretim,#vIletisim,#vGuncel,#vUzmanlik,#vAlan,#vYasal)>.pg.k17-hero.k17-hero:not(.k62) .k17-m{left:0!important;right:auto!important;
+ -webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important;mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important}}
+/* klinik alan açılışı (k19 şablonu): RTL'de görsel solda, maske ters yönde */
+@media (min-width:761px){[dir=rtl] body #site #vAlan>.pg.k19-hh .k19-hm{left:0!important;right:auto!important;
+ -webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important;mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important}}
+/* ana sayfa slaytı: açık örtülü slaytta telefonda koyu alt geçiş kaldırılır (koyu yazı açık zeminde okunur) */
+@media (max-width:760px){html body .vh[data-veil=acik] .vh-media::after{background:linear-gradient(0deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.62) 42%,rgba(255,255,255,0) 72%)!important}}
+/* KVKK: Türkçe yasal metin Arapça arayüzde de kendi yönünde (kelime ve noktalama sırası bozulmaz) */
+html[dir=rtl] body #vYasal :is(h1,h2,h3,h4,p,li,dt,dd,td,th,figcaption){unicode-bidi:plaintext;text-align:start}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}
