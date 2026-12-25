@@ -874,7 +874,7 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',
 /* ===== Revize 17 ===== */
 /* iç sayfa hero görselleri (tek bileşen .k17-hero); ana sayfa hero'su ayrı, dokunulmaz */
 {const B=window.IF_BASE||'',RM=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
- const M={urunler:{v:'lab-siringa',vm:'lab-siringa-dikey',fp:'70% 50%'},uretim:{i:'genis/ozel-uretim-hero.webp',fp:'74% 64%'}};
+ const M={bilim:{v:'lab-tezgah',fp:'60% 50%'},urunler:{v:'lab-siringa',vm:'lab-siringa-dikey',fp:'70% 50%'},uretim:{i:'genis/ozel-uretim-hero.webp',fp:'74% 64%'}};
  const pg=document.querySelector('.view:not([hidden])>.pg.k17-hero'),key=(document.documentElement.dataset.page||'').toLowerCase(),o=M[key];
  if(pg&&o&&!pg.querySelector('.k17-m')){const f=document.createElement('figure');f.className='k17-m';f.setAttribute('aria-hidden','true');
   if(o.v){if(o.vm&&matchMedia('(max-width:600px)').matches){o.v=o.vm;o.fp='50% 50%';}const po=B+'media/video/'+o.v+'-poster.webp?v=80';

@@ -33,6 +33,15 @@ html[dir=rtl] body header.site-top.site-top::after{background:linear-gradient(27
 """
 
 
+CSS80_3 = r"""
+/* ===== Revize 80 madde 3 · Bilimsel Platform açılışı: iç sayfa şablonu (solda yol + başlık + 3 bağlantı, sağda lab-tezgah videosu) ===== */
+html body #site #vBilim>.pg.k17-hero.k80-bh{margin:0}
+html body #site #vBilim>.pg.k17-hero.k80-bh .k17-sub{margin-top:22px}
+html body #site #vBilim .k80-bk{padding:clamp(40px,5vw,64px) 0 clamp(24px,3vw,40px)}
+html body #site #vBilim .k80-bk .k15-ph{margin-top:0}
+@media (min-width:761px){[dir=rtl] body #site #vBilim>.pg.k17-hero.k17-hero .k17-m{left:0!important;right:auto!important;-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important;mask-image:linear-gradient(270deg,transparent 0%,#000 28%),linear-gradient(0deg,transparent 0,#000 80px)!important}}
+"""
+
 V80 = r'(media/video/(?:lab-siringa-dikey|lab-siringa|hero-mikro|lab-tezgah)(?:-poster)?\.(?:mp4|webp))(?![?\w-])'
 
 
@@ -49,4 +58,27 @@ def revize80(h):
             raise SystemExit('REVİZE 80: video adresi az bulundu: %d' % n)
         h = _r80("const po=B+'media/video/'+o.v+'-poster.webp';", "const po=B+'media/video/'+o.v+'-poster.webp?v=80';", h)
         h = _r80("v.src=B+'media/video/'+o.v+'.mp4';f.appendChild(v);", "v.src=B+'media/video/'+o.v+'.mp4?v=80';f.appendChild(v);", h)
+    if 3 in act:
+        a = h.index('<section class="k15-bu" id="bilim-uretim"')
+        b = h.index('<div class="k15-w k15-ph">', a)
+        e = h.index('</section>', b)
+        old = h[a:b]
+        for k in ('k15_ey', 'k15_h', 'k15_p', 'nav_cell', 'nav_kurul', 'ft_sss'):
+            if k not in old:
+                raise SystemExit('REVİZE 80: Bilim açılışında %s yok' % k)
+        nav = old[old.index('<nav class="sub k17-sub"'):]
+        nav = nav[:nav.index('</nav>') + 6]
+        hero = ('<section class="pg band tint k17-hero k80-bh" id="bilim-uretim" aria-labelledby="buH"><div class="pg-in" data-rv="rise">'
+                '<p class="eyebrow" data-t="k15_ey"></p><h1 id="buH" data-t="k15_h"></h1><p data-t="k15_p"></p>' + nav + '</div></section>\n    '
+                '<section class="k80-bk" aria-label="Bilim ve üretim">' + h[b:e] + '</section>')
+        h = h[:a] + hero + h[e + len('</section>'):]
+        # sağ yarıda lab-tezgah videosu: Ürünler'deki iç sayfa video düzeneği (aynı solma maskesi, tam opaklık)
+        h = _r80("const M={urunler:{v:'lab-siringa',vm:'lab-siringa-dikey',fp:'70% 50%'},",
+                 "const M={bilim:{v:'lab-tezgah',fp:'60% 50%'},urunler:{v:'lab-siringa',vm:'lab-siringa-dikey',fp:'70% 50%'},", h)
+        # Revize 17 tek iç sayfa hero bileşeni kurallarına Bilim görünümü de dahil
+        L17 = ':is(#vHakkimizda,#vUzmanlik,#vAlan,#vUrunler,#vUretim,#vYasal,#vIletisim,#vGuncel)>.pg.k17-hero'
+        if h.count(L17) < 25:
+            raise SystemExit('REVİZE 80: hero bileşeni kuralları az: %d' % h.count(L17))
+        h = h.replace(L17, ':is(#vHakkimizda,#vUzmanlik,#vAlan,#vUrunler,#vUretim,#vYasal,#vIletisim,#vGuncel,#vBilim)>.pg.k17-hero')
+        h = _ins_css(h, CSS80_3)
     return h
