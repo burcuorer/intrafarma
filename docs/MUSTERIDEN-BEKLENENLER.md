@@ -89,3 +89,8 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 - **Onaylandı (25.12):** Hipsafe videosu ve modeli · yeni görünüm · hekim bağlantıları (Copcu, Kavadar, Çetin, Meriç) · dört takviyenin Pro metni ("destek" anlamında; Pro dışına çıkmaz) · Vivexo 2 ml etiketinde ad VIVEXO · görsellerde seri no ve son kullanma tarihi gizlenir.
 - **Bekleniyor:** Göz Damlası görseli · etkinlik ve duyurular · iki YouTube videosu daha · Nuvohla Room / Air ad teyidi · 9 iş ortağı logosu · Pro girişi kararı.
 - Gelen ve eklenen: iki yeni danışman hekim (Dr. Cem Ergenç, Prof. Dr. Cihan Aksoy) · 9 ürünün uygulama videosu (7 YouTube bağlantısı) · Nuvohla Room ve Lift'in "Modelin farkı" cümleleri.
+
+## Revize 83 (25.12.2026)
+- **Geldi (25.12):** son 8 ürünün metni (Mezenkimal Kök Hücre, Vivexo 5 ml / 2 ml, Exonish, Exonish Nazal, Göz Damlası, PEXT, Easy PRP) · dört eksozom görseli (Vivexo ×2, Exonish, Exonish Nazal). Artık hiçbir üründe "Örnek içerik" etiketi yok.
+- **Teyit bekliyor:** Exonish Nazal — etikette 5 milyar / 5 ml, firmanın son metninde 10 milyar / 7 ml. Cevap gelene kadar sitede **5 milyar / 5 ml** (adres de değişmez).
+- **Bekleniyor:** Göz Damlası görseli (şimdilik "Görsel yakında").
