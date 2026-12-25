@@ -83,4 +83,9 @@ Müşterinin talepleri ile elimizdekiler arasındaki eksikler. Kod işi değil; 
 - 4 takviyenin Pro metni şimdilik yayında, firmanın mevzuat teyidi bekleniyor (Osblass, Atrofit, Intra Type II, Nemact; hastalık ve şikâyet ifadeli metin yalnız Pro penceresinde).
 
 ## Revize 79 (25.12.2026)
-- Hipsafe görselleri ve videoları temsilîdir, firma onayı bekleniyor.
+- Hipsafe görselleri ve videoları: firma onayladı (25.12).
+
+## Revize 82 (25.12.2026)
+- **Onaylandı (25.12):** Hipsafe videosu ve modeli · yeni görünüm · hekim bağlantıları (Copcu, Kavadar, Çetin, Meriç) · dört takviyenin Pro metni ("destek" anlamında; Pro dışına çıkmaz) · Vivexo 2 ml etiketinde ad VIVEXO · görsellerde seri no ve son kullanma tarihi gizlenir.
+- **Bekleniyor:** Göz Damlası görseli · etkinlik ve duyurular · iki YouTube videosu daha · Nuvohla Room / Air ad teyidi · 9 iş ortağı logosu · Pro girişi kararı.
+- Gelen ve eklenen: iki yeni danışman hekim (Dr. Cem Ergenç, Prof. Dr. Cihan Aksoy) · 9 ürünün uygulama videosu (7 YouTube bağlantısı) · Nuvohla Room ve Lift'in "Modelin farkı" cümleleri.
