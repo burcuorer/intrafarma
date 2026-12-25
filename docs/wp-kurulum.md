@@ -45,5 +45,7 @@ Hedef: **test.intrafarma.com.tr**. Canlı alan adına kurulmaz. Test adresinde s
 ## Bilinmesi gerekenler
 - Eski siteden gelen adresler yeni sayfalara yönlenir (Görünüm → Özelleştir → **Intrafarma · Yönlendirme**). Testte geçici (302); "Kalıcı yönlendirme (301)" kutusu canlıya geçiş günü işaretlenir. Adı değişen ürünlerin eski adresleri (ör. `?urun=syncro-forte`) her zaman 301 ile yeni adrese gider.
 - Google Analytics ve takip kodları bu pakette yok; canlıya geçişten sonra eklenir.
+- Arama ve paylaşım etiketleri (Revize 80): her sayfada açıklama (`meta description`, en çok 155 karakter, sayfanın kendi giriş metninden) ve paylaşım etiketleri (`og:*`, `twitter:card`) var; paylaşım görseli `media/gorsel/paylasim.jpg` (1200×630). Ürün sayfalarında başlık ürün adıyla gelir.
+- **Canlıya geçiş listesi:** prototipteki ve test adresindeki `noindex` kaldırılır (WordPress: **Ayarlar → Okuma → "Arama motorlarının bu siteyi dizinlemesini engelle"** kutusu boşaltılır; tema canlı alan adında `noindex` basmaz). Ardından paylaşım etiketlerindeki adresin canlı alan adını gösterdiği kontrol edilir.
 - Şifre, e-posta, telefon veya API anahtarı pakette ve repoda yok.
 - Paket üretimi (yazılımcı için): `python3 v2src/build_wp.py 0.7.0 dist` (CSS/JS küçültmesi için `esbuild` gerekir; `ESBUILD=` ile yolu verilir). Zip'ler repoya eklenmez.

@@ -135,10 +135,48 @@ def k80_body(b, pid):
     need(len(r) >= len(b), 'k80 gövde')
     return r
 
+# Revize 80 madde 6: sayfa açıklaması + paylaşım etiketleri (metin sayfanın kendi girişinden; 155 karakter sınırı).
+# Ürün sayfasında başlık etiketleri çalışma anında ürün adıyla güncellenir (k80Meta). noindex prototipte kalır.
+K80_URL = 'https://burcuorer.github.io/intrafarma/'
+K80_META = {
+ 'home': ('Intrafarma', 'Uluslararası iş birliklerimizi bilimsel uzmanlığımızla buluşturuyor; bilgiyi sağlık profesyonelleriyle paylaşarak rejeneratif tıbbın gelişimini destekliyoruz.'),
+ 'uzmanlik': ('Klinik Alanlar · Intrafarma', 'Ortopediden oftalmolojiye, klinik alanınıza göre seçilmiş ürünler ve teknik belgeler. Alanınızı seçin.'),
+ 'urunler': ('Ürünler · Intrafarma', 'Kök hücre ve eksozom ürünlerinden hyaluronik asitlere, PRP kitlerinden takviye edici gıdalara sekiz grupta düzenlenmiş ürün portföyü. Grup ya da klinik alan seçerek ilgilendiğiniz ürünlere hızla ulaşabilirsiniz.'),
+ 'uretim': ('Markanıza Özel Üretim · Intrafarma', 'Oral takviye gıdalarda formül geliştirmeden ambalaj tasarımına kadar tüm süreci üstleniyor, markanıza özel ürünler üretiyoruz. Ruhsat dosyası, etiket ve tedarik planlaması tek ekipte.'),
+ 'bilim': ('Bilimsel Platform · Intrafarma', "Avrupa'daki üretim ortaklarımızın temiz odalarında hazırlanan her ürün, belgeleri ve izlenebilirliğiyle birlikte hekime ulaşır."),
+ 'guncel': ('Medya Merkezi · Intrafarma', 'Katıldığımız kongre ve fuarlar, düzenlediğimiz toplantılar ve duyurular.'),
+ 'iletisim': ('İletişim · Intrafarma', 'Ürünlerimiz, özel marka üretimi ya da iş birliği fırsatları hakkında sorularınız için bize ulaşın. Ekibimiz en kısa sürede size geri dönüş yapar.'),
+ 'hakkimizda': ('Hakkımızda · Intrafarma', 'Kas-iskelet sisteminden üreme sağlığına, göğüs hastalıklarından oftalmolojiye kadar geniş bir uzmanlık yelpazesinde bilimsel yenilikleri klinik uygulamalarla buluşturuyoruz.'),
+ 'kvkk': ('KVKK Aydınlatma Metni · Intrafarma', 'www.intrafarma.com.tr internet sitesinde kişisel verilerinizin nasıl işlendiği ve hangi çerezlerin kullanıldığı.'),
+}
+def k80_kisa(t, n=155):
+    if len(t) <= n:
+        return t
+    c = t.split('. ')[0].rstrip('.') + '.'
+    if len(c) <= n:
+        return c
+    c = t[:n - 1]
+    return c[:c.rfind(' ')].rstrip(',;:') + '…'
+def k80_meta(pid, fn):
+    import html as _h
+    t, d = K80_META[pid]
+    d = k80_kisa(d)
+    need(len(d) <= 155, 'açıklama uzun: ' + pid)
+    u = K80_URL + ('' if fn == 'index.html' else fn)
+    e = lambda x: _h.escape(x, quote=True)
+    return ('<meta name="description" content="%s">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Intrafarma">\n'
+            '<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
+            '<meta property="og:url" content="%s">\n<meta property="og:image" content="%smedia/gorsel/paylasim.jpg">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
+            '<meta name="twitter:title" content="%s">\n<meta name="twitter:description" content="%s">\n<meta name="twitter:image" content="%smedia/gorsel/paylasim.jpg">\n'
+            ) % (e(d), e(t), e(d), e(u), K80_URL, e(t), e(d), K80_URL)
+need(os.path.isfile(os.path.join(os.path.dirname(HERE), 'media', 'gorsel', 'paylasim.jpg')), 'paylaşım görseli')
+
 for fn, pid, title in PAGES:
     h = re.sub(r'<html lang="tr"[^>]*>', '<html lang="tr" data-page="%s">' % pid, head, count=1)
     need('data-page="%s"' % pid in h, 'html etiketi')
     h = h.replace('</head>', '<title>%s</title>\n<link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="assets/fonts.css?v=%s">\n<link rel="stylesheet" href="assets/app.css?v=%s">\n<script>window.IF_BASE=%r;window.IF_IMG=__IFIMG__;window.IF_CK={ga:\"\",ads:\"\",live:[\"intrafarma.com.tr\",\"www.intrafarma.com.tr\"],log:\"\",policy:\"kvkk.html#cerez\",simple:true};</script>\n</head>' % (title, h_f, h_css, BASE)).replace('__IFIMG__', IFIMG)
+    h = h.replace('</head>', k80_meta(pid, fn) + '</head>', 1)
     if pid == 'home':  # Revize 64: yalnız ilk slaydın posteri öncelikli
         h = h.replace('</head>', '<link rel="preload" as="image" href="media/video/hero-firma-poster.webp" fetchpriority="high" media="(min-width:641px)">\n<link rel="preload" as="image" href="media/video/hero-firma-dikey-poster.webp" fetchpriority="high" media="(max-width:640px)">\n</head>', 1)
     if '</head>' not in head:

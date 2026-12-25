@@ -543,6 +543,13 @@ window.k80Bos=function(id){const pc=document.querySelector(id+' > .pend-card');i
 })();
 window.K80_PT=["dual-trend", "emotec", "endorfinmed", "helite", "hyjawe", "meika", "neftis", "regenyal"];  /* Revize 80: media/ortaklar içinde dosyası olan logolar (derlemede) */
 
+/* ===== Revize 80 madde 6 · paylaşım etiketleri: sayfa başlığıyla eş (ürün sayfasında ürün adı) ===== */
+window.k80Meta=function(){const set=(sel,v)=>{const m=document.querySelector(sel);if(m&&v)m.setAttribute('content',v);};
+ const t=document.title;set('meta[property="og:title"]',t);set('meta[name="twitter:title"]',t);
+ const u=document.querySelector('meta[property="og:url"]');if(u){if(!u.dataset.k80)u.dataset.k80=u.getAttribute('content');
+  const q=new URLSearchParams(location.search),k=new URLSearchParams();['urun','alan','ax','ca'].forEach(x=>{if(q.get(x))k.set(x,q.get(x));});
+  const s=k.toString();u.setAttribute('content',u.dataset.k80+(s?(u.dataset.k80.endsWith('/')?'index.html':'')+'?'+s:''));}};
+
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 (function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

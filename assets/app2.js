@@ -332,7 +332,7 @@ function titleSync(){const L=IF.lang||'tr',D=D2(),AX=D.AX[L]||D.AX.en,CA=D.CA[L]
  if(P==='uzmanlik')t=alanI>=0?IF_CAc(CA[alanI]):tr('nav2');
  else if(P==='urunler')t=UC.urun>=0?D.PRODS[UC.urun].n:(UC.ax>=0?AX[UC.ax]:tr('nav3'));
  else if(P!=='home')t=tr({uretim:'nav_ur',hakkimizda:'nav1',bilim:'nav4',guncel:'nav6',iletisim:'nav5',kvkk:'ft_kvkk'}[P]);
- document.title=t?t+' · Intrafarma':'Intrafarma';}
+ document.title=t?t+' · Intrafarma':'Intrafarma';if(window.k80Meta)k80Meta();}
 
 /* ---- üst çubuk: her zaman görünür; sayfa kayınca zemin alır ---- */
 {const hdr=$('.site-top');const onS=()=>hdr.classList.toggle('scrolled',scrollY>8||P!=='home'&&scrollY>0);addEventListener('scroll',onS,{passive:true});onS();}

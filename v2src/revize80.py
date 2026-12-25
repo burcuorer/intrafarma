@@ -94,6 +94,15 @@ JS80_5 = r"""
 })();
 """
 
+JS80_6 = r"""
+/* ===== Revize 80 madde 6 · paylaşım etiketleri: sayfa başlığıyla eş (ürün sayfasında ürün adı) ===== */
+window.k80Meta=function(){const set=(sel,v)=>{const m=document.querySelector(sel);if(m&&v)m.setAttribute('content',v);};
+ const t=document.title;set('meta[property="og:title"]',t);set('meta[name="twitter:title"]',t);
+ const u=document.querySelector('meta[property="og:url"]');if(u){if(!u.dataset.k80)u.dataset.k80=u.getAttribute('content');
+  const q=new URLSearchParams(location.search),k=new URLSearchParams();['urun','alan','ax','ca'].forEach(x=>{if(q.get(x))k.set(x,q.get(x));});
+  const s=k.toString();u.setAttribute('content',u.dataset.k80+(s?(u.dataset.k80.endsWith('/')?'index.html':'')+'?'+s:''));}};
+"""
+
 V80 = r'(media/video/(?:lab-siringa-dikey|lab-siringa|hero-mikro|lab-tezgah)(?:-poster)?\.(?:mp4|webp))(?![?\w-])'
 
 
@@ -160,5 +169,8 @@ def revize80(h):
         h = _r80("[0,1].forEach(copy=>PT.forEach(([f,n,u,dk])=>{\n const a=document.createElement(u?'a':'span');",
                  "[0,1].forEach(copy=>PT.forEach(([f,n,u,dk])=>{\n if(f&&!/[\\/.]/.test(f)&&window.K80_PT&&K80_PT.indexOf(f)<0)f='';\n const a=document.createElement(u?'a':'span');", h)
         h = _ins_js(h, 'window.K80_PT=' + _json80.dumps(_pt) + ';  /* Revize 80: media/ortaklar içinde dosyası olan logolar (derlemede) */\n')
+    if 6 in act:
+        h = _ins_js(h, JS80_6)
+        h = _r80(" document.title=t?t+' · Intrafarma':'Intrafarma';}", " document.title=t?t+' · Intrafarma':'Intrafarma';if(window.k80Meta)k80Meta();}", h)
     # SON (yeni maddeler bu satırın üstüne)
     return h
