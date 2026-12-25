@@ -6407,6 +6407,23 @@ html[dir=rtl] body #vYasal :is(h1,h2,h3,h4,p,li,dt,dd,td,th,figcaption){unicode-
 html body .k81-fark{margin:10px 0 0;max-width:60ch;font:600 16px/1.55 var(--f-b);color:#1B6F86}
 html body #zoom .k81-fark{margin:0 0 4px;font-size:15px}
 
+/* ===== Revize 82 madde 1 · 9 ve üzeri hekim (Kurul): masaüstü 5+5, 761–1099 px 4+4+2 (son sıra ortalı), telefonda 2'şerli ===== */
+@media (min-width:761px){
+ html body .soon-kur .soon-g:has(>:nth-child(9)){--kn:4;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;gap:24px!important}
+ html body .soon-kur .soon-g:has(>:nth-child(9))>*{flex:0 0 calc((100% - (var(--kn) - 1)*24px)/var(--kn))!important;width:calc((100% - (var(--kn) - 1)*24px)/var(--kn))!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}}
+@media (min-width:1100px){html body .soon-kur .soon-g:has(>:nth-child(9)){--kn:5}}
+@media (min-width:761px) and (max-width:900px){html body .soon-kur .soon-g:has(>:nth-child(9)) .dr31-ph{width:120px!important;max-width:120px!important}}
+@media (max-width:760px){html body .soon-kur .soon-g:has(>:nth-child(9))>:nth-child(odd):last-child{grid-column:1/-1!important;justify-self:center;width:calc((100% - 12px)/2)!important}}
+/* dış bağlantı oku: soyadın son kelimesiyle aynı satırda (ok bu kelimeye taşındı) */
+html body #site figure.k79-site figcaption>b .k82-nw.k82-nw{white-space:nowrap;display:inline!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;margin:0!important;padding:0!important;opacity:1!important}
+html body figure.k79-site figcaption>b:has(.k82-nw)::after{content:none;display:none}
+
+/* Revize 82: dış bağlantı oku son kelimenin içinde */
+html body figure.k79-site figcaption>b .k82-nw.k82-nw::after{content:"";display:inline-block;width:.62em;height:.62em;margin-inline-start:.38em;vertical-align:.12em;opacity:.7;
+ background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5h6.5V8M10.5 1.5 1.5 10.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5h6.5V8M10.5 1.5 1.5 10.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+[dir=rtl] figure.k79-site figcaption>b .k82-nw.k82-nw::after{transform:scaleX(-1)}
+html body figure.k79-site:hover figcaption>b .k82-nw.k82-nw::after{opacity:1}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}

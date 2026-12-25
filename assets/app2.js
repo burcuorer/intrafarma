@@ -1087,6 +1087,15 @@ window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',
 /* ===== Revize 20 · ürün uygulama videoları (YouTube) =====
    Veri: ürün.videolar = [{baslik, youtube (tam link ya da kimlik), sure, alan (klinik alan anahtarı), dil}] — en fazla 6.
    Alan hiç yoksa prototipte 2 boş kayıt (yer tutucu). Kapak görseli (i.ytimg.com) yalnız medya çerezine izin verildiyse yüklenir. */
+
+/* ===== Revize 82 madde 3 · ürün uygulama videoları (YouTube, firmanın kanalı) — mevcut `videolar` alanına =====
+   Başlık 7 dilde (anahtar), süre firmanın tablosundan. Hipsafe'e eklenmez; Nuvohla'da bağlantı gelene kadar bölüm görünmez. */
+(function(){const V=[["Milliexo", "jFzhzk4QdVs", "k82_v_mx", "3:56"], ["Lipocell Mini", "Jru7kRykw64", "k82_v_lm", "4:59"], ["Regenflex T&M", "7BefifmxnBk", "k82_v_tm", "17:27"], ["Arthrys 2 mg", "bB5fAuBKQ_4", "k82_v_ar", "2:51"], ["Arthrys 5 mg", "bB5fAuBKQ_4", "k82_v_ar", "2:51"], ["Arthrys Regain", "bB5fAuBKQ_4", "k82_v_ar", "2:51"], ["SW-ABMC (BMAC)", "oUOB09WUFIo", "k82_v_sw", "3:23"], ["Wellisair", "o6DROrm51mk", "k82_v_wl", "5:45"], ["Easy PRP", "M2y3dc56xpU", "k82_v_ep", "4:25"]];
+ const P=(window.IFD&&IFD.PRODS)||[];
+ V.forEach(([n,id,k,s])=>{const p=P.find(x=>x.n===n);if(!p)return;const L=Array.isArray(p.videolar)?p.videolar:(p.videolar=[]);
+  if(L.some(o=>o&&o.youtube===id))return;
+  L.push({youtube:id,sure:s,get baslik(){const t=window.IF&&IF.tr?IF.tr(k):'';return t&&t!==k?t:'';}});});
+})();
 {const ytId=u=>{u=String(u||'').trim();if(!u)return '';const m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'');};
  const VL=p=>{const v=Array.isArray(p&&p.videolar)?p.videolar:[];return v.slice(0,6).map((o,i)=>({t:String(o&&o.baslik||'').trim()||tr('k20_def')+' '+(i+1),id:ytId(o&&o.youtube),s:String(o&&o.sure||'').trim(),a:String(o&&o.alan||'').trim()})).filter(x=>x.id);}; /* Revize 70 madde 3: bağlantı yoksa bölüm yok */
  const md=()=>{try{const c=IF.consent&&IF.consent();return !!(c&&(c.md||(window.IF_CK&&IF_CK.simple)));}catch(e){return false;}};
