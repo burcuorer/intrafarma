@@ -31,6 +31,7 @@ Revize 29'da Regenflex Kit ile oturtuldu. Bütün ürünlere aynı kural uygulan
 - Kamera 3/4 görselde yaklaşık 35° yan, 72° yükseklik (3D'nin başlangıç açısıyla aynı: `camera-orbit="35deg 72deg auto"`).
 - Karşıdan görselde kamera tam ön yüze dik.
 - Işık ve gölge iki görselde ve modelde aynı; zemin şeffaf.
+- **Cam (Revize 85):** GLB dosyalarında `KHR_materials_transmission` kullanılmaz; cam `alphaMode: BLEND` (yarı saydam malzeme) ile yapılır. Transmission, saydam zeminli model-viewer'da camı bembeyaz patlatıyor, şişe boynunu kaybettiriyor ve kapağı havada bırakıyor.
 
 ## Katalog PDF'i
 Aynı iki WebP kullanılır (baskı için gerekirse aynı render'dan yüksek çözünürlüklü PNG/TIFF alınır; açı ve kırpma değişmez). Ürün sayfasında karşıdan görsel, içindekiler ve liste sayfalarında 3/4 görsel.

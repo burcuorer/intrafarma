@@ -559,6 +559,7 @@ exec(io.open(os.path.join(HERE, 'revize81.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize82.py'), encoding='utf-8').read()); _h = revize82(_h)  # Revize 82 (25.12.2026): iki yeni hekim, uygulama videoları, Nuvohla farkı
 exec(io.open(os.path.join(HERE, 'revize83.py'), encoding='utf-8').read()); _h = revize83(_h)  # Revize 83 (25.12.2026): son 8 ürünün metni, eksozom görselleri
 exec(io.open(os.path.join(HERE, 'revize84.py'), encoding='utf-8').read()); _h = revize84(_h)  # Revize 84 (26.12.2026): görsellerde sis, tarih/parti bilgisi, Pro kütüphanesi
+exec(io.open(os.path.join(HERE, 'revize85.py'), encoding='utf-8').read()); _h = revize85(_h)  # Revize 85 (26.12.2026): eksozom 3B modelleri, Nuvohla karşıdan görselleri
 exec(io.open(os.path.join(HERE, 'wp77.py'), encoding='utf-8').read()); _h = wp77(_h)  # WordPress teması 0.7.0: panel listeleri için ön yüz kancaları (panel yoksa etkisiz)
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))
