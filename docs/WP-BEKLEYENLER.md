@@ -551,3 +551,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Nuvohla 3B (26.12.2026)
 - Nuvohla Room ve Nuvohla Lift: media/urun/3d/on/nuvohla(-lift).webp (karşıdan) ve 3d/glb/nuvohla(-lift).glb eklendi; ana görsel (3d/nuvohla(-lift).webp) değişmedi. Modeller sitedeki firma görsellerinden bizim tarafımızdan hazırlandı (Wellisair gibi): ön yüz logo/ışık çubuğu ve Room'un yan göstergeleri görselden alındı; arka ve alt yüz düz (kaynak yok). Firmanın onayı alınmalı; firma gerçek model ya da arka/yan fotoğraf verirse değiştirilir. WP: model dosyası ürün alanından (model3d) değiştirilebilir olmalı.
+
+## Eksozom şişeleri 3B (26.12.2026)
+- Vivexo 5 ml, Vivexo 2 ml, Exonish 20 milyar / 5 ml: media/urun/3d/on/<ad>.webp (karşıdan) ve 3d/glb/<ad>.glb eklendi; ana görsel (firmanın fotoğrafı) değişmedi. Modeller firmanın önden fotoğrafından bizim tarafımızdan hazırlandı: etiketin görünen kısmı (±79°) fotoğraftan silindir açılımıyla alındı, arka kısmı düz etiket (firmadan etiket dosyası ya da arka fotoğraf gelince tamamlanır). Exonish Nazal: değer teyidi bekleniyor, model yapılmadı. WP: model dosyası ürün alanından (model3d) değiştirilebilir olmalı.
