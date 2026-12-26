@@ -53,6 +53,9 @@ def revize84(h):
         # Pro kütüphanesi: 3B görselde bulanık kopya (pack-haze) ve maske (pack-focus) üretilmez; görsel doğrudan u3d
         a = "const art=p.img?'<img class=\"pack-haze\""
         h = _r84(a, "const art=p.img&&/\\/urun\\/3d\\//.test(p.img)?'<img class=\"pack-focus u3d\" src=\"'+esc(p.img)+'\" alt=\"\" loading=\"lazy\" decoding=\"async\">':p.img?'<img class=\"pack-haze\"", h)
+        # 3B olmayan görsele geçen kartta u3d temizliği: tembel yüklemede adres data-k80s'te durur (src boş) → yanlışlıkla silinmesin
+        h = _r84("if(i.classList.contains('u3d')&&!/\\/3d\\//.test(i.getAttribute('src')||''))",
+                 "if(i.classList.contains('u3d')&&!/\\/3d\\//.test(i.getAttribute('src')||i.getAttribute('data-k80s')||''))", h)
         h = _r84("b.innerHTML='<span class=\"pthumb'+(p.img?' has-img':'')+'\">'+art",
                  "b.innerHTML='<span class=\"pthumb'+(p.img?' has-img':'')+(p.img&&/\\/urun\\/3d\\//.test(p.img)?' has-u3d':'')+'\">'+art", h)
     if 5 in act:

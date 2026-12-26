@@ -1329,7 +1329,7 @@ document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,6
  window.IF29={mark};
  /* görsel yeniden kullanılırsa (src değişirse) işaret ve galeri sıfırlanır; tarama yeniden tetiklenir */
  new MutationObserver(ms=>{let k=false;ms.forEach(m=>{const i=m.target;if(i.tagName!=='IMG'||i.classList.contains('u29-x'))return;
-  if(i.classList.contains('u3d')&&!/\/3d\//.test(i.getAttribute('src')||'')){i.classList.remove('u3d');const c=i.parentElement;if(c){c.classList.remove('has-u3d','u29-3d-on');delete c.dataset.u29;c.querySelectorAll(':scope>.u29-x,:scope>.u29-bar,:scope>model-viewer').forEach(e=>e.remove());}}
+  if(i.classList.contains('u3d')&&!/\/3d\//.test(i.getAttribute('src')||i.getAttribute('data-k80s')||'')){i.classList.remove('u3d');const c=i.parentElement;if(c){c.classList.remove('has-u3d','u29-3d-on');delete c.dataset.u29;c.querySelectorAll(':scope>.u29-x,:scope>.u29-bar,:scope>model-viewer').forEach(e=>e.remove());}}
   k=true;});if(k){const n=document.createComment('u29');document.body.appendChild(n);n.remove();}}).observe(document.body,{attributes:true,attributeFilter:['src'],subtree:true});
 })();
 /* Revize 3 · görsel odak noktası: başlık, alan ve menü görselleri dosya adına göre kırpılır ("yatay% dikey%").
