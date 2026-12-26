@@ -449,7 +449,7 @@ for(const [l,o] of Object.entries({"tr": {"k79_acik": "Açık", "k79_kapali": "K
 /* ===== Revize 79 madde 1 · Hipsafe: 3 görünüm (açık/kapalı/karşıdan) + "Açılışını izle" kısa videosu ===== */
 (function(){
  const B=()=>window.IF_BASE||'',tx=k=>{const l=(document.documentElement.lang||'tr').slice(0,2);return (T[l]&&T[l][k])||T.tr[k];};
- const VID={hipsafe:{v:'media/video/hipsafe-acilis.mp4?v=79',p:'media/video/hipsafe-acilis-poster.webp?v=79',fr:['media/urun/3d/hipsafe-kapali.webp?v=79','media/urun/3d/on/hipsafe.webp?v=68'],lb:['k79_acik','k79_kapali','k79_karsi']}};
+ const VID={hipsafe:{v:'media/video/hipsafe-acilis.mp4?v=79',p:'media/video/hipsafe-acilis-poster.webp?v=79',fr:['media/urun/3d/hipsafe-kapali.webp?v=84','media/urun/3d/on/hipsafe.webp?v=84'],lb:['k79_acik','k79_kapali','k79_karsi']}};
  const PLAY='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>',
   X='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
  const run=()=>{if(!window.IF29||IF29.k79)return;const orig=IF29.mark;IF29.k79=1;

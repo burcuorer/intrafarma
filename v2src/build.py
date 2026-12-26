@@ -41,6 +41,13 @@ if os.path.isfile(os.path.join(_U3D, 'hipsafe.webp')):
 for _s in ('vivexo-5-milyar-5-ml', 'vivexo-5-milyar-2-ml', 'exonish-20-milyar-5-ml', 'exonish-nazal-5-milyar-5-ml'):
     if os.path.isfile(os.path.join(_U3D, _s + '.webp')):
         _IMG0[_s] = 'media/urun/3d/' + _s + '.webp?v=83'
+# Revize 84 madde 1: yenilenen 3B görseller (gri perde kalktı, tek tip gölge) ?v=84
+_R84 = os.environ.get('R84', '123456')
+_V84 = ["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "chronohyal-time", "chronohyal-volume", "collpeak", "collygen-membran", "easy-prp", "exonish-20-milyar-5-ml", "exonish-nazal-5-milyar-5-ml", "hipsafe-kapali", "hipsafe", "imag", "inartro", "intra-type-ii", "lipocell-mini-svf", "mezenkimal-kok-hucre", "milliexo", "nemact", "nuvohla-lift", "nuvohla", "osblass", "pext-kutu", "pext", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "sw-abmc-bmac", "synchro-forte", "vivexo-5-milyar-2-ml", "vivexo-5-milyar-5-ml", "wellisair"]
+if '1' in _R84:
+    for _k, _v in list(_IMG0.items()):
+        if _v.startswith('media/urun/3d/') and '/on/' not in _v and _v.split('/')[-1].split('.webp')[0] in _V84:
+            _IMG0[_k] = _v.split('?')[0] + '?v=84'
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 
