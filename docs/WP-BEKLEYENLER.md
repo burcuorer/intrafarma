@@ -554,3 +554,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 
 ## Eksozom şişeleri 3B (26.12.2026)
 - Vivexo 5 ml, Vivexo 2 ml, Exonish 20 milyar / 5 ml: media/urun/3d/on/<ad>.webp (karşıdan) ve 3d/glb/<ad>.glb eklendi; ana görsel (firmanın fotoğrafı) değişmedi. Modeller firmanın önden fotoğrafından bizim tarafımızdan hazırlandı: etiketin görünen kısmı (±79°) fotoğraftan silindir açılımıyla alındı, arka kısmı düz etiket (firmadan etiket dosyası ya da arka fotoğraf gelince tamamlanır). Exonish Nazal: değer teyidi bekleniyor, model yapılmadı. WP: model dosyası ürün alanından (model3d) değiştirilebilir olmalı.
+
+## Revize 85 (26.12.2026)
+- Yeni dosyalar tema paketine girecek: 3d/glb/vivexo-5-milyar-5-ml.glb, vivexo-5-milyar-2-ml.glb, exonish-20-milyar-5-ml.glb (cam alphaMode BLEND, transmission yok) ve 3d/on/nuvohla.webp, nuvohla-lift.webp; adres eki ?v=85.
+- Vivexo 5 ml, Vivexo 2 ml, Exonish 20 milyar: ikinci küçük görsel (3d/on) gösterilmez ve istenmez; ürün sayfası ve Pro penceresinde yalnız ana görsel + 3D. Dosyalar sunucuda kalır. WP: ürün alanında "karşıdan görseli gösterme" seçeneği (ya da alan boş bırakılınca kare çıkmaz).
+- GLB kuralı (docs/gorsel-standardi.md): KHR_materials_transmission kullanılmaz; cam alphaMode BLEND.
