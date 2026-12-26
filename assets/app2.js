@@ -495,7 +495,7 @@ function ucExtra(p,L){const u=pTx(p,'u',L),f=pLines(pTx(p,'f',L)),vb=vidBox(p,'u
   const ds=pTx(p,'d',L)||pTx(p,'u',L).split(/\n\s*\n/)[0];const l=Q('#zoom .z-lede');if(ds){l.textContent=ds;delete l.dataset.t;}
   const real=!!(pTx(p,'t',L)||(p.docs&&p.docs.length)||pTx(p,'u',L));const tg=Q('#zoom .z-body>.tag');if(tg)tg.hidden=real;
   const st=Q('#zoom .pstage');st.querySelectorAll('.pph').forEach(x=>x.remove());
-  if(p.img||p.v){const ph=document.createElement('div');ph.className='pph';ph.innerHTML=(p.img?'<img src="'+esc2(p.img)+'" alt="'+esc2(p.n)+'">':'')+vidBox(p,'pph-v');st.appendChild(ph);st.classList.add('has-ph');}else st.classList.remove('has-ph');
+  if(p.img||p.v){const ph=document.createElement('div');ph.className='pph';ph.innerHTML=(p.img?'<img src="'+esc2(p.img)+'" alt="'+esc2(p.n)+'">':'')+vidBox(p,'pph-v');st.appendChild(ph);st.classList.add('has-ph');}else{const ph=document.createElement('div');ph.className='pph k84-soon';ph.innerHTML='<span class="uc-soon" aria-hidden="true"><i></i><em>'+esc2(IF.tr('img_soon'))+'</em></span>';st.appendChild(ph);st.classList.add('has-ph');}
   const T=(k,v,acc)=>'<div class="tile'+(acc?' acc':'')+'"><span>'+esc2(k)+'</span><b>'+esc2(v)+'</b></div>';
   const rows=pRows(pTx(p,'t',L));
   Q('#zoom .tiles').innerHTML=T(tr('dt1'),AX[p.a])+'<div class="tile k52-t"><span>'+esc2(tr('d_ca'))+'</span><b>'+IF_CAl(pCA(p),CA,null,esc2)+'</b></div>'+T(tr('dt4'),p.open?tr('z_open'):tr('dd4'),true)+(rows.length?rows.map(r=>T(r[0]||tr('tab1'),r[1])).join(''):T(tr('tab1'),tr('z_notech')));

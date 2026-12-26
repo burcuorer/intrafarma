@@ -6462,6 +6462,17 @@ html body #zoom .k83-ort>p{font-size:14.5px}
 html body #zoom .z-body>.tag,html body .pinfo .stag{display:none!important}
 html body .k36-hd>.k36-p[hidden],html body #ucP[hidden]{display:none!important}
 
+/* Revize 84 madde 5: Pro'da görseli olmayan ürün — kurumsal sitedeki "Görsel yakında" yer tutucusu (kart, arama, ürün penceresi) */
+html body #cat .pthumb.k84-soon{background:#f1f7f8!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+html body #cat .pthumb.k84-soon::before,html body #cat .pthumb.k84-soon::after{display:none!important}
+html body .pthumb.k84-soon .uc-soon,html body .pph.k84-soon .uc-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+html body .pph.k84-soon{align-items:center;justify-content:center;background:#f1f7f8}
+html body .pph.k84-soon .uc-soon i{width:56px;height:56px}
+html body #cat .pthumb.k84-soon .uc-soon i{position:static!important;inset:auto!important;transform:none!important;width:44px;height:44px;flex:none}
+html body #zoom .pph.k84-soon{background:#f1f7f8!important}
+/* genel arama: görselsiz üründe aynı kesikli "Görsel yakında" simgesi (48 px kutuya yazı sığmaz) */
+html body .srch-p1 a>i{box-sizing:border-box;border:1.5px dashed #c3d1d8;background:#f3f6f8}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}

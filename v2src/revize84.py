@@ -26,6 +26,20 @@ def _l84(L):
     return _json84.dumps(L).replace('"', "'")
 
 
+CSS84_5 = r"""
+/* Revize 84 madde 5: Pro'da görseli olmayan ürün — kurumsal sitedeki "Görsel yakında" yer tutucusu (kart, arama, ürün penceresi) */
+html body #cat .pthumb.k84-soon{background:#f1f7f8!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+html body #cat .pthumb.k84-soon::before,html body #cat .pthumb.k84-soon::after{display:none!important}
+html body .pthumb.k84-soon .uc-soon,html body .pph.k84-soon .uc-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+html body .pph.k84-soon{align-items:center;justify-content:center;background:#f1f7f8}
+html body .pph.k84-soon .uc-soon i{width:56px;height:56px}
+html body #cat .pthumb.k84-soon .uc-soon i{position:static!important;inset:auto!important;transform:none!important;width:44px;height:44px;flex:none}
+html body #zoom .pph.k84-soon{background:#f1f7f8!important}
+/* genel arama: görselsiz üründe aynı kesikli "Görsel yakında" simgesi (48 px kutuya yazı sığmaz) */
+html body .srch-p1 a>i{box-sizing:border-box;border:1.5px dashed #c3d1d8;background:#f3f6f8}
+"""
+
+
 def revize84(h):
     act = {int(c) for c in R84 if c in '123456'}
     if 1 in act:
@@ -41,5 +55,16 @@ def revize84(h):
         h = _r84(a, "const art=p.img&&/\\/urun\\/3d\\//.test(p.img)?'<img class=\"pack-focus u3d\" src=\"'+esc(p.img)+'\" alt=\"\" loading=\"lazy\" decoding=\"async\">':p.img?'<img class=\"pack-haze\"", h)
         h = _r84("b.innerHTML='<span class=\"pthumb'+(p.img?' has-img':'')+'\">'+art",
                  "b.innerHTML='<span class=\"pthumb'+(p.img?' has-img':'')+(p.img&&/\\/urun\\/3d\\//.test(p.img)?' has-u3d':'')+'\">'+art", h)
+    if 5 in act:
+        # Pro kütüphanesi kartı ve arama sonucu: görseli olmayan üründe kurumsal sitedeki "Görsel yakında" yer tutucusu
+        h = _r84("const art=p.img&&", "const art=!p.img?'<span class=\"uc-soon\" aria-hidden=\"true\"><i></i><em>'+esc(IF.tr('img_soon'))+'</em></span>':p.img&&", h)
+        h = _r84("(p.img&&/\\/urun\\/3d\\//.test(p.img)?' has-u3d':'')+'\">'+art",
+                 "(p.img&&/\\/urun\\/3d\\//.test(p.img)?' has-u3d':'')+(p.img?'':' k84-soon')+'\">'+art", h)
+        # Pro ürün penceresi: temsili 3B sahne yerine aynı yer tutucu
+        h = _r84("st.appendChild(ph);st.classList.add('has-ph');}else st.classList.remove('has-ph');",
+                 "st.appendChild(ph);st.classList.add('has-ph');}else{const ph=document.createElement('div');ph.className='pph k84-soon';"
+                 "ph.innerHTML='<span class=\"uc-soon\" aria-hidden=\"true\"><i></i><em>'+esc2(IF.tr('img_soon'))+'</em></span>';st.appendChild(ph);st.classList.add('has-ph');}", h)
+        i = h.rindex('</style>')
+        h = h[:i] + CSS84_5 + h[i:]
     # SON (yeni maddeler bu satırın üstüne)
     return h
