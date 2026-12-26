@@ -548,3 +548,6 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Panelden yüklenen ürün görsellerine de gölge, filtre, maske, karışım modu ya da saydamlık uygulanmayacak (gölge görselin içinde; docs/gorsel-standardi.md "Filtre yok").
 - 3B görseli olan üründe eski kesim (media/urun/<ad>.webp) hiçbir ekranda kullanılmayacak; görseli olmayan üründe her yerde (kart, Pro kartı, Pro penceresi, arama) "Görsel yakında" yer tutucusu.
 - Pro ürün kütüphanesi zemini tam opak (#f6fafb).
+
+## Nuvohla 3B (26.12.2026)
+- Nuvohla Room ve Nuvohla Lift: media/urun/3d/on/nuvohla(-lift).webp (karşıdan) ve 3d/glb/nuvohla(-lift).glb eklendi; ana görsel (3d/nuvohla(-lift).webp) değişmedi. Modeller sitedeki firma görsellerinden bizim tarafımızdan hazırlandı (Wellisair gibi): ön yüz logo/ışık çubuğu ve Room'un yan göstergeleri görselden alındı; arka ve alt yüz düz (kaynak yok). Firmanın onayı alınmalı; firma gerçek model ya da arka/yan fotoğraf verirse değiştirilir. WP: model dosyası ürün alanından (model3d) değiştirilebilir olmalı.
