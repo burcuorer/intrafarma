@@ -35,5 +35,11 @@ def revize84(h):
                  "fr:['media/urun/3d/hipsafe-kapali.webp?v=84','media/urun/3d/on/hipsafe.webp?v=84']", h)
     if 2 in act:
         h = _r84("'media/urun/3d/glb/'+sl+'.glb'+(", "'media/urun/3d/glb/'+sl+'.glb'+(" + _l84(G84) + ".includes(sl)?'?v=84':", h)
+    if 3 in act:
+        # Pro kütüphanesi: 3B görselde bulanık kopya (pack-haze) ve maske (pack-focus) üretilmez; görsel doğrudan u3d
+        a = "const art=p.img?'<img class=\"pack-haze\""
+        h = _r84(a, "const art=p.img&&/\\/urun\\/3d\\//.test(p.img)?'<img class=\"pack-focus u3d\" src=\"'+esc(p.img)+'\" alt=\"\" loading=\"lazy\" decoding=\"async\">':p.img?'<img class=\"pack-haze\"", h)
+        h = _r84("b.innerHTML='<span class=\"pthumb'+(p.img?' has-img':'')+'\">'+art",
+                 "b.innerHTML='<span class=\"pthumb'+(p.img?' has-img':'')+(p.img&&/\\/urun\\/3d\\//.test(p.img)?' has-u3d':'')+'\">'+art", h)
     # SON (yeni maddeler bu satırın üstüne)
     return h
