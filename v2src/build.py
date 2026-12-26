@@ -48,6 +48,13 @@ if '1' in _R84:
     for _k, _v in list(_IMG0.items()):
         if _v.startswith('media/urun/3d/') and '/on/' not in _v and _v.split('/')[-1].split('.webp')[0] in _V84:
             _IMG0[_k] = _v.split('?')[0] + '?v=84'
+# Revize 84 madde 6: 3B görseli olan üründe eski kesim (media/urun/<ad>.webp) hiç istenmez; doğrudan 3d/ görseli yazılır (eski dosyalar silinmez)
+if '6' in _R84:
+    for _k, _v in list(_IMG0.items()):
+        _m = re.match(r'^media/urun/([^/?]+)\.webp$', _v)
+        if _m and os.path.isfile(os.path.join(_U3D, _m.group(1) + '.webp')):
+            _b = _m.group(1)
+            _IMG0[_k] = 'media/urun/3d/' + _b + '.webp' + ('?v=84' if _b in _V84 else '?v=73' if _b in V73_71 else '?v=68')
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 
