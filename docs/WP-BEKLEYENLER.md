@@ -542,3 +542,9 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - "Örnek içerik" etiketi ve "… ekseninde yer alır." yedek cümlesi temada da hiçbir üründe çıkmamalı.
 - Prof. Dr. Cihan Aksoy: hekim kartı bağlantı alanı (resmî hastane sayfası).
 - Paylaşım görseli şu an site geneli tek görsel; ürün bazlı paylaşım görseli WP'de ürün görselinden üretilebilir.
+
+## Revize 84 (26.12.2026)
+- Yeni ürün görselleri (media/urun/3d/*.webp 36, 3d/on/*.webp 27) ve tarih/parti no silinmiş 3B modeller (3d/glb/*.glb 14) tema paketine girecek; adres eki ?v=84.
+- Panelden yüklenen ürün görsellerine de gölge, filtre, maske, karışım modu ya da saydamlık uygulanmayacak (gölge görselin içinde; docs/gorsel-standardi.md "Filtre yok").
+- 3B görseli olan üründe eski kesim (media/urun/<ad>.webp) hiçbir ekranda kullanılmayacak; görseli olmayan üründe her yerde (kart, Pro kartı, Pro penceresi, arama) "Görsel yakında" yer tutucusu.
+- Pro ürün kütüphanesi zemini tam opak (#f6fafb).
