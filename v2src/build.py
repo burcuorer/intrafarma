@@ -55,6 +55,10 @@ if '6' in _R84:
         if _m and os.path.isfile(os.path.join(_U3D, _m.group(1) + '.webp')):
             _b = _m.group(1)
             _IMG0[_k] = 'media/urun/3d/' + _b + '.webp' + ('?v=84' if _b in _V84 else '?v=73' if _b in V73_71 else '?v=68')
+# Revize 86 madde 1: Intra Type II ana görseli yenilendi ?v=86
+for _k, _v in list(_IMG0.items()):
+    if _v.split('?')[0] == 'media/urun/3d/intra-type-ii.webp':
+        _IMG0[_k] = 'media/urun/3d/intra-type-ii.webp?v=86'
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 

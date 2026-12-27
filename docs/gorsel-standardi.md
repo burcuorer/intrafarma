@@ -8,6 +8,7 @@ Revize 29'da Regenflex Kit ile oturtuldu. Bütün ürünlere aynı kural uygulan
 | Ana görsel: 3/4 açı | `media/urun/3d/<slug>.webp` | WebP, şeffaf zemin, gölge render'ın içinde | uzun kenar 1600 px'e kadar; sıkı kırpılmış |
 | Karşıdan görsel | `media/urun/3d/on/<slug>.webp` | WebP, şeffaf zemin, aynı kırpma kuralı | 1600 px genişlik |
 | 3D model | `media/urun/3d/glb/<slug>.glb` | glTF binary, kaplamalar en fazla 2048 px JPEG; Draco/KTX2 sıkıştırma yok | ~2 MB'ı geçmemeli |
+| Kutu içeriği (isteğe bağlı, Revize 86) | `media/urun/3d/icerik/<slug>.webp` | 1200×900, saydam zemin, ortak kısa gölge; galeride üçüncü küçük görsel | dosya yoksa kare çıkmaz |
 
 - `<slug>` ürün adresindeki ad: `urunler.html?urun=regenflex-kit` → `regenflex-kit`.
 - Ürün adı dosyaya yazılmaz; kod slug'a bakar. Dosya varsa kendiliğinden devreye girer, yoksa eski görsel kalır.

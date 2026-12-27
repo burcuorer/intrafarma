@@ -559,3 +559,10 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Yeni dosyalar tema paketine girecek: 3d/glb/vivexo-5-milyar-5-ml.glb, vivexo-5-milyar-2-ml.glb, exonish-20-milyar-5-ml.glb (cam alphaMode BLEND, transmission yok) ve 3d/on/nuvohla.webp, nuvohla-lift.webp; adres eki ?v=85.
 - Vivexo 5 ml, Vivexo 2 ml, Exonish 20 milyar: ikinci küçük görsel (3d/on) gösterilmez ve istenmez; ürün sayfası ve Pro penceresinde yalnız ana görsel + 3D. Dosyalar sunucuda kalır. WP: ürün alanında "karşıdan görseli gösterme" seçeneği (ya da alan boş bırakılınca kare çıkmaz).
 - GLB kuralı (docs/gorsel-standardi.md): KHR_materials_transmission kullanılmaz; cam alphaMode BLEND.
+
+## Revize 86 (27.12.2026)
+- Yeni dosyalar tema paketine girecek: media/urun/3d/icerik/*.webp (7: Arthrys 2 mg, 5 mg, Regain, Regenflex Starter, T&M, Atrofit, Intra Type II), yenilenen 3d/glb/*.glb (aynı 7 ürün, kutu + içindeki ürün) ve yeni 3d/glb/exonish-nazal-5-milyar-5-ml.glb; Intra Type II ana ve karşıdan görseli; adres eki ?v=86.
+- Ürün alanına "Kutu içeriği görseli" eklenecek (boşsa galeride üçüncü kare çıkmaz).
+- Ürün sayfası: görseli olmayan üründe "Görsel yakında"; Benzer Ürünler'de Hipsafe'te bölüm yok, Wellisair/Nuvohla yalnız kendi grubu, görseli olan ürün önce.
+- Ürün kartları (grup altında tekrar eden kategori satırı yok, doz ayrı satır), iş ortağı adı iki satır, sayaç yedeği 39, İletişim/Özel Üretim koyu panel okunurluğu, Medya Merkezi kısa kart (içerik gelince k24-on ile büyük kart): şablon CSS'i ile gelir.
+- Arapça, İtalyanca, Rusçada İngilizce kalan 21 metin çevrildi (revize86.py T86); "milyar" ürün başlığında ve bilgi kutusunda dile göre.

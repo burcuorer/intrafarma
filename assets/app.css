@@ -6473,6 +6473,37 @@ html body #zoom .pph.k84-soon{background:#f1f7f8!important}
 /* genel arama: görselsiz üründe aynı kesikli "Görsel yakında" simgesi (48 px kutuya yazı sığmaz) */
 html body .srch-p1 a>i{box-sizing:border-box;border:1.5px dashed #c3d1d8;background:#f3f6f8}
 
+/* Revize 86 madde 2: ürün sayfasında görseli olmayan ürün */
+html body #ucD .uc-vis>.uc-soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+html body #ucD .uc-vis>.uc-soon i{width:56px;height:56px}
+@media (max-width:640px){html body #ucD .uc-vis:not(.has-img){display:block;min-height:0;aspect-ratio:16/9}}
+
+/* Revize 86 madde 3: ürün kartları */
+html body #vUrunler#vUrunler .uc-gg .uc-c .uc-t{display:none!important}
+html body #vUrunler#vUrunler .uc-more .uc-c .uc-t{white-space:normal!important;overflow:visible;text-overflow:clip}
+html body .uc-c b>.k71-etk{display:block;width:max-content;max-width:100%;margin:6px 0 0;margin-inline-start:0}
+html body #vUrunler#vUrunler .uc-ca .lab,html body #vUrunler#vUrunler .uc-ax .lab{color:var(--k-tx2)!important}
+html body #vUrunler#vUrunler #ucN{margin-bottom:14px}
+html body :is(h1.k36-h,#zTitle) .k37-dz{display:block;margin-top:8px;font-size:.5em;line-height:1.3;font-weight:600;letter-spacing:0;color:var(--k-tx2)}
+html body :is(h1.k36-h,#zTitle) .k37-sep{display:none}
+html[dir=rtl] body :is(h1.k36-h,#zTitle) .k37-dz{text-align:right;unicode-bidi:plaintext}
+
+/* Revize 86 madde 4: logosu olmayan iş ortağının adı karta sığar */
+html body .pt-l.pt-tx{white-space:normal;text-align:center;padding:8px 12px;font-size:14px;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+
+/* Revize 86 madde 5: koyu panelde yazı okunur */
+html body .k17-fl>.k17-im{opacity:.5}
+html body .k17-fl>.k17-veil{background:linear-gradient(180deg,var(--k-d) 0%,rgba(18,54,95,.86) 40%,rgba(18,54,95,.62) 100%)}
+html body .k17-fl .k17-ls{padding-bottom:4px!important}
+
+/* Revize 86 madde 6: içerik gelene kadar kısa kart */
+html body .k24-g:not(:has(.k24-on)){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .k24-c:not(.k24-on){flex-direction:row;align-items:center}
+html body .k24-c:not(.k24-on) .k24-im{flex:none;width:112px;aspect-ratio:1;margin:16px 0;margin-inline-start:16px;border-radius:16px}
+html body .k24-c:not(.k24-on) .k24-ic{width:40px;height:40px}
+html body .k24-c:not(.k24-on) .k24-lab,html body .k24-c:not(.k24-on) .k24-m{display:none}
+@media (max-width:760px){html body .k24-g:not(:has(.k24-on)){grid-template-columns:1fr}html body .k24-c:not(.k24-on) .k24-im{width:84px}}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}
