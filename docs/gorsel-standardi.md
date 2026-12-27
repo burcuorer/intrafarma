@@ -36,3 +36,6 @@ Revize 29'da Regenflex Kit ile oturtuldu. Bütün ürünlere aynı kural uygulan
 
 ## Katalog PDF'i
 Aynı iki WebP kullanılır (baskı için gerekirse aynı render'dan yüksek çözünürlüklü PNG/TIFF alınır; açı ve kırpma değişmez). Ürün sayfasında karşıdan görsel, içindekiler ve liste sayfalarında 3/4 görsel.
+
+## Yazı ailesi (Revize 88)
+- Sitede tek yazı ailesi Poppins; yeni kurallarda mono font (IBM Plex Mono vb.) kullanılmaz. Rusça ve Arapça kendi fontunda kalır.

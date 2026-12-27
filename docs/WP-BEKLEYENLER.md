@@ -571,3 +571,7 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - İletişim adres bölümü: media/gorsel/harita/adres.webp ve adres-m.webp tema paketine girecek.
 - Konum panelden değişebilir olmalı: IF_CMS.harita = {lat, lng, pid, ad} (varsayılanın üzerine yazar). Adres değişirse iki harita görseli de yenilenir.
 - "Harita verisi © OpenStreetMap katkıcıları" yazısı lisans gereği kalır.
+
+## Revize 88 (27.12.2026)
+- media/gorsel/kanul/igne.svg ve kanul.svg tema paketine girecek (Regenflex T&M › Fan Tekniği; yazılar çizimin üstünde HTML, k88_* anahtarları).
+- Temada mono font (IBM Plex Mono) yüklenmeyecek; küçük başlık, etiket ve dil düğmeleri Poppins.
