@@ -722,8 +722,20 @@ function ctBuild(){const v=$('#vIletisim');if(!v||v.querySelector('.ct'))return;
   ord.forEach(k=>{const h=g.querySelector('h3[data-t="'+k+'"]');if(!h)return;const d=h.parentElement;d.removeAttribute('data-rv');d.classList.add('in');if(!d.querySelector('svg')){const s2=document.createElementNS('http://www.w3.org/2000/svg','svg');s2.setAttribute('viewBox','0 0 24 24');s2.setAttribute('aria-hidden','true');s2.innerHTML=ics[k];d.insertBefore(s2,d.firstChild);}g.appendChild(d);});
   w.after(g);
   const adr=(g.querySelector('[data-t="il_av"]')||{}).textContent||'Intrafarma Beylikdüzü İstanbul';
-  const m=document.createElement('a');m.className='ct-map';m.target='_blank';m.rel='noopener';m.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Intrafarma '+adr.replace(/\s+/g,' '));
-  m.innerHTML='<span class="ct-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="ct-mapb" data-t="ct_map">'+T('ct_map')+' →</span>';
+  /* Revize 87: 3B şehir maketi; haritaya dokununca telefonun harita uygulaması açılır (iPhone: Apple Haritalar, diğerleri: Google Haritalar) */
+  const H=Object.assign({lat:41.0095299,lng:28.6548917,pid:'ChIJIyYSAStftRQR8uvuXMwpLGc',ad:'Intrafarma'},(window.IF_CMS&&IF_CMS.harita)||{}),ll=H.lat+','+H.lng,E=encodeURIComponent,hq=E(H.ad+', '+String(IF.tr('il_av')||adr).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim());
+  const L={g:'https://www.google.com/maps/search/?api=1&query='+hq+(H.pid?'&query_place_id='+E(H.pid):''),gd:'https://www.google.com/maps/dir/?api=1&destination='+hq+(H.pid?'&destination_place_id='+E(H.pid):''),
+   a:'https://maps.apple.com/?q='+E(H.ad)+'&ll='+ll,ad:'https://maps.apple.com/?daddr='+ll+'&q='+E(H.ad),y:'https://yandex.com.tr/harita/?pt='+H.lng+','+H.lat+'&z=17&l=map'};
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
+  const ln=(c,u,k,t)=>'<a class="'+c+'" href="'+u.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener"'+(k?' data-t="'+k+'"':'')+'>'+(t||T(k))+'</a>';
+  const m=document.createElement('div');m.className='ct-map k87-map';
+  m.innerHTML='<div class="k87-gr"><picture><source media="(max-width:760px)" srcset="'+(window.IF_BASE||'')+'media/gorsel/harita/adres-m.webp?v=87"><img src="'+(window.IF_BASE||'')+'media/gorsel/harita/adres.webp?v=87" alt="" loading="lazy" decoding="async"></picture><i class="k87-nb" aria-hidden="true"></i></div>'
+   +ln('k87-tum',ios?L.a:L.g,'k87_ac')
+   +'<div class="k87-kart"><b>'+H.ad.replace(/[&<>"]/g,'')+'</b><p data-t="il_av"></p>'+ln('k87-yol',ios?L.ad:L.gd,'k87_yol')
+   +'<div class="k87-uy"><span data-t="k87_uy">'+T('k87_uy')+'</span>'+ln('',L.g,'','Google')+ln('',L.a,'','Apple')+ln('',L.y,'','Yandex')+'</div></div>'
+   +ln('k87-osm','https://www.openstreetmap.org/copyright','k87_osm');
+  m.querySelector('[data-t="il_av"]').innerHTML=(IF.tr('il_av')||adr);
+  IF.onLang.push(()=>setTimeout(()=>{const p=m.querySelector('[data-t="il_av"]');if(p)p.innerHTML=IF.tr('il_av');m.querySelectorAll('[data-t^="k87_"]').forEach(e=>{e.textContent=IF.tr(e.dataset.t);});},0));
   g.after(m);}
  const tabs=[...w.querySelectorAll('.ct-tabs button')],ps=[...w.querySelectorAll('.ct-pane')];
  const sel=id=>{tabs.forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});ps.forEach(p=>p.hidden=p.id!==id);};

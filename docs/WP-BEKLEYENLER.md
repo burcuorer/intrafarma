@@ -566,3 +566,8 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 - Ürün sayfası: görseli olmayan üründe "Görsel yakında"; Benzer Ürünler'de Hipsafe'te bölüm yok, Wellisair/Nuvohla yalnız kendi grubu, görseli olan ürün önce.
 - Ürün kartları (grup altında tekrar eden kategori satırı yok, doz ayrı satır), iş ortağı adı iki satır, sayaç yedeği 39, İletişim/Özel Üretim koyu panel okunurluğu, Medya Merkezi kısa kart (içerik gelince k24-on ile büyük kart): şablon CSS'i ile gelir.
 - Arapça, İtalyanca, Rusçada İngilizce kalan 21 metin çevrildi (revize86.py T86); "milyar" ürün başlığında ve bilgi kutusunda dile göre.
+
+## Revize 87 (27.12.2026)
+- İletişim adres bölümü: media/gorsel/harita/adres.webp ve adres-m.webp tema paketine girecek.
+- Konum panelden değişebilir olmalı: IF_CMS.harita = {lat, lng, pid, ad} (varsayılanın üzerine yazar). Adres değişirse iki harita görseli de yenilenir.
+- "Harita verisi © OpenStreetMap katkıcıları" yazısı lisans gereği kalır.
