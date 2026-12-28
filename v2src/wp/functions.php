@@ -86,6 +86,7 @@ add_filter('pll_check_canonical_url', function ($to) { return intrafarma_view() 
 add_filter('do_redirect_guess_404_permalink', '__return_false');
 add_filter('pre_get_document_title', function ($t) {
     $v = intrafarma_view(); if ($v === '') { return $t; }
+    list($mt) = intrafarma_meta_get($v); if ($mt !== '') { return $mt; }
     return $v === 'home' ? 'Intrafarma' : INTRAFARMA_PAGES[$v] . ' · Intrafarma';
 }, 99);
 
@@ -96,7 +97,7 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('intrafarma-app', $u . '/assets/app.css', array('intrafarma-fonts'), INTRAFARMA_VER);
     wp_enqueue_script('intrafarma-app1', $u . '/assets/app1.js', array(), INTRAFARMA_VER, true);
     wp_enqueue_script('intrafarma-app2', $u . '/assets/app2.js', array('intrafarma-app1'), INTRAFARMA_VER, true);
-    $js = 'window.IF_API=' . wp_json_encode(rest_url('intrafarma/v1/talep'), JSON_UNESCAPED_SLASHES) . ';window.IF_BASE=' . wp_json_encode($u . '/') . ';window.IF_URLS=' . wp_json_encode(intrafarma_urls())
+    $js = 'window.IF_API=' . wp_json_encode(rest_url('intrafarma/v1/talep'), JSON_UNESCAPED_SLASHES) . ';window.IF_BASE=' . wp_json_encode(intrafarma_media_base() . '/', JSON_UNESCAPED_SLASHES) . ';window.IF_TEMA=' . wp_json_encode($u . '/', JSON_UNESCAPED_SLASHES) . ';window.IF_URLS=' . wp_json_encode(intrafarma_urls())
         . ';window.IF_CK=' . wp_json_encode(intrafarma_ck_config(), JSON_UNESCAPED_SLASHES) . ';';
     $cms = intrafarma_cms_payload();
     $sg = intrafarma_segments();
@@ -171,6 +172,15 @@ function intrafarma_ensure_pages() {
             if (!pll_get_post_language($id)) { $d = pll_default_language(); if ($d) { pll_set_post_language($id, $d); } }
         }
     }
+    // KVKK sayfası: içeriği panelde elle değiştirilmemişse temadaki güncel imzalı metne geçer; değiştirilmişse dokunulmaz (0.7.1)
+    $k = intrafarma_page('kvkk');
+    if ($k) {
+        $yeni = in_array('kvkk', $made, true); $md = (string) get_option('intrafarma_kvkk_md5');
+        if ($yeni || ($md !== '' ? $md === md5((string) $k->post_content) : $k->post_date_gmt === $k->post_modified_gmt)) {
+            if (!$yeni) { wp_update_post(array('ID' => $k->ID, 'post_content' => wp_slash(intrafarma_kvkk_default()))); }
+            clean_post_cache($k->ID); update_option('intrafarma_kvkk_md5', md5((string) get_post($k->ID)->post_content), false);
+        }
+    }
     update_option('intrafarma_pages_ver', INTRAFARMA_VER);
     return $made;
 }
@@ -225,7 +235,19 @@ function intrafarma_media_base() {
     $u = wp_upload_dir(null, false);
     return $b = untrailingslashit(set_url_scheme(trailingslashit($u['baseurl']) . 'intrafarma-medya'));
 }
-/* betiklerin tema adresinden istediği medya dosyası (…/themes/intrafarma-2026/media/…) temada yoksa paketteki adrese gönderilir */
+/** Paketteki yolun tam adresi: media/… medya paketinde, assets/… temada (0.7.1: yönlendirmesiz, nginx sunucularda da çalışır) */
+function intrafarma_yol($p) {
+    $p = (string) $p;
+    if (preg_match('#^media/[\w./?=&-]+$#', $p)) { return intrafarma_media_base() . '/' . $p; }
+    if (preg_match('#^assets/[\w./-]+$#', $p)) { return intrafarma_uri() . '/' . $p; }
+    return $p;
+}
+/** Medya paketindeki dosya var mı (media/… yolu) */
+function intrafarma_yol_var($p) {
+    $p = strtok((string) $p, '?');
+    return is_file(get_template_directory() . '/' . $p) || is_file(intrafarma_media_dir() . '/' . $p);
+}
+/* eski önbelleklenmiş sayfaların tema adresinden istediği medya dosyası (…/themes/intrafarma-2026/media/…) paketteki adrese gönderilir */
 add_action('init', function () {
     $path = (string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH);
     $tp = (string) parse_url(intrafarma_uri(), PHP_URL_PATH) . '/media/';
@@ -240,7 +262,7 @@ add_action('init', function () {
 function intrafarma_media_zip() {
     $u = wp_upload_dir(null, false); $c = glob(trailingslashit($u['basedir']) . 'intrafarma-medya-*.zip') ?: array();
     foreach (get_posts(array('post_type' => 'attachment', 'post_mime_type' => 'application/zip', 'posts_per_page' => 20, 's' => 'intrafarma-medya')) as $a) { $f = get_attached_file($a->ID); if ($f && is_file($f)) { $c[] = $f; } }
-    rsort($c); return $c ? $c[0] : '';
+    usort($c, function ($a, $b) { return strnatcmp(basename($b), basename($a)) ?: filemtime($b) - filemtime($a); }); return $c ? $c[0] : '';   // klasörü ne olursa olsun en yeni sürüm (0.7.3)
 }
 function intrafarma_media_ok() { return is_dir(get_template_directory() . '/media/video') || is_dir(intrafarma_media_dir() . '/media/video'); }
 add_action('admin_notices', function () {
@@ -281,6 +303,22 @@ function intrafarma_lazy_other_views($body, $page) {
     }, $body, -1, $cnt, PREG_OFFSET_CAPTURE);
 }
 
+/** Sayfa başlığı, açıklaması ve paylaşım etiketleri (data/meta.json: GitHub sürümüyle aynı). SEO eklentisi varsa eklenti basar. */
+function intrafarma_meta_get($page) {
+    static $m = null;
+    if ($m === null) { $f = get_template_directory() . '/data/meta.json'; $m = is_readable($f) ? json_decode((string) file_get_contents($f), true) : array(); if (!is_array($m)) { $m = array(); } }
+    return isset($m[$page]) ? $m[$page] : array('', '');
+}
+function intrafarma_meta($page) {
+    if (defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('SEOPRESS_VERSION') || defined('AIOSEO_VERSION')) { return; }
+    list($t, $d) = intrafarma_meta_get($page); if ($t === '') { return; }
+    $u = intrafarma_urls(); $url = $page === 'home' ? home_url('/') : $u[$page]; $img = intrafarma_media_base() . '/media/gorsel/paylasim.jpg';
+    $p = function ($k, $v, $a = 'property') { echo '<meta ' . $a . '="' . $k . '" content="' . esc_attr($v) . '">' . "\n"; };
+    $p('description', $d, 'name'); $p('og:type', 'website'); $p('og:site_name', 'Intrafarma'); $p('og:locale', 'tr_TR'); $p('og:title', $t); $p('og:description', $d);
+    $p('og:url', $url); $p('og:image', $img); $p('og:image:width', '1200'); $p('og:image:height', '630');
+    $p('twitter:card', 'summary_large_image', 'name'); $p('twitter:title', $t, 'name'); $p('twitter:description', $d, 'name'); $p('twitter:image', $img, 'name');
+}
+
 /** Tasarım sayfasını basar */
 function intrafarma_render($page) {
     $body = file_get_contents(get_template_directory() . '/parts/body.html');
@@ -297,9 +335,9 @@ function intrafarma_render($page) {
 <meta charset="<?php bloginfo('charset'); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="<?php echo esc_url(intrafarma_uri() . '/assets/favicon.png'); ?>">
-<link rel="preload" href="<?php echo esc_url(intrafarma_uri() . '/assets/fonts/schibsted-grotesk-latin-800-normal.woff2'); ?>" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="<?php echo esc_url(intrafarma_uri() . '/assets/fonts/ibm-plex-sans-latin-400-normal.woff2'); ?>" as="font" type="font/woff2" crossorigin>
-<?php wp_head(); ?>
+<link rel="preload" href="<?php echo esc_url(intrafarma_uri() . '/assets/fonts/poppins-latin-700-normal.woff2'); ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?php echo esc_url(intrafarma_uri() . '/assets/fonts/poppins-latin-400-normal.woff2'); ?>" as="font" type="font/woff2" crossorigin>
+<?php intrafarma_meta($page); wp_head(); ?>
 </head>
 <body>
 <?php echo $body; ?>

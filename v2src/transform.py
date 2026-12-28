@@ -563,6 +563,8 @@ exec(io.open(os.path.join(HERE, 'revize85.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize86.py'), encoding='utf-8').read()); _h = revize86(_h)  # Revize 86 (27.12.2026): kutu içeriği görselleri/modelleri, kalite düzeltmeleri
 exec(io.open(os.path.join(HERE, 'revize87.py'), encoding='utf-8').read()); _h = revize87(_h)  # Revize 87 (27.12.2026): İletişim adres bölümü, 3B harita
 exec(io.open(os.path.join(HERE, 'revize88.py'), encoding='utf-8').read()); _h = revize88(_h)  # Revize 88 (27.12.2026): Fan Tekniği çizimi, tek yazı ailesi
+exec(io.open(os.path.join(HERE, 'revize89.py'), encoding='utf-8').read()); _h = revize89(_h)  # Revize 89 (28.12.2026): normal imleç, meslek seçimi
+exec(io.open(os.path.join(HERE, 'revize90.py'), encoding='utf-8').read()); _h = revize90(_h)  # Revize 90 (28.12.2026): ürün görselleri doğru renklerle
 exec(io.open(os.path.join(HERE, 'wp77.py'), encoding='utf-8').read()); _h = wp77(_h)  # WordPress teması 0.7.0: panel listeleri için ön yüz kancaları (panel yoksa etkisiz)
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

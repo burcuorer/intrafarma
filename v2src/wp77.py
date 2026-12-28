@@ -8,7 +8,10 @@ Panelden gelen listeler (window.IF_CMS) varsa siteyi onlarla kurar; yoksa (GitHu
 - IF_CMS.blk / IF_CMS.pd → ürün metin bloklarında "gizle / yalnız Pro" ve Pro açıklaması
 - window.IF_HEKIM_ANA → ana sayfada gösterilecek hekimler (en fazla 4, sırayla)
 - iş ortağının logosu yoksa adı yazı olarak görünür
+0.7.1: panelde yüklenen ürün görseli, karşıdan / kutu içi görseli ve 3D model (ürün.on3d, ic3d, model3d, gz3); hekim web sitesi;
+  tek kayıtlı Medya Merkezi kartı geniş; İletişim sayfasındaki Medya Merkezi kartı son kayıttan dolar; panel videolarının başlığı 7 dilde.
 Metinler data-t anahtarlarıyla basılır; dil değişince sitenin kendi çeviri döngüsü günceller."""
+import re as _re77
 
 
 def _r77(a, b, h, n=1):
@@ -30,6 +33,11 @@ CSS77 = r"""
 .l77-go{margin-top:auto;padding-top:6px;font:600 14px/1.2 var(--f-b);color:var(--k-d,#1c4f8a)}
 .l77-v{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(145deg,var(--k-tx,#12365f),var(--k-d,#1c4f8a))}
 .l77-v i{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+/* ürün sayfası "Bilgi talebi": ok dairesi gizli olduğu için iç boşluk iki yanda eşit */
+html body .k36-cta .k36-num{padding-inline:20px}
+.l77-a{display:contents}
+.l77-g>.l77-a:only-child{display:block;grid-column:1/-1;max-width:860px}
+@media (min-width:761px){.l77-g>.l77-a:only-child>.l77-c:has(img,.l77-v){display:grid;grid-template-columns:minmax(0,46%) 1fr;align-items:stretch}.l77-g>.l77-a:only-child>.l77-c>img{height:100%;min-height:220px}.l77-g>.l77-a:only-child .l77-b{padding:26px 28px;justify-content:center}.l77-g>.l77-a:only-child .l77-go{margin-top:0}}
 .l77-v i::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--k-d,#1c4f8a);margin-left:4px}
 html[dir=rtl] .l77-go{direction:rtl}
 /* logosu olmayan iş ortağı: adı yazı olarak */
@@ -45,9 +53,9 @@ JS77 = r"""
  /* Medya Merkezi: etkinlik, duyuru, video */
  const card=(x,kind)=>{const href=kind==='video'&&x.yt?'https://www.youtube.com/watch?v='+encodeURIComponent(x.yt):U(x.link);
   const top=kind==='video'?'<div class="l77-v"><i aria-hidden="true"></i></div>':(x.img?'<img src="'+E(U(x.img))+'" alt="" loading="lazy" decoding="async">':'');
-  const meta=[x.tarih?E(x.tarih):'',x.yer?T(x.yer):''].filter(Boolean).join(' · ');
-  return '<'+(href?'a href="'+E(href)+'"'+(/^https?:/.test(href)?' target="_blank" rel="noopener"':''):'div')+' class="l77-c">'+top+'<div class="l77-b">'+(meta?'<span class="l77-m">'+meta+'</span>':'')
-   +(x.baslik?'<h3>'+T(x.baslik)+'</h3>':'')+(x.metin?'<p>'+T(x.metin)+'</p>':'')+(href?'<span class="l77-go">→</span>':'')+'</div></'+(href?'a':'div')+'>';};
+  const meta=[x.tarih?'<time>'+E(x.tarih)+'</time>':'',x.yer?T(x.yer):''].filter(Boolean).join(' · ');
+  return '<article class="l77-a"><'+(href?'a href="'+E(href)+'"'+(/^https?:/.test(href)?' target="_blank" rel="noopener"':''):'div')+' class="l77-c">'+top+'<div class="l77-b">'+(meta?'<span class="l77-m">'+meta+'</span>':'')
+   +(x.baslik?'<h3>'+T(x.baslik)+'</h3>':'')+(x.metin?'<p>'+T(x.metin)+'</p>':'')+(href?'<span class="l77-go">→</span>':'')+'</div></'+(href?'a':'div')+'></article>';};
  [['etkinlik','etkinlikler'],['duyuru','duyurular'],['video','videolar']].forEach(([k,id])=>{const A=L[k];if(!Array.isArray(A)||!A.length)return;
   const s=document.getElementById(id);if(!s)return;const pc=s.querySelector('.pend-card');const g=document.createElement('div');g.className='l77-g';g.innerHTML=A.map(x=>card(x,k)).join('');
   if(pc)pc.replaceWith(g);else s.appendChild(g);});
@@ -93,6 +101,30 @@ def wp77(h):
     h = _r77("function docTitle(d){if(d.length>2)return d[0];", "function docTitle(d){if(d[3])return IF.tr(d[3]);if(d.length>2&&d[3]===undefined)return d[0];", h)
     h = _r77("function renderDocs(){if(window.IF_DOCS&&IF_DOCS.length)DOCS=IF_DOCS;", "function renderDocs(){if(window.IF_DOCS&&(IF_DOCS.length||window.IF_CMS))DOCS=IF_DOCS;", h)
     h = _r77("d.url||'']);}));window.IF_DOCS=D;}", "d.url||'']);}));window.IF_DOCS=(window.IF_DOCS||[]).concat(D);}", h)
+    # 0.7.1 · ürün: panelde yüklenen görsel paketteki görselin önüne geçer; karşıdan, kutu içi ve 3D model panelden
+    h = _r77("model3d:p.model3d||'',videolar:", "model3d:p.model3d||'',own:!!(p.img&&!p.kutu3d),on3d:p.on3d||'',ic3d:p.ic3d||'',gz3:Array.isArray(p.gz3)?p.gz3:[],videolar:", h)
+    h = _r77("sl=window.IFU&&IFU.slug?IFU.slug(p.n):'',k3=p.kutu3d||", "sl=window.IFU&&IFU.slug?IFU.slug(p.n):'';if(p.own){window.IF29&&IF29.mark(img,p,sl);return;}const k3=p.kutu3d||", h)
+    h = _r77("const on=ON.includes(sl)?", "const G3=(p&&p.gz3)||[],on=G3.includes('on')?'':p&&p.on3d?p.on3d:ON.includes(sl)?", h)
+    h = _r77("glb=(p&&p.model3d)||(GLB.includes(sl)?", "glb=G3.includes('glb')?'':(p&&p.model3d)||(GLB.includes(sl)?", h)
+    h = _r77("  if(!on&&!glb)return;\n", "", h)
+    m = _re77.search(r"  const ic=\[[^\]]*\]\.includes\(sl\)\?", h)
+    if not m:
+        raise SystemExit('WP77: kutu içeriği')
+    h = h[:m.start()] + m.group(0).replace("const ic=", "const ic=G3.includes('ic')?'':p&&p.ic3d?p.ic3d:") + h[m.end():]
+    h = _r77("  let cur=0;const show=k=>{cur=k;fr.forEach((f,j)=>f.hidden=j!==k);", "  if(fr.length<2&&!glb)return;\n  let cur=0;const show=k=>{cur=k;fr.forEach((f,j)=>f.hidden=j!==k);", h)
+    h = _r77("i3.src=ic;", "i3.src=ic;i3.dataset.ic='1';", h)
+    h = _r77("f.src.includes('/icerik/')?t.ic:t.on", "f.dataset.ic?t.ic:t.on", h)
+    # panelde kayıtlı uygulama videosu: başlık değiştirilmemişse sitenin 7 dilli başlığı; panelde silinen video geri gelmez
+    h = _r77("  if(L.some(o=>o&&o.youtube===id))return;", "  const Q=L.find(o=>o&&o.youtube===id);if(Q){if(window.IF_CMS&&window.IF&&(!Q.baslik||(IF.T&&IF.T.tr&&Q.baslik===IF.T.tr[k])))Object.defineProperty(Q,'baslik',{configurable:true,get(){const t=IF.tr(k);return t&&t!==k?t:'';}});return;}if(window.IF_CMS)return;", h)
+    # sayfa bağlantıları: WordPress'te sayfa adresi (IF_BASE medya paketini gösterir)
+    h = _r77("location.replace((window.IF_BASE||'')+'guncel.html');", "location.replace((window.IF_URLS&&IF_URLS.guncel)||'guncel.html');", h)
+    h = _r77("esc2((window.IF_BASE||'')+'iletisim.html?urun='+encodeURIComponent(p.n)+'#form')", "esc2((U=>U+(U.includes('?')?'&':'?'))((window.IF_URLS&&IF_URLS.iletisim)||'iletisim.html')+'urun='+encodeURIComponent(p.n)+'#form')", h)
+    # WordPress'te IF_BASE medya paketini, IF_TEMA tema klasörünü gösterir; assets/ temadadır
+    h = _r77("(MG_IMG[k]?B()+(/^assets\\//.test(MG_IMG[k])?'':'media/')+MG_IMG[k]:'')", "(MG_IMG[k]?(/^assets\\//.test(MG_IMG[k])?(window.IF_TEMA||B()):B()+'media/')+MG_IMG[k]:'')", h, 2)
+    h = _r77("s.src=B()+'assets/vendor/model-viewer/", "s.src=(window.IF_TEMA||B())+'assets/vendor/model-viewer/", h)
+    # panelde ürünün adı değişirse (n0 = ilk adı) hazır metinleri, görselleri ve adresi yerinde kalır; adres eşlemesi IF_SLA ile PHP'den gelir
+    h = _r77("C.prods.forEach(p=>{if(p&&p.n)PRODS.push({n:String(p.n),", "Object.assign(window.SLA51=window.SLA51||{},window.IF_SLA||{});C.prods.forEach(p=>{if(p&&p.n&&p.n0&&p.n0!==p.n&&window.UD51&&UD51[p.n0]&&!UD51[p.n])UD51[p.n]=UD51[p.n0];if(p&&p.n)PRODS.push({n:String(p.n),n0:p.n0||'',", h)
+    h = _r77("Object.assign({},UD36[p.n]||{},", "Object.assign({},UD36[p.n]||UD36[p.n0]||{},", h)
     k = h.index('const IF=window.IF=')
     h = h[:k] + JS77 + h[k:]
     i = h.rindex('</style>')

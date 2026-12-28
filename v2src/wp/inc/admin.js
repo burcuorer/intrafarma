@@ -78,7 +78,7 @@
   // dosya seçici: PDF ya da video
   $(document).on('click', '.if-pickf', function (e) {
     e.preventDefault(); var box = $(this).closest('.if-file'), type = $(this).data('type');
-    var frame = wp.media({ title: type === 'video' ? 'Video seç ya da yükle' : 'PDF seç ya da yükle', button: { text: 'Bunu kullan' }, library: { type: type }, multiple: false });
+    var frame = wp.media({ title: type === 'video' ? 'Video seç ya da yükle' : type === 'model' ? '3D model (GLB) seç ya da yükle' : 'PDF seç ya da yükle', button: { text: 'Bunu kullan' }, library: { type: type }, multiple: false });
     frame.on('select', function () { var a = frame.state().get('selection').first().toJSON(); box.find('.if-url').val(a.url).trigger('change'); });
     frame.open();
   });
@@ -98,7 +98,9 @@
   });
   $(document).on('click', '.if-clear', function (e) {
     e.preventDefault(); var box = $(this).closest('.if-media');
-    box.find('input[type=hidden]').val(''); box.find('.if-prev').html('<span>Görsel yok</span>');
+    box.find('input[type=hidden]').val(''); var d = box.data('def');
+    box.find('.if-prev').html(d ? $('<img alt="">').attr('src', d) : '<span>Görsel yok</span>');
+    if (box.find('input[data-f="img"]').length) { $(this).closest('.if-item').find('> summary .if-thumb').html(d ? $('<img alt="">').attr('src', d) : ''); }
   });
 
   // ürün: uygulama videoları (en fazla 6)

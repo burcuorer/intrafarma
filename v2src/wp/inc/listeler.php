@@ -14,6 +14,7 @@ function intrafarma_list_schema() {
     return array(
         'hekim' => array('Hekimler', 'Danışma kurulu. Kurul sayfasında hepsi görünür; ana sayfada "Ana sayfada göster" işaretli olanlar (en fazla 4, bu sırayla).', array(
             'img' => array('media', 'Fotoğraf (kare)'), 'n' => array('t7', 'Ad ve unvan'), 'r' => array('t7', 'Uzmanlık'), 'd' => array('t7', 'Kısa satır (isteğe bağlı)'),
+            'site' => array('url', 'Kişisel web sitesi (isteğe bağlı; doluysa kart bu adrese yeni sekmede açılır)'),
             'pos' => array('tx', 'Fotoğraf odak noktası (ör. 50% 20%; boşsa orta)'), 'ana' => array('check', 'Ana sayfada göster'))),
         'etkinlik' => array('Kongre ve etkinlikler', 'Medya Merkezi › Kongre ve Etkinlikler. Liste boşsa bölümde "yakında" kartı görünür.', array(
             'baslik' => array('t7', 'Başlık'), 'tarih' => array('tx', 'Tarih (ör. 12–14 Mart 2027)'), 'yer' => array('t7', 'Yer (şehir, ülke)'), 'metin' => array('a7', 'Kısa açıklama'),
@@ -74,7 +75,7 @@ function intrafarma_lists_payload(&$out) {
             foreach ($cfg[2] as $f => $fd) {
                 $v = isset($x[$f]) ? $x[$f] : '';
                 if ($fd[0] === 't7' || $fd[0] === 'a7') { if (trim(intrafarma_l7($v, 'tr')) !== '') { $r[$f] = $put('l77_' . $type . '_' . $i . '_' . $f, $v); } }
-                elseif ($fd[0] === 'media' || $fd[0] === 'file') { if ($v !== '') { $r[$f] = preg_match('#^(media|assets)/[\w./-]+$#', $v) ? $v : esc_url_raw(intrafarma_media_url($v)); } }   // tema içi yol olduğu gibi (sitede IF_BASE eklenir)
+                elseif ($fd[0] === 'media' || $fd[0] === 'file') { if ($v !== '') { $r[$f] = preg_match('#^(media|assets)/[\w./-]+$#', $v) ? intrafarma_yol($v) : esc_url_raw(intrafarma_media_url($v)); } }
                 elseif ($fd[0] === 'check') { $r[$f] = !empty($v); }
                 elseif ($fd[0] === 'sel') { $r[$f] = (int) $v; }
                 elseif ($f === 'yt') { $id = intrafarma_yt_id($v); if ($id !== '') { $r['yt'] = $id; } }
@@ -92,7 +93,7 @@ function intrafarma_lists_payload(&$out) {
     // hekimler: sitedeki IF_HEKIM biçimi; ana sayfa en fazla 4
     $H = array(); $ana = array();
     foreach ($lists['hekim'] as $k => $r) {
-        $H[] = array('img' => isset($r['img']) ? $r['img'] : '', 'n' => $r['n'], 'r' => isset($r['r']) ? $r['r'] : '', 'd' => isset($r['d']) ? $r['d'] : '', 'pos' => isset($r['pos']) ? $r['pos'] : '');
+        $H[] = array('img' => isset($r['img']) ? $r['img'] : '', 'n' => $r['n'], 'r' => isset($r['r']) ? $r['r'] : '', 'd' => isset($r['d']) ? $r['d'] : '', 'pos' => isset($r['pos']) ? $r['pos'] : '', 'site' => isset($r['site']) ? $r['site'] : '');
         if (!empty($r['ana']) && count($ana) < 4) { $ana[] = $k; }
     }
     $glob['IF_HEKIM'] = $H; $glob['IF_HEKIM_ANA'] = $ana;
@@ -169,7 +170,7 @@ function intrafarma_list_row($type, $x) {
             case 'check': $h .= '<label class="if-check"><input type="checkbox" data-k="' . $f . '"' . checked(!empty($v), true, false) . '> evet</label>'; break;
             case 'sel': $h .= '<select data-k="' . $f . '">'; foreach ($fd[2] as $oi => $on) { $h .= '<option value="' . $oi . '"' . selected((int) $v, $oi, false) . '>' . esc_html($on) . '</option>'; } $h .= '</select>'; break;
             case 'media': case 'file':
-                $pv = $v === '' ? '' : (preg_match('#^(media|assets)/#', $v) ? intrafarma_uri() . '/' . $v : intrafarma_media_url($v));
+                $pv = $v === '' ? '' : (preg_match('#^(media|assets)/#', $v) ? intrafarma_yol($v) : intrafarma_media_url($v));
                 $h .= '<div class="l77-md">' . ($fd[0] === 'media' ? '<span class="l77-pv">' . ($pv ? '<img src="' . esc_url($pv) . '" alt="">' : '') . '</span>' : '')
                     . '<input type="text" class="large-text" data-k="' . $f . '" value="' . esc_attr($v) . '" placeholder="' . ($fd[0] === 'file' ? 'Dosya yok: talep üzerine gönderilir' : 'Görsel yok') . '">'
                     . '<button type="button" class="button l77-pick" data-type="' . ($fd[0] === 'file' ? 'application/pdf' : 'image') . '">' . ($fd[0] === 'file' ? 'PDF seç' : 'Görsel seç') . '</button></div>'; break;

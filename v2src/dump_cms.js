@@ -28,13 +28,13 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
   /* 0.7.0 listeleri: sitedeki varsayılanlar, 7 dilli metinleriyle */
   const t7=k=>{const o={};if(!k)return o;langs.forEach(l=>{const v=tx[l][k];if(typeof v==='string'&&v!==''&&v!==k)o[l]=v;});return o;};
   const ETK=window.IF_ETK71||{};prods.forEach(o=>{if(ETK[o.n])o.etk=t7(ETK[o.n]);});
-  const hekim=(window.IF_HEKIM||[]).map((H,i)=>({img:H.img||'',n:t7(H.n),r:t7(H.r),d:t7(H.d),pos:H.pos||'',ana:i<4,gz:false}));
+  const hekim=(window.IF_HEKIM||[]).map((H,i)=>({img:H.img||'',n:t7(H.n),r:t7(H.r),d:t7(H.d),pos:H.pos||'',site:H.site||'',ana:i<4,gz:false}));
   const fq=(sel,q,a)=>[...document.querySelectorAll(sel)].map(d=>({soru:t7(d.querySelector(q).dataset.t),cevap:t7(d.querySelector(a).dataset.t),gz:false}));
   const pubn=i=>{const o={};langs.forEach(l=>{o[l]=String(tx[l].d_pubn||tx.tr.d_pubn).replace('{i}',i);});return o;};
   const belge=(window.__DOCS||[]).map(d=>d[1]===4?{urun:'',tur:4,baslik:pubn(d[0]),url:'',gz:false}:String(d[0]).startsWith('d_')?{urun:'',tur:d[1],baslik:t7(d[0]),url:'',gz:false}:{urun:d[0],tur:d[1],baslik:{},url:d[2]||'',gz:false});
   const lists={hekim,etkinlik:[],duyuru:[],video:[],sss_bilim:fq('#sss .fq-l>details','summary','p'),sss_kurumsal:fq('#sss-kurumsal .k12-sss-l>details','summary b','p'),belge};
   const partners=(window.IF_PT50||[]).map(([f,n,u,dk])=>({f,n,u:u||'',dk:!!dk}));
-  return {langs,tx,grp,prods,axca:D.AXCA,alk:(window.IFU&&IFU.AL)||[],rakam:window.IF_RAKAM||{},lists,partners};});
+  return {langs,tx,grp,prods,axca:D.AXCA,alk:(window.IFU&&IFU.AL)||[],sla:window.SLA51||{},rakam:window.IF_RAKAM||{},lists,partners};});
  fs.writeFileSync(path.join(__dirname,'cms_defaults.json'),JSON.stringify(out));
  const c={};Object.values(out.grp).forEach(g=>{c[g]=(c[g]||0)+1;});
  console.log('metin',Object.keys(out.tx.tr).length,'× dil',out.langs.length,'| ürün',out.prods.length,'| ortak',out.partners.length,'| listeler',Object.entries(out.lists).map(([k,v])=>k+':'+v.length).join(' '));console.log(c);

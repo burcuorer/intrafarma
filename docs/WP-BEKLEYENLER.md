@@ -575,3 +575,15 @@ CLAUDE.md: GitHub'da onay gelene kadar WordPress tema paketi hazırlanmaz. Her r
 ## Revize 88 (27.12.2026)
 - media/gorsel/kanul/igne.svg ve kanul.svg tema paketine girecek (Regenflex T&M › Fan Tekniği; yazılar çizimin üstünde HTML, k88_* anahtarları).
 - Temada mono font (IBM Plex Mono) yüklenmeyecek; küçük başlık, etiket ve dil düğmeleri Poppins.
+
+## WordPress teması 0.7.1 (28.12.2026)
+Revize 78–88 temaya işlendi. Yukarıdaki maddelerden bu sürümle kapananlar:
+- Medya dosyaları doğrudan medya paketinden istenir (`IF_BASE` = medya paketi, `IF_TEMA` = tema); PHP yönlendirmesine gerek yok, nginx sunucularda da çalışır.
+- Panel › Ürünler: boş grup adları çıkmaz; hazır görseller önizlemede görünür; karşıdan görsel, kutu içeriği görseli, 3D model (GLB) alanları ve göster/gizle; klinik alanlar ve uygulama videoları işaretli/dolu gelir; panelde seçilen görsel temadaki görselin önüne geçer.
+- Ürün adı panelde değişirse adresi, hazır metinleri ve görselleri korunur (`n0`, `IF_SLA`).
+- Panel › Hekimler: kişisel web sitesi alanı. Panel › İletişim: sitedeki adres, telefon, e-posta dolu gelir. Logosu olmayan iş ortağı 404 üretmez.
+- Medya Merkezi: tek kayıtlı kart geniş; İletişim sayfasındaki Medya Merkezi kartı son kayıttan dolar.
+- Sayfa başlığı, açıklama ve paylaşım etiketleri (`data/meta.json`, GitHub sayfalarından); SEO eklentisi varsa eklentiye bırakılır.
+- Yazı tipi paketinden IBM Plex Mono ve Schibsted Grotesk çıktı; Poppins önden yüklenir.
+
+Panelde alanı olmayan (tasarım değişikliği sayılan): Hipsafe açılış videosu, İletişim haritasının çizimi.

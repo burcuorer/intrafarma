@@ -38,7 +38,7 @@
 .if-tools{margin-left:auto;display:flex;align-items:center;gap:4px}
 .if-tools .button{min-width:30px;padding:0 6px}
 .if-thumb{width:64px;height:34px;display:grid;place-items:center;background:#f6f7f7;border-radius:4px;overflow:hidden}
-.if-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.if-thumb img{width:64px;height:34px;object-fit:contain}
 .if-body{padding:4px 16px 16px 36px;display:flex;flex-direction:column;gap:14px}
 .if-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
 .if-grid label,.if-desc label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:12px}
@@ -48,7 +48,7 @@
 .if-desc textarea{width:100%}
 .if-media{display:flex;gap:14px;align-items:center}
 .if-prev{width:132px;height:88px;display:grid;place-items:center;background:#f6f7f7;border:1px dashed #c3c4c7;border-radius:6px;overflow:hidden;color:#8c8f94;font-size:12px}
-.if-prev img{max-width:100%;max-height:100%;object-fit:contain}
+.if-prev img{width:100%;height:100%;min-height:0;max-height:86px;object-fit:contain}
 .if-more>summary{cursor:pointer;color:#2271b1;font-size:13px;margin-bottom:8px}
 .if-resetform{margin-top:18px}
 @media (max-width:782px){.if-tx .if-ref{width:auto}.if-tx tr{display:flex;flex-direction:column}.if-body{padding-left:16px}}

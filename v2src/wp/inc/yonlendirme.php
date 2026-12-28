@@ -17,12 +17,15 @@ add_action('customize_register', function ($wpc) {
 
 /** Sitedeki slug() ile aynı sonucu verir: "Regenflex T&M" → "regenflex-t-m" */
 function intrafarma_slug($s) {
+    $d = intrafarma_cms_defaults(); if (isset($d['sla'][(string) $s])) { return $d['sla'][(string) $s]; }   // sitedeki özel adresler (SLA51)
     $s = str_replace(array('İ', 'I'), array('i', 'ı'), (string) $s);
     $s = function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s);
     $s = strtr($s, array('ç' => 'c', 'ğ' => 'g', 'ı' => 'i', 'ö' => 'o', 'ş' => 's', 'ü' => 'u', 'â' => 'a', 'î' => 'i', 'û' => 'u'));
     return trim(preg_replace('/[^a-z0-9]+/', '-', $s), '-');
 }
 
+/** adresi değişen ürünler: eski → yeni */
+define('INTRAFARMA_ESKI_URUN', array('regenflex-bioplus' => 'regenflex-bio-plus', 'syncro-forte' => 'synchro-forte', 'collygen-gcr' => 'collygen-membran', 'nuvohla-room' => 'nuvohla', 'lipocell-mini' => 'lipocell-mini-svf', 'tasinabilir-ultrason' => ''));
 function intrafarma_old_target() {
     $U = intrafarma_urls();
     $q = function ($base, $args) { return add_query_arg($args, $base); };
@@ -31,9 +34,10 @@ function intrafarma_old_target() {
     // tek ürün: /project/<slug>/
     if (is_singular('project') || (isset($seg[0], $seg[1]) && $seg[0] === 'project')) {
         $slug = is_singular('project') ? (string) get_post_field('post_name', get_queried_object_id()) : $seg[1];
-        $alias = array('regenflex-kit-3' => 'regenflex-kit', 'regenflex-tm' => 'regenflex-t-m', 'eksozom-3' => 'eksozom', 'lipocell' => 'lipocell-mini', 'collygen-2' => 'collygen');
+        $alias = array('regenflex-kit-3' => 'regenflex-kit', 'regenflex-tm' => 'regenflex-t-m', 'eksozom-3' => 'eksozom', 'lipocell' => 'lipocell-mini', 'collygen-2' => 'collygen-membran', 'collygen' => 'collygen-membran');
         $slug = isset($alias[$slug]) ? $alias[$slug] : $slug;
-        $known = array_map(function ($p) { return intrafarma_slug($p['n']); }, intrafarma_cms_prods());
+        if (!empty(INTRAFARMA_ESKI_URUN[$slug])) { $slug = INTRAFARMA_ESKI_URUN[$slug]; }
+        $known = array_map(function ($p) { return intrafarma_slug(!empty($p['n0']) ? $p['n0'] : $p['n']); }, intrafarma_cms_prods());
         if (!in_array($slug, $known, true)) { $t = preg_replace('/-\d+$/', '', $slug); if (in_array($t, $known, true)) { $slug = $t; } }
         return in_array($slug, $known, true) ? $q($U['urunler'], array('urun' => $slug)) : $U['urunler'];
     }
@@ -87,7 +91,7 @@ add_action('template_redirect', function () {
     // 0.7.0: adı değişen / kaldırılan ürünlerin eski adresleri (Revize 28 sonrası) kalıcı olarak yeni adrese
     if (intrafarma_view() === 'urunler' && isset($_GET['urun'])) {
         $o = sanitize_title(wp_unslash($_GET['urun']));
-        $map = array('regenflex-bioplus' => 'regenflex-bio-plus', 'syncro-forte' => 'synchro-forte', 'collygen-gcr' => 'collygen-membran', 'nuvohla-room' => 'nuvohla', 'lipocell-mini' => 'lipocell-mini-svf', 'tasinabilir-ultrason' => '');
+        $map = INTRAFARMA_ESKI_URUN;
         if (array_key_exists($o, $map)) {
             $to = $map[$o] === '' ? remove_query_arg('urun') : add_query_arg('urun', $map[$o]);
             wp_safe_redirect($to, 301, 'Intrafarma'); exit;

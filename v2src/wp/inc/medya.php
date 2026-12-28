@@ -63,7 +63,7 @@ function intrafarma_medya_payload(&$out) {
 add_action('wp_head', function () {
     if (intrafarma_view() === '') { return; }
     $map = array();
-    foreach (intrafarma_medya_get() as $p => $x) { if (!empty($x['u']) && preg_match('#^media/[\w./-]+$#', $p)) { $map[intrafarma_uri() . '/' . $p] = intrafarma_media_url($x['u']); } }
+    foreach (intrafarma_medya_get() as $p => $x) { if (!empty($x['u']) && preg_match('#^media/[\w./-]+$#', $p)) { $map[intrafarma_media_base() . '/' . $p] = intrafarma_media_url($x['u']); } }
     if (!$map) { return; }
     echo "<script data-no-optimize=\"1\">(function(M){var K=Object.keys(M),A=['src','poster','data-po','data-src','data-src-m','srcset','style'];"
         . "function fx(s){if(!s||s.indexOf('/media/')<0)return s;K.forEach(function(k){if(s.indexOf(k)>=0)s=s.split(k).join(M[k]);});return s;}"
@@ -79,7 +79,7 @@ add_action('admin_menu', function () {
 
 function intrafarma_medya_row($it, $x) {
     $p = $it['p']; $vid = $it['t'] === 'video';
-    $def = intrafarma_uri() . '/' . $p; $cur = !empty($x['u']) ? intrafarma_media_url($x['u']) : '';
+    $def = intrafarma_yol($p); $cur = !empty($x['u']) ? intrafarma_media_url($x['u']) : '';
     $show = $cur ? $cur : $def;
     $fp = isset($x['fp']) ? (string) $x['fp'] : ''; $fx = 50; $fy = 50;
     if (preg_match('/^(\d+)% (\d+)%$/', $fp, $m)) { $fx = (int) $m[1]; $fy = (int) $m[2]; }

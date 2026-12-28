@@ -59,6 +59,11 @@ if '6' in _R84:
 for _k, _v in list(_IMG0.items()):
     if _v.split('?')[0] == 'media/urun/3d/intra-type-ii.webp':
         _IMG0[_k] = 'media/urun/3d/intra-type-ii.webp?v=86'
+# Revize 90: doğru renklerle yenilenen ürün görselleri ?v=90
+_V90 = ["arthroplus-kit", "arthrys-2-mg", "arthrys-5-mg", "arthrys-regain", "atrofit", "collpeak", "collygen-membran", "easy-prp", "inartro", "intra-type-ii", "lipocell-mini-svf", "milliexo", "nemact", "osblass", "plusflex-kit", "regenflex-bio-plus", "regenflex-kit", "regenflex-starter", "regenflex-t-m", "sw-abmc-bmac", "synchro-forte", "exonish-20-milyar-5-ml", "exonish-nazal-5-milyar-5-ml", "imag", "mezenkimal-kok-hucre", "pext", "vivexo-5-milyar-2-ml", "vivexo-5-milyar-5-ml"]
+for _k, _v in list(_IMG0.items()):
+    if _v.startswith('media/urun/3d/') and '/on/' not in _v and _v.split('/')[-1].split('.webp')[0] in _V90:
+        _IMG0[_k] = _v.split('?')[0] + '?v=90'
 IFIMG = _json.dumps(_IMG0, ensure_ascii=False)
 s = io.open(os.path.join(HERE, 'app.html'), encoding='utf-8').read()
 
