@@ -64,7 +64,7 @@ const io={observe(el){ioIn.observe(el);ioOut.observe(el);}};
 $$('[data-rv]').forEach(el=>io.observe(el));
 
 /* count-up numbers */
-{const RK=window.IF_RAKAM=Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||39),ptn:String(window.k50N?k50N():17)});$$('.st-g b[data-rk]').forEach(b=>{const m=String(RK[b.dataset.rk]==null?'':RK[b.dataset.rk]).match(/^(\d+)(.*)$/);if(m){b.dataset.n=m[1];b.dataset.suf=m[2];b.textContent=m[1]+m[2];}});}
+{const RK=window.IF_RAKAM=Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'299+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||39),ptn:String(window.k50N?k50N():17)});$$('.st-g b[data-rk]').forEach(b=>{const m=String(RK[b.dataset.rk]==null?'':RK[b.dataset.rk]).match(/^(\d+)(.*)$/);if(m){b.dataset.n=m[1];b.dataset.suf=m[2];b.textContent=m[1]+m[2];}});}
 const nums=$$('.st-g b[data-n]').map(b=>({b,to:+b.dataset.n,pad:+(b.dataset.pad||0),suf:b.dataset.suf||''}));
 const fmt=(n,v)=>String(v).padStart(n.pad,'0')+n.suf;
 if(!RM)nums.forEach(n=>{n.b.textContent=fmt(n,0);});
@@ -663,7 +663,7 @@ soonCards();
    const pw=document.createElement('div');pw.className='mg-pk';pw.innerHTML='<p class="mg-h"></p><div class="mg-pkg"></div>';pw.firstChild.textContent=tr('k15_one');
    ONE.forEach(i=>{const c=card(IFU.alan(i),'',AK[i]||(UA_IMG[i]?B()+'media/brans/'+UA_IMG[i]+'-kart.webp':''));const no=document.createElement('span');no.className='mg-no';
     const t=c.querySelector('.mg-tx');t.innerHTML='<b></b><small></small>';{const sk='k13_s'+i,sv=L==='tr'?tr(sk):'';t.firstChild.textContent=sv&&sv!==sk?sv:String(CA[i]).split(/\s[\/&]\s/)[0];}const k='k15_alt_'+IFU.AL[i],s=tr(k);t.lastChild.textContent=s&&s!==k?s:(C2[i]||'');pw.lastChild.appendChild(c);});
-   {const l2=document.createElement('ul');l2.className='mg-gl mg-gl2';[...lst.children].slice(5).forEach(li=>l2.appendChild(li));ua.replaceChildren(lst,l2,pw);}}
+   {const l2=document.createElement('ul');l2.className='mg-gl mg-gl2';[...lst.children].slice(4).forEach(li=>l2.appendChild(li));ua.replaceChildren(lst,l2,pw);}}
   /* Revize 7 · Ürünler: solda 9 grubun listesi (Hyaluronik Asitler'in üzerine gelince yanda alt kategoriler; telefonda dokununca alt alta),
      yanda premium kitler. WordPress: grup adları ve alt kategoriler Ürünler panelinden, premium işareti üründen. */
   if(hp){const AX=D.AX[L]||D.AX.en,SB=D.AXSUB||{},PR=(D.PRODS||[]).filter(p=>p.pr);
@@ -803,7 +803,7 @@ urBuild();
 /* Revize 73 madde 1: .k13-pt-n (17 ortak) eklenmez */
 /* ===== Revize 15 ===== */
 /* rakamlar: tek kaynak (WordPress: IF_CMS.rakam) — [data-rk] öğeleri dil değişince de güncellenir */
-window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'200+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||39),ptn:String(window.k50N?k50N():17)});
+window.IF_RAKAM=window.IF_RAKAM||Object.assign({yil:'15',alan:'20+',ortak:'35+',kongre:'299+'},(window.IF_CMS&&IF_CMS.rakam)||{},{urun:String(((window.IFD||{}).PRODS||[]).length||39),ptn:String(window.k50N?k50N():17)});
 {const fill=()=>$$('[data-rk]').forEach(e=>{if(e.closest('.st-g'))return;const v=IF_RAKAM[e.dataset.rk];if(v!=null)e.textContent=v;});fill();IF.onLang.push(()=>setTimeout(fill,0));}
 /* hero: telefonda dikey video; perde etkin slayta göre (koyu / açık) */
 {const vh=$('#vh');if(vh){if(matchMedia('(max-width:640px)').matches)vh.querySelectorAll('video[data-src-m]').forEach(v=>{const s=v.querySelector('source');if(s)s.src=v.dataset.srcM;});

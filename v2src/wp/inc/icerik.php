@@ -74,7 +74,7 @@ function intrafarma_cms_payload() {
     if ($portfolio) { $out['home_product_image'] = esc_url_raw(intrafarma_media_url($portfolio)); }
     $tx = array_filter(array_map(function ($a) { return is_array($a) ? array_filter($a, 'strlen') : array(); }, intrafarma_cms_tx()));
     if ($tx) { $out['tx'] = $tx; }
-    $out['prods'] = array_values(array_filter(array_map(function ($p) { if (!empty($p['cop'])) { return null; } if (!empty($p['img'])) { $p['img'] = intrafarma_media_url($p['img']); } foreach (array('v', 'kutu3d', 'on3d', 'ic3d', 'model3d') as $mk) { if (!empty($p[$mk])) { $p[$mk] = intrafarma_media_url($p[$mk]); } } if (!empty($p['docs'])) { foreach ($p['docs'] as &$dc) { if (!empty($dc['url'])) { $dc['url'] = intrafarma_media_url($dc['url']); } } unset($dc); } return $p; }, array_values(intrafarma_cms_prods()))));
+    $out['prods'] = array_values(array_filter(array_map(function ($p) { if (!empty($p['cop'])) { return null; } if (!empty($p['img'])) { $p['img'] = intrafarma_media_url($p['img']); } foreach (array('v', 'kutu3d', 'on3d', 'ic3d', 'model3d') as $mk) { if (!empty($p[$mk])) { $p[$mk] = intrafarma_media_url($p[$mk]); } } if (!empty($p['docs'])) { foreach ($p['docs'] as &$dc) { if (!empty($dc['url'])) { $dc['url'] = intrafarma_yol(intrafarma_media_url($dc['url'])); } } unset($dc); } return $p; }, array_values(intrafarma_cms_prods()))));
     $pt = get_option('intrafarma_partners');
     if (is_array($pt) && $pt) {
         $out['partners'] = array_values(array_map(function ($x) { return array($x['f'], $x['n'], isset($x['u']) ? $x['u'] : '', !empty($x['dk'])); }, array_filter($pt, function ($x) { return empty($x['gz']); })));
@@ -161,7 +161,7 @@ function intrafarma_admin_home() {
         array('intrafarma-urunler', 'Ürünler', 'Ürün ekleme, silme, sıralama; ad, kategori, görsel ve açıklama.', 'dashicons-products'),
         array('intrafarma-ortaklar', 'İş ortakları', 'Ana sayfa ve Hakkımızda\'daki logo şeridi: logo, ad ve web adresi.', 'dashicons-groups'),
         array('intrafarma-medya', 'Bölüm medyası', 'Sayfalardaki tüm görseller ve videolar (açılış slaytları dahil): yerinde değiştirme, odak noktası, varsayılana dönme.', 'dashicons-format-video'),
-        array('intrafarma-rakam', 'Rakamlar ve bağlantılar', 'Sayaçlar (15 / 20+ / 35+ / 200+; ürün sayısı otomatik), tanıtım filmi YouTube bağlantısı, Regenyal adresi, kalite belgeleri.', 'dashicons-chart-bar'),
+        array('intrafarma-rakam', 'Rakamlar ve bağlantılar', 'Sayaçlar (15 / 20+ / 35+ / 299+; ürün sayısı otomatik), tanıtım filmi YouTube bağlantısı, Regenyal adresi, kalite belgeleri.', 'dashicons-chart-bar'),
         array('edit.php', 'Yazılar', 'Basında Biz, Haberler, Videolar, Güncel, Bilimsel Platform, Hekim Röportajı, Makale Özeti. Kartlar sitede kendiliğinden dolar.', 'dashicons-admin-post'),
         array('intrafarma-bolumler', 'Bölüm görselleri', 'Klinik alan ve üretim fotoğrafları, danışma kurulu fotoğrafları, yazı kapakları, tanıtım filmi; kart sayıları ve "Örnektir" etiketi.', 'dashicons-format-gallery'),
         array('intrafarma-talepler', 'Talepler', 'Sitedeki belge ve bilgi talepleri; e-postanın gideceği adres. Yanıtı siz elle gönderirsiniz.', 'dashicons-email-alt'),
@@ -317,7 +317,7 @@ function intrafarma_doc_row($x) {
     $x += array('n' => '', 'ty' => 0, 'url' => '');
     $h = '<div class="if-doc"><input type="text" class="regular-text" data-df="n" value="' . esc_attr($x['n']) . '" placeholder="Belge adı (ör. Kullanım talimatı TR)">';
     $h .= '<select data-df="ty">'; foreach (INTRAFARMA_DOC_TYPES as $ti => $tn) { $h .= '<option value="' . $ti . '"' . selected((int) $x['ty'], $ti, false) . '>' . esc_html($tn) . '</option>'; } $h .= '</select>';
-    $h .= '<span class="if-file"><input type="url" class="if-url" data-df="url" value="' . esc_attr($x['url']) . '" placeholder="Dosya yok: talep üzerine gönderilir"><button type="button" class="button if-pickf" data-type="application/pdf">PDF seç</button></span>';
+    $h .= '<span class="if-file"><input type="url" class="if-url" data-df="url" value="' . esc_attr(intrafarma_yol($x['url'])) . '" placeholder="Dosya yok: talep üzerine gönderilir"><button type="button" class="button if-pickf" data-type="application/pdf">PDF seç</button></span>';
     $h .= '<button type="button" class="button-link-delete if-ddel">Sil</button></div>';
     return $h;
 }

@@ -6572,6 +6572,29 @@ html,.stage{cursor:var(--im)}
 .g-card .chk{padding:6px 0;align-items:flex-start}
 .g-card .chk input{width:20px;height:20px;flex:none;accent-color:var(--k-a)}
 
+/* ===== Revize 91 ===== */
+/* madde 2 · ana sayfa ürün grupları: iki sütunda 4+4 */
+@media (min-width:901px){html body #urunler .hp-l{grid-template-rows:repeat(4,auto)!important}}
+/* madde 5 · Klinik Alanlar sayfası: 4+4 */
+@media (min-width:761px){
+ html body #site #vUzmanlik #uzG.uz-g.uz-g.uz-g{max-width:1040px!important;gap:22px!important}
+ html body #site #vUzmanlik #uzG.uz-g .ua-c.ua-c.ua-c{flex:0 0 calc((100% - 66px)/4)!important;width:calc((100% - 66px)/4)!important}
+}
+/* madde 11 · 11 hekim: masaüstünde 6+5 (tek kart alt satırda kalmasın) */
+@media (min-width:1100px){html body .soon-kur .soon-g:has(>:nth-child(11)):not(:has(>:nth-child(13))){--kn:6;gap:20px!important}
+ html body .soon-kur .soon-g:has(>:nth-child(11)):not(:has(>:nth-child(13)))>*{flex-basis:calc((100% - 100px)/6)!important;width:calc((100% - 100px)/6)!important;padding-inline:12px!important}}
+/* madde 13 · Pro ürün penceresi: broşür düğmesi */
+html body #zoom .k91-bro{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;min-height:44px;box-sizing:border-box;margin:0;padding:10px 20px;border:1px solid var(--k-a,#1E5AA8);border-radius:999px;background:#fff;color:var(--k-d,#12365f);font:600 14px/1.2 var(--f-b);text-decoration:none}
+html body #zoom .k91-bro:is(:hover,:focus-visible){background:var(--k-a,#1E5AA8);color:#fff}
+html body #zoom .k91-bro svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* madde 10 · Premium alt başlık: iki satır */
+html body .vh .vh-kit .k18-alt{white-space:pre-line}
+/* madde 12 · etkinlik kartları: dört kart yan yana ya da 2+2 */
+html body #etkinlikler .l77-g:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:760px){html body #etkinlikler .l77-g:has(>:nth-child(4)){grid-template-columns:minmax(0,1fr);gap:18px}}
+html body #etkinlikler .l77-c h3{font-size:18px}
+html body #etkinlikler .l77-m{text-transform:none;letter-spacing:.01em}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}

@@ -32,7 +32,8 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
   const fq=(sel,q,a)=>[...document.querySelectorAll(sel)].map(d=>({soru:t7(d.querySelector(q).dataset.t),cevap:t7(d.querySelector(a).dataset.t),gz:false}));
   const pubn=i=>{const o={};langs.forEach(l=>{o[l]=String(tx[l].d_pubn||tx.tr.d_pubn).replace('{i}',i);});return o;};
   const belge=(window.__DOCS||[]).map(d=>d[1]===4?{urun:'',tur:4,baslik:pubn(d[0]),url:'',gz:false}:String(d[0]).startsWith('d_')?{urun:'',tur:d[1],baslik:t7(d[0]),url:'',gz:false}:{urun:d[0],tur:d[1],baslik:{},url:d[2]||'',gz:false});
-  const lists={hekim,etkinlik:[],duyuru:[],video:[],sss_bilim:fq('#sss .fq-l>details','summary','p'),sss_kurumsal:fq('#sss-kurumsal .k12-sss-l>details','summary b','p'),belge};
+  const etkinlik=(window.IF_ETKINLIK||[]).map(x=>({baslik:t7(x.baslik),tarih:x.tarih||'',yer:t7(x.yer),metin:t7(x.metin),img:x.img||'',link:x.link||'',gz:false}));
+  const lists={hekim,etkinlik,duyuru:[],video:[],sss_bilim:fq('#sss .fq-l>details','summary','p'),sss_kurumsal:fq('#sss-kurumsal .k12-sss-l>details','summary b','p'),belge};
   const partners=(window.IF_PT50||[]).map(([f,n,u,dk])=>({f,n,u:u||'',dk:!!dk}));
   return {langs,tx,grp,prods,axca:D.AXCA,alk:(window.IFU&&IFU.AL)||[],sla:window.SLA51||{},rakam:window.IF_RAKAM||{},lists,partners};});
  fs.writeFileSync(path.join(__dirname,'cms_defaults.json'),JSON.stringify(out));

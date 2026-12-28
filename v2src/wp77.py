@@ -46,7 +46,8 @@ html[dir=rtl] .l77-go{direction:rtl}
 
 JS77 = r"""
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
-(function(){const C=window.IF_CMS;if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
+/* Revize 91: panel yokken Medya Merkezi › Kongre ve Etkinlikler window.IF_ETKINLIK'ten çizilir */
+(function(){const C=window.IF_CMS||(window.IF_ETKINLIK?{lists:{etkinlik:IF_ETKINLIK}}:null);if(!C)return;const L=C.lists||{},B=window.IF_BASE||'';
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const U=u=>{u=String(u||'');return /^(https?:)?\/\//.test(u)||u.charAt(0)==='/'?u:(u?B+u:'');};
  const T=k=>k?'<span data-t="'+E(k)+'"></span>':'';
