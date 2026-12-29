@@ -6639,6 +6639,14 @@ a.k36-bro{text-decoration:none;box-sizing:border-box}
 /* telefonda koyu görselin üstündeki alt başlık (Köpek, Kedi ve At Ortopedisi) başlıkla aynı renk */
 html body #site #vAlan #alH .al-h2.al-h2{color:inherit!important}
 
+/* ===== Revize 95 ===== */
+/* etkinlik kartı doluyken yanındaki boş kart da aynı düzende (görsel alanı üstte) */
+@media (min-width:761px){
+ html body .k24-g:has(.k24-on) .k24-c:not(.k24-on){flex-direction:column;align-items:stretch}
+ html body .k24-g:has(.k24-on) .k24-c:not(.k24-on) .k24-im{width:auto;aspect-ratio:16/10;margin:0;border-radius:0}
+ html body .k24-g:has(.k24-on) .k24-c:not(.k24-on) .k24-ic{width:64px;height:64px}
+}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}

@@ -1182,7 +1182,7 @@ window.k24Fill=function(){document.querySelectorAll('#medya-merkezi .k24-c').for
  const h=a.querySelector('h3,h2'),tm=a.querySelector('time'),g=a.querySelector('img'),l=a.querySelector('a[href]');
  c.classList.add('k24-on');if(h)t.textContent=h.textContent.trim();
  d.textContent=tm?tm.textContent.trim():'';if(tm&&tm.getAttribute('datetime'))d.setAttribute('datetime',tm.getAttribute('datetime'));
- if(g){const i=document.createElement('img');i.src=g.currentSrc||g.src;i.alt='';i.loading='lazy';im.appendChild(i);}
+ const gs=g&&(g.currentSrc||g.getAttribute('src')||g.dataset.k80s);if(gs){const i=document.createElement('img');i.src=gs;i.alt='';i.loading='lazy';im.appendChild(i);}
  if(l)c.href=l.getAttribute('href');
 });};
 document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,600);});

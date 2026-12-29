@@ -6642,6 +6642,14 @@ a.k36-bro{text-decoration:none;box-sizing:border-box}
 /* telefonda koyu görselin üstündeki alt başlık (Köpek, Kedi ve At Ortopedisi) başlıkla aynı renk */
 html body #site #vAlan #alH .al-h2.al-h2{color:inherit!important}
 
+/* ===== Revize 95 ===== */
+/* etkinlik kartı doluyken yanındaki boş kart da aynı düzende (görsel alanı üstte) */
+@media (min-width:761px){
+ html body .k24-g:has(.k24-on) .k24-c:not(.k24-on){flex-direction:column;align-items:stretch}
+ html body .k24-g:has(.k24-on) .k24-c:not(.k24-on) .k24-im{width:auto;aspect-ratio:16/10;margin:0;border-radius:0}
+ html body .k24-g:has(.k24-on) .k24-c:not(.k24-on) .k24-ic{width:64px;height:64px}
+}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}
@@ -6996,7 +7004,7 @@ html[dir=rtl] .l77-go{direction:rtl}
       <div><h2 data-t="al_prod"></h2><div class="al-g" id="alG"></div>
         </div>
       <aside class="al-side"><h3 data-t="al_other"></h3><div id="alO"></div></aside>
-    </section><section class="hs hk-how band tint al-how" aria-labelledby="alHowH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="hk_how_ey"></p><h2 id="alHowH" data-t="hk_how_h"></h2></div><ol class="hk-steps"><li data-rv="up"><i>01</i><h3 data-t="hk_s1"></h3><p data-t="hk_s1p"></p></li><li data-rv="up"><i>02</i><h3 data-t="hk_s2"></h3><p data-t="hk_s2p"></p></li><li data-rv="up"><i>03</i><h3 data-t="hk_s3"></h3><p data-t="hk_s3p"></p></li><li data-rv="up"><i>04</i><h3 data-t="hk_s4"></h3><p data-t="hk_s4p"></p></li></ol></section><section class="hs fq al-fq" aria-labelledby="alFqH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="fq_ey"></p><h2 id="alFqH" data-t="ft_sss"></h2></div><div class="fq-l"><details><summary data-t="fq1"></summary><p data-t="fq_a"></p></details><details><summary data-t="fq4"></summary><p data-t="fq_a"></p></details></div></section><section class="hs al-end" aria-labelledby="alEndH"><div class="al-end-in" data-rv="up"><div><h2 id="alEndH" data-t="al_pro"></h2><p data-t="al_pro_p"></p></div><button class="b-pri" type="button" data-gate><span data-t="cta1"></span><span class="o"></span></button></div></section>
+    </section><section class="hs hk-how band tint al-how" aria-labelledby="alHowH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="hk_how_ey"></p><h2 id="alHowH" data-t="hk_how_h"></h2></div><ol class="hk-steps"><li data-rv="up"><i>01</i><h3 data-t="hk_s1"></h3><p data-t="hk_s1p"></p></li><li data-rv="up"><i>02</i><h3 data-t="hk_s2"></h3><p data-t="hk_s2p"></p></li><li data-rv="up"><i>03</i><h3 data-t="hk_s3"></h3><p data-t="hk_s3p"></p></li><li data-rv="up"><i>04</i><h3 data-t="hk_s4"></h3><p data-t="hk_s4p"></p></li></ol></section><section class="hs fq al-fq" aria-labelledby="alFqH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="fq_ey"></p><h2 id="alFqH" data-t="ft_sss"></h2></div><div class="fq-l"><details><summary data-t="fq1"></summary><p data-t="fq_a1"></p></details><details><summary data-t="fq4"></summary><p data-t="fq_a4"></p></details></div></section><section class="hs al-end" aria-labelledby="alEndH"><div class="al-end-in" data-rv="up"><div><h2 id="alEndH" data-t="al_pro"></h2><p data-t="al_pro_p"></p></div><button class="b-pri" type="button" data-gate><span data-t="cta1"></span><span class="o"></span></button></div></section>
     </div>
 
     <div class="view" id="vYasal" hidden lang="tr">
@@ -7795,6 +7803,8 @@ for(const l of Object.keys(T))Object.assign(T[l],{"k93_lb2": "Uluslararası üre
 /* ===== Revize 94 (29.12.2026) ===== */
 Object.assign(T.tr,{"k58_bd_h": "Biyodekontaminasyon Sistemleri", "k58_bd_ohp": "Hidroksil radikallerinin (•OH) oksidatif özelliklerinden yararlanan bu teknoloji, çevresel mikrobiyal yükün azaltılmasına yönelik geliştirilmiş bir biyodekontaminasyon yaklaşımıdır. Geleneksel filtrasyon yöntemlerinden farklı olarak, oksidatif reaksiyon mekanizmasını temel alan bir çalışma prensibine sahiptir.", "k81_fark_nuvohla": "Hava ve yüzey biyodekontaminasyonu sağlayan, ayarlanabilir çalışma modlarına sahip, klinik, ofis ve kişisel yaşam alanlarına yönelik cihazdır.", "k81_fark_nuvohla_lift": "Aynı biyodekontaminasyon teknolojisini kullanan, asansörler ve yoğun insan trafiğine sahip ortak alanlarda kullanıcı müdahalesi olmadan çalışmak üzere tasarlanmış cihazdır.", "al_p7": "Eklem sağlığı ile kas ve iskelet sistemi fonksiyonlarına odaklanan, veteriner hekimliğe özel ürünler.", "ct_sp": "Ürün, bilgi ve doküman talepleriniz pazarlama ekibimize iletilir.", "m_body": "Talebiniz pazarlama ekibimize iletilir; kullanım kılavuzu ve teknik dosyaları e-posta adresinize gönderiyoruz.", "fq_a3": "Sağlık profesyonelleri alanına girip “Bilgi talebi” formunu doldurmanız yeterlidir. Talebiniz pazarlama ekibimize iletilir ve en kısa sürede sizinle iletişime geçilir. Klinik eğitimler ve atölye çalışmaları için aynı formu kullanabilirsiniz.", "ur_sp": "Başvurunuz doğrudan ekibimize iletilir."});
 for(const l of Object.keys(T))Object.assign(T[l],{"k94_bro": "Broşür hazırlanıyor, talep edin", "k94_bro_pre": "Broşür talebi: {n}"});
+/* ===== Revize 95 (29.12.2026) ===== */
+Object.assign(T.tr,{"dy_soon": "Şu anda güncel bir duyuru bulunmamaktadır. Yeni gelişmeler için bizi takipte kalın.", "k56_dy_p": "Şu anda güncel bir duyuru bulunmamaktadır."});
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 /* Revize 91: panel yokken Medya Merkezi › Kongre ve Etkinlikler window.IF_ETKINLIK'ten çizilir */
@@ -9468,7 +9478,7 @@ window.k24Fill=function(){document.querySelectorAll('#medya-merkezi .k24-c').for
  const h=a.querySelector('h3,h2'),tm=a.querySelector('time'),g=a.querySelector('img'),l=a.querySelector('a[href]');
  c.classList.add('k24-on');if(h)t.textContent=h.textContent.trim();
  d.textContent=tm?tm.textContent.trim():'';if(tm&&tm.getAttribute('datetime'))d.setAttribute('datetime',tm.getAttribute('datetime'));
- if(g){const i=document.createElement('img');i.src=g.currentSrc||g.src;i.alt='';i.loading='lazy';im.appendChild(i);}
+ const gs=g&&(g.currentSrc||g.getAttribute('src')||g.dataset.k80s);if(gs){const i=document.createElement('img');i.src=gs;i.alt='';i.loading='lazy';im.appendChild(i);}
  if(l)c.href=l.getAttribute('href');
 });};
 document.addEventListener('DOMContentLoaded',()=>{k24Fill();setTimeout(k24Fill,600);});

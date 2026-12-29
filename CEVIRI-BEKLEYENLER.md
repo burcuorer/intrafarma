@@ -9,3 +9,4 @@ Yalnız Türkçesi olan anahtarlar (diğer 6 dilde şimdilik Türkçesi görün�
 - Revize 93 (29.12.2026), Türkçesi değişti (diğer dillerde eski metin duruyor): lb_h, lb_p, lb_cta, ur1–ur3, ur_p1–ur_p3, al_p0–al_p7, ax_p0–ax_p6, fq_h
 - Revize 94 (29.12.2026), yeni: k94_bro, k94_bro_pre
 - Revize 94 (29.12.2026), Türkçesi değişti (diğer dillerde eski metin duruyor): k58_bd_h, k58_bd_ohp, k81_fark_nuvohla, k81_fark_nuvohla_lift, al_p7, ct_sp, m_body, fq_a3, ur_sp, ürün grubu adı (AX 6)
+- Revize 95 (29.12.2026), Türkçesi değişti (diğer dillerde eski metin duruyor): dy_soon, k56_dy_p
