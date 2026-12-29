@@ -116,7 +116,7 @@ $$('.band').forEach(b=>bio.observe(b));
 const VIEWS={bilim:'vBilim',kurul:'vBilim',sss:'vBilim',guncel:'vGuncel',etkinlikler:'vGuncel',blog:'vGuncel',uretim:'vUretim',iletisim:'vIletisim'},PAGEH={bilim:1,guncel:1,uretim:1,iletisim:1},siteEl=$('.site');
 var alanI=-1;
 function renderAlan(){const D=window.IFD;if(!D||alanI<0)return;const L=IF.lang||'tr',CA=D.CA[L]||D.CA.en,AX=D.AX[L]||D.AX.en;
- {const s2=((D.CA2||{})[L]||(D.CA2||{}).en||[])[alanI]||'',hh=$('#alH');IF_CA2(hh,CA[alanI]);if(s2){const sp=document.createElement('span');sp.className='al-h2';sp.textContent=s2;hh.appendChild(sp);}}{const ap=$('#alH').nextElementSibling;if(ap&&ap.tagName==='P'){ap.removeAttribute('data-t');const t=tr('al_p'+alanI);ap.textContent=t&&t!=='al_p'+alanI?t:tr('ua_p');}}const g=$('#alG');g.innerHTML='';
+ {const s2=((D.CA2||{})[L]||(D.CA2||{}).en||[])[alanI]||'',hh=$('#alH');IF_CA2(hh,CA[alanI]);if(s2){const sp=document.createElement('span');sp.className='al-h2';sp.textContent=s2;hh.appendChild(sp);}}{const ap=$('#alH').nextElementSibling;if(ap&&ap.tagName==='P'){ap.removeAttribute('data-t');const t=tr('al_p'+alanI);ap.innerHTML=t&&t!=='al_p'+alanI?t:tr('ua_p');}}const g=$('#alG');g.innerHTML='';
  D.AXCA.forEach((areas,ax)=>{if(!D.PRODS.some(p=>pIn(p,ax)&&pCA(p).includes(alanI)))return;const h=document.createElement('h3');h.textContent=AX[ax];g.appendChild(h);const gr=document.createElement('div');gr.className='uc-g al-cards';
   gr.innerHTML=D.PRODS.map((p,i)=>({p,i})).filter(o=>pIn(o.p,ax)&&pCA(o.p).includes(alanI)).map(o=>ucCard(o.p,o.i,L,AX)).join('');g.appendChild(gr);});
  const o=$('#alO');o.innerHTML='';CA.forEach((n,i)=>{if(i===alanI)return;const a=document.createElement('a');a.href=IFU.alan(i);a.innerHTML='<span></span>';IF_CA2(a.firstChild,n);o.appendChild(a);});}
@@ -458,7 +458,7 @@ document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLI
  /* bilim: danışma kurulu */
  {const L=n('kurul',4);put('#kurul .pend-card',sp('bk_lede','p','mk-lede')+'<div class="bk-g mk-bk">'+L.map((i,j)=>{const ph=at(O.kurul,i).img;return '<figure data-rv="up" style="--i:'+j+'"><div class="mk-av a'+i+(ph?' has-img':'')+'">'+(ph?img(ph):AV)+tag()+'</div><figcaption>'+sp('bk'+i+'_n','b')+sp('bk'+i+'_r','span')+sp('bk'+i+'_d','small')+'</figcaption></figure>';}).join('')+'</div>'+note,L.length);}
  /* bilim: sık sorulan sorular */
- $$('#sss .fq-l details').forEach((d,i)=>{const a=d.querySelector('p');if(a&&T2('fq_a'+(i+1))){a.dataset.t='fq_a'+(i+1);a.innerHTML=T2('fq_a'+(i+1));}});
+ $$('#sss .fq-l details').forEach((d,i)=>{const a=d.querySelector('p');if(a&&a.dataset.t==='fq_a'&&T2('fq_a'+(i+1))){a.dataset.t='fq_a'+(i+1);a.innerHTML=T2('fq_a'+(i+1));}});
  /* güncel: etkinlikler */
  {const L=n('etkinlik',3);put('#etkinlikler .pend-card','<div class="mk-ev">'+L.map((i,j)=>'<article data-rv="up" style="--i:'+j+'">'+sp('ev'+i+'_d','time')+'<div>'+lnk(at(O.etkinlik,i).url,sp('ev'+i+'_t','b'))+sp('ev'+i+'_p','small')+'</div>'+tag()+'</article>').join('')+'</div><a class="hc-m mk-cta" href="'+IFU.U.iletisim+'">'+sp('ev_cta')+'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a>',L.length);}
  /* güncel: yazılar */
@@ -645,7 +645,7 @@ soonCards();
  IF.onLang.push(()=>{nb.setAttribute('aria-label',tr('mb_lab'));nb.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));});}
 /* Revize 2 · mega menü: her başlık tam genişlikte, yukarıdan açılan panel; alt öğeler görselli kart.
    Görseli olmayan kart nötr yer tutucuyla görünür (gerçek fotoğraf gelince MG_IMG'ye ya da panelden IF_CMS.orn.menu'ya eklenir). */
-{const MG_IMG={nav_kurul:'assets/img/bp-kurul.webp',nv_yay:'assets/img/bp-kutuphane.webp',ft_sss:'assets/img/bp-sss.webp',nv_urg:'genis/intrafarma-depo-1200.webp',nv_urs:'genis/intrafarma-flakon-paket-1200.webp',nv_ozc:'genis/ozel-uretim-hero.webp',nv_ilk:'genis/intrafarma-ambalaj-1200.webp',kurumsal:'genis/intrafarma-lobi-1200.webp',iletisim:'genis/intrafarma-bina-1200.webp'};
+{const MG_IMG={nav_kurul:'assets/img/bp-kurul.webp',nv_yay:'assets/img/bp-kutuphane.webp',ft_sss:'assets/img/bp-sss.webp',nv_urg:'genis/intrafarma-depo-1200.webp',nv_urs:'genis/intrafarma-flakon-paket-1200.webp',nv_ozc:'genis/ozel-uretim-menu.webp',nv_ilk:'genis/ozel-uretim-ilk-adim.webp',kurumsal:'genis/intrafarma-lobi-1200.webp',iletisim:'genis/intrafarma-bina-1200.webp'};
 
  const B=()=>window.IF_BASE||'',mgO=()=>(window.IF_CMS&&IF_CMS.orn&&IF_CMS.orn.menu)||{};
  const im=(s,u,fit)=>{s.classList.toggle('mg-ph',!u);s.classList.toggle('mg-fit',!!(u&&fit));s.innerHTML=u?'<img '+(s.closest('.k80-ac')||document.documentElement.classList.contains('k80-mga')?'src':'data-k80m')+'="'+esc2(u)+'" alt="" loading="lazy" decoding="async">':'';
@@ -1688,3 +1688,9 @@ if(complete())google();else banner();
    c.remove();if(s0==null)delete sl.dataset.s;else sl.dataset.s=s0;
    if(mx>0)sec.style.setProperty('--k48h',Math.max(150,Math.ceil(mx+m0+4))+'px');};
   fit();mq.addEventListener('change',fit);(IF.onLang||[]).push(()=>requestAnimationFrame(fit));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);}}
+
+/* ===== Revize 93: uzun soru listesi ===== */
+addEventListener('load',()=>{const L=document.querySelector('#sss .fq-l');if(!L||L.querySelector('.k93-tum'))return;const N=6,D=[...L.querySelectorAll(':scope>details')];if(D.length<=N+2)return;
+ const b=document.createElement('button');b.type='button';b.className='k93-tum';let a=false;
+ const yaz=()=>{D.forEach((d,i)=>d.classList.toggle('k93-gz',!a&&i>=N));b.setAttribute('aria-expanded',a);b.textContent=IF.tr(a?'k93_az':'k93_tum')+(a?'':' ('+D.length+')');};
+ b.addEventListener('click',()=>{a=!a;yaz();if(a)D.forEach(d=>d.classList.add('in','seen'));if(a)D[N].querySelector('summary').focus({preventScroll:true});else L.scrollIntoView({block:'start'});});L.appendChild(b);yaz();if(IF.onLang)IF.onLang.push(yaz);});

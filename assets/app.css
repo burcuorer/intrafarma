@@ -6597,6 +6597,25 @@ html body #etkinlikler .l77-m{text-transform:none;letter-spacing:.01em}
 /* ===== Revize 92 ===== */
 html body #cat .dlist.k92-ind input[type=checkbox]{display:none!important}
 @media (max-width:760px){html body #cat :is(.cat-note,.cat-empty){color:#12365f!important}}
+/* ===== Revize 93 ===== */
+html body #vUretim>.pg.k17-hero.k17-hero .pg-in>p.k93-lb2{margin-top:14px!important}
+html body #vUretim>.pg.k17-hero.k17-hero .pg-in>p strong{font-weight:600;color:var(--k-d)}
+html body #vUretim>.pg.k17-hero.k17-hero .k93-cta{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:16px;align-items:center;max-width:520px;padding:18px 0 0;border-top:1px solid rgba(18,54,95,.16);text-decoration:none;color:var(--k-d)}
+.k93-cta b{display:block;font:600 18px/1.35 var(--f-d);color:var(--k-d)}
+.k93-cta small{display:block;margin-top:4px;font:400 15px/1.55 var(--f-b);color:var(--ink-2)}
+.k93-cta i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--k-d);transition:background .3s,transform .3s}
+.k93-cta i svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k93-cta:hover i,.k93-cta:focus-visible i{background:var(--k-a);transform:translateY(2px)}
+html body #vUretim .ur-g h3{font-size:20px!important;line-height:1.3!important}
+/* uzun karşılama metinleri: başlık alanı metne göre yükselir, telefonda metin kesilmez */
+@media (min-width:761px){html body #vUretim>.pg.k17-hero.k17-hero{--k17h:704px}}
+@media (min-width:761px) and (max-width:1200px){html body #vUretim>.pg.k17-hero.k17-hero{--k17h:760px}html body #vUretim>.pg.k17-hero.k17-hero .pg-in>p:not(.eyebrow),html body #vUretim>.pg.k17-hero.k17-hero .k93-cta{max-width:41vw!important}}
+@media (min-width:1024px){html body #vAlan>.pg.k17-hero.k17-hero{--k17h:648px}}
+@media (max-width:1023px){html body #site .pg.al-ph.k19-hh.k19-hh>.pg-in.k19-ht.k19-ht>h1+p{display:block!important;-webkit-line-clamp:none!important;overflow:visible!important}}
+html body #vAlan>.pg.k17-hero .k93-ara{display:block;height:12px}
+html body #sss .fq-l details.k93-gz{display:none!important}
+.k93-tum{margin-top:24px;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(18,54,95,.22);background:#fff;color:var(--k-d);font:600 15px/1.2 var(--f-b);cursor:inherit;transition:border-color .3s,color .3s}
+.k93-tum:hover,.k93-tum:focus-visible{border-color:var(--k-a);color:var(--k-a)}
 
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
