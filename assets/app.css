@@ -6617,6 +6617,28 @@ html body #sss .fq-l details.k93-gz{display:none!important}
 .k93-tum{margin-top:24px;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(18,54,95,.22);background:#fff;color:var(--k-d);font:600 15px/1.2 var(--f-b);cursor:inherit;transition:border-color .3s,color .3s}
 .k93-tum:hover,.k93-tum:focus-visible{border-color:var(--k-a);color:var(--k-a)}
 
+/* ===== Revize 94 ===== */
+a.k36-bro{text-decoration:none;box-sizing:border-box}
+@media (max-width:760px){html body .k36-cta .k36-bro{line-height:1.25;padding-block:10px;text-align:start}}
+/* madde 2 · telefon menüsü: dokunma alanları */
+@media (max-width:1100px){
+ html body .site.nav-open .site-top .nv-m a.mg-l.mg-l,
+ html body .site.nav-open .site-top .nv-m a.mg-h.mg-h{min-height:48px!important;box-sizing:border-box!important}
+ html body .site.nav-open .site-top .nv-m .mg-gl>li>a.mg-gi.mg-gi.mg-gi{min-height:48px!important}
+ html body .site.nav-open .site-top #nvUa .mg-gl>li>a.mg-gi.mg-gi.mg-gi.mg-gi{min-height:48px!important;box-sizing:border-box!important}
+ html body .site.nav-open .site-top .nv-m .mg-sbt.mg-sbt{width:48px;height:48px;border:0!important;border-radius:50%!important;background:none!important}
+ html body .site.nav-open .site-top .nv-m .mg-sbt.mg-sbt:focus-visible{outline:2px solid #1E5AA8;outline-offset:-4px}
+ html body .site.nav-open .site-top .nv-m .mg-sub.mg-sub a{min-height:46px!important;display:flex!important;align-items:center}
+ html body .site.nav-open .site-top .nv .nv-tg.nv-tg{width:52px!important}
+ html body .site.nav-open .site-top .nv-m a.mg-all.mg-all{min-height:48px!important}
+ html body .site.nav-open .site-top .lsw-m.lsw-m{gap:4px!important}
+ html body .site.nav-open .site-top .lsw-m.lsw-m button{flex:1 1 0!important;min-width:0!important;width:auto!important;height:44px!important;min-height:44px!important}
+ html body .site.nav-open .site-top .nv-m a.mg-h.mg-h{border:0!important;padding-inline-start:0!important}
+ html body .site-top .nv-burger.nv-burger{min-height:44px!important}
+}
+/* telefonda koyu görselin üstündeki alt başlık (Köpek, Kedi ve At Ortopedisi) başlıkla aynı renk */
+html body #site #vAlan #alH .al-h2.al-h2{color:inherit!important}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}

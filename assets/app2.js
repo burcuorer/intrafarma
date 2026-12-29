@@ -43,7 +43,7 @@ pp.addEventListener('click',()=>{playing=!playing;const v=vs[cur];if(playing){if
 new IntersectionObserver(es=>{inView=es[0].isIntersecting;const v=vs[cur];if(!inView)v.pause();else if(playing){const p=v.play();if(p&&p.catch)p.catch(()=>{});}},{threshold:.15}).observe($('#vh'));
 if(!window.IFU||IFU.page==='home')go(0);
 /* Revize 36: ürün sayfasından gelen bilgi talebi — ürün adı forma */
-{const u=new URLSearchParams(location.search).get('urun'),t=document.querySelector('#form textarea[name=not]');if(u&&t&&!t.value){const T0=(window.IF&&IF.T&&IF.T[IF.lang||'tr'])||{};t.value=(T0.k36_num_pre||'Bilgi talebi: {n}').replace('{n}',u.slice(0,120))+'\n';}}
+{const u=new URLSearchParams(location.search).get('urun'),t=document.querySelector('#form textarea[name=not]');if(u&&t&&!t.value){const T0=(window.IF&&IF.T&&IF.T[IF.lang||'tr'])||{};t.value=(new URLSearchParams(location.search).get('konu')==='brosur'?T0.k94_bro_pre||'Broşür talebi: {n}':T0.k36_num_pre||'Bilgi talebi: {n}').replace('{n}',u.slice(0,120))+'\n';}}
 /* Revize 34 madde 5: kalite bandı — görünür olunca bir kez oynar (sonsuz döngü yok; hareket azaltmada CSS kapalı) */
 {const G=[...document.querySelectorAll('#vHome #qlG,#vHakkimizda .k31-cert3')];if(G.length&&'IntersectionObserver' in window){G.forEach(g=>{[...g.children].forEach((c,i)=>c.style.setProperty('--q',i));g.classList.add('k34-q');});const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('k34-in');o.unobserve(e.target);}}),{threshold:.35});G.forEach(g=>o.observe(g));}}
 
@@ -257,8 +257,9 @@ function k36Det(p,L,axn){const D=$('#ucD');if(!D)return;
   +(faz.length?'<ol class="k36-faz">'+faz.map(f=>'<li><span class="k36-fn">'+esc2(tr('k36_faz')+' '+R[f.i])+'</span>'+(f.g?'<b>'+esc2(f.g)+'</b>':'')
      +(f.t?'<strong>'+esc2(f.t)+'</strong>':'')+(f.a?'<small>'+esc2(f.a)+'</small>':'')+'</li>').join('')+'</ol>':'')
   +'<div class="k36-cta"><a class="b-pri k36-num" href="'+esc2((U=>U+(U.includes('?')?'&':'?'))((window.IF_URLS&&IF_URLS.iletisim)||'iletisim.html')+'urun='+encodeURIComponent(p.n)+'#form')+'"><span>'+esc2(tr('k36_num'))+'</span><span class="o"></span></a>'
-  +'<button type="button" class="k36-bro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span>'+esc2(tr('k36_bro'))+'</span></button></div>');
- const bro=info.querySelector('.k36-bro');if(bro)bro.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});
+  +((p.docs||[]).some(d=>d&&+d.ty===2&&d.url)?'<button type="button" class="k36-bro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span>'+esc2(tr('k36_bro'))+'</span></button>'
+   :'<a class="k36-bro k94-t" href="'+esc2((U=>U+(U.includes('?')?'&':'?'))((window.IF_URLS&&IF_URLS.iletisim)||'iletisim.html')+'urun='+encodeURIComponent(p.n)+'&konu=brosur#form')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4.500 6.500 12 13l7.500-6.500"/></svg><span>'+esc2(tr('k94_bro'))+'</span></a>')+'</div>');
+ const bro=info.querySelector('button.k36-bro');if(bro)bro.addEventListener('click',()=>{IF.after=p.n;IF.openGate();});
  let at=dg;
  if(oz.length){dg.insertAdjacentHTML('afterend','<section class="k36-band" aria-labelledby="k36OzH"><h2 class="k36-sr" id="k36OzH">'+esc2(tr('k36_oz_h'))+'</h2><div class="k36-oz">'
    +oz.map(o=>'<div class="k36-oc"><span class="k36-oi"><svg viewBox="0 0 24 24" aria-hidden="true">'+o.ic+'</svg></span><h3>'+esc2(o.t)+'</h3>'+(o.d?'<p>'+esc2(o.d)+'</p>':'')+'</div>').join('')+'</div></section>');
