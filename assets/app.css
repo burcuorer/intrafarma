@@ -6594,6 +6594,9 @@ html body #etkinlikler .l77-g:has(>:nth-child(4)){grid-template-columns:repeat(2
 @media (max-width:760px){html body #etkinlikler .l77-g:has(>:nth-child(4)){grid-template-columns:minmax(0,1fr);gap:18px}}
 html body #etkinlikler .l77-c h3{font-size:18px}
 html body #etkinlikler .l77-m{text-transform:none;letter-spacing:.01em}
+/* ===== Revize 92 ===== */
+html body #cat .dlist.k92-ind input[type=checkbox]{display:none!important}
+@media (max-width:760px){html body #cat :is(.cat-note,.cat-empty){color:#12365f!important}}
 
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}

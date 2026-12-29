@@ -640,6 +640,9 @@ window.IF_ETKINLIK=[{"img": "media/etkinlik/campinject.webp", "tarih": "20–22 
  const d=((p&&p.docs)||[]).find(x=>x&&+x.ty===2&&x.url);if(!d)return;const at=[...z.querySelectorAll('.k51-pro .k51-pd,.k51-pro .k51-pslg')].pop()||z.querySelector('#zTitle');if(!at)return;
  const a=document.createElement('a');a.className='k91-bro';a.href=d.url;a.target='_blank';a.rel='noopener';a.setAttribute('download','');
  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span data-t="k91_bro"></span>';a.lastChild.textContent=window.IF&&IF.tr?IF.tr('k91_bro'):'Broşürü indir';at.after(a);};})();
+/* ===== Revize 92 (29.12.2026) ===== */
+Object.assign(T.tr,{"lb_p": "Gıda takviyelerinde, hyaluronik asit ve kolajen enjeksiyonlarında formül geliştirmeden ambalaj tasarımına kadar tüm süreci üstleniyor, markanıza özel ürünler üretiyoruz. Ruhsat dosyası, etiket ve tedarik planlaması tek ekipte.", "isb_p": "Gıda takviyesi ya da enjeksiyon grubunda markanıza özel ürün fikrinizi kısaca anlatın.", "x_emit": "Keşfe Başla"});
+for(const l of Object.keys(T))Object.assign(T[l],{"k92_bos": "Bu bölümün belgeleri hazırlanıyor. İhtiyacınız olan belgeyi Talepler bölümünden isteyebilirsiniz.", "k92_not": "Aradığınız belge listede yoksa Talepler bölümünden isteyebilirsiniz."});
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 /* Revize 91: panel yokken Medya Merkezi › Kongre ve Etkinlikler window.IF_ETKINLIK'ten çizilir */
@@ -877,13 +880,14 @@ addEventListener('popstate',()=>{
 });
 
 const DT=['ifu','tds','bro','cert','pub'];
-let DOCS=[['Regenflex BIOPLUS',0],['Regenflex BIOPLUS',1],['Regenflex BIOPLUS',2],['Regenflex Starter',0],['Regenflex T&M',0],['Intra PRP',0],['Easy PRP Kit',1],['Eksozom',1],['Kondromembran',0],['MILLIEXO',0],['MILLIEXO',2],['Lipocell-Mini',1],['d_cat',2],['d_cert1',3],['d_cert2',3],['1',4],['2',4],['3',4]];
+let DOCS=[];
 function docTitle(d){if(d[3])return IF.tr(d[3]);if(d.length>2&&d[3]===undefined)return d[0];if(d[1]===4)return IF.tr('d_pubn').replace('{i}',d[0]);if(d[0].startsWith('d_'))return IF.tr(d[0]);return d[0]+' — '+IF.tr('dt_'+DT.at(d[1]));}
 function renderDocs(){if(window.IF_DOCS&&(IF_DOCS.length||window.IF_CMS))DOCS=IF_DOCS;
  if(window.IF_DOCS91&&!DOCS.k91){DOCS=IF_DOCS91.concat(DOCS);DOCS.k91=1;}
  const ax=$('#catAx');ax.innerHTML='';
- ax.appendChild(chip(IF.tr('dt_all'),CS.dt<0,'',()=>{CS.dt=-1;renderCat();}));
- DT.forEach((t,i)=>ax.appendChild(chip(IF.tr('dt_'+t),CS.dt===i,'',()=>{CS.dt=CS.dt===i?-1:i;renderCat();})));
+ const tv=DT.map((t,i)=>DOCS.some(d=>d[1]===i)||CS.dt===i),tek=tv.filter(Boolean).length<2&&CS.dt<0;
+ if(!tek)ax.appendChild(chip(IF.tr('dt_all'),CS.dt<0,'',()=>{CS.dt=-1;renderCat();}));
+ DT.forEach((t,i)=>!tek&&tv[i]&&ax.appendChild(chip(IF.tr('dt_'+t),CS.dt===i,'',()=>{CS.dt=CS.dt===i?-1:i;renderCat();})));
  const q=CS.q.trim().toLocaleLowerCase(IF.lang);
  const list=DOCS.map((d,i)=>({d,i})).filter(o=>(CS.dt<0||o.d[1]===CS.dt)&&(!q||docTitle(o.d).toLocaleLowerCase(IF.lang).includes(q)));
  catBody.innerHTML='';const ul=document.createElement('ul');ul.className='dlist';
@@ -891,10 +895,11 @@ function renderDocs(){if(window.IF_DOCS&&(IF_DOCS.length||window.IF_CMS))DOCS=IF
   li.innerHTML='<input type="checkbox" id="'+id+'"'+(on?' checked':'')+'><span class="fi">PDF</span><label class="tx" for="'+id+'"><b>'+esc(docTitle(o.d))+'</b><small>'+(o.d[2]?'PDF':IF.tr('d_fmt'))+'</small></label><span class="ty">'+IF.tr('dt_'+DT.at(o.d[1]))+'</span>'+(o.d[2]?'<a class="dl" href="'+esc(o.d[2])+'" target="_blank" rel="noopener">'+IF.tr('d_dl')+'</a>':'');
   li.querySelector('input').addEventListener('change',e=>{if(e.target.checked)CS.sel.add(o.i);else CS.sel.delete(o.i);li.classList.toggle('sel',e.target.checked);updBar();});
   ul.appendChild(li);});
- if(!list.length)catBody.innerHTML='<p class="cat-empty">'+IF.tr('cat_empty')+'</p>';else catBody.appendChild(ul);
- const n=document.createElement('p');n.className='cat-note';n.textContent=IF.tr('d_note');catBody.appendChild(n);
+ if(!list.length){catBody.innerHTML='<p class="cat-empty">'+IF.tr('k92_bos')+'</p>';return;}catBody.appendChild(ul);
+ const n=document.createElement('p');n.className='cat-note';n.textContent=IF.tr('k92_not');catBody.appendChild(n);
+ if(!DOCS.some(d=>!d[2])){ul.classList.add('k92-ind');return;}
  const bar=document.createElement('form');bar.className='dbar';bar.noValidate=true;
- bar.innerHTML='<div class="row"><span class="cnt" id="dCnt"></span></div><div class="row"><input type="email" id="dMail" autocomplete="off" placeholder="'+IF.tr('m_ph')+'" aria-label="E-posta"><button class="b-white" type="submit">'+IF.tr('d_send')+'</button></div><label class="chk"><input type="checkbox" id="dKvkk"><span>'+IF.tr('m_kvkk')+'</span></label><label class="chk"><input type="checkbox"><span>'+IF.tr('m_news')+'</span></label><p class="err" id="dErr" role="alert"></p><p class="ok" id="dOk" hidden></p>';
+ bar.innerHTML='<div class="row"><span class="cnt" id="dCnt"></span></div><div class="row"><input type="email" id="dMail" autocomplete="off" placeholder="'+IF.tr('m_ph')+'" aria-label="E-posta"><button class="b-white" type="submit">'+IF.tr('d_send')+'</button></div><label class="chk"><input type="checkbox" id="dKvkk"><span>'+IF.tr('m_kvkk')+'</span></label><p class="err" id="dErr" role="alert"></p><p class="ok" id="dOk" hidden></p>';
  bar.addEventListener('submit',e=>{e.preventDefault();const v=$('#dMail').value.trim(),er=$('#dErr'),ok=$('#dOk');ok.hidden=true;
   if(!CS.sel.size){er.textContent=IF.tr('e_sel');return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){er.textContent=IF.tr('e_mail');return;}

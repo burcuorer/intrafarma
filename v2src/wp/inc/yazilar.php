@@ -17,7 +17,7 @@ function intrafarma_yazilar_payload() {
             $img = get_the_post_thumbnail_url($p, 'medium_large');
             $yt = '';
             if (preg_match('#(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/))([\w-]{11})#', (string) $p->post_content, $m)) { $yt = $m[1]; }
-            if (!$img && $yt) { $img = 'https://i.ytimg.com/vi/' . $yt . '/hqdefault.jpg'; }
+            /* Kapak: yalnız yazının öne çıkan görseli. YouTube kapağı yüklenmez (KVKK metni: oynat düğmesine basana kadar bağlantı yok). */
             $ex = has_excerpt($p) ? get_the_excerpt($p) : wp_trim_words(wp_strip_all_tags(strip_shortcodes((string) $p->post_content)), 22, '…');
             $out[$sec][] = array('t' => html_entity_decode(get_the_title($p), ENT_QUOTES, 'UTF-8'), 'u' => get_permalink($p), 'img' => $img ? $img : '', 'd' => get_the_date('Y-m-d', $p),
                 'dt' => date_i18n('j F Y', get_post_time('U', false, $p)), 'c' => INTRAFARMA_CATS[$cat], 'x' => $ex, 'yt' => $yt);
