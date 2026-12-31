@@ -651,6 +651,11 @@ Object.assign(T.tr,{"k58_bd_h": "Biyodekontaminasyon Sistemleri", "k58_bd_ohp": 
 for(const l of Object.keys(T))Object.assign(T[l],{"k94_bro": "Broşür hazırlanıyor, talep edin", "k94_bro_pre": "Broşür talebi: {n}"});
 /* ===== Revize 95 (29.12.2026) ===== */
 Object.assign(T.tr,{"dy_soon": "Şu anda güncel bir duyuru bulunmamaktadır. Yeni gelişmeler için bizi takipte kalın.", "k56_dy_p": "Şu anda güncel bir duyuru bulunmamaktadır."});
+/* ===== Revize 96 (31.12.2026) ===== */
+for(const l of Object.keys(T))Object.assign(T[l],{"k96_p": "TissYou’nun Arthrys ürün grubu sayfasında yer verdiği klinik çalışmalar. Yeni yayınlar geldikçe bu bölüme eklenecek.", "k96_oku": "Çalışmayı oku", "k96_son": "Sağlık profesyoneli misiniz?", "k96_sonp": "Çalışmaların tamamı sağlık profesyonellerine açıktır. Kısa bir onayla hepsine ulaşın.", "k96_gir": "Yayınlara git", "k96_ac": "Aç", "k96_dis": "TissYou sayfasında açılır · İngilizce", "k96_tkr": "Klinik rapor", "k96_b1": "Diz eklemi", "k96_b2": "Diz ve kalça eklemi", "k96_b3": "Başparmak kök eklemi", "k96_trk": "Randomize kontrollü çalışma", "k96_b4": "Diz yan bağı", "k96_b5": "Dirsek tendonları", "k96_b6": "Omuz tendonu", "k96_b7": "Bel bölgesi"});
+
+/* herkese açık kartlar: sağlık profesyoneli girişi, ardından Belge merkezi > Yayınlar */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.k96-c');if(!b||!window.IF||!IF.openGate)return;IF.after='#yayin';IF.openGate();});
 
 /* ===== WP 0.7.0: panel listeleri (window.IF_CMS yoksa hiçbir şey yapmaz) ===== */
 /* Revize 91: panel yokken Medya Merkezi › Kongre ve Etkinlikler window.IF_ETKINLIK'ten çizilir */
@@ -900,7 +905,7 @@ function renderDocs(){if(window.IF_DOCS&&(IF_DOCS.length||window.IF_CMS))DOCS=IF
  const list=DOCS.map((d,i)=>({d,i})).filter(o=>(CS.dt<0||o.d[1]===CS.dt)&&(!q||docTitle(o.d).toLocaleLowerCase(IF.lang).includes(q)));
  catBody.innerHTML='';const ul=document.createElement('ul');ul.className='dlist';
  list.forEach((o,k)=>{const li=document.createElement('li');li.style.animationDelay=Math.min(k*25,300)+'ms';const id='dc'+o.i;const on=CS.sel.has(o.i);li.classList.toggle('sel',on);
-  li.innerHTML='<input type="checkbox" id="'+id+'"'+(on?' checked':'')+'><span class="fi">PDF</span><label class="tx" for="'+id+'"><b>'+esc(docTitle(o.d))+'</b><small>'+(o.d[2]?'PDF':IF.tr('d_fmt'))+'</small></label><span class="ty">'+IF.tr('dt_'+DT.at(o.d[1]))+'</span>'+(o.d[2]?'<a class="dl" href="'+esc(o.d[2])+'" target="_blank" rel="noopener">'+IF.tr('d_dl')+'</a>':'');
+  li.innerHTML='<input type="checkbox" id="'+id+'"'+(on?' checked':'')+'><span class="fi">PDF</span><label class="tx" for="'+id+'"><b>'+esc(docTitle(o.d))+'</b><small>'+(o.d[4]?esc(o.d[4])+' · '+esc(IF.tr('k96_dis')):o.d[2]?'PDF':IF.tr('d_fmt'))+'</small></label><span class="ty">'+IF.tr('dt_'+DT.at(o.d[1]))+'</span>'+(o.d[2]?'<a class="dl" href="'+esc(o.d[2])+'" target="_blank" rel="noopener">'+IF.tr(o.d[4]?'k96_ac':'d_dl')+'</a>':'');
   li.querySelector('input').addEventListener('change',e=>{if(e.target.checked)CS.sel.add(o.i);else CS.sel.delete(o.i);li.classList.toggle('sel',e.target.checked);updBar();});
   ul.appendChild(li);});
  if(!list.length){catBody.innerHTML='<p class="cat-empty">'+IF.tr('k92_bos')+'</p>';return;}catBody.appendChild(ul);
@@ -1012,7 +1017,8 @@ function enterPro(){
  pubUI.classList.add('leaving');pubUI.style.clipPath='';showPub(false);gate.hidden=true;divider.hidden=true;
  $('#cmp').classList.remove('on');rebuildLens();
  const nm=IF.after;IF.after='';
- if(nm){CS.ax=-1;CS.ca=-1;CS.q='';openProProduct(nm);}
+ if(nm==='#yayin')openPro('docs',{dt:4});
+ else if(nm){CS.ax=-1;CS.ca=-1;CS.q='';openProProduct(nm);}
  else if(IFU.page==='urunler')openPro('prod');
 }
 function goPublic(fromPop){
@@ -1124,9 +1130,10 @@ if(matchMedia('(hover: none)').matches){for(const L of Object.keys(T)){if(T[L].c
 
 
 /* Revize 91 madde 13 · panel yokken: ürün broşürü (yalnız Pro) */
-if(!window.IF_CMS){const p=((window.IFD||{}).PRODS||[]).find(x=>x.n==='ArthroPlus Kit');if(p&&!(p.docs&&p.docs.length))p.docs=[{n:'Broşür',ty:2,url:(window.IF_BASE||'')+'media/belge/arthroplus-kit-brosur.pdf'}];}
+if(!window.IF_CMS){const p=((window.IFD||{}).PRODS||[]).find(x=>x.n==='ArthroPlus Kit');if(p&&!(p.docs&&p.docs.length))p.docs=[{n:'Broşür',ty:2,url:(window.IF_BASE||'')+'media/belge/arthroplus-kit-brosur.pdf'}];const q=((window.IFD||{}).PRODS||[]).find(x=>x.n==='Hipsafe');if(q&&!(q.docs&&q.docs.length))q.docs=[{n:'Kullanım kılavuzu',ty:0,url:(window.IF_BASE||'')+'media/belge/hipsafe-kullanim-kilavuzu.pdf'}];}
 /* Pro belge kütüphanesi: panelde ürünlere eklenen belgelerden oluşur ([başlık, tür, dosya]) */
 {const D=[];(window.IFD?IFD.PRODS:[]).forEach(p=>(p.docs||[]).forEach(d=>{if(d&&d.n)D.push([p.n+' — '+d.n,Math.max(0,Math.min(4,+d.ty||0)),d.url||'']);}));window.IF_DOCS=(window.IF_DOCS||[]).concat(D);}
+window.IF_DOCS=(window.IF_DOCS||[]).concat([["Arthrys — Diz osteoartriti · Klinik rapor", 4, "https://www.tissyou.com/download/4480/?tmstv=1743090127", undefined, "Federico Valli · 2022"], ["Arthrys — Diz ve kalça osteoartriti · Klinik rapor", 4, "https://www.tissyou.com/download/4490/?tmstv=1743090078", undefined, "Francesco Fiacchi · 2022"], ["Arthrys — Rizartroz (başparmak kök eklemi) · Klinik rapor", 4, "https://www.tissyou.com/download/4495/?tmstv=1743090079", undefined, "Paolo Donato Cortese, Paola Bortot · 2023"], ["Arthrys — Diz yan bağı ağrısı · Randomize kontrollü çalışma", 4, "https://www.tissyou.com/download/4500/?tmstv=1743090080", undefined, "Binh Luu Thi ve ark. · 2023"], ["Arthrys — Epikondilit · Klinik rapor", 4, "https://www.tissyou.com/download/4505/?tmstv=1743090081", undefined, "Francesco Porta · 2023"], ["Arthrys — Supraspinatus tendon yırtığı · Klinik rapor", 4, "https://www.tissyou.com/download/4510/?tmstv=1743090083", undefined, "Luca Latini ve ark. · 2023"], ["Arthrys — Bel ağrısı · Klinik rapor", 4, "https://www.tissyou.com/download/4515/?tmstv=1743090084", undefined, "Maciej Materkowski ve ark. · 2024"]]);/* Revize 96 */
 if(!window.IF_CMS){window.IF_DOCS91=IF_DOCS;window.IF_DOCS=[];}
 /* Talep gönderimi: WordPress'te kaydedilir ve e-postayla firmaya gider (window.IF_API). Önizlemede gönderim yapılmaz. */
 window.IF_SEND=d=>{const w=window.IF&&IF.mode==='pro'?document.getElementById('whoProf'):null,wp=w?w.textContent.split(' · '):[];

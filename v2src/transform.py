@@ -570,6 +570,7 @@ exec(io.open(os.path.join(HERE, 'revize92.py'), encoding='utf-8').read()); _h = 
 exec(io.open(os.path.join(HERE, 'revize93.py'), encoding='utf-8').read()); _h = revize93(_h)  # Revize 93 (29.12.2026): firmanın metinleri, 13 soru, 8 logo
 exec(io.open(os.path.join(HERE, 'revize94.py'), encoding='utf-8').read()); _h = revize94(_h)  # Revize 94 (29.12.2026): firmanın cevapları, broşür düğmesi, telefon menüsü
 exec(io.open(os.path.join(HERE, 'revize95.py'), encoding='utf-8').read()); _h = revize95(_h)  # Revize 95 (29.12.2026): Duyurular metni, etkinlik kartı görseli, klinik alan soruları
+exec(io.open(os.path.join(HERE, 'revize96.py'), encoding='utf-8').read()); _h = revize96(_h)  # Revize 96 (31.12.2026): Bilimsel Kütüphane'de yedi çalışma, Hipsafe kılavuzu
 exec(io.open(os.path.join(HERE, 'wp77.py'), encoding='utf-8').read()); _h = wp77(_h)  # WordPress teması 0.7.0: panel listeleri için ön yüz kancaları (panel yoksa etkisiz)
 io.open(_ap, 'w', encoding='utf-8').write(_h)
 print('app.html yazıldı', len(s), '|', '; '.join(LOG))

@@ -10,3 +10,4 @@ Yalnız Türkçesi olan anahtarlar (diğer 6 dilde şimdilik Türkçesi görün�
 - Revize 94 (29.12.2026), yeni: k94_bro, k94_bro_pre
 - Revize 94 (29.12.2026), Türkçesi değişti (diğer dillerde eski metin duruyor): k58_bd_h, k58_bd_ohp, k81_fark_nuvohla, k81_fark_nuvohla_lift, al_p7, ct_sp, m_body, fq_a3, ur_sp, ürün grubu adı (AX 6)
 - Revize 95 (29.12.2026), Türkçesi değişti (diğer dillerde eski metin duruyor): dy_soon, k56_dy_p
+- Revize 96 (31.12.2026), yeni: k96_p, k96_oku, k96_son, k96_sonp, k96_gir, k96_ac, k96_dis, k96_tkr, k96_trk, k96_b1–k96_b7

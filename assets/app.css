@@ -6647,6 +6647,27 @@ html body #site #vAlan #alH .al-h2.al-h2{color:inherit!important}
  html body .k24-g:has(.k24-on) .k24-c:not(.k24-on) .k24-ic{width:64px;height:64px}
 }
 
+/* ===== Revize 96 · Bilimsel Kütüphane ===== */
+.k96-p{max-width:62ch;margin:0 0 28px;color:var(--ink-2);font-size:16px;line-height:1.6}
+.k96-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.k96-g>li{display:flex}
+.k96-c{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;width:100%;min-height:232px;padding:22px;border-radius:18px;border:1px solid rgba(16,64,104,.14);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+.k96-c:hover{border-color:rgba(16,64,104,.34);box-shadow:0 12px 30px rgba(16,64,104,.10);transform:translateY(-2px)}
+.k96-c:focus-visible{outline:3px solid #1E5AA8;outline-offset:3px}
+.k96-c small{color:#17707A;font-weight:600;font-size:13px;line-height:1.35}
+.k96-c b{margin-top:10px;font-weight:700;font-size:20px;line-height:1.25;color:#12365F}
+.k96-c span{margin-top:10px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.k96-c i{font-style:normal;display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:16px;font-size:14px;font-weight:600;color:#1E5AA8}
+.k96-c i svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k96-c.k96-son{background:#12365F;border-color:#12365F}
+.k96-c.k96-son b,.k96-c.k96-son i{color:#fff}
+.k96-c.k96-son span{color:rgba(255,255,255,.84)}
+@media (max-width:1100px){.k96-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.k96-g{grid-template-columns:minmax(0,1fr);gap:12px}.k96-c{min-height:0;padding:18px}.k96-c b{margin-top:6px;font-size:18px}.k96-c span{margin-top:6px}.k96-c i{padding-top:12px}}
+/* Pro: telefonda Ürünler, Belgeler ve Talepler panelinin zemini bilgisayardaki gibi açık (turkuaz kalıyordu) */
+@media (max-width:1100px){html body .cat,html body .cat.pro-mode{background:rgb(246,250,251)}}
+@media (prefers-reduced-motion:reduce){.k96-c{transition:none}.k96-c:hover{transform:none}}
+
 /* WP 0.7.0: panel listelerinden gelen kartlar (Medya Merkezi) */
 .l77-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:8px}
 .l77-c{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(18,54,95,.1);border-radius:20px;overflow:hidden;color:var(--k-tx,#12365f);text-decoration:none}
